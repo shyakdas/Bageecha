@@ -30,9 +30,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          # Kotlin needs a traced build: CodeQL's no-build mode only reads Java.
-          - language: java-kotlin
-            build-mode: manual
+          # Kotlin (java-kotlin) is left out for now: CodeQL 2.27 reads Kotlin below 2.4.30 and this
+          # app is on Kotlin 2.5.0. Detekt and Android lint cover the Kotlin code meanwhile. Add
+          # `- language: java-kotlin` with `build-mode: manual` back once CodeQL supports 2.5.
           - language: actions
             build-mode: none
 
