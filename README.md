@@ -40,6 +40,17 @@ calls Gradle to build the shared framework first. To run on a phone, set `TEAM_I
 
 On the fake sign-in any 10-digit number works; tap **Code from Messages** on the code screen.
 
+### Firebase
+
+One Firebase Android app, `io.github.shyakdas.bageecha`, serves debug and release builds (they share
+the app id, so a debug install replaces a release install). Analytics and Crashlytics are wired up.
+
+- Put your `google-services.json` at `androidApp/google-services.json`. It is git-ignored; never commit it.
+- CI reads it from the `FIREBASE_CONFIG` secret: `base64 -i androidApp/google-services.json | pbcopy`
+  on a Mac, then paste it under Settings, Secrets and variables, Actions.
+- Without either, the build writes a placeholder config and turns Analytics and Crashlytics off, so
+  forks, fresh clones and pull-request checks build and send nothing.
+
 ## Checks
 
 | Goal | Command |
@@ -69,7 +80,7 @@ iosApp/                   Xcode project (SwiftUI host for the shared UI)
 
 ## What comes with the backend
 
-Firebase Auth (phone code, Google, Facebook), Firestore for the garden, real reminders (AlarmManager /
+Firebase Auth (phone code, Google, Facebook) on the Firebase app above, Firestore for the garden, real reminders (AlarmManager /
 UNUserNotificationCenter), CameraX / AVFoundation, on-device Gemma and the Plus cloud check through a
 Cloud Function, Google Play Billing, translations for the 10 other languages, and store release
 workflows. Keys and Firebase config files stay out of this public repo and come from CI secrets.
