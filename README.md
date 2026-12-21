@@ -42,12 +42,15 @@ On the fake sign-in any 10-digit number works; tap **Code from Messages** on the
 
 ### Firebase
 
-One Firebase Android app, `io.github.shyakdas.bageecha`, serves debug and release builds (they share
-the app id, so a debug install replaces a release install). Analytics and Crashlytics are wired up.
+One Firebase Android app and one Firebase iOS app, both `io.github.shyakdas.bageecha`, serve debug
+and release builds (they share the id, so a debug install replaces a release install). Analytics
+and Crashlytics are wired up on both.
 
 - Put your `google-services.json` at `androidApp/google-services.json`. It is git-ignored; never commit it.
 - CI reads it from the `FIREBASE_CONFIG` secret: `base64 -i androidApp/google-services.json | pbcopy`
   on a Mac, then paste it under Settings, Secrets and variables, Actions.
+- iOS: put your `GoogleService-Info.plist` at `iosApp/Firebase/GoogleService-Info.plist` (also
+  git-ignored). The Xcode build copies it into the app; without it the app runs without Firebase.
 - Without either, the build writes a placeholder config and turns Analytics and Crashlytics off, so
   forks, fresh clones and pull-request checks build and send nothing.
 

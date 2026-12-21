@@ -21,7 +21,7 @@ xcuserdata/
 *.xcuserstate
 DerivedData/
 
-# Firebase config: not committed (public repo). The backend will read it from CI secrets.
+# Firebase config: not committed (public repo). CI reads it from secrets.
 google-services.json
 GoogleService-Info.plist
 

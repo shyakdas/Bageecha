@@ -2,10 +2,18 @@
 
 name: Build - Release AAB
 
+# Pull requests build it too, so a shrinker (R8) failure shows up before it reaches main.
 on:
+  pull_request:
+    branches:
+      - main
   push:
     branches:
       - main
+
+concurrency:
+  group: build-release-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   release-aab:

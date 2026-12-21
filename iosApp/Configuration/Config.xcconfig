@@ -3,9 +3,8 @@
 TEAM_ID=
 
 PRODUCT_NAME=Bageecha
-// Debug installs beside Release as io.github.shyakdas.bageecha.debug. BUNDLE_ID_SUFFIX is set per configuration.
-BUNDLE_ID_SUFFIX=
-PRODUCT_BUNDLE_IDENTIFIER=io.github.shyakdas.bageecha$(BUNDLE_ID_SUFFIX)
+// One bundle id for Debug and Release, so both use the one Firebase iOS app.
+PRODUCT_BUNDLE_IDENTIFIER=io.github.shyakdas.bageecha
 
 CURRENT_PROJECT_VERSION=1
 MARKETING_VERSION=0.1.0

@@ -4,7 +4,8 @@ import SwiftUI
 @main
 struct iOSApp: App {
     init() {
-        // Start the shared app's dependency graph before the first screen.
+        // Firebase first (when its plist is in the build), then the shared app's dependency graph.
+        FirebaseSetup.start()
         BageechaIos.shared.start()
     }
 
