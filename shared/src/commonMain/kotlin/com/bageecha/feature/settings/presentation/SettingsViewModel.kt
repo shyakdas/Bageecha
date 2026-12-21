@@ -1,0 +1,88 @@
+package com.bageecha.feature.settings.presentation
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.bageecha.feature.auth.domain.AuthRepository
+import com.bageecha.feature.auth.domain.Owner
+import com.bageecha.feature.garden.domain.GardenRepository
+import com.bageecha.feature.plus.domain.PlusRepository
+import com.bageecha.feature.settings.domain.AppLanguage
+import com.bageecha.feature.settings.domain.AppSettings
+import com.bageecha.feature.settings.domain.SettingsRepository
+import com.bageecha.feature.settings.domain.TextSize
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
+
+data class SettingsUiState(
+    val owner: Owner? = null,
+    val plantCount: Int = 0,
+    val settings: AppSettings = AppSettings(),
+    val isPlus: Boolean = false,
+    val showLanguageSheet: Boolean = false,
+)
+
+class SettingsViewModel(
+    private val settings: SettingsRepository,
+    private val auth: AuthRepository,
+    garden: GardenRepository,
+    plus: PlusRepository,
+) : ViewModel() {
+    private val languageSheet = MutableStateFlow(false)
+    private val signedOutChannel = Channel<Unit>(Channel.BUFFERED)
+
+    /** Emits once the owner has signed out. */
+    val signedOut: Flow<Unit> = signedOutChannel.receiveAsFlow()
+
+    val uiState: StateFlow<SettingsUiState> = combine(
+        auth.owner,
+        garden.observeStats(),
+        settings.settings,
+        plus.status,
+        languageSheet,
+    ) { owner, stats, current, plusStatus, sheet ->
+        SettingsUiState(
+            owner = owner,
+            plantCount = stats.plants,
+            settings = current,
+            isPlus = plusStatus.isSubscribed,
+            showLanguageSheet = sheet,
+        )
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS), SettingsUiState())
+
+    fun onTextSize(textSize: TextSize) = settings.setTextSize(textSize)
+
+    fun onOpenLanguages() {
+        languageSheet.value = true
+    }
+
+    fun onCloseLanguages() {
+        languageSheet.value = false
+    }
+
+    fun onLanguagePicked(language: AppLanguage) {
+        settings.setLanguage(language)
+        languageSheet.value = false
+    }
+
+    fun onNotifications(on: Boolean) = settings.setNotificationsOn(on)
+
+    fun onToggleOwnKey() = settings.setOwnAiKeyAdded(!settings.settings.value.ownAiKeyAdded)
+
+    fun onSignOut() {
+        viewModelScope.launch {
+            auth.signOut()
+            signedOutChannel.send(Unit)
+        }
+    }
+
+    private companion object {
+        const val STOP_TIMEOUT_MILLIS = 5_000L
+    }
+}

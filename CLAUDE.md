@@ -1,0 +1,48 @@
+# Bageecha: guide for Claude
+
+Bageecha is a plant care app for home gardeners: today's list (water / check / feed), a photo health
+check, a voice plant helper, reminders, beds and Bageecha Plus. Kotlin Multiplatform for **Android and
+iOS**: `:shared` holds domain, data, ViewModels and the Compose Multiplatform UI; `:androidApp` and
+`iosApp/` are thin shells. Right now all data is **fake and in memory** (UI preview); the backend
+comes next.
+
+## Build and verify
+
+JDK 21, Gradle 9.9.3 wrapper, AGP 9.5.3, Kotlin 2.5.0, Compose Multiplatform 1.13.0.
+compileSdk 37.1, targetSdk 36, minSdk 26, iOS 16+. Package `com.bageecha`, app id `io.github.shyakdas.bageecha`.
+
+| Goal | Command |
+| --- | --- |
+| Debug APK | `./gradlew :androidApp:assembleDebug` |
+| Lint | `make lint` = `./gradlew ktlintCheck detekt :androidApp:lintDebug` |
+| Unit tests | `./gradlew :shared:testAndroidHostTest` |
+| Snapshots | `./gradlew :androidApp:verifyPaparazziDebug` / `recordPaparazziDebug` |
+| iOS (macOS) | `make ios` |
+
+ktlint: `intellij_idea` style with trailing commas (`.editorconfig`); `./gradlew ktlintFormat` fixes most.
+Detekt: `config/detekt/detekt.yml` (MagicNumber on, LongMethod 60, LongParameterList ignored for
+`@Composable`). UI files with many dp values use `@file:Suppress("MagicNumber")`; tokens live in
+`ui/theme/Dimens.kt` and `Color.kt`.
+
+## Conventions
+
+- Feature layout: `feature/<x>/domain` (interfaces, models, no Compose), `data` (fakes now, real later),
+  `presentation/XxxViewModel.kt` + `screen/XxxRoute.kt` (gets the ViewModel with `koinViewModel()`) +
+  `screen/XxxScreen.kt` (stateless: state in, lambdas out) + `components/`.
+- State: `MutableStateFlow` + `asStateFlow()` or `combine(...).stateIn(WhileSubscribed(5_000))`.
+  One-shot events through a `Channel`.
+- commonMain uses no `android.*` / `java.*`: `kotlin.time.Clock`, kotlinx-datetime, `Res.*` resources,
+  expect/actual for platform APIs (see `ui/motion/ReduceMotion`).
+- All user-facing text in `shared/src/commonMain/composeResources/values/strings.xml`. No `\'` escapes.
+- Every AI answer shows `AiBadge` with where it ran. Animations go through `ui/motion` and respect
+  `LocalReduceMotion`.
+- Navigation: `@Serializable` routes in `navigation/AppDestination.kt`; tabs switch with `openTab`.
+- The repo is **public**: no API keys, `google-services.json`, `GoogleService-Info.plist` or keystores.
+- Commits and PR titles: Conventional Commits with a lowercase subject (`feat(today): add x`); PR body of
+  at least 20 characters. Branch prefixes `feat/ fix/ chore/ docs/ test/ refactor/`.
+
+## Swapping in the backend
+
+Each fake implements a domain interface bound in `di/SharedModules.kt`: `GardenRepository`,
+`ReminderRepository`, `CareAssistant`, `AuthRepository`, `SettingsRepository`, `PlusRepository`,
+`WeatherRepository`. Replace the binding; screens and ViewModels don't change.

@@ -1,0 +1,35 @@
+package com.bageecha.feature.addplant.presentation.screen
+
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.bageecha.feature.addplant.presentation.AddPlantViewModel
+import com.bageecha.resources.Res
+import com.bageecha.resources.add_default_name
+import org.jetbrains.compose.resources.stringResource
+import org.koin.compose.viewmodel.koinViewModel
+
+@Composable
+fun AddPlantRoute(
+    onBack: () -> Unit,
+    onSeeGarden: () -> Unit,
+    viewModel: AddPlantViewModel = koinViewModel(),
+) {
+    val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val defaultName = stringResource(Res.string.add_default_name)
+    AddPlantScreen(
+        state = state,
+        actions = AddPlantActions(
+            onBack = onBack,
+            onTakePhoto = viewModel::onTakePhoto,
+            onUseGuess = viewModel::onUseGuess,
+            onNameChanged = viewModel::onNameChanged,
+            onBedPicked = viewModel::onBedPicked,
+            onSunlightPicked = viewModel::onSunlightPicked,
+            onFewerDays = viewModel::onFewerDays,
+            onMoreDays = viewModel::onMoreDays,
+            onSave = { viewModel.onSave(defaultName) },
+            onSeeGarden = onSeeGarden,
+        ),
+    )
+}

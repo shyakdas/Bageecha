@@ -1,0 +1,130 @@
+@file:Suppress("MagicNumber")
+
+package com.bageecha.feature.talk.presentation.components
+
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Alarm
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
+import com.bageecha.feature.talk.presentation.ChatMessage
+import com.bageecha.resources.Res
+import com.bageecha.resources.ai_answer_on_phone
+import com.bageecha.resources.talk_reminder_set
+import com.bageecha.resources.talk_typing
+import com.bageecha.ui.components.AiBadge
+import com.bageecha.ui.components.softShadow
+import com.bageecha.ui.theme.Dimens
+import com.bageecha.ui.theme.Forest
+import com.bageecha.ui.theme.Ink
+import com.bageecha.ui.theme.InkMuted
+import com.bageecha.ui.theme.Leaf
+import com.bageecha.ui.theme.LeafWash
+import org.jetbrains.compose.resources.stringResource
+import kotlin.math.abs
+
+/** The owner's bubbles sit right in deep green; AI bubbles sit left in white with the AI badge. */
+@Composable
+fun ChatBubble(
+    message: ChatMessage,
+    modifier: Modifier = Modifier,
+) {
+    Box(
+        modifier.fillMaxWidth(),
+        contentAlignment = if (message.fromOwner) Alignment.CenterEnd else Alignment.CenterStart,
+    ) {
+        val shape = if (message.fromOwner) OwnerShape else AiShape
+        Column(
+            modifier = Modifier
+                .widthIn(max = 300.dp)
+                .then(if (message.fromOwner) Modifier else Modifier.softShadow(shape, 2.dp))
+                .background(if (message.fromOwner) Forest else Color.White, shape)
+                .padding(horizontal = Dimens.Gap16, vertical = Dimens.Gap12),
+            verticalArrangement = Arrangement.spacedBy(Dimens.Gap8),
+        ) {
+            if (!message.fromOwner) AiBadge(stringResource(Res.string.ai_answer_on_phone))
+            Text(
+                message.text,
+                style = MaterialTheme.typography.bodyMedium,
+                color = if (message.fromOwner) Color.White else Ink,
+            )
+            message.reminderSet?.let { ReminderCard(it) }
+        }
+    }
+}
+
+@Composable
+private fun ReminderCard(time: String) {
+    Row(
+        Modifier.background(LeafWash, RoundedCornerShape(12.dp)).padding(horizontal = 12.dp, vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Icon(Icons.Rounded.Alarm, contentDescription = null, tint = Leaf, modifier = Modifier.size(Dimens.IconSmall))
+        Text(
+            stringResource(Res.string.talk_reminder_set, time),
+            style = MaterialTheme.typography.labelMedium,
+            color = Leaf,
+        )
+    }
+}
+
+/** Three dots that bounce while the helper writes. */
+@Composable
+fun TypingDots(modifier: Modifier = Modifier) {
+    val label = stringResource(Res.string.talk_typing)
+    val phase by rememberInfiniteTransition(label = "typing").animateFloat(
+        initialValue = 0f,
+        targetValue = 3f,
+        animationSpec = infiniteRepeatable(tween(900), RepeatMode.Restart),
+        label = "typingPhase",
+    )
+    Row(
+        modifier
+            .background(Color.White, AiShape)
+            .padding(horizontal = 16.dp, vertical = 14.dp)
+            .semantics { contentDescription = label },
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        repeat(3) { index ->
+            val lift = (1f - abs(phase - index - 0.5f)).coerceIn(0f, 1f)
+            Box(
+                Modifier
+                    .size(8.dp)
+                    .graphicsLayer {
+                        translationY = -lift * 6.dp.toPx()
+                        alpha = 0.4f + lift * 0.6f
+                    }
+                    .background(InkMuted, CircleShape),
+            )
+        }
+    }
+}
+
+private val OwnerShape = RoundedCornerShape(20.dp, 20.dp, 6.dp, 20.dp)
+private val AiShape = RoundedCornerShape(20.dp, 20.dp, 20.dp, 6.dp)

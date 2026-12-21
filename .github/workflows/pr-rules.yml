@@ -1,0 +1,44 @@
+# Copyright (c) 2026 shyakdas
+
+name: PR - Title & Description Rules
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+jobs:
+  pr-rules:
+    name: Validate PR title & description
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: read
+
+    steps:
+      - name: Check PR title
+        uses: amannn/action-semantic-pull-request@66e72920af32222769c386d81f89656ebcb6d6d5 # v6.1.4
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          types: |
+            feat
+            fix
+            refactor
+            chore
+            test
+            docs
+          requireScope: false
+          subjectPattern: ^[a-z].+$
+          subjectPatternError: >
+            PR title must start with a lowercase letter and be descriptive.
+          wip: false
+
+      - name: Check PR description is not empty
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const body = context.payload.pull_request.body;
+            if (!body || body.trim().length < 20) {
+              core.setFailed(
+                "PR description is required and should explain WHAT and WHY (min 20 characters)."
+              );
+            }
