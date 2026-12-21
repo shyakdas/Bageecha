@@ -59,6 +59,8 @@ jobs:
 
       - name: Build the release bundle
         env:
+          # base64 of androidApp/google-services.json; without it the build uses a placeholder.
+          FIREBASE_CONFIG: ${{ secrets.FIREBASE_CONFIG }}
           RELEASE_KEYSTORE_PASSWORD: ${{ secrets.RELEASE_KEYSTORE_PASSWORD }}
           RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
           RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}

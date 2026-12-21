@@ -1,10 +1,59 @@
+import com.google.firebase.crashlytics.buildtools.gradle.CrashlyticsExtension
+import java.util.Base64
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.google.services)
+    alias(libs.plugins.firebase.crashlytics)
     alias(libs.plugins.ktlint)
     alias(libs.plugins.detekt)
     alias(libs.plugins.paparazzi)
 }
+
+// Firebase: one Android app, io.github.shyakdas.bageecha, for debug and release builds alike.
+// google-services.json stays out of the public repo (it is in .gitignore). Put yours at
+// androidApp/google-services.json; CI writes it from the FIREBASE_CONFIG secret (base64). Without
+// either (forks, fresh clones, pull requests) a placeholder is written so the build, lint and tests
+// still run. A placeholder build sends nothing anywhere: its key only has the right shape, and the
+// manifest switches Analytics and Crashlytics off for it.
+val bageechaApplicationId = "io.github.shyakdas.bageecha"
+val firebasePlaceholderProjectId = "bageecha-placeholder"
+val firebaseConfigFile: File = file("google-services.json")
+
+fun placeholderFirebaseConfig(packageName: String): String =
+    """
+    {
+      "project_info": {
+        "project_number": "000000000000",
+        "project_id": "$firebasePlaceholderProjectId",
+        "storage_bucket": "$firebasePlaceholderProjectId.firebasestorage.app"
+      },
+      "client": [
+        {
+          "client_info": {
+            "mobilesdk_app_id": "1:000000000000:android:0000000000000000",
+            "android_client_info": { "package_name": "$packageName" }
+          },
+          "oauth_client": [],
+          "api_key": [{ "current_key": "APlaceholderKeyForLocalBuildsOnly000000" }],
+          "services": { "appinvite_service": { "other_platform_oauth_client": [] } }
+        }
+      ],
+      "configuration_version": "1"
+    }
+    """.trimIndent()
+
+if (!firebaseConfigFile.exists()) {
+    val fromCi = System.getenv("FIREBASE_CONFIG")?.trim().orEmpty()
+    if (fromCi.isNotEmpty()) {
+        firebaseConfigFile.writeBytes(Base64.getMimeDecoder().decode(fromCi))
+    } else {
+        firebaseConfigFile.writeText(placeholderFirebaseConfig(bageechaApplicationId))
+    }
+}
+
+val isRealFirebaseConfig: Boolean = !firebaseConfigFile.readText().contains(firebasePlaceholderProjectId)
 
 android {
     namespace = "com.bageecha"
@@ -16,7 +65,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "io.github.shyakdas.bageecha"
+        applicationId = bageechaApplicationId
         minSdk = 26
         targetSdk = 36
         // CI passes -PversionCode / -PversionName for store uploads; local builds stay 1 / 0.1.0.
@@ -24,6 +73,13 @@ android {
         versionName = providers.gradleProperty("versionName").orNull ?: "0.1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        // Off only in builds with the placeholder Firebase config (fresh clones, forks, CI emulator).
+        manifestPlaceholders +=
+            mapOf(
+                "firebaseAnalyticsDeactivated" to !isRealFirebaseConfig,
+                "firebaseCrashlyticsEnabled" to isRealFirebaseConfig,
+            )
     }
 
     signingConfigs {
@@ -41,11 +97,15 @@ android {
 
     buildTypes {
         debug {
-            // Separate app id so debug and release install side by side. src/debug/res renames it "Bageecha Dev".
-            applicationIdSuffix = ".debug"
+            // Same app id as release, so both report to the one Firebase app. A debug install
+            // replaces a release install on the phone. src/debug/res renames it "Bageecha Dev".
             versionNameSuffix = "-debug"
         }
         release {
+            // Upload the R8 mapping so release crashes are readable; skipped for placeholder config.
+            configure<CrashlyticsExtension> {
+                mappingFileUploadEnabled = isRealFirebaseConfig
+            }
             isMinifyEnabled = true
             isShrinkResources = true
             if (System.getenv("KEYSTORE_PATH") != null) {
@@ -107,6 +167,9 @@ dependencies {
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.core.splashscreen)
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.analytics)
+    implementation(libs.firebase.crashlytics)
     testImplementation(libs.junit)
     testImplementation(kotlin("test"))
     testImplementation(libs.paparazzi)
