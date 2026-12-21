@@ -4,6 +4,7 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import org.junit.Rule
@@ -18,11 +19,11 @@ class SignInJourneyTest {
 
     @Test
     fun phoneSignInReachesToday() {
-        composeRule.onNodeWithText("Get started").performClick()
-        composeRule.onNodeWithText("Sign in to your garden").assertExists()
+        composeRule.onNodeWithText("Get started").performScrollTo().performClick()
+        waitForText("Sign in to your garden")
 
         composeRule.onNodeWithText("10-digit mobile number").performTextInput("9876543210")
-        composeRule.onNodeWithText("Send code").performClick()
+        composeRule.onNodeWithText("Send code").performScrollTo().performClick()
 
         waitForText("Code from Messages")
         composeRule.onNodeWithText("Code from Messages").performClick()

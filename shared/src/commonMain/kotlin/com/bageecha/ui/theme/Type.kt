@@ -35,7 +35,6 @@ fun bageechaTypography(): Typography {
         lineHeight = line.sp,
         fontWeight = weight,
         letterSpacing = tracking.sp,
-        color = Ink,
     )
     return Typography(
         displayLarge = style(44, 48, FontWeight.ExtraBold, -1.0),
