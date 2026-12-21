@@ -23,13 +23,17 @@ class AddPlantViewModelTest : MainDispatcherTest() {
     private val garden = testGarden(store, auth)
 
     @Test
-    fun wateringAndFeedingStayInRange() {
+    fun wateringAndFeedingStayInRange() = runTest {
         val vm = AddPlantViewModel(garden)
+        keepCollecting(vm.uiState)
         repeat(5) { vm.onFewerDays() }
+        advanceUntilIdle()
         assertEquals(AddPlantViewModel.MIN_DAYS, vm.uiState.value.waterEveryDays)
         repeat(20) { vm.onMoreDays() }
+        advanceUntilIdle()
         assertEquals(AddPlantViewModel.MAX_DAYS, vm.uiState.value.waterEveryDays)
         repeat(5) { vm.onFewerFeedDays() }
+        advanceUntilIdle()
         assertEquals(0, vm.uiState.value.feedEveryDays)
     }
 

@@ -86,10 +86,11 @@ class AddPlantViewModel(
 
     /** Saves the plant. Blank fields fall back to [defaultName] and [defaultBed]. */
     fun onSave(defaultName: String, defaultBed: String) {
-        val current = uiState.value
+        // Read the form itself, so a save right after typing never misses the last change.
+        val current = form.value
         if (current.isSaving || current.savedName != null) return
         val name = current.name.trim().ifEmpty { defaultName }
-        val bed = current.bedName.trim().ifEmpty { defaultBed }
+        val bed = (current.bedName ?: uiState.value.bedName).trim().ifEmpty { defaultBed }
         form.update { it.copy(isSaving = true, saveFailed = false) }
         viewModelScope.launch {
             val result = runCatching {

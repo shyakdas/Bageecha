@@ -41,9 +41,10 @@ internal data class ReminderDocument(
         isOn = on,
     )
 
-    private companion object {
-        const val LAST_HOUR = 23
-        const val LAST_MINUTE = 59
+    // Not private: the serialization plugin puts serializer() on this companion.
+    companion object {
+        private const val LAST_HOUR = 23
+        private const val LAST_MINUTE = 59
     }
 }
 
