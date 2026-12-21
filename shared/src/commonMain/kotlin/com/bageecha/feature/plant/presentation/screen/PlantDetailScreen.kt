@@ -19,10 +19,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.Chat
-import androidx.compose.material.icons.rounded.Mic
 import androidx.compose.material.icons.rounded.QrCode2
-import androidx.compose.material.icons.rounded.Stop
-import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material.icons.rounded.SearchOff
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -32,6 +30,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import com.bageecha.core.format.DateFormats
+import com.bageecha.core.time.localDate
 import com.bageecha.feature.garden.domain.model.CareEventType
 import com.bageecha.feature.garden.domain.model.Plant
 import com.bageecha.feature.plant.presentation.PlantDetailUiState
@@ -40,28 +40,45 @@ import com.bageecha.feature.plant.presentation.components.CarePlanCard
 import com.bageecha.feature.plant.presentation.components.HistoryRow
 import com.bageecha.feature.plant.presentation.components.PlantStats
 import com.bageecha.resources.Res
+import com.bageecha.resources.garden_go_to
+import com.bageecha.resources.history_added
+import com.bageecha.resources.history_checked
+import com.bageecha.resources.history_fed
+import com.bageecha.resources.history_today
+import com.bageecha.resources.history_watered
+import com.bageecha.resources.history_yesterday
 import com.bageecha.resources.plant_history
-import com.bageecha.resources.plant_just_now
+import com.bageecha.resources.plant_missing_body
+import com.bageecha.resources.plant_missing_title
+import com.bageecha.resources.plant_not_watered
 import com.bageecha.resources.plant_sticker
-import com.bageecha.resources.plant_stop
 import com.bageecha.resources.plant_subtitle
 import com.bageecha.resources.plant_talk
-import com.bageecha.resources.plant_voice_note
-import com.bageecha.resources.plant_voice_note_saved
+import com.bageecha.resources.plant_watered_days_ago
+import com.bageecha.resources.plant_watered_today
+import com.bageecha.resources.plant_watered_yesterday
 import com.bageecha.ui.components.BackButton
+import com.bageecha.ui.components.LoadFailedPanel
 import com.bageecha.ui.components.PlantArt
 import com.bageecha.ui.components.PrimaryButton
-import com.bageecha.ui.components.SecondaryButton
+import com.bageecha.ui.components.Skeleton
+import com.bageecha.ui.components.StateIcon
+import com.bageecha.ui.components.StatePanel
 import com.bageecha.ui.components.tone
 import com.bageecha.ui.motion.riseIn
-import com.bageecha.ui.theme.Danger
 import com.bageecha.ui.theme.Dimens
 import com.bageecha.ui.theme.Forest
 import com.bageecha.ui.theme.InkSoft
-import com.bageecha.ui.theme.Leaf
 import com.bageecha.ui.theme.Paper
 import com.bageecha.ui.theme.Shapes
+import kotlinx.datetime.DateTimeUnit
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.daysUntil
+import kotlinx.datetime.minus
+import kotlinx.datetime.toLocalDateTime
 import org.jetbrains.compose.resources.stringResource
+import kotlin.time.Clock
+import kotlin.time.Instant
 
 /** One plant: its care at a glance, what the last check found, and its history. */
 @Composable
@@ -70,13 +87,11 @@ fun PlantDetailScreen(
     onBack: () -> Unit,
     onTalk: () -> Unit,
     onToggleStep: (Int) -> Unit,
-    onToggleRecording: () -> Unit,
+    onRetry: () -> Unit = {},
 ) {
     val plant = state.plant
     if (plant == null) {
-        Box(Modifier.fillMaxSize().background(Paper), contentAlignment = Alignment.Center) {
-            if (state.isLoading) CircularProgressIndicator(color = Leaf)
-        }
+        PlantNotShown(state, onBack, onRetry)
         return
     }
     Column(Modifier.fillMaxSize().background(Paper).verticalScroll(rememberScrollState())) {
@@ -92,7 +107,7 @@ fun PlantDetailScreen(
             Column(Modifier.riseIn(0)) {
                 Text(plant.name, style = MaterialTheme.typography.displaySmall, color = Forest)
                 Text(
-                    stringResource(Res.string.plant_subtitle, plant.bedName, plant.place, plant.lastCare),
+                    stringResource(Res.string.plant_subtitle, plant.bedName, lastWatered(plant)),
                     style = MaterialTheme.typography.bodyMedium,
                     color = InkSoft,
                 )
@@ -101,9 +116,12 @@ fun PlantDetailScreen(
             plant.diagnosis?.let { diagnosis ->
                 CarePlanCard(diagnosis, state.doneSteps, onToggleStep, Modifier.riseIn(2))
             }
-            ActionRow(state, onTalk, onToggleRecording, Modifier.riseIn(3))
+            PrimaryButton(onClick = onTalk, modifier = Modifier.fillMaxWidth().riseIn(3)) {
+                Icon(Icons.AutoMirrored.Rounded.Chat, contentDescription = null, modifier = Modifier.size(Dimens.Icon))
+                Text(stringResource(Res.string.plant_talk), maxLines = 1)
+            }
             Text(stringResource(Res.string.plant_history), style = MaterialTheme.typography.titleLarge, color = Forest)
-            CareHistory(historyRows(state, plant), Modifier.riseIn(4))
+            CareHistory(historyRows(plant), Modifier.riseIn(4))
         }
     }
 }
@@ -158,41 +176,82 @@ private fun PlantHero(
 }
 
 @Composable
-private fun ActionRow(
-    state: PlantDetailUiState,
-    onTalk: () -> Unit,
-    onToggleRecording: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Dimens.Gap12)) {
-        PrimaryButton(onClick = onTalk, modifier = Modifier.weight(1f)) {
-            Icon(Icons.AutoMirrored.Rounded.Chat, contentDescription = null, modifier = Modifier.size(Dimens.Icon))
-            Text(stringResource(Res.string.plant_talk), maxLines = 1)
-        }
-        if (state.isRecording) {
-            PrimaryButton(onClick = onToggleRecording, modifier = Modifier.weight(1f), containerColor = Danger) {
-                Icon(Icons.Rounded.Stop, contentDescription = null, modifier = Modifier.size(Dimens.Icon))
-                Text(stringResource(Res.string.plant_stop, twoDigits(state.recordingSeconds)), maxLines = 1)
-            }
-        } else {
-            SecondaryButton(onClick = onToggleRecording, modifier = Modifier.weight(1f)) {
-                Icon(Icons.Rounded.Mic, contentDescription = null, modifier = Modifier.size(Dimens.Icon))
-                Text(stringResource(Res.string.plant_voice_note), maxLines = 1)
-            }
-        }
+private fun historyRows(plant: Plant): List<HistoryRow> = plant.history.map { event ->
+    val title = when (event.type) {
+        CareEventType.Water -> stringResource(Res.string.history_watered)
+        CareEventType.Feed -> stringResource(Res.string.history_fed)
+        CareEventType.Check -> event.detail ?: stringResource(Res.string.history_checked)
+        CareEventType.Added -> stringResource(Res.string.history_added, event.detail ?: plant.bedName)
+        CareEventType.Note -> event.detail.orEmpty()
     }
+    HistoryRow(title, whenText(event.at), event.type)
 }
 
+/** "Today 7:10 AM", "Yesterday 6:55 PM" or "3 Nov". */
 @Composable
-private fun historyRows(
-    state: PlantDetailUiState,
-    plant: Plant,
-): List<HistoryRow> {
-    val noteTitle = stringResource(Res.string.plant_voice_note_saved)
-    val notes = state.voiceNotes.map { note ->
-        HistoryRow(noteTitle, stringResource(Res.string.plant_just_now, twoDigits(note.seconds)), CareEventType.Note)
+private fun whenText(at: Instant): String {
+    val zone = TimeZone.currentSystemDefault()
+    val local = at.toLocalDateTime(zone)
+    val today = Clock.System.now().localDate(zone)
+    val time = DateFormats.time(local.time)
+    return when (local.date) {
+        today -> stringResource(Res.string.history_today, time)
+        today.minus(1, DateTimeUnit.DAY) -> stringResource(Res.string.history_yesterday, time)
+        else -> DateFormats.dayAndMonth(local.date)
     }
-    return notes + plant.history.map { HistoryRow(it.title, it.time, it.type) }
 }
 
-private fun twoDigits(seconds: Int): String = seconds.toString().padStart(2, '0')
+/** "watered today", "watered 3 days ago" or "not watered yet". */
+@Composable
+private fun lastWatered(plant: Plant): String {
+    val zone = TimeZone.currentSystemDefault()
+    val last = plant.lastWateredAt?.localDate(zone) ?: return stringResource(Res.string.plant_not_watered)
+    return when (val days = last.daysUntil(Clock.System.now().localDate(zone))) {
+        0 -> stringResource(Res.string.plant_watered_today)
+        1 -> stringResource(Res.string.plant_watered_yesterday)
+        else -> stringResource(Res.string.plant_watered_days_ago, days)
+    }
+}
+
+/** Loading placeholders, the error panel, or "not in your garden" for an old link. */
+@Composable
+private fun PlantNotShown(
+    state: PlantDetailUiState,
+    onBack: () -> Unit,
+    onRetry: () -> Unit,
+) {
+    Column(
+        Modifier.fillMaxSize().background(Paper).statusBarsPadding().padding(Dimens.ScreenPadding),
+        verticalArrangement = Arrangement.spacedBy(Dimens.Gap16),
+    ) {
+        BackButton(onClick = onBack)
+        when {
+            state.loadFailed -> LoadFailedPanel(onRetry, null, Modifier.padding(top = 40.dp))
+
+            state.isMissing -> StatePanel(
+                title = stringResource(Res.string.plant_missing_title),
+                body = stringResource(Res.string.plant_missing_body),
+                modifier = Modifier.padding(top = 40.dp),
+                primaryLabel = stringResource(Res.string.garden_go_to),
+                onPrimary = onBack,
+            ) { StateIcon(Icons.Rounded.SearchOff) }
+
+            else -> {
+                Column(
+                    Modifier.fillMaxWidth(),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(Dimens.Gap12),
+                ) {
+                    Skeleton(Modifier.size(150.dp), shape = Shapes.Card)
+                    Skeleton(Modifier.fillMaxWidth(0.5f).height(24.dp))
+                    Skeleton(Modifier.fillMaxWidth(0.7f).height(14.dp))
+                }
+                Row(horizontalArrangement = Arrangement.spacedBy(Dimens.Gap10)) {
+                    repeat(3) { Skeleton(Modifier.weight(1f).height(86.dp), shape = Shapes.Tile) }
+                }
+                Skeleton(Modifier.fillMaxWidth().height(140.dp), shape = Shapes.Card)
+                Skeleton(Modifier.fillMaxWidth().height(Dimens.ButtonHeight), shape = Shapes.Button)
+            }
+        }
+    }
+}

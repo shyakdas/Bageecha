@@ -21,7 +21,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.CameraAlt
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -34,12 +33,17 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
+import com.bageecha.core.format.DateFormats
 import com.bageecha.feature.garden.domain.model.CareAction
 import com.bageecha.feature.garden.domain.model.CareTask
 import com.bageecha.resources.Res
-import com.bageecha.resources.today_check_with_camera
 import com.bageecha.resources.today_checked
+import com.bageecha.resources.today_detail_done
+import com.bageecha.resources.today_detail_due
+import com.bageecha.resources.today_detail_late
+import com.bageecha.resources.today_detail_late_one
 import com.bageecha.resources.today_fed
+import com.bageecha.resources.today_mark_checked
 import com.bageecha.resources.today_mark_fed
 import com.bageecha.resources.today_mark_watered
 import com.bageecha.resources.today_undo
@@ -60,6 +64,8 @@ import com.bageecha.ui.theme.Leaf
 import com.bageecha.ui.theme.LeafWash
 import com.bageecha.ui.theme.Shapes
 import com.bageecha.ui.theme.Sky
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.toLocalDateTime
 import org.jetbrains.compose.resources.stringResource
 
 /** One job on today's list: the plant, what is wrong if anything, and the button that does it. */
@@ -68,7 +74,6 @@ fun CareTaskCard(
     task: CareTask,
     onToggleDone: () -> Unit,
     onOpenPlant: () -> Unit,
-    onScan: () -> Unit,
     modifier: Modifier = Modifier,
     showDrops: Boolean = false,
 ) {
@@ -84,7 +89,7 @@ fun CareTaskCard(
             }
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Dimens.Gap4)) {
                 Text(task.plantName, style = MaterialTheme.typography.titleMedium, color = Ink)
-                Text(task.detail, style = MaterialTheme.typography.bodySmall, color = InkSoft)
+                Text(taskDetail(task), style = MaterialTheme.typography.bodySmall, color = InkSoft)
                 task.issue?.let { issue ->
                     Text(
                         issue,
@@ -99,7 +104,7 @@ fun CareTaskCard(
             }
             DoneBadge(task)
         }
-        CardAction(task, onToggleDone, onScan, Modifier.padding(top = Dimens.Gap12).fillMaxWidth())
+        CardAction(task, onToggleDone, Modifier.padding(top = Dimens.Gap12).fillMaxWidth())
     }
 }
 
@@ -135,29 +140,41 @@ private fun DoneBadge(task: CareTask) {
 private fun CardAction(
     task: CareTask,
     onToggleDone: () -> Unit,
-    onScan: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     when {
-        task.action == CareAction.Check && !task.isDone -> SecondaryButton(onClick = onScan, modifier = modifier) {
-            Icon(Icons.Rounded.CameraAlt, contentDescription = null, modifier = Modifier.size(Dimens.Icon))
-            Text(stringResource(Res.string.today_check_with_camera))
-        }
-
         task.isDone -> SecondaryButton(onClick = onToggleDone, modifier = modifier) {
             Text(stringResource(Res.string.today_undo))
         }
 
         else -> PrimaryButton(onClick = onToggleDone, modifier = modifier) {
-            val label = if (task.action ==
-                CareAction.Water
-            ) {
-                Res.string.today_mark_watered
-            } else {
-                Res.string.today_mark_fed
+            val label = when (task.action) {
+                CareAction.Water -> Res.string.today_mark_watered
+                CareAction.Feed -> Res.string.today_mark_fed
+                CareAction.Check -> Res.string.today_mark_checked
             }
             Text(stringResource(label))
         }
+    }
+}
+
+/** Where the plant is and how the job stands: "Terrace pots · 2 days late", "· done 7:10 AM". */
+@Composable
+private fun taskDetail(task: CareTask): String {
+    val bed = task.bedName
+    val doneAt = task.doneAt
+    return when {
+        doneAt != null -> stringResource(
+            Res.string.today_detail_done,
+            bed,
+            DateFormats.time(doneAt.toLocalDateTime(TimeZone.currentSystemDefault()).time),
+        )
+
+        task.daysLate == 1 -> stringResource(Res.string.today_detail_late_one, bed)
+
+        task.daysLate > 1 -> stringResource(Res.string.today_detail_late, bed, task.daysLate)
+
+        else -> stringResource(Res.string.today_detail_due, bed)
     }
 }
 

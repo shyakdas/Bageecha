@@ -1,6 +1,7 @@
 package com.bageecha.feature.garden.domain
 
 import com.bageecha.feature.garden.domain.model.Bed
+import com.bageecha.feature.garden.domain.model.BedWithPlants
 import com.bageecha.feature.garden.domain.model.CareTask
 import com.bageecha.feature.garden.domain.model.GardenStats
 import com.bageecha.feature.garden.domain.model.Plant
@@ -8,7 +9,7 @@ import com.bageecha.feature.garden.domain.model.PlantKind
 import com.bageecha.feature.garden.domain.model.Sunlight
 import kotlinx.coroutines.flow.Flow
 
-/** The owner's garden: beds, plants and today's care list. The backend will implement this later. */
+/** The signed-in owner's garden: beds, plants and today's care list. Empty while signed out. */
 interface GardenRepository {
     fun observeTodayTasks(): Flow<List<CareTask>>
 
@@ -18,8 +19,15 @@ interface GardenRepository {
 
     fun observePlant(plantId: String): Flow<Plant?>
 
-    suspend fun setTaskDone(taskId: String, done: Boolean)
+    fun observeBed(bedId: String): Flow<BedWithPlants?>
 
+    /** Records the job as done now, with a line in the plant's history. */
+    suspend fun markDone(task: CareTask)
+
+    /** Takes back a job marked done today. */
+    suspend fun undo(task: CareTask)
+
+    /** Saves a new plant, creating its bed when no bed has that name yet. */
     suspend fun addPlant(newPlant: NewPlant): Plant
 }
 
@@ -30,4 +38,5 @@ data class NewPlant(
     val bedName: String,
     val sunlight: Sunlight,
     val waterEveryDays: Int,
+    val feedEveryDays: Int? = null,
 )

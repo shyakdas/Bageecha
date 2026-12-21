@@ -1,17 +1,27 @@
+import FirebaseAuth
+import FirebaseCore
+import GoogleSignIn
 import Shared
 import SwiftUI
 
 @main
 struct iOSApp: App {
     init() {
-        // Firebase first (when its plist is in the build), then the shared app's dependency graph.
+        // Firebase first (when its plist is in the build), then the background sync task, then the
+        // shared app's dependency graph with the Swift Firebase bridges.
         FirebaseSetup.start()
-        BageechaIos.shared.start()
+        BackgroundSync.register()
+        BageechaIos.shared.start(auth: FirebaseAuthBridge(), firestore: FirestoreBridgeImpl())
     }
 
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .onOpenURL { url in
+                    // Phone sign-in's web check and Google sign-in both come back through a URL.
+                    if FirebaseApp.app() != nil, Auth.auth().canHandle(url) { return }
+                    GIDSignIn.sharedInstance.handle(url)
+                }
         }
     }
 }

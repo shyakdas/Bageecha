@@ -6,15 +6,16 @@ water, check and feed, a health check from one photo, and reminders that follow 
 
 It is a **Kotlin Multiplatform** app for **Android and iOS** with a shared **Compose Multiplatform** UI.
 
-> **Status: UI preview on fake data.** Every screen is built and works, but the data is in-memory
-> sample data (the prototype's 500 plants in six beds). Sign-in, the camera, the AI, reminders and
-> Plus billing are stand-ins behind interfaces, ready for the backend to slot in.
+> **Status: real data, early build.** Sign-in (Google and phone) and the garden (beds, plants, care
+> history, reminders) run on Firebase, and work offline: changes are saved on the phone and sync when
+> the network is back, even after the app is closed. Reminder notifications, plant photos, the
+> on-phone AI and Play billing are next; their screens say so for now.
 
 ## Screens
 
 | | | |
 | --- | --- | --- |
-| Welcome (language picker) | Sign in (phone, Google, Facebook) | Enter the code |
+| Welcome (language picker) | Sign in (Google, phone) | Enter the code |
 | Today (rings, water / check / feed) | Scan (health, identify, sticker) | Plant page (care plan, history) |
 | Talk to the plant helper (voice) | Reminders (week strip, add sheet) | My garden (beds, search, filter) |
 | Add a plant (photo, AI name guess) | Settings (text size, 11 languages) | Bageecha Plus |
@@ -38,7 +39,8 @@ download **bageecha-debug-apk**.
 calls Gradle to build the shared framework first. To run on a phone, set `TEAM_ID` in
 `iosApp/Configuration/Config.xcconfig` (don't commit it).
 
-On the fake sign-in any 10-digit number works; tap **Code from Messages** on the code screen.
+Sign-in needs the Firebase steps in [`firebase/README.md`](firebase/README.md). A new account starts
+with an empty garden.
 
 ### Firebase
 
@@ -73,20 +75,20 @@ bundle (signed when the signing secrets are set). Dependabot proposes weekly upd
 shared/src/commonMain/kotlin/com/bageecha/
   BageechaApp.kt          app root: theme, text size, reduced motion, navigation, bottom bar
   navigation/             type-safe routes (AppDestination), NavHost, bottom-bar tabs
-  di/                     Koin modules: fakes behind domain interfaces, one ViewModel per screen
+  di/                     Koin modules: Firestore repositories behind domain interfaces, one ViewModel per screen
   ui/theme, ui/components, ui/motion
-  feature/<name>/         domain (interfaces + models), data (fakes), presentation (ViewModel, screen, components)
+  feature/<name>/         domain (interfaces + models), data (Firestore), presentation (ViewModel, screen, components)
 shared/src/commonMain/composeResources/   strings, plant drawings, Plus Jakarta Sans
 androidApp/               Android shell (Application, MainActivity, icons), Paparazzi + UI tests
 iosApp/                   Xcode project (SwiftUI host for the shared UI)
 ```
 
-## What comes with the backend
+## What comes next
 
-Firebase Auth (phone code, Google, Facebook) on the Firebase app above, Firestore for the garden, real reminders (AlarmManager /
-UNUserNotificationCenter), CameraX / AVFoundation, on-device Gemma and the Plus cloud check through a
-Cloud Function, Google Play Billing, translations for the 10 other languages, and store release
-workflows. Keys and Firebase config files stay out of this public repo and come from CI secrets.
+Real reminders (AlarmManager / UNUserNotificationCenter), plant photos (CameraX / AVFoundation and
+Firebase Storage), on-device Gemma and the Plus cloud check through a Cloud Function, Google Play
+Billing, Facebook sign-in, translations for the 10 other languages, and store release workflows.
+Keys and Firebase config files stay out of this public repo and come from CI secrets.
 
 ## Licence
 

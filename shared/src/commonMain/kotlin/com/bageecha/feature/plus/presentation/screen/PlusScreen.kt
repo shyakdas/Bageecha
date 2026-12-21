@@ -101,7 +101,6 @@ fun PlusScreen(
     onBack: () -> Unit,
     onPeriodSelected: (BillingPeriod) -> Unit,
     onToggleAdvanced: () -> Unit,
-    onStart: () -> Unit,
 ) {
     Column(Modifier.fillMaxSize().background(Paper).verticalScroll(rememberScrollState())) {
         PlusHeader(state, onBack)
@@ -125,7 +124,7 @@ fun PlusScreen(
             )
             UsageCard(state, Modifier.riseIn(2))
             AdvancedCard(state.showAdvanced, onToggleAdvanced, Modifier.riseIn(3))
-            StartArea(state, onStart)
+            StartArea(state)
             Text(
                 stringResource(Res.string.plus_legal),
                 style = MaterialTheme.typography.bodySmall,
@@ -268,10 +267,7 @@ private fun AdvancedCard(
 }
 
 @Composable
-private fun StartArea(
-    state: PlusUiState,
-    onStart: () -> Unit,
-) {
+private fun StartArea(state: PlusUiState) {
     if (state.status.isSubscribed) {
         Row(
             Modifier.fillMaxWidth().background(LeafWash, Shapes.Button).padding(Dimens.Gap16),
@@ -288,7 +284,8 @@ private fun StartArea(
         }
     } else {
         Column(verticalArrangement = Arrangement.spacedBy(Dimens.Gap8)) {
-            PrimaryButton(onClick = onStart, modifier = Modifier.fillMaxWidth()) {
+            // Google Play Billing is not wired in yet, so the button stays off until it is.
+            PrimaryButton(onClick = {}, enabled = state.status.canBuy, modifier = Modifier.fillMaxWidth()) {
                 val label = when (state.period) {
                     BillingPeriod.Yearly -> stringResource(Res.string.plus_start_yearly, PlusPrices.YEARLY_RUPEES)
                     BillingPeriod.Monthly -> stringResource(Res.string.plus_start_monthly, PlusPrices.MONTHLY_RUPEES)

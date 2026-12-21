@@ -2,10 +2,9 @@
 
 package com.bageecha.feature.addplant.presentation.screen
 
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.slideInVertically
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -21,6 +20,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
@@ -38,35 +38,42 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.bageecha.feature.addplant.presentation.AddPlantUiState
 import com.bageecha.feature.addplant.presentation.AddPlantViewModel
-import com.bageecha.feature.addplant.presentation.NameGuess
 import com.bageecha.feature.addplant.presentation.components.ConfettiBurst
-import com.bageecha.feature.addplant.presentation.components.PhotoSlot
+import com.bageecha.feature.garden.domain.model.PlantKind
 import com.bageecha.feature.plant.presentation.components.label
 import com.bageecha.resources.Res
 import com.bageecha.resources.add_bed
+import com.bageecha.resources.add_bed_hint
 import com.bageecha.resources.add_days
 import com.bageecha.resources.add_every_day
+import com.bageecha.resources.add_feed_every
+import com.bageecha.resources.add_feed_off
 import com.bageecha.resources.add_fewer_days
-import com.bageecha.resources.add_looks_like
 import com.bageecha.resources.add_more_days
 import com.bageecha.resources.add_name
 import com.bageecha.resources.add_name_hint
-import com.bageecha.resources.add_name_used
+import com.bageecha.resources.add_picture
 import com.bageecha.resources.add_save
+import com.bageecha.resources.add_save_failed
 import com.bageecha.resources.add_saved
 import com.bageecha.resources.add_sunlight
 import com.bageecha.resources.add_title
-import com.bageecha.resources.add_use_name
 import com.bageecha.resources.add_water_every
-import com.bageecha.resources.ai_guess_on_phone
-import com.bageecha.ui.components.AiBadge
 import com.bageecha.ui.components.BackButton
+import com.bageecha.ui.components.BannerTone
 import com.bageecha.ui.components.ChoiceChip
+import com.bageecha.ui.components.PlantArt
 import com.bageecha.ui.components.PrimaryButton
 import com.bageecha.ui.components.SoftCard
+import com.bageecha.ui.components.StatusBanner
+import com.bageecha.ui.components.nameRes
+import com.bageecha.ui.components.tone
 import com.bageecha.ui.motion.riseIn
 import com.bageecha.ui.theme.Dimens
 import com.bageecha.ui.theme.Forest
@@ -80,7 +87,7 @@ import com.bageecha.ui.theme.Paper
 import com.bageecha.ui.theme.Shapes
 import org.jetbrains.compose.resources.stringResource
 
-/** Add a plant: photo first (the AI suggests a name), then bed, sunlight and watering. */
+/** Add a plant: its picture, name and bed, then sunlight, watering and feeding. */
 @Composable
 fun AddPlantScreen(
     state: AddPlantUiState,
@@ -108,14 +115,23 @@ fun AddPlantScreen(
                     color = Forest,
                 )
             }
-            PhotoSlot(state.photo, state.guess?.kind, actions.onTakePhoto, Modifier.riseIn(0))
-            AnimatedVisibility(visible = state.guess != null, enter = fadeIn() + slideInVertically { -it / 2 }) {
-                state.guess?.let { GuessCard(it, state.guessUsed, actions.onUseGuess) }
+            KindPicker(state.kind, actions.onKindPicked, Modifier.riseIn(0))
+            TextInput(
+                label = stringResource(Res.string.add_name),
+                value = state.name,
+                hint = stringResource(Res.string.add_name_hint),
+                onValueChange = actions.onNameChanged,
+                modifier = Modifier.riseIn(1),
+            )
+            TextInput(
+                label = stringResource(Res.string.add_bed),
+                value = state.bedName,
+                hint = stringResource(Res.string.add_bed_hint),
+                onValueChange = actions.onBedChanged,
+            )
+            if (state.bedNames.isNotEmpty()) {
+                ChipRow("", state.bedNames, state.bedName, { it }, actions.onBedChanged)
             }
-            NameField(state.name, actions.onNameChanged, Modifier.riseIn(1))
-            ChipRow(stringResource(Res.string.add_bed), AddPlantViewModel.BedOptions, state.bedName, {
-                it
-            }, actions.onBedPicked)
             ChipRow(
                 stringResource(Res.string.add_sunlight),
                 AddPlantViewModel.SunlightOptions,
@@ -123,54 +139,98 @@ fun AddPlantScreen(
                 { stringResource(it.label) },
                 actions.onSunlightPicked,
             )
-            WaterStepper(state.waterEveryDays, actions.onFewerDays, actions.onMoreDays)
+            CareSteppers(state, actions)
             SaveArea(state, actions, Modifier.padding(top = Dimens.Gap8))
         }
     }
 }
 
+/** How often the plant needs water, and food (or none). */
 @Composable
-private fun GuessCard(
-    guess: NameGuess,
-    used: Boolean,
-    onUse: () -> Unit,
+private fun CareSteppers(
+    state: AddPlantUiState,
+    actions: AddPlantActions,
 ) {
-    SoftCard(Modifier.fillMaxWidth(), shape = Shapes.Tile, contentPadding = 14.dp) {
+    Column(verticalArrangement = Arrangement.spacedBy(Dimens.Gap16)) {
+        Stepper(
+            label = stringResource(Res.string.add_water_every),
+            value = if (state.waterEveryDays == 1) {
+                stringResource(Res.string.add_every_day)
+            } else {
+                stringResource(Res.string.add_days, state.waterEveryDays)
+            },
+            canFewer = state.waterEveryDays > AddPlantViewModel.MIN_DAYS,
+            canMore = state.waterEveryDays < AddPlantViewModel.MAX_DAYS,
+            onFewer = actions.onFewerDays,
+            onMore = actions.onMoreDays,
+        )
+        Stepper(
+            label = stringResource(Res.string.add_feed_every),
+            value = if (state.feedEveryDays == 0) {
+                stringResource(Res.string.add_feed_off)
+            } else {
+                stringResource(Res.string.add_days, state.feedEveryDays)
+            },
+            canFewer = state.feedEveryDays > 0,
+            canMore = state.feedEveryDays < AddPlantViewModel.MAX_FEED_DAYS,
+            onFewer = actions.onFewerFeedDays,
+            onMore = actions.onMoreFeedDays,
+        )
+    }
+}
+
+/** The plant drawings to pick from; the picked one shows on Today and in the garden. */
+@Composable
+private fun KindPicker(
+    selected: PlantKind,
+    onPick: (PlantKind) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(Dimens.Gap8)) {
+        Text(stringResource(Res.string.add_picture), style = MaterialTheme.typography.labelMedium, color = InkSoft)
         Row(
-            verticalAlignment = Alignment.CenterVertically,
+            Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
             horizontalArrangement = Arrangement.spacedBy(Dimens.Gap10),
         ) {
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                AiBadge(stringResource(Res.string.ai_guess_on_phone))
-                Text(
-                    stringResource(Res.string.add_looks_like, guess.name, guess.confidencePercent),
-                    style = MaterialTheme.typography.titleSmall,
-                    color = Forest,
-                )
+            PlantKind.entries.forEach { kind ->
+                val isSelected = kind == selected
+                val label = stringResource(kind.nameRes)
+                Box(
+                    Modifier
+                        .size(76.dp)
+                        .background(kind.tone, Shapes.Tile)
+                        .border(
+                            if (isSelected) 3.dp else 0.dp,
+                            if (isSelected) Leaf else Color.Transparent,
+                            Shapes.Tile,
+                        )
+                        .selectable(selected = isSelected, role = Role.RadioButton, onClick = { onPick(kind) })
+                        .semantics { contentDescription = label },
+                    contentAlignment = Alignment.Center,
+                ) {
+                    PlantArt(kind, size = 64.dp)
+                }
             }
-            ChoiceChip(
-                text = stringResource(if (used) Res.string.add_name_used else Res.string.add_use_name),
-                selected = used,
-                onClick = onUse,
-            )
         }
     }
 }
 
 @Composable
-private fun NameField(
-    name: String,
-    onNameChanged: (String) -> Unit,
+private fun TextInput(
+    label: String,
+    value: String,
+    hint: String,
+    onValueChange: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(Dimens.Gap8)) {
-        Text(stringResource(Res.string.add_name), style = MaterialTheme.typography.labelMedium, color = InkSoft)
+        Text(label, style = MaterialTheme.typography.labelMedium, color = InkSoft)
         OutlinedTextField(
-            value = name,
-            onValueChange = onNameChanged,
+            value = value,
+            onValueChange = onValueChange,
             modifier = Modifier.fillMaxWidth(),
             singleLine = true,
-            placeholder = { Text(stringResource(Res.string.add_name_hint), color = InkMuted) },
+            placeholder = { Text(hint, color = InkMuted) },
             shape = Shapes.Tile,
             colors = OutlinedTextFieldDefaults.colors(
                 focusedContainerColor = Color.White,
@@ -193,7 +253,7 @@ private fun <T> ChipRow(
     onPick: (T) -> Unit,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(Dimens.Gap8)) {
-        Text(label, style = MaterialTheme.typography.labelMedium, color = InkSoft)
+        if (label.isNotEmpty()) Text(label, style = MaterialTheme.typography.labelMedium, color = InkSoft)
         FlowRow(
             horizontalArrangement = Arrangement.spacedBy(Dimens.Gap8),
             verticalArrangement = Arrangement.spacedBy(Dimens.Gap8),
@@ -204,40 +264,22 @@ private fun <T> ChipRow(
 }
 
 @Composable
-private fun WaterStepper(
-    days: Int,
+private fun Stepper(
+    label: String,
+    value: String,
+    canFewer: Boolean,
+    canMore: Boolean,
     onFewer: () -> Unit,
     onMore: () -> Unit,
 ) {
     SoftCard(Modifier.fillMaxWidth(), shape = Shapes.Tile, contentPadding = 14.dp) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                Text(
-                    stringResource(Res.string.add_water_every),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = InkSoft,
-                )
-                val value = if (days ==
-                    1
-                ) {
-                    stringResource(Res.string.add_every_day)
-                } else {
-                    stringResource(Res.string.add_days, days)
-                }
+                Text(label, style = MaterialTheme.typography.bodySmall, color = InkSoft)
                 Text(value, style = MaterialTheme.typography.titleLarge, color = Forest)
             }
-            StepButton(
-                Icons.Rounded.Remove,
-                stringResource(Res.string.add_fewer_days),
-                days > AddPlantViewModel.MIN_DAYS,
-                onFewer,
-            )
-            StepButton(
-                Icons.Rounded.Add,
-                stringResource(Res.string.add_more_days),
-                days < AddPlantViewModel.MAX_DAYS,
-                onMore,
-            )
+            StepButton(Icons.Rounded.Remove, stringResource(Res.string.add_fewer_days), canFewer, onFewer)
+            StepButton(Icons.Rounded.Add, stringResource(Res.string.add_more_days), canMore, onMore)
         }
     }
 }
@@ -268,8 +310,13 @@ private fun SaveArea(
     Box(modifier.fillMaxWidth().height(Dimens.ButtonHeight + 40.dp), contentAlignment = Alignment.BottomCenter) {
         val saved = state.savedName
         if (saved == null) {
-            PrimaryButton(onClick = actions.onSave, enabled = !state.isSaving, modifier = Modifier.fillMaxWidth()) {
-                Text(stringResource(Res.string.add_save))
+            Column(verticalArrangement = Arrangement.spacedBy(Dimens.Gap8)) {
+                if (state.saveFailed) {
+                    StatusBanner(stringResource(Res.string.add_save_failed), BannerTone.Problem)
+                }
+                PrimaryButton(onClick = actions.onSave, enabled = !state.isSaving, modifier = Modifier.fillMaxWidth()) {
+                    Text(stringResource(Res.string.add_save))
+                }
             }
         } else {
             ConfettiBurst(Modifier.fillMaxWidth().height(260.dp))

@@ -47,15 +47,17 @@ fun PlantStats(
         StatCard(stringResource(Res.string.plant_sun), stringResource(plant.sunlight.label), Modifier.weight(1f))
         SoftCard(Modifier.weight(1f).height(96.dp), shape = Shapes.Tile, contentPadding = 10.dp) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                val health = plant.healthPercent
                 ProgressRing(
-                    progress = plant.healthPercent / 100f,
+                    progress = (health ?: 0) / 100f,
                     size = 40.dp,
                     strokeWidth = 5.dp,
-                    color = if (plant.healthPercent < HEALTHY) Care else Leaf,
+                    color = if (health != null && health < HEALTHY) Care else Leaf,
                     trackColor = LeafWash,
                 )
                 Column {
-                    Text("${plant.healthPercent}%", style = MaterialTheme.typography.titleMedium, color = Forest)
+                    // A dash until the plant has had a health check.
+                    Text(health?.let { "$it%" } ?: "–", style = MaterialTheme.typography.titleMedium, color = Forest)
                     Text(
                         stringResource(Res.string.plant_health),
                         style = MaterialTheme.typography.bodySmall,

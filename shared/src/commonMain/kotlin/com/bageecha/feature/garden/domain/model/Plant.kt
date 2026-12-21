@@ -1,5 +1,7 @@
 package com.bageecha.feature.garden.domain.model
 
+import kotlin.time.Instant
+
 /** How much sun a plant gets where it stands. */
 enum class Sunlight { FullSun, HalfShade, Shade, Morning }
 
@@ -10,11 +12,18 @@ data class Plant(
     val kind: PlantKind,
     val bedId: String,
     val bedName: String,
-    val place: String,
-    val lastCare: String,
-    val waterEveryDays: Int,
     val sunlight: Sunlight,
-    val healthPercent: Int,
+    val waterEveryDays: Int,
+    /** Days between feeds, or null when the owner doesn't feed it on a schedule. */
+    val feedEveryDays: Int? = null,
+    val addedAt: Instant,
+    val lastWateredAt: Instant? = null,
+    val lastFedAt: Instant? = null,
+    val lastCheckedAt: Instant? = null,
+    /** From the last health check, or null when it has never been checked. */
+    val healthPercent: Int? = null,
+    /** What the last health check found wrong, if anything. */
+    val issue: String? = null,
     val sticker: String? = null,
     val diagnosis: Diagnosis? = null,
     val history: List<CareEvent> = emptyList(),
@@ -29,9 +38,11 @@ data class Diagnosis(
 
 /** A line in a plant's care history. */
 data class CareEvent(
-    val title: String,
-    val time: String,
+    val id: String,
     val type: CareEventType,
+    val at: Instant,
+    /** The bed for [CareEventType.Added], the words for a note or check. */
+    val detail: String? = null,
 )
 
 enum class CareEventType { Note, Check, Water, Feed, Added }

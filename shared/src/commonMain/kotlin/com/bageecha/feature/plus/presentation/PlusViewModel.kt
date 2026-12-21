@@ -10,7 +10,6 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
-import kotlinx.coroutines.launch
 
 data class PlusUiState(
     val status: PlusStatus = PlusStatus(),
@@ -19,7 +18,7 @@ data class PlusUiState(
 )
 
 class PlusViewModel(
-    private val plus: PlusRepository,
+    plus: PlusRepository,
 ) : ViewModel() {
     private val period = MutableStateFlow(BillingPeriod.Yearly)
     private val advanced = MutableStateFlow(false)
@@ -34,11 +33,6 @@ class PlusViewModel(
 
     fun onToggleAdvanced() {
         advanced.value = !advanced.value
-    }
-
-    /** Preview only: turns Plus on in memory. Google Play Billing comes with the backend. */
-    fun onStart() {
-        viewModelScope.launch { plus.subscribe(period.value) }
     }
 
     private companion object {

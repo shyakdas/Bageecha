@@ -11,8 +11,10 @@ data class Reminder(
     val id: String,
     val time: LocalTime,
     val type: ReminderType,
-    val title: String,
-    val detail: String,
+    /** The bed it is for, or null for the whole garden. */
+    val bedName: String?,
     val days: Set<DayOfWeek>,
     val isOn: Boolean = true,
-)
+) {
+    val isDaily: Boolean get() = days.size == DayOfWeek.entries.size
+}

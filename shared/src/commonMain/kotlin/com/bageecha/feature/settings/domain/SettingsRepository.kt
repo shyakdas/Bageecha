@@ -2,7 +2,7 @@ package com.bageecha.feature.settings.domain
 
 import kotlinx.coroutines.flow.StateFlow
 
-/** App settings. Kept in memory for the UI build; DataStore comes with the backend work. */
+/** App settings, kept on this phone. */
 interface SettingsRepository {
     val settings: StateFlow<AppSettings>
 
@@ -11,6 +11,4 @@ interface SettingsRepository {
     fun setTextSize(textSize: TextSize)
 
     fun setNotificationsOn(on: Boolean)
-
-    fun setOwnAiKeyAdded(added: Boolean)
 }

@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.grid.GridCells
@@ -18,6 +19,7 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material.icons.rounded.SearchOff
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -27,21 +29,31 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.bageecha.feature.garden.domain.model.PlantKind
 import com.bageecha.feature.garden.presentation.BedFilter
 import com.bageecha.feature.garden.presentation.GardenUiState
 import com.bageecha.feature.garden.presentation.components.BedCard
 import com.bageecha.feature.garden.presentation.components.GardenStatsRow
 import com.bageecha.resources.Res
 import com.bageecha.resources.garden_add_plant
-import com.bageecha.resources.garden_empty
+import com.bageecha.resources.garden_clear_search
+import com.bageecha.resources.garden_empty_body
+import com.bageecha.resources.garden_empty_title
 import com.bageecha.resources.garden_filter_all
 import com.bageecha.resources.garden_filter_care
+import com.bageecha.resources.garden_no_match_body
+import com.bageecha.resources.garden_no_match_title
+import com.bageecha.resources.garden_none_need_care
 import com.bageecha.resources.garden_search
 import com.bageecha.resources.garden_title
+import com.bageecha.ui.components.LoadFailedPanel
+import com.bageecha.ui.components.PlantArt
 import com.bageecha.ui.components.PrimaryButton
 import com.bageecha.ui.components.SegmentedTabs
+import com.bageecha.ui.components.Skeleton
+import com.bageecha.ui.components.StateIcon
+import com.bageecha.ui.components.StatePanel
 import com.bageecha.ui.motion.riseIn
 import com.bageecha.ui.theme.Dimens
 import com.bageecha.ui.theme.Forest
@@ -59,8 +71,9 @@ fun GardenScreen(
     state: GardenUiState,
     onQueryChanged: (String) -> Unit,
     onFilterSelected: (BedFilter) -> Unit,
-    onOpenPlant: (String) -> Unit,
+    onOpenBed: (String) -> Unit,
     onAddPlant: () -> Unit,
+    onRetry: () -> Unit = {},
 ) {
     LazyVerticalGrid(
         columns = GridCells.Fixed(2),
@@ -74,22 +87,78 @@ fun GardenScreen(
         horizontalArrangement = Arrangement.spacedBy(Dimens.Gap12),
         verticalArrangement = Arrangement.spacedBy(Dimens.Gap12),
     ) {
-        gardenHeader(state, onQueryChanged, onFilterSelected, onAddPlant)
-        items(state.beds, key = { it.id }) { bed ->
-            BedCard(bed, onClick = { onOpenPlant(bed.featuredPlantId) }, modifier = Modifier.animateItem())
-        }
-        if (state.isEmpty) {
-            item(span = { GridItemSpan(maxLineSpan) }) {
-                Text(
-                    stringResource(Res.string.garden_empty),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = InkSoft,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.fillMaxWidth().padding(top = Dimens.Gap24),
-                )
+        when {
+            state.loadFailed -> {
+                titleRow(onAddPlant)
+                fullWidth("failed") { LoadFailedPanel(onRetry, null, Modifier.padding(top = Dimens.Gap24)) }
+            }
+
+            state.isLoading -> gardenSkeleton(onAddPlant)
+
+            state.isGardenEmpty -> {
+                titleRow(onAddPlant)
+                fullWidth("empty") {
+                    StatePanel(
+                        title = stringResource(Res.string.garden_empty_title),
+                        body = stringResource(Res.string.garden_empty_body),
+                        modifier = Modifier.padding(top = Dimens.Gap32),
+                        primaryLabel = stringResource(Res.string.garden_add_plant),
+                        onPrimary = onAddPlant,
+                        primaryIcon = Icons.Rounded.Add,
+                    ) { PlantArt(PlantKind.Money, size = 112.dp, swaying = true) }
+                }
+            }
+
+            else -> {
+                gardenHeader(state, onQueryChanged, onFilterSelected, onAddPlant)
+                items(state.beds, key = { it.id }) { bed ->
+                    BedCard(bed, onClick = { onOpenBed(bed.id) }, modifier = Modifier.animateItem())
+                }
+                if (state.noMatches) {
+                    fullWidth("no-matches") { NoMatches(state.query, onQueryChanged, onFilterSelected) }
+                }
             }
         }
     }
+}
+
+/** Placeholders in the shape of the stats, search and bed cards while the garden loads. */
+private fun LazyGridScope.gardenSkeleton(onAddPlant: () -> Unit) {
+    titleRow(onAddPlant)
+    fullWidth("stats-loading") {
+        Row(horizontalArrangement = Arrangement.spacedBy(Dimens.Gap10)) {
+            repeat(3) { Skeleton(Modifier.weight(1f).height(72.dp), shape = Shapes.Tile) }
+        }
+    }
+    fullWidth("search-loading") { Skeleton(Modifier.fillMaxWidth().height(56.dp), shape = Shapes.Tile) }
+    items(4, key = { "bed-loading-$it" }) { Skeleton(Modifier.fillMaxWidth().height(196.dp), Shapes.Card) }
+}
+
+/** Nothing matches the search words or the filter; keeps the words so a typo is easy to fix. */
+@Composable
+private fun NoMatches(
+    query: String,
+    onQueryChanged: (String) -> Unit,
+    onFilterSelected: (BedFilter) -> Unit,
+) {
+    StatePanel(
+        title = if (query.isBlank()) {
+            stringResource(Res.string.garden_none_need_care)
+        } else {
+            stringResource(Res.string.garden_no_match_title, query.trim())
+        },
+        body = stringResource(Res.string.garden_no_match_body),
+        modifier = Modifier.padding(top = Dimens.Gap16),
+        secondaryLabel = stringResource(Res.string.garden_clear_search),
+        onSecondary = {
+            onQueryChanged("")
+            onFilterSelected(BedFilter.All)
+        },
+    ) { StateIcon(Icons.Rounded.SearchOff) }
+}
+
+private fun LazyGridScope.fullWidth(key: String, content: @Composable () -> Unit) {
+    item(key = key, span = { GridItemSpan(maxLineSpan) }) { content() }
 }
 
 private fun LazyGridScope.gardenHeader(
@@ -98,6 +167,11 @@ private fun LazyGridScope.gardenHeader(
     onFilterSelected: (BedFilter) -> Unit,
     onAddPlant: () -> Unit,
 ) {
+    titleRow(onAddPlant)
+    gardenControls(state, onQueryChanged, onFilterSelected)
+}
+
+private fun LazyGridScope.titleRow(onAddPlant: () -> Unit) {
     item(key = "title", span = { GridItemSpan(maxLineSpan) }) {
         Row(Modifier.fillMaxWidth().riseIn(0), verticalAlignment = Alignment.CenterVertically) {
             Text(
@@ -112,6 +186,13 @@ private fun LazyGridScope.gardenHeader(
             }
         }
     }
+}
+
+private fun LazyGridScope.gardenControls(
+    state: GardenUiState,
+    onQueryChanged: (String) -> Unit,
+    onFilterSelected: (BedFilter) -> Unit,
+) {
     item(key = "stats", span = { GridItemSpan(maxLineSpan) }) { GardenStatsRow(state.stats, Modifier.riseIn(1)) }
     item(key = "search", span = { GridItemSpan(maxLineSpan) }) {
         OutlinedTextField(

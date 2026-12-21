@@ -1,16 +1,18 @@
 package com.bageecha.feature.plus.domain
 
-import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.Flow
 
 enum class BillingPeriod { Monthly, Yearly }
 
-/** Plus status and this month's fair-use count. Google Play Billing comes with the backend work. */
+/** Plus status and this month's fair-use count. */
 data class PlusStatus(
     val isSubscribed: Boolean = false,
     val freeChecksLeft: Int = FREE_TRIAL_CHECKS,
     val checksUsed: Int = 0,
     val checkLimit: Int = MONTHLY_CHECK_LIMIT,
     val voiceMinutesLimit: Int = MONTHLY_VOICE_MINUTES,
+    /** Whether Plus can be bought in this build. Google Play Billing is not wired in yet. */
+    val canBuy: Boolean = false,
 ) {
     companion object {
         const val FREE_TRIAL_CHECKS = 10
@@ -26,9 +28,11 @@ object PlusPrices {
     const val YEARLY_SAVING_PERCENT = 44
 }
 
+/**
+ * The signed-in owner's Plus status. It is read from the owner's `plus/{uid}` document, which only
+ * the server (or the developer, by hand in the Firebase console) can write: that is how the free
+ * access list works.
+ */
 interface PlusRepository {
-    val status: StateFlow<PlusStatus>
-
-    /** Starts Plus. The fake turns it on at once; the real one opens Google Play's purchase sheet. */
-    suspend fun subscribe(period: BillingPeriod)
+    val status: Flow<PlusStatus>
 }

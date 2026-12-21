@@ -1,61 +1,72 @@
 package com.bageecha.feature.today
 
-import com.bageecha.feature.auth.data.FakeAuthRepository
-import com.bageecha.feature.garden.data.FakeGardenRepository
 import com.bageecha.feature.garden.domain.model.CareAction
-import com.bageecha.feature.today.data.FakeWeatherRepository
 import com.bageecha.feature.today.presentation.Greeting
 import com.bageecha.feature.today.presentation.TodayViewModel
 import com.bageecha.testing.FixedClock
+import com.bageecha.testing.InMemoryDocumentStore
 import com.bageecha.testing.MainDispatcherTest
+import com.bageecha.testing.TestAuthRepository
+import com.bageecha.testing.TestNetwork
 import com.bageecha.testing.keepCollecting
+import com.bageecha.testing.seedSmallGarden
+import com.bageecha.testing.testGarden
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
 import kotlinx.datetime.TimeZone
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertNotNull
+import kotlin.test.assertFalse
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
-import kotlin.time.ExperimentalTime
 
-@OptIn(ExperimentalTime::class)
 class TodayViewModelTest : MainDispatcherTest() {
+    private val store = InMemoryDocumentStore()
+    private val auth = TestAuthRepository()
+    private val network = TestNetwork()
+
     private fun viewModel() = TodayViewModel(
-        garden = FakeGardenRepository(),
-        weather = FakeWeatherRepository(),
-        auth = FakeAuthRepository(),
+        garden = testGarden(store, auth),
+        auth = auth,
+        network = network,
         clock = FixedClock,
         timeZone = TimeZone.UTC,
     )
 
     @Test
-    fun startsWithTheSampleDay() = runTest {
+    fun listsWhatIsDueToday() = runTest {
+        store.seedSmallGarden()
         val vm = viewModel()
         keepCollecting(vm.uiState)
         advanceUntilIdle()
 
         val state = vm.uiState.value
-        assertEquals(5, state.doneCount)
-        assertEquals(12, state.totalCount)
-        assertEquals(listOf(3, 2, 2), state.tabs.map { it.openCount })
+        assertFalse(state.isLoading)
+        assertTrue(state.hasPlants)
+        assertEquals(0, state.doneCount)
+        assertEquals(3, state.totalCount)
+        assertEquals(listOf(2, 1, 0), state.tabs.map { it.openCount })
         assertEquals(Greeting.Evening, state.greeting)
-        assertNotNull(state.weather)
-        assertEquals(21, state.minutesLeft)
+        assertEquals("A", state.ownerInitial)
+        // The late plant comes first.
+        assertEquals(listOf("Money plant", "Tulsi"), state.tasks.map { it.plantName })
+        assertEquals(1, state.tasks.first().daysLate)
     }
 
     @Test
-    fun openJobsComeFirst() = runTest {
+    fun aNewGardenOffersTheFirstPlant() = runTest {
         val vm = viewModel()
         keepCollecting(vm.uiState)
         advanceUntilIdle()
 
-        val water = vm.uiState.value.tasks
-        assertTrue(water.all { it.action == CareAction.Water })
-        assertEquals(listOf(false, false, false, true, true, true), water.map { it.isDone })
+        assertFalse(vm.uiState.value.isLoading)
+        assertFalse(vm.uiState.value.hasPlants)
+        assertEquals(0, vm.uiState.value.totalCount)
     }
 
     @Test
-    fun markingWateredMovesTheRing() = runTest {
+    fun markingWateredSavesAndCanBeUndone() = runTest {
+        store.seedSmallGarden()
         val vm = viewModel()
         keepCollecting(vm.uiState)
         advanceUntilIdle()
@@ -64,23 +75,59 @@ class TodayViewModelTest : MainDispatcherTest() {
         vm.onToggleDone(money)
         advanceUntilIdle()
 
-        assertEquals(6, vm.uiState.value.doneCount)
-        assertEquals(2, vm.uiState.value.tabs.first { it.action == CareAction.Water }.openCount)
+        assertEquals(1, vm.uiState.value.doneCount)
         assertEquals(money.id, vm.uiState.value.justCompletedTaskId)
+        val done = vm.uiState.value.tasks.first { it.id == money.id }
+        assertTrue(done.isDone)
 
-        vm.onToggleDone(vm.uiState.value.tasks.first { it.id == money.id })
+        vm.onToggleDone(done)
         advanceUntilIdle()
-        assertEquals(5, vm.uiState.value.doneCount)
+        assertEquals(0, vm.uiState.value.doneCount)
+        assertNull(vm.uiState.value.justCompletedTaskId)
     }
 
     @Test
     fun tabsFilterTheList() = runTest {
+        store.seedSmallGarden()
         val vm = viewModel()
         keepCollecting(vm.uiState)
         vm.onActionSelected(CareAction.Check)
         advanceUntilIdle()
 
-        val names = vm.uiState.value.tasks.map { it.plantName }
-        assertEquals(listOf("Hibiscus", "Desi rose", "Jasmine"), names)
+        assertEquals(listOf("Desi rose"), vm.uiState.value.tasks.map { it.plantName })
+        assertEquals(CareAction.Water, vm.uiState.value.busiestOtherTab?.action)
+    }
+
+    @Test
+    fun aRefusedReadShowsTheErrorAndRetries() = runTest {
+        store.seedSmallGarden()
+        store.failReads = true
+        val vm = viewModel()
+        keepCollecting(vm.uiState)
+        advanceUntilIdle()
+        assertTrue(vm.uiState.value.loadFailed)
+
+        store.failReads = false
+        vm.onRetry()
+        advanceUntilIdle()
+        assertFalse(vm.uiState.value.loadFailed)
+        assertEquals(3, vm.uiState.value.totalCount)
+    }
+
+    @Test
+    fun goingOfflineShowsTheBanner() = runTest {
+        val vm = viewModel()
+        keepCollecting(vm.uiState)
+        network.isOnline.value = false
+        advanceUntilIdle()
+        assertTrue(vm.uiState.value.isOffline)
+    }
+
+    @Test
+    fun signingOutClearsTheOwner() = runTest {
+        val vm = viewModel()
+        vm.onSignOut()
+        advanceUntilIdle()
+        assertNull(auth.owner.value)
     }
 }

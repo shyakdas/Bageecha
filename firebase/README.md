@@ -1,0 +1,31 @@
+# Firebase setup
+
+Bageecha uses one Firebase project (`bageecha-756a2`) with one Android app and one iOS app, both
+`io.github.shyakdas.bageecha`. The app uses Firebase Authentication (Google and phone) and Cloud
+Firestore. Firestore keeps a copy of the owner's garden on the phone, so the app works offline and
+sends saved changes when the network is back (in the background too, after the app is closed).
+
+## One-time console steps
+
+1. **Firestore:** Build, Firestore Database, Create database. Pick a location close to your users
+   (for India, `asia-south1` Mumbai). Start in production mode.
+2. **Rules:** Firestore, Rules: paste [`firestore.rules`](firestore.rules) and Publish.
+3. **Google sign-in:** Build, Authentication, Get started, Sign-in method, Google, Enable, pick the
+   support email, Save.
+4. **Android fingerprints:** Project settings, your Android app, Add fingerprint: add the SHA-1 and
+   SHA-256 of the upload key (`keytool -list -v -keystore ~/keys/bageecha-upload.jks -alias bageecha`)
+   and, once the app is on Play, the app signing key from Play Console, Setup, App signing. Add your
+   debug key's too (`./gradlew :androidApp:signingReport`). Google and phone sign-in need these.
+5. **Phone sign-in:** Sign-in method, Phone, Enable. Phone sign-in needs the Blaze (pay as you go)
+   plan. Add a test number under "Phone numbers for testing" to try it without real texts.
+6. **Fresh config files:** after steps 3 to 5, download `google-services.json` and
+   `GoogleService-Info.plist` again (they now carry the Google client ids), put them in
+   `androidApp/` and `iosApp/Firebase/`, and update the `FIREBASE_CONFIG` secret.
+7. **iOS phone sign-in:** upload your APNs key under Project settings, Cloud Messaging, Apple app
+   configuration. Without it, iOS falls back to a web check before sending the code.
+
+## Plus by hand
+
+To give someone Plus (or free access), create `plus/{their uid}` in Firestore with
+`plusUntil` (epoch milliseconds), and optionally `checkLimit` and `voiceMinutesLimit`. Their uid is
+in Authentication, Users. The app only reads this document; owners can't write it.

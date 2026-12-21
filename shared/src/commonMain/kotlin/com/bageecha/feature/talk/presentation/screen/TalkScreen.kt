@@ -38,6 +38,7 @@ import com.bageecha.resources.talk_helper
 import com.bageecha.resources.talk_languages
 import com.bageecha.resources.talk_today
 import com.bageecha.ui.components.AiBadge
+import com.bageecha.ui.components.AiComingSoon
 import com.bageecha.ui.components.BackButton
 import com.bageecha.ui.components.ChoiceChip
 import com.bageecha.ui.components.PlantArt
@@ -66,6 +67,10 @@ fun TalkScreen(
     }
     Column(Modifier.fillMaxSize().background(Paper).statusBarsPadding().navigationBarsPadding()) {
         TalkHeader(state, onBack)
+        if (!state.isAvailable) {
+            AiComingSoon(onBack, Modifier.weight(1f).padding(Dimens.ScreenPadding))
+            return@Column
+        }
         LazyColumn(
             state = listState,
             modifier = Modifier.weight(1f).fillMaxWidth(),

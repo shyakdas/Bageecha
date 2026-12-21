@@ -20,6 +20,6 @@ fun PlantDetailRoute(
         onBack = onBack,
         onTalk = { onTalk(plantId) },
         onToggleStep = viewModel::onToggleStep,
-        onToggleRecording = viewModel::onToggleRecording,
+        onRetry = viewModel::onRetry,
     )
 }

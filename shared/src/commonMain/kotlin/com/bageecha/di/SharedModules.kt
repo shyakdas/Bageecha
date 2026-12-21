@@ -1,47 +1,42 @@
 package com.bageecha.di
 
 import com.bageecha.feature.addplant.presentation.AddPlantViewModel
-import com.bageecha.feature.assistant.data.FakeCareAssistant
-import com.bageecha.feature.assistant.domain.CareAssistant
-import com.bageecha.feature.auth.data.FakeAuthRepository
-import com.bageecha.feature.auth.domain.AuthRepository
 import com.bageecha.feature.auth.presentation.SignInViewModel
 import com.bageecha.feature.auth.presentation.VerifyCodeViewModel
-import com.bageecha.feature.garden.data.FakeGardenRepository
+import com.bageecha.feature.bed.presentation.BedViewModel
+import com.bageecha.feature.garden.data.FirestoreGardenRepository
 import com.bageecha.feature.garden.domain.GardenRepository
 import com.bageecha.feature.garden.presentation.GardenViewModel
 import com.bageecha.feature.onboarding.presentation.WelcomeViewModel
 import com.bageecha.feature.plant.presentation.PlantDetailViewModel
-import com.bageecha.feature.plus.data.FakePlusRepository
+import com.bageecha.feature.plus.data.FirestorePlusRepository
 import com.bageecha.feature.plus.domain.PlusRepository
 import com.bageecha.feature.plus.presentation.PlusViewModel
-import com.bageecha.feature.reminders.data.FakeReminderRepository
+import com.bageecha.feature.reminders.data.FirestoreReminderRepository
 import com.bageecha.feature.reminders.domain.ReminderRepository
 import com.bageecha.feature.reminders.presentation.RemindersViewModel
 import com.bageecha.feature.scan.presentation.ScanViewModel
-import com.bageecha.feature.settings.data.InMemorySettingsRepository
+import com.bageecha.feature.settings.data.StoredSettingsRepository
 import com.bageecha.feature.settings.domain.SettingsRepository
 import com.bageecha.feature.settings.presentation.SettingsViewModel
 import com.bageecha.feature.talk.presentation.TalkViewModel
-import com.bageecha.feature.today.data.FakeWeatherRepository
-import com.bageecha.feature.today.domain.WeatherRepository
 import com.bageecha.feature.today.presentation.TodayViewModel
+import org.koin.core.module.Module
 import org.koin.core.module.dsl.viewModel
 import org.koin.core.module.dsl.viewModelOf
 import org.koin.dsl.module
 
 /**
- * Data for the UI build: every repository is an in-memory fake behind its domain interface. When
- * the backend lands, only these bindings change.
+ * The shared repositories, on top of what each platform provides: its [com.bageecha.core.data.DocumentStore]
+ * (Firestore), [com.bageecha.feature.auth.domain.AuthRepository] (Firebase Auth),
+ * [com.bageecha.core.data.KeyValueStore], [com.bageecha.core.data.NetworkMonitor] and
+ * [com.bageecha.core.data.SaveProblems].
  */
 val sharedDataModule = module {
-    single<GardenRepository> { FakeGardenRepository() }
-    single<ReminderRepository> { FakeReminderRepository() }
-    single<CareAssistant> { FakeCareAssistant() }
-    single<AuthRepository> { FakeAuthRepository() }
-    single<SettingsRepository> { InMemorySettingsRepository() }
-    single<PlusRepository> { FakePlusRepository() }
-    single<WeatherRepository> { FakeWeatherRepository() }
+    single<GardenRepository> { FirestoreGardenRepository(get(), get()) }
+    single<ReminderRepository> { FirestoreReminderRepository(get(), get()) }
+    single<PlusRepository> { FirestorePlusRepository(get(), get()) }
+    single<SettingsRepository> { StoredSettingsRepository(get()) }
 }
 
 val sharedUiModule = module {
@@ -49,16 +44,19 @@ val sharedUiModule = module {
     viewModelOf(::SignInViewModel)
     viewModel { (phoneNumber: String) -> VerifyCodeViewModel(phoneNumber, get()) }
     viewModel { TodayViewModel(get(), get(), get()) }
-    viewModelOf(::ScanViewModel)
+    // No plant helper is bound until the on-phone model ships; the AI screens then say it's coming.
+    viewModel { ScanViewModel(getOrNull()) }
     viewModel { (plantId: String) -> PlantDetailViewModel(plantId, get()) }
-    viewModel { (plantId: String, question: String, answer: String) ->
-        TalkViewModel(plantId, get(), get(), question, answer)
+    viewModel { (bedId: String) -> BedViewModel(bedId, get()) }
+    viewModel { (plantId: String, questions: List<String>) ->
+        TalkViewModel(plantId, getOrNull(), get(), questions)
     }
-    viewModel { RemindersViewModel(get()) }
+    viewModel { RemindersViewModel(get(), get()) }
     viewModelOf(::GardenViewModel)
     viewModel { AddPlantViewModel(get()) }
     viewModelOf(::SettingsViewModel)
     viewModelOf(::PlusViewModel)
 }
 
-val sharedModules = listOf(sharedDataModule, sharedUiModule)
+/** Everything the app needs, given the platform's own module. */
+fun sharedModules(platformModule: Module): List<Module> = listOf(platformModule, sharedDataModule, sharedUiModule)

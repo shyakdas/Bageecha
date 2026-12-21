@@ -11,6 +11,5 @@ data class SettingsActions(
     val onCloseLanguages: () -> Unit = {},
     val onLanguagePicked: (AppLanguage) -> Unit = {},
     val onNotifications: (Boolean) -> Unit = {},
-    val onToggleOwnKey: () -> Unit = {},
     val onSignOut: () -> Unit = {},
 )

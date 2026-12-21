@@ -3,7 +3,8 @@ package com.bageecha.feature.auth.presentation
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.bageecha.feature.auth.domain.AuthRepository
-import com.bageecha.feature.auth.domain.SignInMethod
+import com.bageecha.feature.auth.domain.SignInException
+import com.bageecha.feature.auth.domain.SignInProblem
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -16,7 +17,8 @@ import kotlinx.coroutines.launch
 data class SignInUiState(
     val phoneNumber: String = "",
     val isBusy: Boolean = false,
-    val showError: Boolean = false,
+    /** Why the last try didn't work, or null. A cancelled Google sheet shows nothing. */
+    val problem: SignInProblem? = null,
 ) {
     val canSendCode: Boolean get() = phoneNumber.length == PHONE_DIGITS && !isBusy
 
@@ -43,26 +45,30 @@ class SignInViewModel(
     /** Keeps digits only, up to 10, so the field never holds a number that can't be sent. */
     fun onPhoneChanged(input: String) {
         val digits = input.filter { it.isDigit() }.take(SignInUiState.PHONE_DIGITS)
-        state.update { it.copy(phoneNumber = digits, showError = false) }
+        state.update { it.copy(phoneNumber = digits, problem = null) }
     }
 
     fun onSendCode() {
         val phone = state.value.phoneNumber
         if (!state.value.canSendCode) return
-        perform { auth.sendCode(phone).map { SignInEvent.CodeSent(phone) } }
+        perform { auth.sendCode(AuthRepository.COUNTRY_CODE + phone).map { SignInEvent.CodeSent(phone) } }
     }
 
-    fun onSignInWith(method: SignInMethod) {
+    fun onSignInWithGoogle() {
         if (state.value.isBusy) return
-        perform { auth.signInWith(method).map { SignInEvent.SignedIn } }
+        perform { auth.signInWithGoogle().map { SignInEvent.SignedIn } }
     }
 
     private fun perform(block: suspend () -> Result<SignInEvent>) {
-        state.update { it.copy(isBusy = true, showError = false) }
+        state.update { it.copy(isBusy = true, problem = null) }
         viewModelScope.launch {
             val result = block()
-            state.update { it.copy(isBusy = false, showError = result.isFailure) }
+            state.update { it.copy(isBusy = false, problem = result.exceptionOrNull()?.toProblem()) }
             result.onSuccess { eventChannel.send(it) }
         }
     }
 }
+
+/** The problem to show for a failed sign-in step, or null when the person cancelled it themselves. */
+internal fun Throwable.toProblem(): SignInProblem? =
+    ((this as? SignInException)?.problem ?: SignInProblem.Other).takeIf { it != SignInProblem.Cancelled }

@@ -17,15 +17,17 @@ data class ScanUiState(
     val progress: Int = 0,
     val result: ScanResult? = null,
     val flashOn: Boolean = false,
+    /** False until the on-phone plant model ships; the screen then says it is coming soon. */
+    val isAvailable: Boolean = true,
 ) {
     val isChecking: Boolean get() = result == null
 }
 
-/** Runs the on-phone check. The real camera and Gemma model replace the fake assistant later. */
+/** Runs the on-phone check, once a [CareAssistant] is available. */
 class ScanViewModel(
-    private val assistant: CareAssistant,
+    private val assistant: CareAssistant?,
 ) : ViewModel() {
-    private val state = MutableStateFlow(ScanUiState())
+    private val state = MutableStateFlow(ScanUiState(isAvailable = assistant != null))
     val uiState: StateFlow<ScanUiState> = state.asStateFlow()
     private var check: Job? = null
 
@@ -44,6 +46,7 @@ class ScanViewModel(
     fun onToggleFlash() = state.update { it.copy(flashOn = !it.flashOn) }
 
     private fun runCheck() {
+        val assistant = assistant ?: return
         check?.cancel()
         val mode = state.value.mode
         state.update { it.copy(progress = 0, result = null) }

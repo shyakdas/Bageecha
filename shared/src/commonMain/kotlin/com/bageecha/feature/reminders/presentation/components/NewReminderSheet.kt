@@ -25,6 +25,7 @@ import com.bageecha.resources.reminders_save
 import com.bageecha.resources.reminders_what
 import com.bageecha.resources.reminders_when
 import com.bageecha.resources.reminders_where
+import com.bageecha.resources.reminders_whole_garden
 import com.bageecha.ui.components.ChoiceChip
 import com.bageecha.ui.components.PrimaryButton
 import com.bageecha.ui.theme.Dimens
@@ -39,6 +40,7 @@ import org.jetbrains.compose.resources.stringResource
 @Composable
 fun NewReminderSheet(
     draft: NewReminderDraft,
+    bedNames: List<String>,
     onDraftChanged: (NewReminderDraft) -> Unit,
     onSave: () -> Unit,
     onDismiss: () -> Unit,
@@ -69,9 +71,9 @@ fun NewReminderSheet(
             )
             ChipGroup(
                 label = stringResource(Res.string.reminders_where),
-                options = RemindersViewModel.BedOptions,
+                options = listOf<String?>(null) + bedNames,
                 selected = draft.bedName,
-                text = { it },
+                text = { it ?: stringResource(Res.string.reminders_whole_garden) },
                 onPick = { onDraftChanged(draft.copy(bedName = it)) },
             )
             ChipGroup(

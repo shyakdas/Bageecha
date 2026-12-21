@@ -59,12 +59,15 @@ import com.bageecha.resources.scan_title_identify
 import com.bageecha.resources.scan_title_sticker
 import com.bageecha.ui.components.AiBadge
 import com.bageecha.ui.components.AiBadgeTone
+import com.bageecha.ui.components.AiComingSoon
+import com.bageecha.ui.components.BackButton
 import com.bageecha.ui.motion.pressScale
 import com.bageecha.ui.theme.CameraDark
 import com.bageecha.ui.theme.Dimens
 import com.bageecha.ui.theme.Forest
 import com.bageecha.ui.theme.Lime
 import com.bageecha.ui.theme.MintInk
+import com.bageecha.ui.theme.Paper
 import com.bageecha.ui.theme.Shapes
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
@@ -81,6 +84,23 @@ fun ScanScreen(
     onAsk: (String) -> Unit,
     onOpenPlus: () -> Unit,
 ) {
+    if (!state.isAvailable) {
+        Column(Modifier.fillMaxSize().background(Paper).statusBarsPadding().padding(Dimens.Gap16)) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(Dimens.Gap12),
+            ) {
+                BackButton(onClick = onClose)
+                Text(
+                    stringResource(Res.string.scan_title_health),
+                    style = MaterialTheme.typography.titleMedium,
+                    color = Forest,
+                )
+            }
+            AiComingSoon(onClose, Modifier.weight(1f).padding(horizontal = Dimens.Gap4))
+        }
+        return
+    }
     Box(Modifier.fillMaxSize().background(CameraDark)) {
         ScanViewfinder(
             checking = state.isChecking,

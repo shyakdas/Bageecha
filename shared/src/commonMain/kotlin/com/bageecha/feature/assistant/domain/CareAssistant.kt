@@ -22,8 +22,8 @@ data class AssistantAnswer(
 )
 
 /**
- * The plant helper. The free version runs on the phone (Gemma); Plus adds a cloud model. This UI
- * build uses [com.bageecha.feature.assistant.data.FakeCareAssistant].
+ * The plant helper. The free version will run on the phone (Gemma); Plus adds a cloud model. No
+ * implementation is bound yet, so the screens that use it say it is coming soon.
  */
 interface CareAssistant {
     /** Emits check progress from 0 to 100, then the caller reads [result]. */

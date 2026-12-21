@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -18,7 +19,8 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.WbSunny
+import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -28,10 +30,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.bageecha.core.format.DateFormats
 import com.bageecha.feature.garden.domain.model.CareAction
 import com.bageecha.feature.garden.domain.model.CareTask
+import com.bageecha.feature.garden.domain.model.PlantKind
 import com.bageecha.feature.today.presentation.ActionTab
 import com.bageecha.feature.today.presentation.Greeting
 import com.bageecha.feature.today.presentation.TodayUiState
@@ -39,21 +43,39 @@ import com.bageecha.feature.today.presentation.components.CareTaskCard
 import com.bageecha.feature.today.presentation.components.ScanFab
 import com.bageecha.feature.today.presentation.components.TodayHero
 import com.bageecha.resources.Res
+import com.bageecha.resources.state_offline
+import com.bageecha.resources.today_first_body
+import com.bageecha.resources.today_first_button
+import com.bageecha.resources.today_first_title
 import com.bageecha.resources.today_greeting_afternoon
 import com.bageecha.resources.today_greeting_evening
 import com.bageecha.resources.today_greeting_morning
+import com.bageecha.resources.today_none_body
+import com.bageecha.resources.today_none_check
+import com.bageecha.resources.today_none_feed
+import com.bageecha.resources.today_none_other_check
+import com.bageecha.resources.today_none_other_feed
+import com.bageecha.resources.today_none_other_water
+import com.bageecha.resources.today_none_water
 import com.bageecha.resources.today_profile
 import com.bageecha.resources.today_tab_check
 import com.bageecha.resources.today_tab_feed
 import com.bageecha.resources.today_tab_water
-import com.bageecha.resources.today_weather
+import com.bageecha.ui.components.BannerTone
+import com.bageecha.ui.components.LoadFailedPanel
+import com.bageecha.ui.components.PlantArt
+import com.bageecha.ui.components.PrimaryButton
 import com.bageecha.ui.components.SegmentedTabs
+import com.bageecha.ui.components.Skeleton
+import com.bageecha.ui.components.SoftCard
+import com.bageecha.ui.components.StatusBanner
+import com.bageecha.ui.motion.bob
 import com.bageecha.ui.motion.riseIn
-import com.bageecha.ui.theme.CareInk
-import com.bageecha.ui.theme.CareWash
 import com.bageecha.ui.theme.Dimens
 import com.bageecha.ui.theme.Forest
 import com.bageecha.ui.theme.InkSoft
+import com.bageecha.ui.theme.Leaf
+import com.bageecha.ui.theme.LeafWash
 import com.bageecha.ui.theme.Lime
 import com.bageecha.ui.theme.Paper
 import com.bageecha.ui.theme.Shapes
@@ -68,6 +90,9 @@ fun TodayScreen(
     onOpenPlant: (String) -> Unit,
     onScan: () -> Unit,
     onOpenSettings: () -> Unit,
+    onAddPlant: () -> Unit = {},
+    onRetry: () -> Unit = {},
+    onSignOut: () -> Unit = {},
 ) {
     Box(Modifier.fillMaxSize().background(Paper)) {
         LazyColumn(
@@ -81,32 +106,44 @@ fun TodayScreen(
             verticalArrangement = Arrangement.spacedBy(Dimens.Gap14),
         ) {
             item(key = "header") { TodayHeader(state, onOpenSettings, Modifier.riseIn(0)) }
-            state.weather?.let { tip ->
-                item(key = "weather") {
-                    WeatherChip(
-                        stringResource(Res.string.today_weather, tip.temperatureCelsius, tip.tip),
-                        Modifier.riseIn(1),
-                    )
+            if (state.isOffline) {
+                item(key = "offline") {
+                    StatusBanner(stringResource(Res.string.state_offline), BannerTone.Offline, Modifier.animateItem())
                 }
             }
-            item(key = "hero") { TodayHero(state, Modifier.riseIn(2)) }
-            item(key = "tabs") {
-                SegmentedTabs(
-                    labels = state.tabs.map { tabLabel(it) },
-                    selectedIndex = CareAction.entries.indexOf(state.selectedAction),
-                    onSelect = { onActionSelected(CareAction.entries[it]) },
-                    modifier = Modifier.riseIn(3),
-                )
-            }
-            items(state.tasks, key = { it.id }) { task ->
-                CareTaskCard(
-                    task = task,
-                    onToggleDone = { onToggleDone(task) },
-                    onOpenPlant = { onOpenPlant(task.plantId) },
-                    onScan = onScan,
-                    showDrops = task.id == state.justCompletedTaskId,
-                    modifier = Modifier.animateItem(),
-                )
+            when {
+                state.loadFailed -> item(key = "failed") {
+                    LoadFailedPanel(onRetry, onSignOut, Modifier.padding(top = Dimens.Gap24))
+                }
+
+                state.isLoading -> item(key = "loading") { TodaySkeleton() }
+
+                !state.hasPlants -> {
+                    item(key = "hero") { TodayHero(state, Modifier.riseIn(1)) }
+                    item(key = "first") { FirstPlantCard(onAddPlant, Modifier.riseIn(2)) }
+                }
+
+                else -> {
+                    item(key = "hero") { TodayHero(state, Modifier.riseIn(1)) }
+                    item(key = "tabs") {
+                        SegmentedTabs(
+                            labels = state.tabs.map { tabLabel(it) },
+                            selectedIndex = CareAction.entries.indexOf(state.selectedAction),
+                            onSelect = { onActionSelected(CareAction.entries[it]) },
+                            modifier = Modifier.riseIn(2),
+                        )
+                    }
+                    items(state.tasks, key = { it.id }) { task ->
+                        CareTaskCard(
+                            task = task,
+                            onToggleDone = { onToggleDone(task) },
+                            onOpenPlant = { onOpenPlant(task.plantId) },
+                            showDrops = task.id == state.justCompletedTaskId,
+                            modifier = Modifier.animateItem(),
+                        )
+                    }
+                    if (state.tasks.isEmpty()) item(key = "tab-empty") { EmptyTab(state) }
+                }
             }
         }
         ScanFab(
@@ -152,26 +189,109 @@ private fun TodayHeader(
 }
 
 @Composable
-private fun WeatherChip(
-    text: String,
-    modifier: Modifier = Modifier,
-) {
-    Row(
-        modifier = modifier.fillMaxWidth().background(
-            CareWash,
-            Shapes.Tile,
-        ).padding(horizontal = 14.dp, vertical = 12.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(Dimens.Gap10),
-    ) {
-        Icon(Icons.Rounded.WbSunny, contentDescription = null, tint = CareInk, modifier = Modifier.size(Dimens.Icon))
-        Text(text, style = MaterialTheme.typography.bodyMedium, color = CareInk)
-    }
-}
-
-@Composable
 private fun tabLabel(tab: ActionTab): String = when (tab.action) {
     CareAction.Water -> stringResource(Res.string.today_tab_water, tab.openCount)
     CareAction.Check -> stringResource(Res.string.today_tab_check, tab.openCount)
     CareAction.Feed -> stringResource(Res.string.today_tab_feed, tab.openCount)
+}
+
+/** Placeholders shaped like the hero, the tabs and two task cards. */
+@Composable
+private fun TodaySkeleton() {
+    Column(verticalArrangement = Arrangement.spacedBy(Dimens.Gap14)) {
+        Row(
+            Modifier.fillMaxWidth().background(Forest, Shapes.Card).padding(18.dp),
+            horizontalArrangement = Arrangement.spacedBy(18.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Skeleton(Modifier.size(96.dp), shape = CircleShape, onDark = true)
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Dimens.Gap10)) {
+                Skeleton(Modifier.fillMaxWidth(0.8f).height(18.dp), onDark = true)
+                Skeleton(Modifier.fillMaxWidth().height(12.dp), onDark = true)
+                Skeleton(Modifier.fillMaxWidth(0.6f).height(12.dp), onDark = true)
+            }
+        }
+        Skeleton(Modifier.fillMaxWidth().height(48.dp), shape = Shapes.Tile)
+        repeat(2) { TaskCardSkeleton() }
+    }
+}
+
+@Composable
+private fun TaskCardSkeleton() {
+    SoftCard(Modifier.fillMaxWidth(), contentPadding = 14.dp) {
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(Dimens.Gap14),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Skeleton(Modifier.size(72.dp), shape = Shapes.Tile)
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Dimens.Gap8)) {
+                Skeleton(Modifier.fillMaxWidth(0.6f).height(16.dp))
+                Skeleton(Modifier.fillMaxWidth(0.85f).height(12.dp))
+            }
+        }
+        Skeleton(Modifier.padding(top = Dimens.Gap12).fillMaxWidth().height(48.dp), shape = Shapes.Tile)
+    }
+}
+
+/** A new garden: one clear next step instead of an empty list. */
+@Composable
+private fun FirstPlantCard(
+    onAddPlant: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    SoftCard(modifier.fillMaxWidth(), contentPadding = 22.dp) {
+        Column(
+            Modifier.fillMaxWidth(),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(Dimens.Gap12),
+        ) {
+            Box(Modifier.size(120.dp).bob().background(LeafWash, Shapes.Card), contentAlignment = Alignment.Center) {
+                PlantArt(PlantKind.Money, size = 100.dp, swaying = true)
+            }
+            Text(
+                stringResource(Res.string.today_first_title),
+                style = MaterialTheme.typography.titleLarge,
+                color = Forest,
+                textAlign = TextAlign.Center,
+            )
+            Text(
+                stringResource(Res.string.today_first_body),
+                style = MaterialTheme.typography.bodyMedium,
+                color = InkSoft,
+                textAlign = TextAlign.Center,
+            )
+            PrimaryButton(onClick = onAddPlant, modifier = Modifier.fillMaxWidth()) {
+                Icon(Icons.Rounded.Add, contentDescription = null)
+                Text(stringResource(Res.string.today_first_button))
+            }
+        }
+    }
+}
+
+/** This tab has nothing today; point to the tab that still has work, if any. */
+@Composable
+private fun EmptyTab(state: TodayUiState) {
+    Column(
+        Modifier.fillMaxWidth().padding(vertical = Dimens.Gap24, horizontal = Dimens.Gap12),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(Dimens.Gap10),
+    ) {
+        Box(Modifier.size(72.dp).background(LeafWash, Shapes.Tile), contentAlignment = Alignment.Center) {
+            Icon(Icons.Rounded.Check, contentDescription = null, tint = Leaf, modifier = Modifier.size(36.dp))
+        }
+        val title = when (state.selectedAction) {
+            CareAction.Water -> Res.string.today_none_water
+            CareAction.Check -> Res.string.today_none_check
+            CareAction.Feed -> Res.string.today_none_feed
+        }
+        Text(stringResource(title), style = MaterialTheme.typography.titleMedium, color = Forest)
+        val other = state.busiestOtherTab
+        val body = when (other?.action) {
+            null -> stringResource(Res.string.today_none_body)
+            CareAction.Water -> stringResource(Res.string.today_none_other_water, other.openCount)
+            CareAction.Check -> stringResource(Res.string.today_none_other_check, other.openCount)
+            CareAction.Feed -> stringResource(Res.string.today_none_other_feed, other.openCount)
+        }
+        Text(body, style = MaterialTheme.typography.bodyMedium, color = InkSoft, textAlign = TextAlign.Center)
+    }
 }

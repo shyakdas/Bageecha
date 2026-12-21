@@ -2,10 +2,6 @@
 
 package com.bageecha.feature.auth.presentation.screen
 
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.slideInVertically
-import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -18,12 +14,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.Message
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -35,43 +29,38 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
+import com.bageecha.feature.auth.domain.SignInProblem
 import com.bageecha.feature.auth.presentation.CodeKey
 import com.bageecha.feature.auth.presentation.VerifyCodeUiState
 import com.bageecha.feature.auth.presentation.components.CodeBoxes
 import com.bageecha.feature.auth.presentation.components.CodeKeypad
 import com.bageecha.resources.Res
 import com.bageecha.resources.code_change_number
-import com.bageecha.resources.code_from_messages
 import com.bageecha.resources.code_resend
 import com.bageecha.resources.code_resend_in
 import com.bageecha.resources.code_subtitle
-import com.bageecha.resources.code_tap_to_fill
 import com.bageecha.resources.code_title
 import com.bageecha.resources.code_verify
 import com.bageecha.resources.code_verify_continue
-import com.bageecha.resources.signin_error
 import com.bageecha.ui.components.BackButton
+import com.bageecha.ui.components.BannerTone
 import com.bageecha.ui.components.PrimaryButton
-import com.bageecha.ui.components.softShadow
+import com.bageecha.ui.components.StatusBanner
 import com.bageecha.ui.motion.riseIn
-import com.bageecha.ui.theme.Danger
 import com.bageecha.ui.theme.Dimens
 import com.bageecha.ui.theme.Forest
 import com.bageecha.ui.theme.Ink
 import com.bageecha.ui.theme.InkSoft
 import com.bageecha.ui.theme.Leaf
-import com.bageecha.ui.theme.LeafWash
 import com.bageecha.ui.theme.Paper
-import com.bageecha.ui.theme.Shapes
 import org.jetbrains.compose.resources.stringResource
 
-/** The 6-digit code step, with the prototype's own number pad and the "Code from Messages" chip. */
+/** The 6-digit code step, with the app's own number pad. */
 @Composable
 fun VerifyCodeScreen(
     state: VerifyCodeUiState,
     onBack: () -> Unit,
     onKey: (CodeKey) -> Unit,
-    onUseSuggestedCode: () -> Unit,
     onResend: () -> Unit,
     onVerify: () -> Unit,
 ) {
@@ -89,26 +78,12 @@ fun VerifyCodeScreen(
                 )
                 SubtitleWithNumber(formatPhone(state.phoneNumber))
             }
-            CodeBoxes(state.code, Modifier.riseIn(1))
-            if (state.showError) {
-                Text(
-                    stringResource(Res.string.signin_error),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = Danger,
-                )
-            }
+            CodeBoxes(state.code, Modifier.riseIn(1), isError = state.problem == SignInProblem.WrongCode)
+            state.problem?.let { problem -> StatusBanner(stringResource(problem.message), BannerTone.Problem) }
             ResendRow(state.secondsLeft, onResend, onBack, Modifier.riseIn(2))
             VerifyButton(state, onVerify, Modifier.riseIn(3))
             Spacer(Modifier.weight(1f))
             CodeKeypad(onKey = onKey, modifier = Modifier.riseIn(4))
-        }
-        AnimatedVisibility(
-            visible = state.suggestedCode != null,
-            enter = slideInVertically { -it * 2 },
-            exit = slideOutVertically { -it * 2 } + fadeOut(),
-            modifier = Modifier.align(Alignment.TopCenter).padding(top = Dimens.Gap8),
-        ) {
-            SmsSuggestion(code = state.suggestedCode.orEmpty(), onClick = onUseSuggestedCode)
         }
     }
 }
@@ -170,41 +145,6 @@ private fun VerifyButton(
             }
 
             else -> Text(stringResource(Res.string.code_verify))
-        }
-    }
-}
-
-@Composable
-private fun SmsSuggestion(
-    code: String,
-    onClick: () -> Unit,
-) {
-    Surface(
-        onClick = onClick,
-        modifier = Modifier.padding(horizontal = Dimens.ScreenPadding).fillMaxWidth().softShadow(Shapes.Tile),
-        shape = Shapes.Tile,
-        color = Color.White,
-    ) {
-        Row(
-            modifier = Modifier.padding(Dimens.Gap12),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(Dimens.Gap12),
-        ) {
-            Box(Modifier.size(40.dp).background(LeafWash, Shapes.Small), contentAlignment = Alignment.Center) {
-                Icon(Icons.AutoMirrored.Rounded.Message, contentDescription = null, tint = Leaf)
-            }
-            Column {
-                Text(
-                    stringResource(Res.string.code_from_messages),
-                    style = MaterialTheme.typography.titleSmall,
-                    color = Ink,
-                )
-                Text(
-                    stringResource(Res.string.code_tap_to_fill, code),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = InkSoft,
-                )
-            }
         }
     }
 }

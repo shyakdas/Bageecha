@@ -1,0 +1,45 @@
+package com.bageecha.platform
+
+/**
+ * What the iOS app's Swift code gives the shared app: Firebase Auth, Cloud Firestore and Google
+ * Sign-In run in Swift with the official Firebase iOS SDK (Swift Package Manager), and talk to
+ * Kotlin through these small interfaces. Data crosses as JSON strings, so no Firebase type leaks
+ * into the shared code. Errors are short codes: wrong_code, too_many, not_set_up, cancelled, other.
+ */
+interface BridgeListener {
+    fun remove()
+}
+
+interface AuthBridge {
+    /** The signed-in owner as JSON (uid, name, method: "google" or "phone"), or null. */
+    fun currentUser(): String?
+
+    /** Calls [onChange] with the owner JSON (or null) now and on every sign-in change. */
+    fun listen(onChange: (String?) -> Unit): BridgeListener
+
+    /** Texts a code; [onDone] gets the verification id, or an error code. */
+    fun sendCode(phoneNumber: String, onDone: (String?, String?) -> Unit)
+
+    /** [onDone] gets null on success, or an error code. */
+    fun verifyCode(verificationId: String, code: String, onDone: (String?) -> Unit)
+
+    /** Shows Google's sign-in sheet; [onDone] gets null on success, or an error code. */
+    fun signInWithGoogle(onDone: (String?) -> Unit)
+
+    fun signOut()
+}
+
+interface FirestoreBridge {
+    /** [onChange] gets a JSON array of {"id", "fields"}, or an error message. */
+    fun listenCollection(path: String, onChange: (String?, String?) -> Unit): BridgeListener
+
+    /** [onChange] gets {"id", "fields"}, both arguments null while the document doesn't exist, or an error. */
+    fun listenDocument(path: String, onChange: (String?, String?) -> Unit): BridgeListener
+
+    /** Merges the JSON fields into the document. [onFailed] is called only if the cloud refuses it. */
+    fun mergeDocument(path: String, json: String, onFailed: (String) -> Unit)
+
+    fun deleteDocument(path: String, onFailed: (String) -> Unit)
+
+    fun newId(): String
+}

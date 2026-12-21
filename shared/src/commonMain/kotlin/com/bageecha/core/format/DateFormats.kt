@@ -1,5 +1,6 @@
 package com.bageecha.core.format
 
+import kotlinx.datetime.DayOfWeek
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalTime
 import kotlinx.datetime.format.DayOfWeekNames
@@ -21,7 +22,19 @@ object DateFormats {
     fun dayAndDate(date: LocalDate): String = dayAndDate.format(date)
 
     /** "Mon" */
-    fun shortDay(date: LocalDate): String = DayOfWeekNames.ENGLISH_ABBREVIATED.names[date.dayOfWeek.ordinal]
+    fun shortDay(date: LocalDate): String = shortDayName(date.dayOfWeek)
+
+    /** "Mon" */
+    fun shortDayName(day: DayOfWeek): String = DayOfWeekNames.ENGLISH_ABBREVIATED.names[day.ordinal]
+
+    /** "3 Nov" */
+    private val dayAndMonth = LocalDate.Format {
+        day(padding = Padding.NONE)
+        char(' ')
+        monthName(MonthNames.ENGLISH_ABBREVIATED)
+    }
+
+    fun dayAndMonth(date: LocalDate): String = dayAndMonth.format(date)
 
     /** "7:30 AM", or "7 AM" on the hour when [dropZeroMinutes] is set. */
     fun time(time: LocalTime, dropZeroMinutes: Boolean = false): String {
