@@ -6,6 +6,7 @@ import com.bageecha.testing.InMemoryDocumentStore
 import com.bageecha.testing.MainDispatcherTest
 import com.bageecha.testing.TestAuthRepository
 import com.bageecha.testing.keepCollecting
+import com.bageecha.testing.seedBed
 import com.bageecha.testing.seedSmallGarden
 import com.bageecha.testing.testGarden
 import kotlinx.coroutines.test.advanceUntilIdle
