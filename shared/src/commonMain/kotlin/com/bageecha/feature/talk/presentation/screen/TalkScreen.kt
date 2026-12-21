@@ -1,0 +1,151 @@
+@file:Suppress("MagicNumber")
+
+package com.bageecha.feature.talk.presentation.screen
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
+import com.bageecha.feature.talk.presentation.TalkUiState
+import com.bageecha.feature.talk.presentation.components.ChatBubble
+import com.bageecha.feature.talk.presentation.components.TalkInputBar
+import com.bageecha.feature.talk.presentation.components.TypingDots
+import com.bageecha.resources.Res
+import com.bageecha.resources.ai_short
+import com.bageecha.resources.talk_ai_can_be_wrong
+import com.bageecha.resources.talk_helper
+import com.bageecha.resources.talk_languages
+import com.bageecha.resources.talk_today
+import com.bageecha.ui.components.AiBadge
+import com.bageecha.ui.components.BackButton
+import com.bageecha.ui.components.ChoiceChip
+import com.bageecha.ui.components.PlantArt
+import com.bageecha.ui.components.tone
+import com.bageecha.ui.theme.Dimens
+import com.bageecha.ui.theme.Forest
+import com.bageecha.ui.theme.InkMuted
+import com.bageecha.ui.theme.InkSoft
+import com.bageecha.ui.theme.Line
+import com.bageecha.ui.theme.Paper
+import com.bageecha.ui.theme.Shapes
+import org.jetbrains.compose.resources.stringResource
+
+/** Talk to the plant helper by voice, or tap a ready question. */
+@Composable
+fun TalkScreen(
+    state: TalkUiState,
+    onBack: () -> Unit,
+    onAsk: (String) -> Unit,
+    onMicTapped: () -> Unit,
+) {
+    val listState = rememberLazyListState()
+    LaunchedEffect(state.messages.size, state.messages.lastOrNull()?.text, state.isTyping) {
+        val last = listState.layoutInfo.totalItemsCount - 1
+        if (last >= 0) listState.animateScrollToItem(last)
+    }
+    Column(Modifier.fillMaxSize().background(Paper).statusBarsPadding().navigationBarsPadding()) {
+        TalkHeader(state, onBack)
+        LazyColumn(
+            state = listState,
+            modifier = Modifier.weight(1f).fillMaxWidth(),
+            contentPadding = PaddingValues(Dimens.Gap16),
+            verticalArrangement = Arrangement.spacedBy(Dimens.Gap12),
+        ) {
+            item(key = "day") {
+                Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                    Text(
+                        stringResource(Res.string.talk_today),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = InkSoft,
+                        modifier = Modifier.background(Line, Shapes.Pill).padding(horizontal = 12.dp, vertical = 4.dp),
+                    )
+                }
+            }
+            items(state.messages, key = { it.id }) { message -> ChatBubble(message, Modifier.animateItem()) }
+            if (state.isTyping) item(key = "typing") { TypingDots() }
+        }
+        TalkFooter(state, onAsk, onMicTapped)
+    }
+}
+
+@Composable
+private fun TalkHeader(
+    state: TalkUiState,
+    onBack: () -> Unit,
+) {
+    Row(
+        Modifier.fillMaxWidth().padding(horizontal = Dimens.Gap16, vertical = Dimens.Gap12),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(Dimens.Gap12),
+    ) {
+        BackButton(onClick = onBack)
+        Box(Modifier.size(46.dp).background(state.plantKind.tone, CircleShape), contentAlignment = Alignment.Center) {
+            PlantArt(state.plantKind, size = 40.dp)
+        }
+        Column(Modifier.weight(1f)) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(
+                    stringResource(Res.string.talk_helper, state.plantName),
+                    style = MaterialTheme.typography.titleMedium,
+                    color = Forest,
+                )
+                AiBadge(stringResource(Res.string.ai_short))
+            }
+            Text(stringResource(Res.string.talk_languages), style = MaterialTheme.typography.bodySmall, color = InkSoft)
+        }
+    }
+}
+
+@Composable
+private fun TalkFooter(
+    state: TalkUiState,
+    onAsk: (String) -> Unit,
+    onMicTapped: () -> Unit,
+) {
+    Column(
+        Modifier.fillMaxWidth().background(Color.White.copy(alpha = 0.6f)).padding(vertical = Dimens.Gap12),
+        verticalArrangement = Arrangement.spacedBy(Dimens.Gap8),
+    ) {
+        LazyRow(
+            contentPadding = PaddingValues(horizontal = Dimens.Gap16),
+            horizontalArrangement = Arrangement.spacedBy(Dimens.Gap8),
+        ) {
+            items(state.quickQuestions) { question ->
+                ChoiceChip(text = question, selected = false, onClick = { onAsk(question) })
+            }
+        }
+        Text(
+            stringResource(Res.string.talk_ai_can_be_wrong),
+            style = MaterialTheme.typography.bodySmall,
+            color = InkMuted,
+            modifier = Modifier.padding(horizontal = Dimens.Gap16),
+        )
+        TalkInputBar(
+            isListening = state.isListening,
+            heard = state.heard,
+            onMicTapped = onMicTapped,
+            modifier = Modifier.padding(horizontal = Dimens.Gap16),
+        )
+    }
+}

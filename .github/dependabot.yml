@@ -1,0 +1,77 @@
+# Copyright (c) 2026 shyakdas
+
+version: 2
+
+updates:
+  - package-ecosystem: "gradle"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "10:00"
+      timezone: "Asia/Kolkata"
+    open-pull-requests-limit: 8
+    labels:
+      - dependencies
+      - gradle
+    commit-message:
+      prefix: "chore(deps)"
+      include: "scope"
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - "version-update:semver-major"
+    # One PR per group instead of one per library. A dependency joins the first group it matches.
+    groups:
+      # Security fixes come as their own PR, so they never wait behind a routine bump.
+      security:
+        applies-to: security-updates
+        patterns:
+          - "*"
+      # Kotlin, KSP and Compose Multiplatform must move together or the build breaks.
+      kotlin-and-compose:
+        patterns:
+          - "org.jetbrains.kotlin*"
+          - "com.google.devtools.ksp*"
+          - "org.jetbrains.compose*"
+          - "org.jetbrains.androidx.*"
+          - "org.jetbrains.kotlinx*"
+      android-gradle-plugin:
+        patterns:
+          - "com.android.*"
+      testing:
+        patterns:
+          - "junit*"
+          - "app.cash.paparazzi*"
+          - "androidx.test*"
+      koin:
+        patterns:
+          - "io.insert-koin*"
+      code-quality:
+        patterns:
+          - "org.jlleitschuh.gradle.ktlint*"
+          - "io.gitlab.arturbosch.detekt*"
+      androidx:
+        patterns:
+          - "androidx.*"
+      other:
+        patterns:
+          - "*"
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "10:00"
+      timezone: "Asia/Kolkata"
+    open-pull-requests-limit: 5
+    labels:
+      - dependencies
+      - github-actions
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      github-actions:
+        patterns:
+          - "*"

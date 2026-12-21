@@ -1,0 +1,111 @@
+
+package com.bageecha.feature.reminders.presentation.components
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.Text
+import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import com.bageecha.core.format.DateFormats
+import com.bageecha.feature.reminders.domain.ReminderType
+import com.bageecha.feature.reminders.presentation.NewReminderDraft
+import com.bageecha.feature.reminders.presentation.RemindersViewModel
+import com.bageecha.resources.Res
+import com.bageecha.resources.reminders_new
+import com.bageecha.resources.reminders_save
+import com.bageecha.resources.reminders_what
+import com.bageecha.resources.reminders_when
+import com.bageecha.resources.reminders_where
+import com.bageecha.ui.components.ChoiceChip
+import com.bageecha.ui.components.PrimaryButton
+import com.bageecha.ui.theme.Dimens
+import com.bageecha.ui.theme.Forest
+import com.bageecha.ui.theme.InkSoft
+import com.bageecha.ui.theme.Paper
+import com.bageecha.ui.theme.Shapes
+import org.jetbrains.compose.resources.stringResource
+
+/** Pick what, where and when; the reminder repeats daily. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun NewReminderSheet(
+    draft: NewReminderDraft,
+    onDraftChanged: (NewReminderDraft) -> Unit,
+    onSave: () -> Unit,
+    onDismiss: () -> Unit,
+) {
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+        shape = Shapes.Sheet,
+        containerColor = Paper,
+    ) {
+        Column(
+            Modifier.fillMaxWidth().navigationBarsPadding().padding(
+                horizontal = Dimens.ScreenPadding,
+            ).padding(bottom = Dimens.Gap20),
+            verticalArrangement = Arrangement.spacedBy(Dimens.Gap16),
+        ) {
+            Text(
+                stringResource(Res.string.reminders_new),
+                style = MaterialTheme.typography.headlineSmall,
+                color = Forest,
+            )
+            ChipGroup(
+                label = stringResource(Res.string.reminders_what),
+                options = ReminderType.entries,
+                selected = draft.type,
+                text = { stringResource(it.style.label) },
+                onPick = { onDraftChanged(draft.copy(type = it)) },
+            )
+            ChipGroup(
+                label = stringResource(Res.string.reminders_where),
+                options = RemindersViewModel.BedOptions,
+                selected = draft.bedName,
+                text = { it },
+                onPick = { onDraftChanged(draft.copy(bedName = it)) },
+            )
+            ChipGroup(
+                label = stringResource(Res.string.reminders_when),
+                options = RemindersViewModel.TimeOptions,
+                selected = draft.time,
+                text = { DateFormats.time(it) },
+                onPick = { onDraftChanged(draft.copy(time = it)) },
+            )
+            PrimaryButton(onClick = onSave, modifier = Modifier.fillMaxWidth()) {
+                Text(stringResource(Res.string.reminders_save))
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun <T> ChipGroup(
+    label: String,
+    options: List<T>,
+    selected: T,
+    text: @Composable (T) -> String,
+    onPick: (T) -> Unit,
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(Dimens.Gap8)) {
+        Text(label, style = MaterialTheme.typography.labelMedium, color = InkSoft)
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(Dimens.Gap8),
+            verticalArrangement = Arrangement.spacedBy(Dimens.Gap8),
+        ) {
+            options.forEach { option ->
+                ChoiceChip(text = text(option), selected = option == selected, onClick = { onPick(option) })
+            }
+        }
+    }
+}

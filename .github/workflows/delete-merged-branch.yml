@@ -1,0 +1,35 @@
+# Copyright (c) 2026 shyakdas
+
+name: Delete merged branch
+
+# Deletes a PR's branch once it is merged into main. (The repo setting "Automatically delete head
+# branches" does the same; with it on, this job finds the branch already gone and does nothing.)
+# Release branches (release/1.1 and so on) are kept: patch releases like 1.1.1 are cut from them.
+on:
+  pull_request:
+    types:
+      - closed
+    branches:
+      - main
+
+jobs:
+  delete-branch:
+    name: Delete merged branch
+    if: >-
+      github.event.pull_request.merged == true
+      && github.event.pull_request.head.repo.full_name == github.repository
+      && !startsWith(github.event.pull_request.head.ref, 'release/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Delete the head branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.event.pull_request.head.ref }}
+        run: |
+          if [ "$BRANCH" = "main" ]; then exit 0; fi
+          gh api -X DELETE "repos/${{ github.repository }}/git/refs/heads/$BRANCH" \
+            && echo "Deleted $BRANCH" \
+            || echo "Branch $BRANCH was already deleted."

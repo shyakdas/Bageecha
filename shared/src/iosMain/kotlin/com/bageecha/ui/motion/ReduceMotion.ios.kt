@@ -1,0 +1,8 @@
+package com.bageecha.ui.motion
+
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import platform.UIKit.UIAccessibilityIsReduceMotionEnabled
+
+@Composable
+actual fun systemReduceMotion(): Boolean = remember { UIAccessibilityIsReduceMotionEnabled() }

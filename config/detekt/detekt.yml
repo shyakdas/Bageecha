@@ -1,0 +1,26 @@
+# Copyright (c) 2026 shyakdas
+
+complexity:
+  LongMethod:
+    threshold: 60
+  LargeClass:
+    threshold: 600
+  LongParameterList:
+    # Stateless Compose screens take their state plus one callback per action; that is the pattern.
+    ignoreAnnotated:
+      - Composable
+
+style:
+  MagicNumber:
+    active: true
+  WildcardImport:
+    active: false
+
+naming:
+  TopLevelPropertyNaming:
+    # Project convention: PascalCase constants (e.g. HeaderShape).
+    constantPattern: '[A-Z][_A-Za-z0-9]*'
+  FunctionNaming:
+    active: true
+    ignoreAnnotated:
+      - Composable

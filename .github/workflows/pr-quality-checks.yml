@@ -1,0 +1,336 @@
+# Copyright (c) 2026 shyakdas
+
+name: PR - Code Quality & Tests
+
+on:
+  pull_request:
+    branches:
+      - main
+
+concurrency:
+  group: pr-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # Decides which platform's checks this PR needs. Android-only changes skip the iOS job, iOS-only
+  # changes skip the Android jobs, and changes to shared code, build files or CI run everything.
+  # A skipped job counts as passed, so required checks still go green.
+  changes:
+    name: Detect changed platforms
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      android: ${{ steps.platforms.outputs.android }}
+      ios: ${{ steps.platforms.outputs.ios }}
+      kotlin: ${{ steps.platforms.outputs.kotlin }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Match changed files
+        id: filter
+        uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
+        with:
+          filters: |
+            android:
+              - 'androidApp/**'
+              - 'shared/src/androidMain/**'
+            ios:
+              - 'iosApp/**'
+              - 'shared/src/iosMain/**'
+            both:
+              - 'shared/src/commonMain/**'
+              - 'shared/src/commonTest/**'
+              - 'shared/build.gradle.kts'
+              - 'build.gradle.kts'
+              - 'settings.gradle.kts'
+              - 'gradle.properties'
+              - 'gradle/**'
+              - 'gradlew'
+              - 'config/**'
+              - '.editorconfig'
+              - 'Makefile'
+              - '.github/workflows/pr-quality-checks.yml'
+            iosKotlin:
+              - 'shared/src/iosMain/**'
+
+      - name: Decide platforms
+        id: platforms
+        env:
+          ANDROID: ${{ steps.filter.outputs.android }}
+          IOS: ${{ steps.filter.outputs.ios }}
+          BOTH: ${{ steps.filter.outputs.both }}
+          IOS_KOTLIN: ${{ steps.filter.outputs.iosKotlin }}
+        run: |
+          android=false; ios=false; kotlin=false
+          if [ "$BOTH" = "true" ]; then android=true; ios=true; fi
+          if [ "$ANDROID" = "true" ]; then android=true; fi
+          if [ "$IOS" = "true" ]; then ios=true; fi
+          # ktlint and detekt also cover the shared iOS Kotlin, so iOS Kotlin changes still get linted.
+          if [ "$android" = "true" ] || [ "$IOS_KOTLIN" = "true" ]; then kotlin=true; fi
+          echo "android=$android" >> "$GITHUB_OUTPUT"
+          echo "ios=$ios" >> "$GITHUB_OUTPUT"
+          echo "kotlin=$kotlin" >> "$GITHUB_OUTPUT"
+          echo "Android checks: $android, iOS checks: $ios, Kotlin lint: $kotlin" >> "$GITHUB_STEP_SUMMARY"
+
+  lint:
+    name: Lint & Static Analysis
+    needs: changes
+    if: needs.changes.outputs.kotlin == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Cache Gradle
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('**/*.gradle*', '**/*.toml') }}
+
+      - run: chmod +x ./gradlew
+      - run: ./gradlew ktlintCheck detekt :androidApp:lintDebug
+
+      - name: Upload lint reports
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: lint-reports
+          path: |
+            androidApp/build/reports/lint-results-debug.html
+            */build/reports/detekt
+            */build/reports/ktlint
+          if-no-files-found: ignore
+
+  tests:
+    name: Unit Tests
+    needs: changes
+    if: needs.changes.outputs.android == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Cache Gradle
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('**/*.gradle*', '**/*.toml') }}
+
+      - run: chmod +x ./gradlew
+
+      - name: Run shared ViewModel and data tests
+        run: ./gradlew :shared:testAndroidHostTest
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: unit-test-results
+          path: shared/build/test-results
+          if-no-files-found: ignore
+
+  snapshots:
+    name: Snapshot Tests
+    needs: changes
+    if: needs.changes.outputs.android == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Cache Gradle
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('**/*.gradle*', '**/*.toml') }}
+
+      - run: chmod +x ./gradlew
+
+      # With goldens committed, compare against them. Without any yet (a new screen set), record
+      # them so the stills can be reviewed and committed from the artifact.
+      - name: Verify (or record) screen snapshots
+        run: |
+          if ls androidApp/src/test/snapshots/images/*.png > /dev/null 2>&1; then
+            ./gradlew :androidApp:verifyPaparazziDebug
+          else
+            echo "::notice::No snapshot goldens yet; recording them."
+            ./gradlew :androidApp:recordPaparazziDebug
+          fi
+
+      - name: Upload screen snapshots
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: screen-snapshots
+          path: |
+            androidApp/src/test/snapshots/images
+            androidApp/build/paparazzi/failures
+          if-no-files-found: ignore
+
+  ui-tests:
+    name: UI Tests (emulator)
+    needs: changes
+    if: needs.changes.outputs.android == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    env:
+      API_LEVEL: 34
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Enable KVM
+        # Hardware acceleration, so the x86_64 emulator boots in a minute or two instead of timing out.
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Cache Gradle
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('**/*.gradle*', '**/*.toml') }}
+
+      - name: Cache emulator snapshot
+        id: avd-cache
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.android/avd/*
+            ~/.android/adb*
+          key: avd-${{ env.API_LEVEL }}-google_apis-x86_64
+
+      - run: chmod +x ./gradlew
+
+      - name: Build app and test APKs
+        run: ./gradlew :androidApp:assembleDebug :androidApp:assembleDebugAndroidTest
+
+      - name: Create emulator snapshot
+        if: steps.avd-cache.outputs.cache-hit != 'true'
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
+        with:
+          api-level: ${{ env.API_LEVEL }}
+          target: google_apis
+          arch: x86_64
+          force-avd-creation: false
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          disable-animations: false
+          script: echo "Emulator snapshot created"
+
+      - name: Run UI tests on the emulator
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
+        with:
+          api-level: ${{ env.API_LEVEL }}
+          target: google_apis
+          arch: x86_64
+          force-avd-creation: false
+          emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          disable-animations: true
+          script: ./gradlew :androidApp:connectedDebugAndroidTest
+
+      - name: Upload UI test reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: ui-test-reports
+          path: |
+            androidApp/build/reports/androidTests/connected
+            androidApp/build/outputs/androidTest-results/connected
+          if-no-files-found: ignore
+
+  ios:
+    name: iOS Build & Tests
+    needs: changes
+    if: needs.changes.outputs.ios == 'true'
+    runs-on: macos-26
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Cache Gradle and Kotlin/Native
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+            ~/.konan
+          key: gradle-ios-${{ runner.os }}-${{ hashFiles('**/*.gradle*', '**/*.toml') }}
+
+      - run: chmod +x ./gradlew
+
+      - name: Run shared tests on the iOS simulator
+        run: ./gradlew :shared:iosSimulatorArm64Test
+
+      - name: Build the iOS app for the simulator
+        working-directory: iosApp
+        run: |
+          xcodebuild \
+            -project iosApp.xcodeproj \
+            -scheme iosApp \
+            -configuration Debug \
+            -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' \
+            ARCHS=arm64 \
+            ONLY_ACTIVE_ARCH=YES \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: Upload failed iOS test results
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: ios-test-failures
+          path: shared/build/test-results
+          if-no-files-found: ignore

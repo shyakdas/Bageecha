@@ -1,0 +1,27 @@
+<!-- Copyright (c) 2026 shyakdas -->
+
+# Contributing to Bageecha
+
+Thanks for taking the time to contribute. Bageecha is a Kotlin Multiplatform app for Android and iOS;
+most code, including the Compose UI, lives in the `shared` module. Read [README.md](README.md),
+[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) and [SECURITY.md](SECURITY.md) first.
+
+## Setup
+
+1. Fork and clone the repository
+2. Open it in Android Studio (JDK 21; it downloads Android SDK 37.1 on first sync)
+3. Run `./gradlew :androidApp:assembleDebug`
+4. For iOS, open `iosApp/iosApp.xcodeproj` in Xcode 26 or later and run on a simulator
+
+## Before you open a pull request
+
+- `make lint` and `make test` pass
+- UI change: run `make record-snapshots` and commit the updated PNGs
+- New text goes in `shared/src/commonMain/composeResources/values/strings.xml`
+- No secrets, keys or Firebase config files in the change
+
+## Pull requests
+
+- Title in Conventional Commits form with a lowercase subject, e.g. `feat(garden): add bed sorting`
+- A description of what changed and why (at least 20 characters)
+- Target `main`; keep each PR to one change

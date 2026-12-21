@@ -1,0 +1,11 @@
+// Set TEAM_ID to your Apple developer team to run on a device. Simulator builds work without it.
+// Don't commit your team ID.
+TEAM_ID=
+
+PRODUCT_NAME=Bageecha
+// Debug installs beside Release as io.github.shyakdas.bageecha.debug. BUNDLE_ID_SUFFIX is set per configuration.
+BUNDLE_ID_SUFFIX=
+PRODUCT_BUNDLE_IDENTIFIER=io.github.shyakdas.bageecha$(BUNDLE_ID_SUFFIX)
+
+CURRENT_PROJECT_VERSION=1
+MARKETING_VERSION=0.1.0

@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Bageecha</string>
+    <string name="action_back">Back</string>
+    <string name="action_close">Close</string>
+
+    <!-- AI badges: every AI answer says it is AI and where it ran. -->
+    <string name="ai_on_phone">AI · on this phone</string>
+    <string name="ai_check_on_phone">AI check · on this phone</string>
+    <string name="ai_result_on_phone">AI result · on this phone</string>
+    <string name="ai_answer_on_phone">AI answer · on this phone</string>
+    <string name="ai_guess_on_phone">AI guess · on this phone</string>
+    <string name="ai_short">AI</string>
+    <string name="ai_phone">Phone AI</string>
+    <string name="ai_cloud">Cloud AI</string>
+
+    <!-- Bottom navigation -->
+    <string name="nav_today">Today</string>
+    <string name="nav_garden">Garden</string>
+    <string name="nav_reminders">Reminders</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Welcome -->
+    <string name="welcome_kicker">Your garden, one list a day</string>
+    <string name="welcome_intro">Snap a leaf, get a care tip, and see which plants need you today.</string>
+    <string name="welcome_feature_health">Health check from one photo</string>
+    <string name="welcome_feature_list">One list of plants to look after today</string>
+    <string name="welcome_feature_reminders">Reminders that follow each plant</string>
+    <string name="welcome_language">Choose your language</string>
+    <string name="welcome_get_started">Get started</string>
+
+    <!-- Sign in -->
+    <string name="signin_title">Sign in to your garden</string>
+    <string name="signin_subtitle">Your plants stay with your account, on any phone.</string>
+    <string name="signin_phone_label">Phone number</string>
+    <string name="signin_country_code">IN +91</string>
+    <string name="signin_phone_hint">10-digit mobile number</string>
+    <string name="signin_send_code">Send code</string>
+    <string name="signin_or">or continue with</string>
+    <string name="signin_google">Google</string>
+    <string name="signin_facebook">Facebook</string>
+    <string name="signin_terms">By continuing you agree to the Terms and Privacy Policy.</string>
+    <string name="signin_error">That didn't work. Check your connection and try again.</string>
+
+    <!-- Code -->
+    <string name="code_title">Enter the code</string>
+    <string name="code_subtitle">We sent a 6-digit code to %1$s.</string>
+    <string name="code_from_messages">Code from Messages</string>
+    <string name="code_tap_to_fill">%1$s · tap to fill</string>
+    <string name="code_resend_in">Resend code in 0:%1$s</string>
+    <string name="code_resend">Resend code</string>
+    <string name="code_change_number">Change number</string>
+    <string name="code_verify">Verify</string>
+    <string name="code_verify_continue">Verify and continue</string>
+    <string name="code_delete">Delete</string>
+    <string name="code_box">Digit %1$d</string>
+
+    <!-- Today -->
+    <string name="today_greeting_morning">Good morning</string>
+    <string name="today_greeting_afternoon">Good afternoon</string>
+    <string name="today_greeting_evening">Good evening</string>
+    <string name="today_weather">%1$d° · %2$s</string>
+    <string name="today_progress_of">of %1$d</string>
+    <string name="today_need_you">%1$d plants need you</string>
+    <string name="today_need_you_one">1 plant needs you</string>
+    <string name="today_need_you_sub">About %1$d minutes. Start with the terrace before the sun gets strong.</string>
+    <string name="today_all_done">All done for today</string>
+    <string name="today_all_done_sub">Nice work. Your next round is tomorrow at 7 AM.</string>
+    <string name="today_tab_water">Water %1$d</string>
+    <string name="today_tab_check">Check %1$d</string>
+    <string name="today_tab_feed">Feed %1$d</string>
+    <string name="today_mark_watered">Mark watered</string>
+    <string name="today_mark_fed">Mark fed</string>
+    <string name="today_undo">Undo</string>
+    <string name="today_watered">Watered</string>
+    <string name="today_fed">Fed</string>
+    <string name="today_checked">Checked</string>
+    <string name="today_check_with_camera">Check with camera</string>
+    <string name="today_scan">Scan a plant</string>
+    <string name="today_profile">Open settings</string>
+
+    <!-- Scan -->
+    <string name="scan_title_health">Health check</string>
+    <string name="scan_title_identify">Name this plant</string>
+    <string name="scan_title_sticker">Plant sticker</string>
+    <string name="scan_checking">Checking… %1$d%</string>
+    <string name="scan_done">Done</string>
+    <string name="scan_mode_health">Health</string>
+    <string name="scan_mode_identify">Identify</string>
+    <string name="scan_mode_sticker">Sticker</string>
+    <string name="scan_flash">Flash</string>
+    <string name="scan_again">Check again</string>
+    <string name="scan_needs_care">Needs care</string>
+    <string name="scan_looks_fine">Looks fine</string>
+    <string name="scan_sure">%1$d% sure</string>
+    <string name="scan_second_opinion">Checked on your phone. Want a second opinion? Try Plus</string>
+    <string name="scan_see_what_to_do">See what to do</string>
+    <string name="scan_ask">Ask about it</string>
+    <string name="scan_camera_preview">Camera preview</string>
+
+    <!-- Plant detail -->
+    <string name="plant_sticker">Sticker %1$s</string>
+    <string name="plant_subtitle">%1$s · %2$s · %3$s</string>
+    <string name="plant_water">Water</string>
+    <string name="plant_water_every">Every %1$d days</string>
+    <string name="plant_water_daily">Every day</string>
+    <string name="plant_sun">Sun</string>
+    <string name="plant_health">Health</string>
+    <string name="plant_steps_done">%1$d of %2$d done</string>
+    <string name="plant_ai_note">AI can be wrong. For a fast-spreading problem, show the plant to a local nursery.</string>
+    <string name="plant_talk">Talk about it</string>
+    <string name="plant_voice_note">Voice note</string>
+    <string name="plant_stop">Stop 0:%1$s</string>
+    <string name="plant_history">Care history</string>
+    <string name="plant_voice_note_saved">Voice note</string>
+    <string name="plant_just_now">Just now · 0:%1$s</string>
+    <string name="plant_healthy">Healthy</string>
+    <string name="plant_healthy_body">No problems found at the last check. Keep to the watering plan.</string>
+    <string name="sun_full">Full sun</string>
+    <string name="sun_half">Half shade</string>
+    <string name="sun_shade">Shade</string>
+    <string name="sun_morning">Morning</string>
+
+    <!-- Talk -->
+    <string name="talk_helper">%1$s helper</string>
+    <string name="talk_languages">Answers in 11 Indian languages</string>
+    <string name="talk_today">Today</string>
+    <string name="talk_reminder_set">Reminder set: %1$s</string>
+    <string name="talk_ai_can_be_wrong">Answers come from AI and can be wrong.</string>
+    <string name="talk_ask_hint">Ask in your language: हिन्दी, বাংলা, தமிழ்…</string>
+    <string name="talk_listening">Listening…</string>
+    <string name="talk_start">Start talking</string>
+    <string name="talk_send">Send</string>
+    <string name="talk_first_question">Why are the leaves turning yellow?</string>
+    <string name="talk_first_answer">Most likely too much water. The soil in your photo looks wet and the yellow is on older leaves. Water every 3 days and give it morning sun.</string>
+    <string name="talk_typing">Typing</string>
+
+    <!-- Reminders -->
+    <string name="reminders_title">Reminders</string>
+    <string name="reminders_on_today">%1$d on for today</string>
+    <string name="reminders_on_day">%1$d on for %2$s</string>
+    <string name="reminders_add">Add a reminder</string>
+    <string name="reminders_empty">No reminders on this day.</string>
+    <string name="reminders_new">New reminder</string>
+    <string name="reminders_what">What</string>
+    <string name="reminders_where">Where</string>
+    <string name="reminders_when">When</string>
+    <string name="reminders_save">Save reminder</string>
+    <string name="reminder_water">Water</string>
+    <string name="reminder_feed">Feed</string>
+    <string name="reminder_mist">Mist</string>
+    <string name="reminder_check">Check</string>
+
+    <!-- Garden -->
+    <string name="garden_title">My garden</string>
+    <string name="garden_add_plant">Add plant</string>
+    <string name="garden_stat_plants">plants</string>
+    <string name="garden_stat_beds">beds</string>
+    <string name="garden_stat_need_care">need care</string>
+    <string name="garden_search">Search beds and plants</string>
+    <string name="garden_filter_all">All beds</string>
+    <string name="garden_filter_care">Needs care</string>
+    <string name="garden_plants_count">%1$d plants</string>
+    <string name="garden_need_care_count">%1$d need care</string>
+    <string name="garden_health">Health %1$d%</string>
+    <string name="garden_empty">No beds match. Try another name.</string>
+
+    <!-- Add a plant -->
+    <string name="add_title">Add a plant</string>
+    <string name="add_take_photo">Take a photo</string>
+    <string name="add_photo_hint">We'll suggest the name from it</string>
+    <string name="add_looking">Looking at the leaves…</string>
+    <string name="add_looks_like">Looks like %1$s · %2$d% sure</string>
+    <string name="add_use_name">Use name</string>
+    <string name="add_name_used">Added</string>
+    <string name="add_name">Name</string>
+    <string name="add_name_hint">Plant name</string>
+    <string name="add_bed">Bed</string>
+    <string name="add_sunlight">Sunlight</string>
+    <string name="add_water_every">Water every</string>
+    <string name="add_days">%1$d days</string>
+    <string name="add_every_day">Every day</string>
+    <string name="add_fewer_days">Fewer days</string>
+    <string name="add_more_days">More days</string>
+    <string name="add_save">Save plant</string>
+    <string name="add_saved">%1$s added · see garden</string>
+    <string name="add_default_name">Plant</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_signed_in_with">Signed in with %1$s · %2$d plants</string>
+    <string name="settings_plus">Bageecha Plus</string>
+    <string name="settings_plus_body">Stronger AI when the phone isn't sure</string>
+    <string name="settings_plus_on">Plus is on</string>
+    <string name="settings_text_size">Text size</string>
+    <string name="settings_text_small">Small</string>
+    <string name="settings_text_default">Default</string>
+    <string name="settings_text_large">Large</string>
+    <string name="settings_text_largest">Largest</string>
+    <string name="settings_preview_name">Money plant</string>
+    <string name="settings_preview_body">Bed 3 · dry for 3 days</string>
+    <string name="settings_text_note">Text also grows with your phone's font size.</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_morning_reminder">Morning reminder</string>
+    <string name="settings_morning_time">7:00 AM</string>
+    <string name="settings_ai_helper">AI helper</string>
+    <string name="settings_ai_helper_value">On this phone (free)</string>
+    <string name="settings_own_key">Your own AI key</string>
+    <string name="settings_own_key_add">Add</string>
+    <string name="settings_own_key_added">Added</string>
+    <string name="settings_notifications">Notifications</string>
+    <string name="settings_sign_out">Sign out</string>
+    <string name="settings_language_title">App language</string>
+    <string name="settings_language_body">The app, care tips and voice chat use this language.</string>
+    <string name="settings_language_soon">Screens are in English for now. The other languages arrive with the translations.</string>
+    <string name="method_phone">phone</string>
+    <string name="method_google">Google</string>
+    <string name="method_facebook">Facebook</string>
+
+    <!-- Plus -->
+    <string name="plus_kicker">Bageecha Plus</string>
+    <string name="plus_title">Sharper checks for tricky plant problems</string>
+    <string name="plus_body">The free on-device check stays yours forever. Plus adds a stronger cloud AI when the phone isn't sure.</string>
+    <string name="plus_free_left">%1$d free checks left</string>
+    <string name="plus_free">Free</string>
+    <string name="plus_free_price">₹0</string>
+    <string name="plus_free_1">Checks on the phone</string>
+    <string name="plus_free_2">Works offline</string>
+    <string name="plus_free_3">Reminders and garden</string>
+    <string name="plus_name">Plus</string>
+    <string name="plus_feature_1">Stronger cloud check</string>
+    <string name="plus_feature_2">Voice chat in 11 languages</string>
+    <string name="plus_feature_3">10 free checks to try</string>
+    <string name="plus_price">₹%1$d</string>
+    <string name="plus_per_month">a month</string>
+    <string name="plus_per_year">a year</string>
+    <string name="plus_monthly">Monthly</string>
+    <string name="plus_monthly_note">₹%1$d a month</string>
+    <string name="plus_yearly">Yearly</string>
+    <string name="plus_yearly_note">Save %1$d%</string>
+    <string name="plus_this_month">This month</string>
+    <string name="plus_usage">%1$d of %2$d checks</string>
+    <string name="plus_fair_use">Fair use covers %1$d cloud checks and %2$d minutes of voice chat a month. After that, checks run on the phone until the 1st.</string>
+    <string name="plus_advanced">Advanced: use your own AI key</string>
+    <string name="plus_advanced_body">For developers with a Gemini, Claude or OpenAI API key. The key stays encrypted on this phone and you pay that company directly. A chat subscription can't be used here.</string>
+    <string name="plus_start_yearly">Start Plus for ₹%1$d a year</string>
+    <string name="plus_start_monthly">Start Plus for ₹%1$d a month</string>
+    <string name="plus_on">Plus is on</string>
+    <string name="plus_legal">Billed through Google Play. Cancel anytime in Play Store subscriptions. Prices include GST.</string>
+    <string name="plus_demo_note">Preview only: no payment is taken in this build.</string>
+</resources>

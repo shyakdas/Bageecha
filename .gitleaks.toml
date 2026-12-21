@@ -1,0 +1,11 @@
+# Gitleaks config: the default rules, plus files that hold no real secrets.
+title = "Bageecha gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Screen snapshot images"
+paths = [
+  '''androidApp/src/test/snapshots/.*''',
+]
