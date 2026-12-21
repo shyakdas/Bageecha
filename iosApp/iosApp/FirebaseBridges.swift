@@ -164,7 +164,7 @@ final class FirestoreBridgeImpl: NSObject, FirestoreBridge {
         BackgroundSync.schedule()
     }
 
-    func newId() -> String {
+    func makeId() -> String {
         db?.collection("ids").document().documentID ?? UUID().uuidString
     }
 

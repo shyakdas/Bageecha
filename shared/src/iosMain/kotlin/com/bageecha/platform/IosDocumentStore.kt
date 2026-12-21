@@ -48,7 +48,7 @@ internal class IosDocumentStore(
 
     override fun delete(path: String) = write { onFailed -> bridge.deleteDocument(path, onFailed) }
 
-    override fun newId(): String = bridge.newId()
+    override fun newId(): String = bridge.makeId()
 
     override fun retry() {
         val again = refused.toList()

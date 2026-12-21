@@ -41,5 +41,6 @@ interface FirestoreBridge {
 
     fun deleteDocument(path: String, onFailed: (String) -> Unit)
 
-    fun newId(): String
+    // Not newId: Objective-C treats names starting with "new" as owning, so Kotlin renames them.
+    fun makeId(): String
 }
