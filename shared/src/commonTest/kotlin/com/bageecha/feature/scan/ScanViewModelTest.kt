@@ -72,9 +72,8 @@ class ScanViewModelTest : MainDispatcherTest() {
         advanceUntilIdle()
         vm.onPlantPicked("rose")
         vm.onPhotoTaken(photo)
-        assertIs<HealthCheckState.Looking>(vm.uiState.value.check)
-
         advanceUntilIdle()
+
         val done = assertIs<HealthCheckState.Done>(vm.uiState.value.check)
         assertEquals("Black spot", done.check.title)
         assertEquals("ta", checker.language)

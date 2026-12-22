@@ -46,6 +46,7 @@ internal class FirebasePlantChat : PlantChat {
             content(role = if (turn.fromOwner) "user" else "model") { text(turn.text) }
         }
         require(history.isNotEmpty()) { "Nothing to answer" }
+        @Suppress("SpreadOperator") // The SDK takes the turns as varargs; a chat is a few turns long.
         val answer = model.generateContent(history.first(), *history.drop(1).toTypedArray())
         checkNotNull(answer.text?.trim()?.takeIf { it.isNotEmpty() }) { "No answer" }
     }

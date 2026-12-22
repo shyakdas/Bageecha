@@ -35,7 +35,7 @@ class TipHost {
 
     internal fun place(key: Any, id: TipId, bounds: Rect, action: (() -> Unit)?) {
         val old = placed[key]
-        if (old != null && old.id == id && old.bounds == bounds && old.action === action) return
+        if (old != null && old.isSame(id, bounds, action)) return
         placed[key] = PlacedTarget(id, bounds, action, old?.order ?: nextOrder++)
     }
 
@@ -54,7 +54,10 @@ private class PlacedTarget(
     val bounds: Rect,
     val action: (() -> Unit)?,
     val order: Long,
-)
+) {
+    fun isSame(id: TipId, bounds: Rect, action: (() -> Unit)?): Boolean =
+        this.id == id && this.bounds == bounds && this.action === action
+}
 
 /** The app's tip host; null in previews and snapshot tests, where [coachTarget] does nothing. */
 val LocalTipHost = staticCompositionLocalOf<TipHost?> { null }
