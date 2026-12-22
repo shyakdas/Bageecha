@@ -47,10 +47,14 @@ Detekt: `config/detekt/detekt.yml` (MagicNumber on, LongMethod 60, LongParameter
   `StoredSettingsRepository`) live in commonMain and talk to `core/data/DocumentStore`, documents as
   JSON with times in epoch milliseconds. Paths are in `core/data/OwnerPaths`; rules in `firebase/`.
 - Platform pieces come from `androidPlatformModule` (Firebase Android SDK, WorkManager `SyncWorker`)
-  and `iosPlatformModule(auth, firestore)`, which wraps the Swift bridges in
-  `iosApp/iosApp/FirebaseBridges.swift` (Firebase iOS SDK by SwiftPM, `BackgroundSync` with BGTaskScheduler).
+  and `iosPlatformModule(auth, firestore, photos, speech)`, which wraps the Swift bridges in
+  `iosApp/iosApp/FirebaseBridges.swift` (Firebase iOS SDK by SwiftPM, `BackgroundSync` with BGTaskScheduler),
+  `PlantPhotoBridge.swift` (camera, Gemini) and `SpeechBridge.swift` (Apple's Speech framework).
 - Screens show loading skeletons, empty panels and `LoadFailedPanel` from `ui/components/States.kt`;
   ViewModels load through `core/presentation/Load` + `Retry`.
 - No fake data in the app. Tests use `InMemoryDocumentStore` and `TestAuthRepository` from
   `commonTest/testing`; screenshot fixtures stay in `androidApp/src/test`.
-- `CareAssistant` (AI) has no binding yet, so Scan and Talk show "coming soon".
+- AI is Gemini through Firebase AI Logic: `PlantIdentifier` (Add plant), `PlantHealthChecker` (Scan) and
+  `PlantChat` (Talk), with prompts in commonMain (`PlantIdPrompt`, `HealthCheckPrompt`, `PlantChatPrompt`)
+  and the app language passed in. Tests use `FakeHealthChecker` / `FakeChat`. The mic uses the phone's
+  speech to text (`ui/speech`: RecognizerIntent on Android, the Speech framework on iOS).
