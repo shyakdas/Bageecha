@@ -257,6 +257,14 @@ class ScreensScreenshotTest {
     }
 
     @Test
+    fun settingsDark() = paparazzi.stillSnapshot(dark = true) {
+        SettingsScreen(
+            state = SettingsUiState(owner = Owner("owner-1", "Asha", SignInMethod.Google), plantCount = 57),
+            actions = SettingsActions(),
+        )
+    }
+
+    @Test
     fun plus() = paparazzi.stillSnapshot {
         PlusScreen(
             state = PlusUiState(status = PlusStatus(checksUsed = 7)),

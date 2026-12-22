@@ -54,7 +54,7 @@ import com.bageecha.ui.components.PrimaryButton
 import com.bageecha.ui.motion.bob
 import com.bageecha.ui.motion.riseIn
 import com.bageecha.ui.theme.Dimens
-import com.bageecha.ui.theme.Forest
+import com.bageecha.ui.theme.ForestFill
 import com.bageecha.ui.theme.ForestRaised
 import com.bageecha.ui.theme.Ink
 import com.bageecha.ui.theme.InkSoft
@@ -72,7 +72,7 @@ fun WelcomeScreen(
     onLanguagePicked: (AppLanguage) -> Unit,
     onGetStarted: () -> Unit,
 ) {
-    Box(Modifier.fillMaxSize().background(Forest)) {
+    Box(Modifier.fillMaxSize().background(ForestFill)) {
         WelcomeHero(Modifier.fillMaxWidth().fillMaxHeight(HERO_FRACTION))
         Column(
             modifier = Modifier
@@ -108,7 +108,7 @@ fun WelcomeScreen(
 private fun WelcomeHero(modifier: Modifier = Modifier) {
     Box(
         modifier = modifier.background(
-            Brush.radialGradient(listOf(Color(0xFF2B7A52), ForestRaised, Forest), radius = 900f),
+            Brush.radialGradient(listOf(Color(0xFF2B7A52), ForestRaised, ForestFill), radius = 900f),
         ),
     ) {
         Box(

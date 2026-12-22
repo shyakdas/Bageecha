@@ -10,5 +10,7 @@ interface SettingsRepository {
 
     fun setTextSize(textSize: TextSize)
 
+    fun setThemeMode(mode: ThemeMode)
+
     fun setNotificationsOn(on: Boolean)
 }

@@ -25,13 +25,13 @@ import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.bageecha.feature.settings.domain.AppLanguage
 import com.bageecha.resources.Res
 import com.bageecha.resources.settings_language_body
 import com.bageecha.resources.settings_language_title
+import com.bageecha.ui.theme.Card
 import com.bageecha.ui.theme.Dimens
 import com.bageecha.ui.theme.Forest
 import com.bageecha.ui.theme.InkSoft
@@ -89,7 +89,7 @@ private fun LanguageRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .background(if (selected) LeafWash else Color.White, Shapes.Tile)
+            .background(if (selected) LeafWash else Card, Shapes.Tile)
             .border(if (selected) 2.dp else 1.dp, if (selected) Leaf else Outline, Shapes.Tile)
             .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
             .padding(horizontal = Dimens.Gap16, vertical = Dimens.Gap12),

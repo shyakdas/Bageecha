@@ -30,8 +30,10 @@ import androidx.compose.ui.unit.dp
 import com.bageecha.resources.Res
 import com.bageecha.resources.action_back
 import com.bageecha.ui.motion.pressScale
+import com.bageecha.ui.theme.Card
 import com.bageecha.ui.theme.Dimens
 import com.bageecha.ui.theme.Forest
+import com.bageecha.ui.theme.ForestFill
 import com.bageecha.ui.theme.Outline
 import com.bageecha.ui.theme.Shapes
 import org.jetbrains.compose.resources.stringResource
@@ -42,7 +44,7 @@ fun PrimaryButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    containerColor: Color = Forest,
+    containerColor: Color = ForestFill,
     contentColor: Color = Color.White,
     content: @Composable RowScope.() -> Unit,
 ) {
@@ -70,7 +72,7 @@ fun PrimaryButton(
 fun SecondaryButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    containerColor: Color = Color.White,
+    containerColor: Color = Card,
     contentColor: Color = Forest,
     content: @Composable RowScope.() -> Unit,
 ) {
@@ -104,7 +106,7 @@ private fun ButtonContent(content: @Composable RowScope.() -> Unit) {
 fun BackButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    containerColor: Color = Color.White,
+    containerColor: Color = Card,
 ) {
     val interaction = remember { MutableInteractionSource() }
     Surface(

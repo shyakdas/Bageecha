@@ -28,8 +28,8 @@ import com.bageecha.resources.today_scan
 import com.bageecha.ui.components.softShadow
 import com.bageecha.ui.motion.motionEnabled
 import com.bageecha.ui.motion.pressScale
-import com.bageecha.ui.theme.Forest
 import com.bageecha.ui.theme.Lime
+import com.bageecha.ui.theme.OnLime
 import org.jetbrains.compose.resources.stringResource
 
 /** The round lime scan button, with a soft pulse ring behind it. */
@@ -70,7 +70,7 @@ fun ScanFab(
                 Icon(
                     Icons.Rounded.CenterFocusWeak,
                     contentDescription = stringResource(Res.string.today_scan),
-                    tint = Forest,
+                    tint = OnLime,
                 )
             }
         }

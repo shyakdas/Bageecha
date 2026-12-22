@@ -67,9 +67,11 @@ import com.bageecha.ui.components.StatePanel
 import com.bageecha.ui.components.tone
 import com.bageecha.ui.locale.LocalDateNames
 import com.bageecha.ui.motion.riseIn
+import com.bageecha.ui.theme.Card
 import com.bageecha.ui.theme.Dimens
 import com.bageecha.ui.theme.Forest
 import com.bageecha.ui.theme.InkSoft
+import com.bageecha.ui.theme.OnLime
 import com.bageecha.ui.theme.Paper
 import com.bageecha.ui.theme.Shapes
 import kotlinx.datetime.DateTimeUnit
@@ -142,7 +144,7 @@ private fun PlantHero(
             Modifier.fillMaxWidth().statusBarsPadding().padding(Dimens.Gap16),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            BackButton(onClick = onBack, containerColor = Color.White.copy(alpha = 0.8f))
+            BackButton(onClick = onBack, containerColor = Card.copy(alpha = 0.8f))
             Box(Modifier.weight(1f))
             plant.sticker?.let { sticker ->
                 Row(
@@ -156,13 +158,13 @@ private fun PlantHero(
                     Icon(
                         Icons.Rounded.QrCode2,
                         contentDescription = null,
-                        tint = Forest,
+                        tint = OnLime,
                         modifier = Modifier.size(Dimens.IconSmall),
                     )
                     Text(
                         stringResource(Res.string.plant_sticker, sticker),
                         style = MaterialTheme.typography.labelMedium,
-                        color = Forest,
+                        color = OnLime,
                     )
                 }
             }

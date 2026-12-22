@@ -43,6 +43,8 @@ import com.bageecha.ui.motion.systemReduceMotion
 import com.bageecha.ui.theme.BageechaTheme
 import com.bageecha.ui.theme.Dimens
 import com.bageecha.ui.theme.Paper
+import com.bageecha.ui.theme.SystemAppearance
+import com.bageecha.ui.theme.isDark
 import kotlinx.coroutines.delay
 import org.koin.compose.koinInject
 
@@ -65,7 +67,9 @@ fun BageechaApp(
         LocalReduceMotion provides systemReduceMotion(),
     ) {
         ProvideAppLanguage(settings.language) {
-            BageechaTheme {
+            val dark = settings.themeMode.isDark()
+            SystemAppearance(settings.themeMode, dark)
+            BageechaTheme(dark = dark) {
                 if (authReady) AppContent(auth, saveProblems) else OpeningScreen()
             }
         }

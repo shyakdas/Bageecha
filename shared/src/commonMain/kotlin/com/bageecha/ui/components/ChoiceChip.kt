@@ -24,8 +24,10 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.bageecha.ui.motion.pressScale
+import com.bageecha.ui.theme.Card
 import com.bageecha.ui.theme.Dimens
 import com.bageecha.ui.theme.Forest
+import com.bageecha.ui.theme.ForestFill
 import com.bageecha.ui.theme.Outline
 import com.bageecha.ui.theme.Shapes
 
@@ -39,7 +41,7 @@ fun ChoiceChip(
     accessibilityLabel: String? = null,
 ) {
     val interaction = remember { MutableInteractionSource() }
-    val background by animateColorAsState(if (selected) Forest else Color.White, label = "chipBackground")
+    val background by animateColorAsState(if (selected) ForestFill else Card, label = "chipBackground")
     val content by animateColorAsState(if (selected) Color.White else Forest, label = "chipContent")
     Surface(
         onClick = onClick,

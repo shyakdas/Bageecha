@@ -19,12 +19,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.bageecha.feature.auth.presentation.CodeKey
 import com.bageecha.resources.Res
 import com.bageecha.resources.code_delete
 import com.bageecha.ui.motion.pressScale
+import com.bageecha.ui.theme.Card
 import com.bageecha.ui.theme.Dimens
 import com.bageecha.ui.theme.Forest
 import com.bageecha.ui.theme.Shapes
@@ -74,7 +74,7 @@ private fun KeypadKey(
         onClick = onClick,
         modifier = modifier.pressScale(interaction),
         shape = Shapes.Small,
-        color = Color.White,
+        color = Card,
         shadowElevation = 1.dp,
         interactionSource = interaction,
     ) {

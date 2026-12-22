@@ -75,6 +75,7 @@ import com.bageecha.ui.components.StatusBanner
 import com.bageecha.ui.components.nameRes
 import com.bageecha.ui.components.tone
 import com.bageecha.ui.motion.riseIn
+import com.bageecha.ui.theme.Card
 import com.bageecha.ui.theme.Dimens
 import com.bageecha.ui.theme.Forest
 import com.bageecha.ui.theme.InkMuted
@@ -82,6 +83,7 @@ import com.bageecha.ui.theme.InkSoft
 import com.bageecha.ui.theme.Leaf
 import com.bageecha.ui.theme.LeafWash
 import com.bageecha.ui.theme.Lime
+import com.bageecha.ui.theme.OnLime
 import com.bageecha.ui.theme.Outline
 import com.bageecha.ui.theme.Paper
 import com.bageecha.ui.theme.Shapes
@@ -233,8 +235,8 @@ private fun TextInput(
             placeholder = { Text(hint, color = InkMuted) },
             shape = Shapes.Tile,
             colors = OutlinedTextFieldDefaults.colors(
-                focusedContainerColor = Color.White,
-                unfocusedContainerColor = Color.White,
+                focusedContainerColor = Card,
+                unfocusedContainerColor = Card,
                 focusedBorderColor = Leaf,
                 unfocusedBorderColor = Outline,
                 cursorColor = Leaf,
@@ -323,7 +325,7 @@ private fun SaveArea(
             PrimaryButton(
                 onClick = actions.onSeeGarden,
                 containerColor = Lime,
-                contentColor = Forest,
+                contentColor = OnLime,
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Icon(Icons.Rounded.Check, contentDescription = null)

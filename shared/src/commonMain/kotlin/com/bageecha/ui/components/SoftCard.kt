@@ -11,6 +11,7 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.Dp
+import com.bageecha.ui.theme.Card
 import com.bageecha.ui.theme.Dimens
 import com.bageecha.ui.theme.Shadow
 import com.bageecha.ui.theme.Shapes
@@ -23,11 +24,11 @@ fun Modifier.softShadow(shape: Shape = Shapes.Card, elevation: Dp = Dimens.Eleva
     spotColor = Shadow.copy(alpha = SPOT_ALPHA),
 )
 
-/** A white rounded card with the soft shadow. */
+/** A rounded card (white, or deep green-grey in the dark theme) with the soft shadow. */
 @Composable
 fun SoftCard(
     modifier: Modifier = Modifier,
-    color: Color = Color.White,
+    color: Color = Card,
     shape: Shape = Shapes.Card,
     contentPadding: Dp = Dimens.Gap16,
     verticalArrangement: Arrangement.Vertical = Arrangement.Top,

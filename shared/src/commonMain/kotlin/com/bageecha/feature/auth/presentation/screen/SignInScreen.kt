@@ -59,6 +59,7 @@ import com.bageecha.ui.components.PrimaryButton
 import com.bageecha.ui.components.SecondaryButton
 import com.bageecha.ui.components.StatusBanner
 import com.bageecha.ui.motion.riseIn
+import com.bageecha.ui.theme.Card
 import com.bageecha.ui.theme.Dimens
 import com.bageecha.ui.theme.Forest
 import com.bageecha.ui.theme.Ink
@@ -160,8 +161,8 @@ private fun PhoneField(
             keyboardActions = KeyboardActions(onSend = { onSendCode() }),
             shape = Shapes.Tile,
             colors = OutlinedTextFieldDefaults.colors(
-                focusedContainerColor = Color.White,
-                unfocusedContainerColor = Color.White,
+                focusedContainerColor = Card,
+                unfocusedContainerColor = Card,
                 focusedBorderColor = Leaf,
                 unfocusedBorderColor = Outline,
                 cursorColor = Leaf,

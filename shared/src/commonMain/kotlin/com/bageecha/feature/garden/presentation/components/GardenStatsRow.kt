@@ -25,10 +25,12 @@ import com.bageecha.resources.garden_stat_need_care
 import com.bageecha.resources.garden_stat_plants
 import com.bageecha.ui.components.softShadow
 import com.bageecha.ui.motion.motionEnabled
+import com.bageecha.ui.theme.Card
 import com.bageecha.ui.theme.CareInk
 import com.bageecha.ui.theme.CareWash
 import com.bageecha.ui.theme.Dimens
 import com.bageecha.ui.theme.Forest
+import com.bageecha.ui.theme.ForestFill
 import com.bageecha.ui.theme.InkSoft
 import com.bageecha.ui.theme.Shapes
 import org.jetbrains.compose.resources.stringResource
@@ -43,7 +45,7 @@ fun GardenStatsRow(
         StatTile(
             stats.plants,
             stringResource(Res.string.garden_stat_plants),
-            Forest,
+            ForestFill,
             Color.White,
             Color(0xFFB9D7C4),
             Modifier.weight(1f),
@@ -51,7 +53,7 @@ fun GardenStatsRow(
         StatTile(
             stats.beds,
             stringResource(Res.string.garden_stat_beds),
-            Color.White,
+            Card,
             Forest,
             InkSoft,
             Modifier.weight(1f),

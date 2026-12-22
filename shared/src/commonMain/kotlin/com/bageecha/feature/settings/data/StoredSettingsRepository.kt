@@ -6,6 +6,7 @@ import com.bageecha.feature.settings.domain.AppLanguage
 import com.bageecha.feature.settings.domain.AppSettings
 import com.bageecha.feature.settings.domain.SettingsRepository
 import com.bageecha.feature.settings.domain.TextSize
+import com.bageecha.feature.settings.domain.ThemeMode
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -28,6 +29,11 @@ class StoredSettingsRepository(
         state.update { it.copy(textSize = textSize) }
     }
 
+    override fun setThemeMode(mode: ThemeMode) {
+        store.putString(KEY_THEME, mode.name)
+        state.update { it.copy(themeMode = mode) }
+    }
+
     override fun setNotificationsOn(on: Boolean) {
         store.putString(KEY_NOTIFICATIONS, on.toString())
         state.update { it.copy(notificationsOn = on) }
@@ -38,6 +44,7 @@ class StoredSettingsRepository(
         return AppSettings(
             language = enumOrDefault(store.getString(KEY_LANGUAGE), defaults.language),
             textSize = enumOrDefault(store.getString(KEY_TEXT_SIZE), defaults.textSize),
+            themeMode = enumOrDefault(store.getString(KEY_THEME), defaults.themeMode),
             notificationsOn = store.getString(KEY_NOTIFICATIONS)?.toBooleanStrictOrNull() ?: defaults.notificationsOn,
         )
     }
@@ -45,6 +52,7 @@ class StoredSettingsRepository(
     private companion object {
         const val KEY_LANGUAGE = "language"
         const val KEY_TEXT_SIZE = "text_size"
+        const val KEY_THEME = "theme"
         const val KEY_NOTIFICATIONS = "notifications_on"
     }
 }

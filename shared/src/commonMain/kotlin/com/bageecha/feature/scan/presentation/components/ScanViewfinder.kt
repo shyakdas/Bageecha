@@ -37,8 +37,8 @@ import com.bageecha.resources.scan_camera_preview
 import com.bageecha.ui.motion.bouncySpring
 import com.bageecha.ui.motion.motionEnabled
 import com.bageecha.ui.theme.CameraDark
-import com.bageecha.ui.theme.Forest
 import com.bageecha.ui.theme.Lime
+import com.bageecha.ui.theme.OnLime
 import com.bageecha.ui.theme.Shapes
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.abs
@@ -93,7 +93,7 @@ fun ScanViewfinder(
                 Text(
                     label,
                     style = MaterialTheme.typography.labelSmall,
-                    color = Forest,
+                    color = OnLime,
                     modifier = Modifier.background(Lime, Shapes.Pill).padding(horizontal = 10.dp, vertical = 5.dp),
                 )
             }

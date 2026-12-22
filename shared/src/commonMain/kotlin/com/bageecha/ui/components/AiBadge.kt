@@ -19,7 +19,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.bageecha.ui.theme.AiInk
 import com.bageecha.ui.theme.AiWash
-import com.bageecha.ui.theme.Forest
+import com.bageecha.ui.theme.ForestFill
 import com.bageecha.ui.theme.Lime
 import com.bageecha.ui.theme.Shapes
 
@@ -33,7 +33,7 @@ fun AiBadge(
     val (background, content) = when (tone) {
         AiBadgeTone.Light -> AiWash to AiInk
         AiBadgeTone.Dark -> Color.White.copy(alpha = DARK_WASH) to Color.White
-        AiBadgeTone.Plus -> Forest to Lime
+        AiBadgeTone.Plus -> ForestFill to Lime
     }
     Row(
         modifier = modifier

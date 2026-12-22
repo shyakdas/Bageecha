@@ -56,6 +56,7 @@ import com.bageecha.ui.theme.Dimens
 import com.bageecha.ui.theme.Forest
 import com.bageecha.ui.theme.InkSoft
 import com.bageecha.ui.theme.Lime
+import com.bageecha.ui.theme.OnLime
 import com.bageecha.ui.theme.Paper
 import com.bageecha.ui.theme.Shapes
 import org.jetbrains.compose.resources.stringResource
@@ -160,7 +161,7 @@ private fun RemindersHeader(
             modifier = Modifier.size(48.dp).softShadow(Shapes.Small, 6.dp).semantics { contentDescription = addLabel },
         ) {
             Box(contentAlignment = Alignment.Center) {
-                Icon(Icons.Rounded.Add, contentDescription = null, tint = Forest)
+                Icon(Icons.Rounded.Add, contentDescription = null, tint = OnLime)
             }
         }
     }

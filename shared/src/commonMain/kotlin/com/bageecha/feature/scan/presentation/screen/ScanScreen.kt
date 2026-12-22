@@ -67,6 +67,7 @@ import com.bageecha.ui.theme.Dimens
 import com.bageecha.ui.theme.Forest
 import com.bageecha.ui.theme.Lime
 import com.bageecha.ui.theme.MintInk
+import com.bageecha.ui.theme.OnLime
 import com.bageecha.ui.theme.Paper
 import com.bageecha.ui.theme.Shapes
 import org.jetbrains.compose.resources.StringResource
@@ -168,7 +169,7 @@ private fun ScanTopBar(
             Icon(
                 if (state.flashOn) Icons.Rounded.FlashOn else Icons.Rounded.FlashOff,
                 contentDescription = null,
-                tint = if (state.flashOn) Forest else Color.White,
+                tint = if (state.flashOn) OnLime else Color.White,
             )
         }
     }
@@ -204,7 +205,7 @@ private fun ScanControls(
                     Text(
                         stringResource(modeLabel(option)),
                         style = MaterialTheme.typography.labelMedium,
-                        color = if (selected) Forest else Color.White,
+                        color = if (selected) OnLime else Color.White,
                         modifier = Modifier.padding(horizontal = 18.dp, vertical = 10.dp),
                     )
                 }

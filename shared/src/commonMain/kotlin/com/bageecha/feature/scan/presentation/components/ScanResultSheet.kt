@@ -26,7 +26,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.bageecha.feature.assistant.domain.ScanResult
@@ -41,6 +40,7 @@ import com.bageecha.resources.scan_sure
 import com.bageecha.ui.components.AiBadge
 import com.bageecha.ui.components.PrimaryButton
 import com.bageecha.ui.components.SecondaryButton
+import com.bageecha.ui.theme.Card
 import com.bageecha.ui.theme.CareInk
 import com.bageecha.ui.theme.CareWash
 import com.bageecha.ui.theme.Dimens
@@ -64,7 +64,7 @@ fun ScanResultSheet(
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .background(Color.White, Shapes.Sheet)
+            .background(Card, Shapes.Sheet)
             .navigationBarsPadding()
             .padding(horizontal = 22.dp, vertical = 14.dp),
         verticalArrangement = Arrangement.spacedBy(Dimens.Gap12),

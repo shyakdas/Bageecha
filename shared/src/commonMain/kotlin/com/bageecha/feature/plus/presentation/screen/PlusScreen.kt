@@ -74,8 +74,10 @@ import com.bageecha.ui.components.SegmentedTabs
 import com.bageecha.ui.components.SoftCard
 import com.bageecha.ui.motion.motionEnabled
 import com.bageecha.ui.motion.riseIn
+import com.bageecha.ui.theme.Card
 import com.bageecha.ui.theme.Dimens
 import com.bageecha.ui.theme.Forest
+import com.bageecha.ui.theme.ForestFill
 import com.bageecha.ui.theme.ForestRaised
 import com.bageecha.ui.theme.InkMuted
 import com.bageecha.ui.theme.InkSoft
@@ -83,6 +85,7 @@ import com.bageecha.ui.theme.Leaf
 import com.bageecha.ui.theme.LeafWash
 import com.bageecha.ui.theme.Lime
 import com.bageecha.ui.theme.MintInk
+import com.bageecha.ui.theme.OnLime
 import com.bageecha.ui.theme.Paper
 import com.bageecha.ui.theme.Shapes
 import org.jetbrains.compose.resources.stringResource
@@ -138,7 +141,7 @@ private fun PlusHeader(
     Box(
         Modifier
             .fillMaxWidth()
-            .background(Brush.linearGradient(listOf(ForestRaised, Forest)), HeaderShape)
+            .background(Brush.linearGradient(listOf(ForestRaised, ForestFill)), HeaderShape)
             .clip(HeaderShape),
     ) {
         GlowOrb(Modifier.align(Alignment.TopEnd).offset(x = 40.dp, y = (-20).dp))
@@ -147,7 +150,7 @@ private fun PlusHeader(
             verticalArrangement = Arrangement.spacedBy(Dimens.Gap10),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                BackButton(onClick = onBack, containerColor = Color.White.copy(alpha = 0.9f))
+                BackButton(onClick = onBack, containerColor = Card.copy(alpha = 0.9f))
                 Box(Modifier.weight(1f))
                 val badge = if (state.status.isSubscribed) {
                     stringResource(Res.string.plus_on)
@@ -157,7 +160,7 @@ private fun PlusHeader(
                 Text(
                     badge,
                     style = MaterialTheme.typography.labelSmall,
-                    color = Forest,
+                    color = OnLime,
                     modifier = Modifier.background(Lime, Shapes.Pill).padding(horizontal = 10.dp, vertical = 5.dp),
                 )
             }

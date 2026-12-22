@@ -74,6 +74,7 @@ import com.bageecha.ui.motion.bob
 import com.bageecha.ui.motion.riseIn
 import com.bageecha.ui.theme.Dimens
 import com.bageecha.ui.theme.Forest
+import com.bageecha.ui.theme.ForestFill
 import com.bageecha.ui.theme.InkSoft
 import com.bageecha.ui.theme.Leaf
 import com.bageecha.ui.theme.LeafWash
@@ -205,7 +206,7 @@ private fun tabLabel(tab: ActionTab): String = when (tab.action) {
 private fun TodaySkeleton() {
     Column(verticalArrangement = Arrangement.spacedBy(Dimens.Gap14)) {
         Row(
-            Modifier.fillMaxWidth().background(Forest, Shapes.Card).padding(18.dp),
+            Modifier.fillMaxWidth().background(ForestFill, Shapes.Card).padding(18.dp),
             horizontalArrangement = Arrangement.spacedBy(18.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {

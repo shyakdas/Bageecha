@@ -50,8 +50,9 @@ import com.bageecha.resources.plus_your_plan
 import com.bageecha.ui.components.AiBadge
 import com.bageecha.ui.components.AiBadgeTone
 import com.bageecha.ui.components.softShadow
+import com.bageecha.ui.theme.Card
 import com.bageecha.ui.theme.Dimens
-import com.bageecha.ui.theme.Forest
+import com.bageecha.ui.theme.ForestFill
 import com.bageecha.ui.theme.Ink
 import com.bageecha.ui.theme.InkSoft
 import com.bageecha.ui.theme.Leaf
@@ -80,7 +81,7 @@ fun PlanCompare(
                 )
             },
             features = listOf(Res.string.plus_free_1, Res.string.plus_free_2, Res.string.plus_free_3),
-            background = Color.White,
+            background = Card,
             ink = Ink,
             sub = InkSoft,
             tick = Leaf,
@@ -92,7 +93,7 @@ fun PlanCompare(
             badge = { AiBadge(stringResource(Res.string.ai_cloud), tone = AiBadgeTone.Dark) },
             price = { PlusPrice(period) },
             features = listOf(Res.string.plus_feature_1, Res.string.plus_feature_2, Res.string.plus_feature_3),
-            background = Forest,
+            background = ForestFill,
             ink = Color.White,
             sub = MintInk,
             tick = Lime,

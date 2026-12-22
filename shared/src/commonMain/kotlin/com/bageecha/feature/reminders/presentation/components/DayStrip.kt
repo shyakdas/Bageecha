@@ -25,7 +25,9 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.bageecha.core.format.DateFormats
 import com.bageecha.ui.locale.LocalDateNames
+import com.bageecha.ui.theme.Card
 import com.bageecha.ui.theme.Forest
+import com.bageecha.ui.theme.ForestFill
 import com.bageecha.ui.theme.InkSoft
 import com.bageecha.ui.theme.Lime
 import com.bageecha.ui.theme.Shapes
@@ -42,7 +44,7 @@ fun DayStrip(
     Row(modifier.fillMaxWidth().selectableGroup(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
         days.forEachIndexed { index, day ->
             val on = index == selected
-            val background by animateColorAsState(if (on) Forest else Color.White, label = "dayBackground")
+            val background by animateColorAsState(if (on) ForestFill else Card, label = "dayBackground")
             Column(
                 modifier = Modifier
                     .weight(1f)
