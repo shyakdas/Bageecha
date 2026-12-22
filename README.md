@@ -1,122 +1,164 @@
-# Bageecha
-
-Bageecha (बग़ीचा, "garden") helps home gardeners look after a lot of plants: one list a day of what to
-water, check and feed, a health check from one photo, and reminders that follow each plant. It speaks
-11 Indian languages, and every AI answer says where it ran.
-
-It is a **Kotlin Multiplatform** app for **Android and iOS** with a shared **Compose Multiplatform** UI.
-
-> **Status: real data, early build.** Sign-in (Google and phone) and the garden (beds, plants, care
-> history, reminders) run on Firebase, and work offline: changes are saved on the phone and sync when
-> the network is back, even after the app is closed. Plant photos come from Bageecha's own camera, and
-> the photo health check, plant naming and the plant helper run on Gemini. Reminder notifications,
-> the on-phone AI and Play billing are next; their screens say so for now.
-
-## Google Play
-
 <p align="center">
-  <img src="docs/store/feature-graphic.png" alt="Bageecha: your garden, one list a day" width="720">
+  <img src="docs/store/feature-graphic.png" alt="Bageecha: your garden, one list a day" width="100%">
 </p>
 
-### Promo video
+<p align="center">
+  <b>Your garden, one list a day.</b><br>
+  Bageecha (बग़ीचा, "garden") tells you what to water, check and feed today, and looks at a sick plant from one photo.
+</p>
 
-[![Watch the Bageecha promo video on YouTube](docs/store/promo-video-thumbnail.jpg)](https://youtu.be/dxcEE5jdzZA)
+<p align="center">
+  <a href="https://github.com/shyakdas/Bageecha/actions/workflows/build-apk.yml"><img alt="Debug APK build" src="https://github.com/shyakdas/Bageecha/actions/workflows/build-apk.yml/badge.svg"></a>
+  <a href="https://github.com/shyakdas/Bageecha/actions/workflows/pr-quality-checks.yml"><img alt="PR checks" src="https://github.com/shyakdas/Bageecha/actions/workflows/pr-quality-checks.yml/badge.svg"></a>
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-blue"></a>
+</p>
 
-A 30-second tour of Bageecha: [watch it on YouTube](https://youtu.be/dxcEE5jdzZA).
+<p align="center">
+  <img alt="Kotlin Multiplatform" src="https://img.shields.io/badge/Kotlin-Multiplatform-7F52FF?style=flat-square&logo=kotlin&logoColor=white">
+  <img alt="Compose Multiplatform" src="https://img.shields.io/badge/Compose-Multiplatform-4285F4?style=flat-square&logo=jetpackcompose&logoColor=white">
+  <img alt="Android 8.0+" src="https://img.shields.io/badge/Android-8.0%2B-3DDC84?style=flat-square&logo=android&logoColor=white">
+  <img alt="iOS 16+" src="https://img.shields.io/badge/iOS-16%2B-555555?style=flat-square&logo=apple&logoColor=white">
+  <img alt="11 languages" src="https://img.shields.io/badge/Languages-11-1F6B45?style=flat-square">
+</p>
 
-### Store screenshots
+<p align="center">
+  <a href="#a-morning-with-bageecha">How it works</a> ·
+  <a href="#screenshots">Screenshots</a> ·
+  <a href="#features">Features</a> ·
+  <a href="#where-your-data-goes">Your data</a> ·
+  <a href="#run-it">Run it</a> ·
+  <a href="#how-it-is-built">How it is built</a> ·
+  <a href="#roadmap">Roadmap</a>
+</p>
 
-| | | | |
-| :---: | :---: | :---: | :---: |
-| <img src="docs/store/01-one-list-a-day.png" alt="Your garden, one list a day" width="200"> | <img src="docs/store/02-health-check.png" alt="A health check from one photo" width="200"> | <img src="docs/store/03-ask-the-plant-helper.png" alt="Ask the plant helper in 11 Indian languages" width="200"> | <img src="docs/store/04-add-with-a-photo.png" alt="Add a plant with a photo" width="200"> |
-| Your garden, one list a day | A health check from one photo | Ask the plant helper in 11 Indian languages | Add a plant with a photo |
-| <img src="docs/store/05-every-plant.png" alt="Every bed, every plant" width="200"> | <img src="docs/store/06-reminders.png" alt="Reminders that follow each plant" width="200"> | <img src="docs/store/07-easy-to-read.png" alt="Big text, light or dark" width="200"> | <img src="docs/store/08-your-language.png" alt="Start in your language" width="200"> |
-| Every bed, every plant | Reminders that follow each plant | Big text, light or dark | Start in your language |
+> [!NOTE]
+> Bageecha is an early build and has no store release yet. Sign-in, the garden, reminders and the AI checks are real. Bageecha Plus can't be bought yet, so nothing is charged.
 
-The store art in [`docs/store`](docs/store) is built from the app's own screens, rendered by Paparazzi
-at full size, alongside the Play Store [app icon](docs/store/app-icon.png). The photos in the Scan and
-Add a plant screens are painted samples, not real photos.
+## A morning with Bageecha
 
-## Screens
+<table>
+<tr>
+<td width="50%"><a href="https://youtu.be/dxcEE5jdzZA"><img src="docs/store/promo-video-thumbnail.jpg" alt="Watch the 30-second Bageecha video on YouTube"></a></td>
+<td valign="top">
 
-| | | |
-| --- | --- | --- |
-| Welcome (language picker) | Sign in (Google, phone) | Enter the code |
-| Today (rings, water / check / feed) | Scan (health, identify, sticker) | Plant page (care plan, history) |
-| Talk to the plant helper (voice) | Reminders (week strip, add sheet) | My garden (beds, search, filter) |
-| Add a plant (photo, AI name guess) | Settings (text size, 11 languages) | Bageecha Plus |
+1. **Open Today.** See which plants need water, a check or food.
+2. **Do the round.** Tick each plant as you go. It works with no signal.
+3. **Spots on a leaf?** Take a photo to see what may be wrong and what to do.
+4. **Still not sure?** Ask the plant helper, by typing or speaking.
 
-Every AI answer carries an AI badge that says where it ran. Text follows the phone's font size, and
-Settings adds a Small / Default / Large / Largest size on top. Animations are switched off when the
-phone asks for reduced motion.
+[▶ Watch the 30-second video](https://youtu.be/dxcEE5jdzZA)
+
+</td>
+</tr>
+</table>
+
+## Screenshots
+
+<table>
+<tr>
+<td width="33%"><img src="docs/store/01-one-list-a-day.png" alt="Your garden, one list a day"></td>
+<td width="33%"><img src="docs/store/02-health-check.png" alt="A health check from one photo"></td>
+<td width="33%"><img src="docs/store/04-add-with-a-photo.png" alt="Add a plant with a photo"></td>
+</tr>
+<tr>
+<td width="33%"><img src="docs/store/05-every-plant.png" alt="Every bed, every plant"></td>
+<td width="33%"><img src="docs/store/06-reminders.png" alt="Reminders that follow each plant"></td>
+<td width="33%"><img src="docs/store/08-your-language.png" alt="Start in your language"></td>
+</tr>
+</table>
+
+Built from the app's own screens. The plant photos in them are painted samples.
+
+## Features
+
+**Look after many plants**
+- One list a day, split into water, check and feed
+- Beds for your terrace, balcony or front garden, with search and a "needs care" filter
+- A page for each plant with its photo, care plan and history
+- Reminders as phone notifications, on the days you choose
+- Today's weather for your town
+
+**Help when something looks wrong**
+- A health check from one photo: what it may be, how sure it is and what to do
+- A name and care plan suggested from a photo when you add a plant
+- A plant helper you can type or speak to
+- An AI badge on every AI answer. AI can be wrong, and the app says so
+
+**Made for everyone at home**
+- 11 languages: English, Hindi, Bengali, Marathi, Telugu, Tamil, Gujarati, Urdu, Kannada, Odia and Malayalam
+- Four text sizes on top of your phone's own setting, in light or dark
+- Animations switch off when your phone asks for reduced motion
+- The garden works offline and syncs when you are back online. AI checks need the internet
+
+## Where your data goes
+
+| | Where |
+| --- | --- |
+| Beds, plants, small plant photos, history and reminders | Your phone and your own space in Cloud Firestore. The [rules](firebase/firestore.rules) let only you read or change them |
+| Photos for a health check or plant name, and questions to the helper | Gemini, through Firebase AI Logic |
+| Rough location, only if you allow it, or the town you pick | [Open-Meteo](https://open-meteo.com) for the forecast. Never saved in Firestore |
+| Usage statistics and crash reports | Firebase, with switches in Settings > Privacy. Never plant names, notes, photos or chat text |
 
 ## Run it
 
-**Android** (JDK 21, Android Studio with SDK 37.1):
+You need JDK 21 and Android Studio with SDK 37.1. A fresh clone builds without any Firebase files and sends nothing.
 
 ```bash
-./gradlew :androidApp:assembleDebug        # or open the project in Android Studio and run androidApp
+git clone https://github.com/shyakdas/Bageecha.git
+cd Bageecha
+./gradlew :androidApp:assembleDebug
 ```
 
-No Android Studio? Every pull request builds a debug APK: open the PR's **Build - Debug APK** run and
-download **bageecha-debug-apk**.
+> [!IMPORTANT]
+> To sign in and get past the first screens you need your own Firebase project. [firebase/README.md](firebase/README.md) has the steps, and the [development guide](docs/development.md#firebase-files) says where the config files go.
 
-**iOS** (macOS with Xcode 26): open `iosApp/iosApp.xcodeproj` and run on a simulator. The Xcode build
-calls Gradle to build the shared framework first. To run on a phone, set `TEAM_ID` in
-`iosApp/Configuration/Config.xcconfig` (don't commit it).
+**On iOS** (macOS with Xcode 26): open `iosApp/iosApp.xcodeproj` and run on a simulator. For a real iPhone, set `TEAM_ID` in `iosApp/Configuration/Config.xcconfig` and don't commit it.
 
-Sign-in needs the Firebase steps in [`firebase/README.md`](firebase/README.md). A new account starts
-with an empty garden.
+**No Android Studio?** Every pull request builds a debug APK. Open its **Build - Debug APK** run and download **bageecha-debug-apk**.
 
-### Firebase
+## How it is built
 
-One Firebase Android app and one Firebase iOS app, both `io.github.shyakdas.bageecha`, serve debug
-and release builds (they share the id, so a debug install replaces a release install). Analytics
-and Crashlytics are wired up on both.
+One shared Kotlin module holds the logic and the Compose UI. The Android and iOS apps are thin shells around it.
 
-- Put your `google-services.json` at `androidApp/google-services.json`. It is git-ignored; never commit it.
-- CI reads it from the `FIREBASE_CONFIG` secret: `base64 -i androidApp/google-services.json | pbcopy`
-  on a Mac, then paste it under Settings, Secrets and variables, Actions.
-- iOS: put your `GoogleService-Info.plist` at `iosApp/Firebase/GoogleService-Info.plist` (also
-  git-ignored). The Xcode build copies it into the app; without it the app runs without Firebase.
-- Without either, the build writes a placeholder config and turns Analytics and Crashlytics off, so
-  forks, fresh clones and pull-request checks build and send nothing.
+```mermaid
+flowchart TB
+    subgraph shared["shared (Kotlin Multiplatform)"]
+        UI[Compose screens] --> VM[ViewModels] --> D[Domain interfaces]
+        D --> R[Repositories]
+        D --> AI[Prompts and AI checks]
+        D --> RN[ReminderNotifier]
+    end
+    R --> FS[("Firestore<br>phone copy + cloud")]
+    AI --> G[Gemini]
+    RN --> S["AlarmManager on Android<br>UNUserNotificationCenter on iOS"]
+```
 
-## Checks
-
-| Goal | Command |
+| Module | What is in it |
 | --- | --- |
-| Lint + static analysis | `make lint` (ktlint, Detekt, Android lint with warnings as errors) |
-| Unit tests | `make test` (ViewModel and data tests in `shared/src/commonTest`) |
-| Screen snapshots | `make snapshots` / `make record-snapshots` (Paparazzi, one still per screen) |
-| iOS | `make ios` (shared tests on the iOS simulator + simulator app build, macOS only) |
+| `shared` | Screens, ViewModels, domain, repositories, AI prompts and strings, one folder per feature |
+| `androidApp` | Android shell, Firebase telemetry, screenshot and UI tests |
+| `iosApp` | Xcode project: SwiftUI host and Swift bridges for Firebase, camera, speech and location |
+| `firebase` | Firestore rules and console steps |
 
-CI runs on every pull request: lint, unit tests, snapshots, an emulator sign-in journey, iOS tests
-and build, CodeQL, Gitleaks and PR title rules. Each PR also gets a debug APK; `main` gets a release
-bundle (signed when the signing secrets are set). Dependabot proposes weekly updates.
+**Built with** Kotlin 2.5, Compose Multiplatform 1.13, Koin, Firebase, Ktor, CameraX and AVFoundation. **Checked with** ktlint, detekt, Paparazzi, Maestro, CodeQL and Gitleaks.
 
-## Project layout
+> [!TIP]
+> Worth a look: plant photos live in their own small Firestore documents, so opening a garden of many plants never downloads every picture. The reasons are in [firestore.rules](firebase/firestore.rules).
 
-```
-shared/src/commonMain/kotlin/com/bageecha/
-  BageechaApp.kt          app root: theme, text size, reduced motion, navigation, bottom bar
-  navigation/             type-safe routes (AppDestination), NavHost, bottom-bar tabs
-  di/                     Koin modules: Firestore repositories behind domain interfaces, one ViewModel per screen
-  ui/theme, ui/components, ui/motion
-  feature/<name>/         domain (interfaces + models), data (Firestore), presentation (ViewModel, screen, components)
-shared/src/commonMain/composeResources/   strings, plant drawings, Plus Jakarta Sans
-androidApp/               Android shell (Application, MainActivity, icons), Paparazzi + UI tests
-iosApp/                   Xcode project (SwiftUI host for the shared UI)
-```
+## Roadmap
 
-## What comes next
+- [x] Sign-in with Google or phone, and an offline garden that syncs
+- [x] Photo health check, plant naming and plant helper
+- [x] Reminder notifications on Android and iOS
+- [x] All 11 languages
+- [ ] AI checks that run on the phone
+- [ ] Bageecha Plus payments through Google Play
+- [ ] Store release
 
-Real reminders (AlarmManager / UNUserNotificationCenter), plant photos (CameraX / AVFoundation and
-Firebase Storage), on-device Gemma and the Plus cloud check through a Cloud Function, Google Play
-Billing, Facebook sign-in, translations for the 10 other languages, and store release workflows.
-Keys and Firebase config files stay out of this public repo and come from CI secrets.
+## Contributing
 
-## Licence
+Start with [CONTRIBUTING.md](CONTRIBUTING.md), the [development guide](docs/development.md) and the [code of conduct](CODE_OF_CONDUCT.md). Please report security problems as [SECURITY.md](SECURITY.md) describes, and never commit keys or Firebase config files.
 
-Code: MIT, see [LICENSE](LICENSE). Plus Jakarta Sans font: SIL Open Font License, see
-[licenses/PlusJakartaSans-OFL.txt](licenses/PlusJakartaSans-OFL.txt).
+## License
+
+Code: [MIT](LICENSE). Plus Jakarta Sans font: [SIL Open Font License](licenses/PlusJakartaSans-OFL.txt).
