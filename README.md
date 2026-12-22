@@ -20,9 +20,9 @@ It is a **Kotlin Multiplatform** app for **Android and iOS** with a shared **Com
 
 ### Promo video
 
-[![Watch the Bageecha promo video](docs/store/promo-video-thumbnail.jpg)](docs/store/promo-video.mp4)
+[![Watch the Bageecha promo video on YouTube](docs/store/promo-video-thumbnail.jpg)](https://youtu.be/dxcEE5jdzZA)
 
-A 30-second tour of Bageecha: [watch the video](docs/store/promo-video.mp4).
+A 30-second tour of Bageecha: [watch it on YouTube](https://youtu.be/dxcEE5jdzZA).
 
 ### Store screenshots
 
