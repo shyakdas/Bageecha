@@ -1,3 +1,5 @@
+@file:Suppress("MagicNumber")
+
 package com.bageecha.feature.settings.presentation.screen
 
 import androidx.compose.foundation.background
