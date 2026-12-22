@@ -18,9 +18,8 @@ object OwnerPaths {
     fun event(uid: String, plantId: String, eventId: String) = "${events(uid, plantId)}/$eventId"
 
     /** Each plant's own photo, kept apart from the plant so lists of plants stay small. */
-    fun plantPhotos(uid: String) = "users/$uid/plantPhotos"
 
-    fun plantPhoto(uid: String, plantId: String) = "${plantPhotos(uid)}/$plantId"
+    fun plantPhoto(uid: String, plantId: String) = "users/$uid/plantPhotos/$plantId"
 
     fun reminders(uid: String) = "users/$uid/reminders"
 
