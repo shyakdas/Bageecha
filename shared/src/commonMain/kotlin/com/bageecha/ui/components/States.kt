@@ -20,7 +20,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.ErrorOutline
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.WifiOff
@@ -45,12 +44,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.bageecha.feature.garden.domain.model.PlantKind
 import com.bageecha.resources.Res
-import com.bageecha.resources.action_back
 import com.bageecha.resources.app_name
 import com.bageecha.resources.plant_wilted
 import com.bageecha.resources.settings_sign_out
-import com.bageecha.resources.state_ai_soon_body
-import com.bageecha.resources.state_ai_soon_title
 import com.bageecha.resources.state_failed_body
 import com.bageecha.resources.state_failed_title
 import com.bageecha.resources.state_opening
@@ -191,25 +187,6 @@ fun StatusBanner(
 }
 
 private data class BannerLook(val wash: Color, val ink: Color, val icon: ImageVector, val tint: Color)
-
-/**
- * Shown on the AI screens (health check, plant helper) until the on-phone plant model ships, so
- * nothing on them pretends to work.
- */
-@Composable
-fun AiComingSoon(
-    onBack: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    Box(modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-        StatePanel(
-            title = stringResource(Res.string.state_ai_soon_title),
-            body = stringResource(Res.string.state_ai_soon_body),
-            primaryLabel = stringResource(Res.string.action_back),
-            onPrimary = onBack,
-        ) { StateIcon(Icons.Rounded.AutoAwesome) }
-    }
-}
 
 /** For errors the app can't fix by itself: plain words, a way to retry and, where given, a way out. */
 @Composable

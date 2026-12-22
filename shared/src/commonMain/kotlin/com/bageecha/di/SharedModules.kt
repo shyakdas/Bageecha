@@ -33,8 +33,10 @@ import org.koin.dsl.module
 /**
  * The shared repositories, on top of what each platform provides: its [com.bageecha.core.data.DocumentStore]
  * (Firestore), [com.bageecha.feature.auth.domain.AuthRepository] (Firebase Auth),
- * [com.bageecha.core.data.KeyValueStore], [com.bageecha.core.data.NetworkMonitor] and
- * [com.bageecha.core.data.SaveProblems].
+ * [com.bageecha.core.data.KeyValueStore], [com.bageecha.core.data.NetworkMonitor],
+ * [com.bageecha.core.data.SaveProblems] and the Gemini pieces (Firebase AI Logic):
+ * [com.bageecha.feature.identify.domain.PlantIdentifier],
+ * [com.bageecha.feature.assistant.domain.PlantHealthChecker] and [com.bageecha.feature.assistant.domain.PlantChat].
  */
 val sharedDataModule = module {
     single<GardenRepository> { FirestoreGardenRepository(get(), get()) }
@@ -49,12 +51,11 @@ val sharedUiModule = module {
     viewModelOf(::SignInViewModel)
     viewModel { (phoneNumber: String) -> VerifyCodeViewModel(phoneNumber, get()) }
     viewModel { TodayViewModel(get(), get(), get()) }
-    // No plant helper is bound until the on-phone model ships; the AI screens then say it's coming.
-    viewModel { ScanViewModel(getOrNull()) }
+    viewModel { ScanViewModel(get(), get(), get()) }
     viewModel { (plantId: String) -> PlantDetailViewModel(plantId, get()) }
     viewModel { (bedId: String) -> BedViewModel(bedId, get()) }
     viewModel { (plantId: String, questions: List<String>) ->
-        TalkViewModel(plantId, getOrNull(), get(), questions)
+        TalkViewModel(plantId, get(), get(), get(), questions)
     }
     viewModel { RemindersViewModel(get(), get()) }
     viewModelOf(::GardenViewModel)

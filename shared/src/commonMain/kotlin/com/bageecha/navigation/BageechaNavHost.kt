@@ -103,7 +103,6 @@ private fun NavGraphBuilder.innerScreens(navController: NavHostController) {
             onClose = { navController.popBackStack() },
             onSeeWhatToDo = { navController.navigate(AppDestination.PlantDetail(it)) },
             onAsk = { navController.navigate(AppDestination.Talk(it)) },
-            onOpenPlus = { navController.navigate(AppDestination.Plus) },
         )
     }
     composable<AppDestination.PlantDetail> { entry ->

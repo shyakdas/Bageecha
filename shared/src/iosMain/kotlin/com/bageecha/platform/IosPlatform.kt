@@ -4,6 +4,8 @@ import com.bageecha.core.data.DocumentStore
 import com.bageecha.core.data.KeyValueStore
 import com.bageecha.core.data.NetworkMonitor
 import com.bageecha.core.data.SaveProblems
+import com.bageecha.feature.assistant.domain.PlantChat
+import com.bageecha.feature.assistant.domain.PlantHealthChecker
 import com.bageecha.feature.auth.domain.AuthRepository
 import com.bageecha.feature.identify.domain.PlantIdentifier
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -25,6 +27,7 @@ fun iosPlatformModule(
     auth: AuthBridge,
     firestore: FirestoreBridge,
     photos: PlantPhotoBridge,
+    speech: SpeechBridge,
 ): Module = module {
     single { IosDocumentStore(firestore) }
     single<DocumentStore> { get<IosDocumentStore>() }
@@ -34,6 +37,9 @@ fun iosPlatformModule(
     single<NetworkMonitor> { IosNetworkMonitor() }
     single { photos }
     single<PlantIdentifier> { IosPlantIdentifier(photos) }
+    single<PlantHealthChecker> { IosPlantHealthChecker(photos) }
+    single<PlantChat> { IosPlantChat(photos) }
+    single { speech }
 }
 
 /** App settings in UserDefaults. */

@@ -50,8 +50,31 @@ interface PlantPhotoBridge {
     fun takePhoto(onDone: (String?) -> Unit)
 
     /**
-     * Asks Gemini [model] about the photo through Firebase AI Logic; [onDone] gets the answer text,
-     * or null and an error code.
+     * Asks Gemini [model] about the photo through Firebase AI Logic, for a JSON answer (the plant's
+     * name, or its health); [onDone] gets the answer text, or null and an error code.
      */
     fun identify(photoBase64: String, prompt: String, model: String, onDone: (String?, String?) -> Unit)
+
+    /**
+     * Continues a plant helper chat with Gemini [model] through Firebase AI Logic. [instructions] go
+     * in as the system instruction; [turnsJson] is a JSON array of {"role": "user" or "model",
+     * "text"}, ending with the owner's question. [onDone] gets the answer text, or null and an error code.
+     */
+    fun chat(instructions: String, turnsJson: String, model: String, onDone: (String?, String?) -> Unit)
+}
+
+/** Speech to text with Apple's Speech framework, for the plant helper's microphone button. */
+interface SpeechBridge {
+    /** Whether speech in [languageTag] (BCP 47, such as "hi") can be turned into text on this phone. */
+    fun isAvailable(languageTag: String): Boolean
+
+    /**
+     * Asks for speech recognition and microphone access the first time, then listens until the
+     * person pauses or [stop] is called. [onWords] gets the words heard so far; [onDone] gets the
+     * final words (or null) and an error code (denied, unavailable, other) or null.
+     */
+    fun listen(languageTag: String, onWords: (String) -> Unit, onDone: (String?, String?) -> Unit)
+
+    /** Stops listening and calls the listen call's onDone before returning. */
+    fun stop()
 }

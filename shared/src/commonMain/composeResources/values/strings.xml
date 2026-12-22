@@ -6,12 +6,10 @@
 
     <!-- AI badges: every AI answer says it is AI and where it ran. -->
     <string name="ai_on_phone">AI · on this phone</string>
-    <string name="ai_check_on_phone">AI check · on this phone</string>
-    <string name="ai_result_on_phone">AI result · on this phone</string>
-    <string name="ai_answer_on_phone">AI answer · on this phone</string>
     <string name="ai_short">AI</string>
     <string name="ai_phone">Phone AI</string>
     <string name="ai_cloud">Cloud AI</string>
+    <string name="ai_gemini_cloud">AI · Gemini in the cloud</string>
 
     <!-- Bottom navigation -->
     <string name="nav_today">Today</string>
@@ -91,22 +89,18 @@
 
     <!-- Scan -->
     <string name="scan_title_health">Health check</string>
-    <string name="scan_title_identify">Name this plant</string>
-    <string name="scan_title_sticker">Plant sticker</string>
-    <string name="scan_checking">Checking… %1$d%</string>
-    <string name="scan_done">Done</string>
-    <string name="scan_mode_health">Health</string>
-    <string name="scan_mode_identify">Identify</string>
-    <string name="scan_mode_sticker">Sticker</string>
-    <string name="scan_flash">Flash</string>
+    <string name="scan_intro_title">Check your plant's health</string>
+    <string name="scan_intro_body">Take a clear photo of the leaves. Gemini looks for pests, disease and watering problems and tells you what to do. The photo isn't saved.</string>
+    <string name="scan_which_plant">Which of your plants is it? (optional)</string>
+    <string name="scan_looking">Checking your plant…</string>
+    <string name="scan_failed">Couldn't check the plant just now. Check your internet and try again.</string>
+    <string name="scan_what_to_do">What to do</string>
     <string name="scan_again">Check again</string>
     <string name="scan_needs_care">Needs care</string>
     <string name="scan_looks_fine">Looks fine</string>
     <string name="scan_sure">%1$d% sure</string>
-    <string name="scan_second_opinion">Checked on your phone. Want a second opinion? Try Plus</string>
     <string name="scan_see_what_to_do">See what to do</string>
     <string name="scan_ask">Ask about it</string>
-    <string name="scan_camera_preview">Camera preview</string>
 
     <!-- Plant detail -->
     <string name="plant_sticker">Sticker %1$s</string>
@@ -141,6 +135,7 @@
     <string name="talk_start">Start talking</string>
     <string name="talk_send">Send</string>
     <string name="talk_typing">Typing</string>
+    <string name="talk_failed">Couldn't answer just now. Check your internet and try again.</string>
 
     <!-- Reminders -->
     <string name="reminders_title">Reminders</string>
@@ -208,7 +203,7 @@
     <string name="settings_text_note">Text also grows with your phone's font size.</string>
     <string name="settings_language">Language</string>
     <string name="settings_ai_helper">AI helper</string>
-    <string name="settings_ai_helper_value">On this phone, coming soon</string>
+    <string name="settings_ai_helper_value">Gemini, online</string>
     <string name="settings_notifications">Notifications</string>
     <string name="settings_sign_out">Sign out</string>
     <string name="profile_title">Profile</string>
@@ -267,8 +262,6 @@
     <string name="state_try_again">Try again</string>
     <string name="state_retry">Retry</string>
     <string name="state_save_failed">Couldn’t save that change. Your account may have signed out.</string>
-    <string name="state_ai_soon_title">Coming soon</string>
-    <string name="state_ai_soon_body">This runs on your phone and needs the plant model, which arrives in a coming update. You can still mark plants as checked from Today.</string>
     <string name="today_empty_title">Your garden is empty</string>
     <string name="today_empty_body">Add your first plant and it shows up here on the days it needs water.</string>
     <string name="today_first_title">Start with one plant</string>

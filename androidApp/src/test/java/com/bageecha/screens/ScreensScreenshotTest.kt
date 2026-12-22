@@ -5,6 +5,7 @@ import app.cash.paparazzi.Paparazzi
 import com.bageecha.feature.addplant.presentation.AddPlantUiState
 import com.bageecha.feature.addplant.presentation.screen.AddPlantActions
 import com.bageecha.feature.addplant.presentation.screen.AddPlantScreen
+import com.bageecha.feature.assistant.domain.HealthCheck
 import com.bageecha.feature.auth.domain.Owner
 import com.bageecha.feature.auth.domain.SignInMethod
 import com.bageecha.feature.auth.domain.SignInProblem
@@ -28,6 +29,8 @@ import com.bageecha.feature.plus.presentation.PlusUiState
 import com.bageecha.feature.plus.presentation.screen.PlusScreen
 import com.bageecha.feature.reminders.presentation.RemindersUiState
 import com.bageecha.feature.reminders.presentation.screen.RemindersScreen
+import com.bageecha.feature.scan.presentation.HealthCheckState
+import com.bageecha.feature.scan.presentation.PlantChoice
 import com.bageecha.feature.scan.presentation.ScanUiState
 import com.bageecha.feature.scan.presentation.screen.ScanScreen
 import com.bageecha.feature.settings.presentation.SettingsUiState
@@ -58,6 +61,11 @@ class ScreensScreenshotTest {
 
     private val day = LocalDate(2026, 12, 21)
     private val week = (0 until 7).map { day.plus(DatePeriod(days = it)) }
+    private val scanPlants = listOf(
+        PlantChoice("rose", "Desi rose", PlantKind.Rose),
+        PlantChoice("tulsi", "Tulsi", PlantKind.Tulsi),
+        PlantChoice("money", "Money plant", PlantKind.Money),
+    )
 
     @Test
     fun opening() = paparazzi.stillSnapshot { OpeningScreen() }
@@ -139,8 +147,44 @@ class ScreensScreenshotTest {
     }
 
     @Test
-    fun scanComingSoon() = paparazzi.stillSnapshot {
-        ScanScreen(ScanUiState(isAvailable = false), {}, {}, {}, {}, {}, {}, {})
+    fun scan() = paparazzi.stillSnapshot {
+        ScanScreen(ScanUiState(plants = scanPlants), {}, {}, {}, {}, {}, {})
+    }
+
+    @Test
+    fun scanResult() = paparazzi.stillSnapshot {
+        ScanScreen(
+            state = ScanUiState(
+                check = HealthCheckState.Done(
+                    photo = byteArrayOf(),
+                    check = HealthCheck(
+                        isPlant = true,
+                        plantName = "Rose",
+                        title = "Black spot",
+                        needsCare = true,
+                        confidencePercent = 86,
+                        steps = listOf(
+                            "Pick off the spotted leaves and throw them away.",
+                            "Water the soil in the morning, not the leaves.",
+                            "Spray neem oil once a week for three weeks.",
+                        ),
+                    ),
+                ),
+                plants = scanPlants,
+                selectedPlantId = "rose",
+            ),
+            onClose = {},
+            onTakePhoto = {},
+            onRetry = {},
+            onPlantPicked = {},
+            onSeeWhatToDo = {},
+            onAsk = {},
+        )
+    }
+
+    @Test
+    fun scanFailed() = paparazzi.stillSnapshot {
+        ScanScreen(ScanUiState(check = HealthCheckState.Failed(byteArrayOf())), {}, {}, {}, {}, {}, {})
     }
 
     @Test
@@ -167,10 +211,17 @@ class ScreensScreenshotTest {
                 messages = listOf(
                     ChatMessage(0, fromOwner = true, text = "Why are there black spots on the leaves?"),
                     ChatMessage(1, fromOwner = false, text = "It looks like black spot. Take off the spotted leaves."),
+                    ChatMessage(2, fromOwner = true, text = "Should I spray something?"),
+                    ChatMessage(3, fromOwner = false, text = "", failed = true),
                 ),
+                draft = "How often should I feed it?",
             ),
+            canTalk = true,
             onBack = {},
             onAsk = {},
+            onDraftChanged = {},
+            onSend = {},
+            onRetry = {},
             onMicTapped = {},
         )
     }

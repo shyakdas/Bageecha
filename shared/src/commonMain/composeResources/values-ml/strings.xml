@@ -5,12 +5,10 @@
     <string name="action_close">അടയ്ക്കൂ</string>
 
     <string name="ai_on_phone">AI · ഈ ഫോണിൽ</string>
-    <string name="ai_check_on_phone">AI പരിശോധന · ഈ ഫോണിൽ</string>
-    <string name="ai_result_on_phone">AI ഫലം · ഈ ഫോണിൽ</string>
-    <string name="ai_answer_on_phone">AI മറുപടി · ഈ ഫോണിൽ</string>
     <string name="ai_short">AI</string>
     <string name="ai_phone">ഫോൺ AI</string>
     <string name="ai_cloud">ക്ലൗഡ് AI</string>
+    <string name="ai_gemini_cloud">AI · Gemini, ക്ലൗഡിൽ</string>
 
     <string name="nav_today">ഇന്ന്</string>
     <string name="nav_garden">തോട്ടം</string>
@@ -84,22 +82,18 @@
     <string name="weather_source">കാലാവസ്ഥ Open-Meteo-ൽ നിന്ന്.</string>
 
     <string name="scan_title_health">ആരോഗ്യ പരിശോധന</string>
-    <string name="scan_title_identify">ഈ ചെടി ഏതാണ്?</string>
-    <string name="scan_title_sticker">ചെടിയുടെ സ്റ്റിക്കർ</string>
-    <string name="scan_checking">പരിശോധിക്കുന്നു… %1$d%</string>
-    <string name="scan_done">കഴിഞ്ഞു</string>
-    <string name="scan_mode_health">ആരോഗ്യം</string>
-    <string name="scan_mode_identify">തിരിച്ചറിയൂ</string>
-    <string name="scan_mode_sticker">സ്റ്റിക്കർ</string>
-    <string name="scan_flash">ഫ്ലാഷ്</string>
+    <string name="scan_intro_title">നിങ്ങളുടെ ചെടിയുടെ ആരോഗ്യം നോക്കൂ</string>
+    <string name="scan_intro_body">ഇലകളുടെ വ്യക്തമായ ഫോട്ടോ എടുക്കൂ. Gemini കീടം, രോഗം, വെള്ളത്തിന്റെ പ്രശ്നങ്ങൾ നോക്കി എന്ത് ചെയ്യണമെന്ന് പറയും. ഫോട്ടോ സൂക്ഷിക്കില്ല.</string>
+    <string name="scan_which_plant">ഇത് നിങ്ങളുടെ ഏത് ചെടിയാണ്? (വേണമെങ്കിൽ)</string>
+    <string name="scan_looking">നിങ്ങളുടെ ചെടി നോക്കുന്നു…</string>
+    <string name="scan_failed">ഇപ്പോൾ ചെടി നോക്കാനായില്ല. ഇന്റർനെറ്റ് നോക്കി വീണ്ടും ശ്രമിക്കൂ.</string>
+    <string name="scan_what_to_do">എന്ത് ചെയ്യണം</string>
     <string name="scan_again">വീണ്ടും നോക്കൂ</string>
     <string name="scan_needs_care">ശ്രദ്ധ വേണം</string>
     <string name="scan_looks_fine">കുഴപ്പമില്ല</string>
     <string name="scan_sure">%1$d% ഉറപ്പ്</string>
-    <string name="scan_second_opinion">നിങ്ങളുടെ ഫോണിൽ പരിശോധിച്ചു. രണ്ടാമതൊരു അഭിപ്രായം വേണോ? Plus നോക്കൂ</string>
     <string name="scan_see_what_to_do">എന്ത് ചെയ്യണമെന്ന് കാണൂ</string>
     <string name="scan_ask">ഇതിനെക്കുറിച്ച് ചോദിക്കൂ</string>
-    <string name="scan_camera_preview">ക്യാമറ പ്രിവ്യൂ</string>
 
     <string name="plant_sticker">സ്റ്റിക്കർ %1$s</string>
     <string name="plant_subtitle">%1$s · %2$s</string>
@@ -132,6 +126,7 @@
     <string name="talk_start">സംസാരിച്ചു തുടങ്ങൂ</string>
     <string name="talk_send">അയയ്ക്കൂ</string>
     <string name="talk_typing">ടൈപ്പ് ചെയ്യുന്നു</string>
+    <string name="talk_failed">ഇപ്പോൾ മറുപടി നൽകാനായില്ല. ഇന്റർനെറ്റ് നോക്കി വീണ്ടും ശ്രമിക്കൂ.</string>
 
     <string name="reminders_title">റിമൈൻഡറുകൾ</string>
     <string name="reminders_on_today">ഇന്ന് %1$d എണ്ണം ഓണാണ്</string>
@@ -195,7 +190,7 @@
     <string name="settings_text_note">ഫോണിലെ അക്ഷര വലുപ്പം കൂട്ടിയാൽ ഇവിടെയും അക്ഷരം വലുതാകും.</string>
     <string name="settings_language">ഭാഷ</string>
     <string name="settings_ai_helper">AI സഹായി</string>
-    <string name="settings_ai_helper_value">ഈ ഫോണിൽ, ഉടൻ വരുന്നു</string>
+    <string name="settings_ai_helper_value">Gemini, ഓൺലൈൻ</string>
     <string name="settings_notifications">അറിയിപ്പുകൾ</string>
     <string name="settings_sign_out">സൈൻ ഔട്ട്</string>
     <string name="profile_title">പ്രൊഫൈൽ</string>
@@ -252,8 +247,6 @@
     <string name="state_try_again">വീണ്ടും ശ്രമിക്കൂ</string>
     <string name="state_retry">വീണ്ടും ശ്രമിക്കൂ</string>
     <string name="state_save_failed">ആ മാറ്റം സേവ് ചെയ്യാനായില്ല. നിങ്ങളുടെ അക്കൗണ്ട് സൈൻ ഔട്ട് ആയിട്ടുണ്ടാകാം.</string>
-    <string name="state_ai_soon_title">ഉടൻ വരുന്നു</string>
-    <string name="state_ai_soon_body">ഇത് നിങ്ങളുടെ ഫോണിൽ തന്നെ പ്രവർത്തിക്കുന്നതാണ്, ഇതിന് ചെടികളുടെ മോഡൽ വേണം. അത് അടുത്ത അപ്ഡേറ്റിൽ വരും. അതുവരെ ഇന്ന് പേജിൽ നിന്ന് ചെടികൾ നോക്കിയതായി അടയാളപ്പെടുത്താം.</string>
     <string name="today_empty_title">തോട്ടത്തിൽ ഇതുവരെ ചെടികളില്ല</string>
     <string name="today_empty_body">ആദ്യത്തെ ചെടി ചേർക്കൂ. അതിന് വെള്ളം വേണ്ട ദിവസങ്ങളിൽ അത് ഇവിടെ കാണാം.</string>
     <string name="today_first_title">ഒരു ചെടിയിൽ തുടങ്ങാം</string>

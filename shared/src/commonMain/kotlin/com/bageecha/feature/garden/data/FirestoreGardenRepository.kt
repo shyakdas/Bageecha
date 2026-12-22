@@ -60,13 +60,10 @@ class FirestoreGardenRepository(
         }
     }
 
-    private fun tasksFor(plants: List<Plant>): List<CareTask> =
-        CareSchedule.tasksFor(plants, clock.now().localDate(timeZone), timeZone)
-
-    override fun observeTodayTasks(): Flow<List<CareTask>> = garden.map { tasksFor(it.plants) }
+    override fun observeTodayTasks(): Flow<List<CareTask>> = garden.map { tasksFor(it.plants, clock, timeZone) }
 
     override fun observeBeds(): Flow<List<Bed>> = garden.map { garden ->
-        val open = tasksFor(garden.plants).openPlantIds()
+        val open = tasksFor(garden.plants, clock, timeZone).openPlantIds()
         garden.beds
             .map { stored -> summarise(stored, garden.plants, open) }
             .sortedBy { it.name.lowercase() }
@@ -76,16 +73,18 @@ class FirestoreGardenRepository(
         GardenStats(
             plants = garden.plants.size,
             beds = garden.beds.size,
-            needCare = tasksFor(garden.plants).openPlantIds().size,
+            needCare = tasksFor(garden.plants, clock, timeZone).openPlantIds().size,
         )
     }
 
     override fun observeBed(bedId: String): Flow<BedWithPlants?> = garden.map { garden ->
         garden.beds.firstOrNull { it.id == bedId }?.let { stored ->
             val plants = garden.plants.filter { it.bedId == bedId }
-            BedWithPlants(summarise(stored, plants, tasksFor(plants).openPlantIds()), plants)
+            BedWithPlants(summarise(stored, plants, tasksFor(plants, clock, timeZone).openPlantIds()), plants)
         }
     }
+
+    override fun observePlants(): Flow<List<Plant>> = garden.map { it.plants }
 
     override fun observePlant(plantId: String): Flow<Plant?> = auth.perOwner<Plant?>(null) { uid ->
         combine(
@@ -197,6 +196,9 @@ private fun summarise(stored: StoredBed, plants: List<Plant>, open: Set<String>)
 )
 
 /** One history line per job per day, so undo knows which line to take back. */
+private fun tasksFor(plants: List<Plant>, clock: Clock, timeZone: TimeZone): List<CareTask> =
+    CareSchedule.tasksFor(plants, clock.now().localDate(timeZone), timeZone)
+
 private fun eventId(task: CareTask, day: String) = "${task.action.name.lowercase()}-$day"
 
 private fun List<CareTask>.openPlantIds(): Set<String> = filterNot { it.isDone }.mapTo(mutableSetOf()) { it.plantId }

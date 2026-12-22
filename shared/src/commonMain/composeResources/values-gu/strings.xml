@@ -5,12 +5,10 @@
     <string name="action_close">બંધ કરો</string>
 
     <string name="ai_on_phone">AI · આ ફોન પર</string>
-    <string name="ai_check_on_phone">AI તપાસ · આ ફોન પર</string>
-    <string name="ai_result_on_phone">AI પરિણામ · આ ફોન પર</string>
-    <string name="ai_answer_on_phone">AI જવાબ · આ ફોન પર</string>
     <string name="ai_short">AI</string>
     <string name="ai_phone">ફોન AI</string>
     <string name="ai_cloud">ક્લાઉડ AI</string>
+    <string name="ai_gemini_cloud">AI · Gemini, ક્લાઉડમાં</string>
 
     <string name="nav_today">આજે</string>
     <string name="nav_garden">બગીચો</string>
@@ -84,22 +82,18 @@
     <string name="weather_source">હવામાન Open-Meteo પરથી.</string>
 
     <string name="scan_title_health">તબિયત તપાસ</string>
-    <string name="scan_title_identify">આ છોડનું નામ જાણો</string>
-    <string name="scan_title_sticker">છોડનું સ્ટીકર</string>
-    <string name="scan_checking">તપાસ ચાલુ છે… %1$d%</string>
-    <string name="scan_done">થઈ ગયું</string>
-    <string name="scan_mode_health">તબિયત</string>
-    <string name="scan_mode_identify">ઓળખો</string>
-    <string name="scan_mode_sticker">સ્ટીકર</string>
-    <string name="scan_flash">ફ્લૅશ</string>
+    <string name="scan_intro_title">તમારા છોડની તબિયત તપાસો</string>
+    <string name="scan_intro_body">પાંદડાંનો સ્પષ્ટ ફોટો લો. Gemini જીવાત, રોગ અને પાણીની તકલીફ જોઈને શું કરવું તે કહે છે. ફોટો સાચવાતો નથી.</string>
+    <string name="scan_which_plant">આ તમારો કયો છોડ છે? (ઇચ્છો તો)</string>
+    <string name="scan_looking">તમારો છોડ તપાસી રહ્યા છીએ…</string>
+    <string name="scan_failed">હમણાં છોડ તપાસી ન શક્યા. ઇન્ટરનેટ જુઓ અને ફરી પ્રયાસ કરો.</string>
+    <string name="scan_what_to_do">શું કરવું</string>
     <string name="scan_again">ફરી તપાસો</string>
     <string name="scan_needs_care">સંભાળ જોઈએ</string>
     <string name="scan_looks_fine">બરાબર લાગે છે</string>
     <string name="scan_sure">%1$d% ખાતરી</string>
-    <string name="scan_second_opinion">ફોન પર તપાસ્યું. બીજો અભિપ્રાય જોઈએ છે? Plus અજમાવો</string>
     <string name="scan_see_what_to_do">શું કરવું તે જુઓ</string>
     <string name="scan_ask">એના વિશે પૂછો</string>
-    <string name="scan_camera_preview">કૅમેરા પ્રિવ્યૂ</string>
 
     <string name="plant_sticker">સ્ટીકર %1$s</string>
     <string name="plant_subtitle">%1$s · %2$s</string>
@@ -132,6 +126,7 @@
     <string name="talk_start">બોલવાનું શરૂ કરો</string>
     <string name="talk_send">મોકલો</string>
     <string name="talk_typing">લખી રહ્યું છે</string>
+    <string name="talk_failed">હમણાં જવાબ ન આપી શક્યા. ઇન્ટરનેટ જુઓ અને ફરી પ્રયાસ કરો.</string>
 
     <string name="reminders_title">રિમાઇન્ડર</string>
     <string name="reminders_on_today">આજે %1$d ચાલુ</string>
@@ -195,7 +190,7 @@
     <string name="settings_text_note">તમારા ફોનના ફૉન્ટ સાઇઝ સાથે અક્ષર પણ મોટા થાય છે.</string>
     <string name="settings_language">ભાષા</string>
     <string name="settings_ai_helper">AI મદદગાર</string>
-    <string name="settings_ai_helper_value">આ ફોન પર, જલ્દી આવે છે</string>
+    <string name="settings_ai_helper_value">Gemini, ઑનલાઇન</string>
     <string name="settings_notifications">નોટિફિકેશન</string>
     <string name="settings_sign_out">સાઇન આઉટ</string>
     <string name="profile_title">પ્રોફાઇલ</string>
@@ -252,8 +247,6 @@
     <string name="state_try_again">ફરી પ્રયાસ કરો</string>
     <string name="state_retry">ફરી કરો</string>
     <string name="state_save_failed">એ ફેરફાર સાચવી ન શકાયો. કદાચ તમારું એકાઉન્ટ સાઇન આઉટ થઈ ગયું હશે.</string>
-    <string name="state_ai_soon_title">જલ્દી આવે છે</string>
-    <string name="state_ai_soon_body">આ તમારા ફોન પર ચાલે છે અને એને છોડનું મોડલ જોઈએ, જે આવનારા અપડેટમાં આવશે. ત્યાં સુધી તમે આજે ટૅબમાંથી છોડ તપાસ્યા એમ નોંધી શકો છો.</string>
     <string name="today_empty_title">તમારો બગીચો ખાલી છે</string>
     <string name="today_empty_body">તમારો પહેલો છોડ ઉમેરો. જે દિવસે એને પાણી જોઈએ, એ દિવસે એ અહીં દેખાશે.</string>
     <string name="today_first_title">એક છોડથી શરૂ કરો</string>

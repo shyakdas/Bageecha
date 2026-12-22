@@ -6,12 +6,10 @@
 
     <!-- AI badges: every AI answer says it is AI and where it ran. -->
     <string name="ai_on_phone">AI · याच फोनवर</string>
-    <string name="ai_check_on_phone">AI तपासणी · याच फोनवर</string>
-    <string name="ai_result_on_phone">AI निकाल · याच फोनवर</string>
-    <string name="ai_answer_on_phone">AI उत्तर · याच फोनवर</string>
     <string name="ai_short">AI</string>
     <string name="ai_phone">फोन AI</string>
     <string name="ai_cloud">क्लाउड AI</string>
+    <string name="ai_gemini_cloud">AI · Gemini, क्लाउडवर</string>
 
     <!-- Bottom navigation -->
     <string name="nav_today">आज</string>
@@ -91,22 +89,18 @@
 
     <!-- Scan -->
     <string name="scan_title_health">तब्येत तपासणी</string>
-    <string name="scan_title_identify">हे कोणते झाड आहे</string>
-    <string name="scan_title_sticker">झाडाचा स्टिकर</string>
-    <string name="scan_checking">तपासत आहे… %1$d%</string>
-    <string name="scan_done">झाले</string>
-    <string name="scan_mode_health">तब्येत</string>
-    <string name="scan_mode_identify">ओळखा</string>
-    <string name="scan_mode_sticker">स्टिकर</string>
-    <string name="scan_flash">फ्लॅश</string>
+    <string name="scan_intro_title">तुमच्या झाडाचे आरोग्य तपासा</string>
+    <string name="scan_intro_body">पानांचा स्पष्ट फोटो घ्या. Gemini कीड, रोग आणि पाण्याच्या अडचणी पाहून काय करायचे ते सांगतो. फोटो सेव्ह होत नाही.</string>
+    <string name="scan_which_plant">हे तुमचे कोणते झाड आहे? (हवे असल्यास)</string>
+    <string name="scan_looking">तुमचे झाड तपासत आहोत…</string>
+    <string name="scan_failed">आत्ता झाड तपासता आले नाही. इंटरनेट पाहा आणि पुन्हा प्रयत्न करा.</string>
+    <string name="scan_what_to_do">काय करावे</string>
     <string name="scan_again">पुन्हा तपासा</string>
     <string name="scan_needs_care">काळजी हवी</string>
     <string name="scan_looks_fine">ठीक दिसते</string>
     <string name="scan_sure">%1$d% खात्री</string>
-    <string name="scan_second_opinion">तुमच्या फोनवर तपासले. दुसरे मत हवे? Plus वापरून पाहा</string>
     <string name="scan_see_what_to_do">काय करायचे ते पाहा</string>
     <string name="scan_ask">याबद्दल विचारा</string>
-    <string name="scan_camera_preview">कॅमेरा प्रिव्ह्यू</string>
 
     <!-- Plant detail -->
     <string name="plant_sticker">स्टिकर %1$s</string>
@@ -141,6 +135,7 @@
     <string name="talk_start">बोलायला सुरुवात करा</string>
     <string name="talk_send">पाठवा</string>
     <string name="talk_typing">लिहित आहे</string>
+    <string name="talk_failed">आत्ता उत्तर देता आले नाही. इंटरनेट पाहा आणि पुन्हा प्रयत्न करा.</string>
 
     <!-- Reminders -->
     <string name="reminders_title">रिमाइंडर</string>
@@ -208,7 +203,7 @@
     <string name="settings_text_note">फोनचा फॉन्ट साइज वाढवला की अक्षरेही मोठी होतात.</string>
     <string name="settings_language">भाषा</string>
     <string name="settings_ai_helper">AI मदतनीस</string>
-    <string name="settings_ai_helper_value">याच फोनवर, लवकरच येत आहे</string>
+    <string name="settings_ai_helper_value">Gemini, ऑनलाइन</string>
     <string name="settings_notifications">नोटिफिकेशन</string>
     <string name="settings_sign_out">साइन आउट</string>
     <string name="profile_title">प्रोफाइल</string>
@@ -267,8 +262,6 @@
     <string name="state_try_again">पुन्हा प्रयत्न करा</string>
     <string name="state_retry">पुन्हा करा</string>
     <string name="state_save_failed">हा बदल सेव्ह झाला नाही. कदाचित तुमचे अकाउंट साइन आउट झाले असेल.</string>
-    <string name="state_ai_soon_title">लवकरच येत आहे</string>
-    <string name="state_ai_soon_body">हे तुमच्या फोनवर चालते आणि त्यासाठी झाडांचे मॉडेल लागते, जे पुढच्या अपडेटमध्ये येईल. तोपर्यंत तुम्ही “आज” मधून झाडे तपासली असे नोंदवू शकता.</string>
     <string name="today_empty_title">तुमची बाग रिकामी आहे</string>
     <string name="today_empty_body">तुमचे पहिले झाड जोडा. ज्या दिवशी त्याला पाणी हवे असेल, त्या दिवशी ते इथे दिसेल.</string>
     <string name="today_first_title">एका झाडापासून सुरुवात करा</string>

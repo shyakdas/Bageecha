@@ -4,6 +4,8 @@ import com.bageecha.core.data.DocumentStore
 import com.bageecha.core.data.KeyValueStore
 import com.bageecha.core.data.NetworkMonitor
 import com.bageecha.core.data.SaveProblems
+import com.bageecha.feature.assistant.domain.PlantChat
+import com.bageecha.feature.assistant.domain.PlantHealthChecker
 import com.bageecha.feature.auth.domain.AuthRepository
 import com.bageecha.feature.identify.domain.PlantIdentifier
 import org.koin.android.ext.koin.androidApplication
@@ -21,4 +23,6 @@ val androidPlatformModule: Module = module {
     single<KeyValueStore> { PreferencesStore(androidContext()) }
     single<NetworkMonitor> { AndroidNetworkMonitor(androidContext()) }
     single<PlantIdentifier> { FirebasePlantIdentifier() }
+    single<PlantHealthChecker> { FirebasePlantHealthChecker() }
+    single<PlantChat> { FirebasePlantChat() }
 }

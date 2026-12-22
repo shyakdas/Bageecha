@@ -6,12 +6,10 @@
 
     <!-- AI badges -->
     <string name="ai_on_phone">AI · এই ফোনে</string>
-    <string name="ai_check_on_phone">AI পরীক্ষা · এই ফোনে</string>
-    <string name="ai_result_on_phone">AI ফলাফল · এই ফোনে</string>
-    <string name="ai_answer_on_phone">AI উত্তর · এই ফোনে</string>
     <string name="ai_short">AI</string>
     <string name="ai_phone">ফোনের AI</string>
     <string name="ai_cloud">ক্লাউড AI</string>
+    <string name="ai_gemini_cloud">AI · Gemini, ক্লাউডে</string>
 
     <!-- Bottom navigation -->
     <string name="nav_today">আজ</string>
@@ -91,22 +89,18 @@
 
     <!-- Scan -->
     <string name="scan_title_health">স্বাস্থ্য পরীক্ষা</string>
-    <string name="scan_title_identify">এটা কী গাছ?</string>
-    <string name="scan_title_sticker">গাছের স্টিকার</string>
-    <string name="scan_checking">দেখা হচ্ছে… %1$d%</string>
-    <string name="scan_done">হয়ে গেছে</string>
-    <string name="scan_mode_health">স্বাস্থ্য</string>
-    <string name="scan_mode_identify">চিনুন</string>
-    <string name="scan_mode_sticker">স্টিকার</string>
-    <string name="scan_flash">ফ্ল্যাশ</string>
+    <string name="scan_intro_title">আপনার গাছের স্বাস্থ্য দেখুন</string>
+    <string name="scan_intro_body">পাতার একটা পরিষ্কার ছবি তুলুন। Gemini পোকা, রোগ আর জলের সমস্যা দেখে বলে দেয় কী করতে হবে। ছবিটা রাখা হয় না।</string>
+    <string name="scan_which_plant">এটা আপনার কোন গাছ? (ইচ্ছে হলে)</string>
+    <string name="scan_looking">আপনার গাছটা দেখা হচ্ছে…</string>
+    <string name="scan_failed">এখন গাছটা দেখা গেল না। ইন্টারনেট দেখে আবার চেষ্টা করুন।</string>
+    <string name="scan_what_to_do">কী করবেন</string>
     <string name="scan_again">আবার দেখুন</string>
     <string name="scan_needs_care">যত্ন দরকার</string>
     <string name="scan_looks_fine">ঠিক আছে মনে হচ্ছে</string>
     <string name="scan_sure">%1$d% নিশ্চিত</string>
-    <string name="scan_second_opinion">আপনার ফোনেই দেখা হয়েছে। আরেকবার যাচাই চান? Plus নিয়ে দেখুন</string>
     <string name="scan_see_what_to_do">কী করতে হবে দেখুন</string>
     <string name="scan_ask">এ নিয়ে জিজ্ঞেস করুন</string>
-    <string name="scan_camera_preview">ক্যামেরার ছবি</string>
 
     <!-- Plant detail -->
     <string name="plant_sticker">স্টিকার %1$s</string>
@@ -141,6 +135,7 @@
     <string name="talk_start">কথা বলা শুরু করুন</string>
     <string name="talk_send">পাঠান</string>
     <string name="talk_typing">লিখছে</string>
+    <string name="talk_failed">এখন উত্তর দেওয়া গেল না। ইন্টারনেট দেখে আবার চেষ্টা করুন।</string>
 
     <!-- Reminders -->
     <string name="reminders_title">রিমাইন্ডার</string>
@@ -208,7 +203,7 @@
     <string name="settings_text_note">ফোনের ফন্টের মাপ বাড়ালে লেখাও বড় হয়।</string>
     <string name="settings_language">ভাষা</string>
     <string name="settings_ai_helper">AI সহায়ক</string>
-    <string name="settings_ai_helper_value">এই ফোনে, শিগগির আসছে</string>
+    <string name="settings_ai_helper_value">Gemini, অনলাইন</string>
     <string name="settings_notifications">নোটিফিকেশন</string>
     <string name="settings_sign_out">সাইন আউট</string>
     <string name="profile_title">প্রোফাইল</string>
@@ -267,8 +262,6 @@
     <string name="state_try_again">আবার চেষ্টা করুন</string>
     <string name="state_retry">আবার চেষ্টা</string>
     <string name="state_save_failed">বদলটা সেভ করা গেল না। হয়তো আপনার অ্যাকাউন্ট সাইন আউট হয়ে গেছে।</string>
-    <string name="state_ai_soon_title">শিগগির আসছে</string>
-    <string name="state_ai_soon_body">এটা আপনার ফোনেই চলে আর এর জন্য গাছের মডেল লাগবে, যা আসছে আপডেটে আসবে। তবে “আজ” ট্যাব থেকে গাছ দেখা হয়েছে বলে চিহ্ন দিতে পারেন।</string>
     <string name="today_empty_title">আপনার বাগান এখনও খালি</string>
     <string name="today_empty_body">প্রথম গাছটা যোগ করুন, যেদিন জল লাগবে সেদিন এখানে দেখাবে।</string>
     <string name="today_first_title">একটা গাছ দিয়ে শুরু করুন</string>

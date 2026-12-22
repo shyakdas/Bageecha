@@ -5,12 +5,10 @@
     <string name="action_close">ಮುಚ್ಚಿ</string>
 
     <string name="ai_on_phone">AI · ಈ ಫೋನ್‌ನಲ್ಲಿ</string>
-    <string name="ai_check_on_phone">AI ಚೆಕ್ · ಈ ಫೋನ್‌ನಲ್ಲಿ</string>
-    <string name="ai_result_on_phone">AI ಫಲಿತಾಂಶ · ಈ ಫೋನ್‌ನಲ್ಲಿ</string>
-    <string name="ai_answer_on_phone">AI ಉತ್ತರ · ಈ ಫೋನ್‌ನಲ್ಲಿ</string>
     <string name="ai_short">AI</string>
     <string name="ai_phone">ಫೋನ್ AI</string>
     <string name="ai_cloud">ಕ್ಲೌಡ್ AI</string>
+    <string name="ai_gemini_cloud">AI · Gemini, ಕ್ಲೌಡ್‌ನಲ್ಲಿ</string>
 
     <string name="nav_today">ಇಂದು</string>
     <string name="nav_garden">ತೋಟ</string>
@@ -84,22 +82,18 @@
     <string name="weather_source">ಹವಾಮಾನ Open-Meteo ಇಂದ.</string>
 
     <string name="scan_title_health">ಆರೋಗ್ಯ ಚೆಕ್</string>
-    <string name="scan_title_identify">ಈ ಗಿಡದ ಹೆಸರು ತಿಳಿಯಿರಿ</string>
-    <string name="scan_title_sticker">ಗಿಡದ ಸ್ಟಿಕ್ಕರ್</string>
-    <string name="scan_checking">ನೋಡುತ್ತಿದ್ದೇವೆ… %1$d%</string>
-    <string name="scan_done">ಆಯಿತು</string>
-    <string name="scan_mode_health">ಆರೋಗ್ಯ</string>
-    <string name="scan_mode_identify">ಗುರುತಿಸಿ</string>
-    <string name="scan_mode_sticker">ಸ್ಟಿಕ್ಕರ್</string>
-    <string name="scan_flash">ಫ್ಲ್ಯಾಶ್</string>
+    <string name="scan_intro_title">ನಿಮ್ಮ ಗಿಡದ ಆರೋಗ್ಯ ಪರೀಕ್ಷಿಸಿ</string>
+    <string name="scan_intro_body">ಎಲೆಗಳ ಸ್ಪಷ್ಟ ಫೋಟೋ ತೆಗೆಯಿರಿ. Gemini ಕೀಟ, ರೋಗ ಮತ್ತು ನೀರಿನ ತೊಂದರೆ ನೋಡಿ ಏನು ಮಾಡಬೇಕು ಎಂದು ಹೇಳುತ್ತದೆ. ಫೋಟೋ ಉಳಿಸಲಾಗುವುದಿಲ್ಲ.</string>
+    <string name="scan_which_plant">ಇದು ನಿಮ್ಮ ಯಾವ ಗಿಡ? (ಬೇಕಿದ್ದರೆ)</string>
+    <string name="scan_looking">ನಿಮ್ಮ ಗಿಡವನ್ನು ಪರೀಕ್ಷಿಸುತ್ತಿದ್ದೇವೆ…</string>
+    <string name="scan_failed">ಈಗ ಗಿಡವನ್ನು ಪರೀಕ್ಷಿಸಲು ಆಗಲಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ನೋಡಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="scan_what_to_do">ಏನು ಮಾಡಬೇಕು</string>
     <string name="scan_again">ಮತ್ತೆ ನೋಡಿ</string>
     <string name="scan_needs_care">ಆರೈಕೆ ಬೇಕು</string>
     <string name="scan_looks_fine">ಚೆನ್ನಾಗಿದೆ</string>
     <string name="scan_sure">%1$d% ಖಚಿತ</string>
-    <string name="scan_second_opinion">ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲೇ ನೋಡಿದೆವು. ಇನ್ನೊಂದು ಅಭಿಪ್ರಾಯ ಬೇಕೇ? Plus ಪ್ರಯತ್ನಿಸಿ</string>
     <string name="scan_see_what_to_do">ಏನು ಮಾಡಬೇಕು ನೋಡಿ</string>
     <string name="scan_ask">ಇದರ ಬಗ್ಗೆ ಕೇಳಿ</string>
-    <string name="scan_camera_preview">ಕ್ಯಾಮೆರಾ ಪ್ರಿವ್ಯೂ</string>
 
     <string name="plant_sticker">ಸ್ಟಿಕ್ಕರ್ %1$s</string>
     <string name="plant_subtitle">%1$s · %2$s</string>
@@ -132,6 +126,7 @@
     <string name="talk_start">ಮಾತಾಡಲು ಶುರು ಮಾಡಿ</string>
     <string name="talk_send">ಕಳುಹಿಸಿ</string>
     <string name="talk_typing">ಟೈಪ್ ಮಾಡುತ್ತಿದೆ</string>
+    <string name="talk_failed">ಈಗ ಉತ್ತರ ಕೊಡಲು ಆಗಲಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ನೋಡಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
 
     <string name="reminders_title">ರಿಮೈಂಡರ್</string>
     <string name="reminders_on_today">ಇಂದಿಗೆ %1$d ಆನ್ ಇವೆ</string>
@@ -195,7 +190,7 @@
     <string name="settings_text_note">ನಿಮ್ಮ ಫೋನ್‌ನ ಫಾಂಟ್ ಗಾತ್ರ ಹೆಚ್ಚಿಸಿದರೆ ಇಲ್ಲಿನ ಅಕ್ಷರಗಳೂ ದೊಡ್ಡದಾಗುತ್ತವೆ.</string>
     <string name="settings_language">ಭಾಷೆ</string>
     <string name="settings_ai_helper">AI ಸಹಾಯಕ</string>
-    <string name="settings_ai_helper_value">ಈ ಫೋನ್‌ನಲ್ಲಿ, ಬೇಗ ಬರಲಿದೆ</string>
+    <string name="settings_ai_helper_value">Gemini, ಆನ್‌ಲೈನ್</string>
     <string name="settings_notifications">ನೋಟಿಫಿಕೇಶನ್</string>
     <string name="settings_sign_out">ಸೈನ್ ಔಟ್</string>
     <string name="profile_title">ಪ್ರೊಫೈಲ್</string>
@@ -252,8 +247,6 @@
     <string name="state_try_again">ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ</string>
     <string name="state_retry">ಮತ್ತೆ ಪ್ರಯತ್ನಿಸು</string>
     <string name="state_save_failed">ಆ ಬದಲಾವಣೆ ಸೇವ್ ಆಗಲಿಲ್ಲ. ನಿಮ್ಮ ಅಕೌಂಟ್ ಸೈನ್ ಔಟ್ ಆಗಿರಬಹುದು.</string>
-    <string name="state_ai_soon_title">ಬೇಗ ಬರಲಿದೆ</string>
-    <string name="state_ai_soon_body">ಇದು ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲೇ ನಡೆಯುತ್ತದೆ, ಇದಕ್ಕೆ ಗಿಡದ ಮಾಡೆಲ್ ಬೇಕು, ಅದು ಮುಂದಿನ ಅಪ್‌ಡೇಟ್‌ನಲ್ಲಿ ಬರುತ್ತದೆ. ಅಲ್ಲಿಯವರೆಗೆ ಇಂದು ಪುಟದಲ್ಲಿ ಗಿಡಗಳನ್ನು ನೋಡಿದೆ ಎಂದು ಗುರುತು ಮಾಡಬಹುದು.</string>
     <string name="today_empty_title">ನಿಮ್ಮ ತೋಟ ಖಾಲಿ ಇದೆ</string>
     <string name="today_empty_body">ನಿಮ್ಮ ಮೊದಲ ಗಿಡ ಸೇರಿಸಿ, ಅದಕ್ಕೆ ನೀರು ಬೇಕಾದ ದಿನಗಳಲ್ಲಿ ಅದು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತದೆ.</string>
     <string name="today_first_title">ಒಂದು ಗಿಡದಿಂದ ಶುರು ಮಾಡಿ</string>

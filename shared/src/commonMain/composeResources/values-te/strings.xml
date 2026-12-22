@@ -5,12 +5,10 @@
     <string name="action_close">మూసివేయి</string>
 
     <string name="ai_on_phone">AI · ఈ ఫోన్‌లో</string>
-    <string name="ai_check_on_phone">AI చెక్ · ఈ ఫోన్‌లో</string>
-    <string name="ai_result_on_phone">AI ఫలితం · ఈ ఫోన్‌లో</string>
-    <string name="ai_answer_on_phone">AI జవాబు · ఈ ఫోన్‌లో</string>
     <string name="ai_short">AI</string>
     <string name="ai_phone">ఫోన్ AI</string>
     <string name="ai_cloud">క్లౌడ్ AI</string>
+    <string name="ai_gemini_cloud">AI · Gemini, క్లౌడ్‌లో</string>
 
     <string name="nav_today">ఈరోజు</string>
     <string name="nav_garden">తోట</string>
@@ -84,22 +82,18 @@
     <string name="weather_source">వాతావరణం Open-Meteo నుంచి.</string>
 
     <string name="scan_title_health">ఆరోగ్యం చెక్</string>
-    <string name="scan_title_identify">ఈ మొక్క పేరు తెలుసుకోండి</string>
-    <string name="scan_title_sticker">మొక్క స్టిక్కర్</string>
-    <string name="scan_checking">చూస్తున్నాం… %1$d%</string>
-    <string name="scan_done">అయింది</string>
-    <string name="scan_mode_health">ఆరోగ్యం</string>
-    <string name="scan_mode_identify">గుర్తించు</string>
-    <string name="scan_mode_sticker">స్టిక్కర్</string>
-    <string name="scan_flash">ఫ్లాష్</string>
+    <string name="scan_intro_title">మీ మొక్క ఆరోగ్యం చూడండి</string>
+    <string name="scan_intro_body">ఆకుల స్పష్టమైన ఫోటో తీయండి. Gemini పురుగులు, తెగుళ్లు, నీటి సమస్యలు చూసి ఏం చేయాలో చెబుతుంది. ఫోటో సేవ్ కాదు.</string>
+    <string name="scan_which_plant">ఇది మీ ఏ మొక్క? (కావాలంటే)</string>
+    <string name="scan_looking">మీ మొక్కను చూస్తున్నాం…</string>
+    <string name="scan_failed">ఇప్పుడు మొక్కను చూడలేకపోయాం. ఇంటర్నెట్ చూసి మళ్లీ ప్రయత్నించండి.</string>
+    <string name="scan_what_to_do">ఏం చేయాలి</string>
     <string name="scan_again">మళ్ళీ చూడండి</string>
     <string name="scan_needs_care">జాగ్రత్త కావాలి</string>
     <string name="scan_looks_fine">బాగానే ఉంది</string>
     <string name="scan_sure">%1$d% ఖచ్చితం</string>
-    <string name="scan_second_opinion">మీ ఫోన్‌లోనే చూశాం. ఇంకో అభిప్రాయం కావాలా? Plus ప్రయత్నించండి</string>
     <string name="scan_see_what_to_do">ఏం చేయాలో చూడండి</string>
     <string name="scan_ask">దీని గురించి అడగండి</string>
-    <string name="scan_camera_preview">కెమెరా ప్రివ్యూ</string>
 
     <string name="plant_sticker">స్టిక్కర్ %1$s</string>
     <string name="plant_subtitle">%1$s · %2$s</string>
@@ -132,6 +126,7 @@
     <string name="talk_start">మాట్లాడటం మొదలుపెట్టండి</string>
     <string name="talk_send">పంపండి</string>
     <string name="talk_typing">టైప్ చేస్తోంది</string>
+    <string name="talk_failed">ఇప్పుడు జవాబు ఇవ్వలేకపోయాం. ఇంటర్నెట్ చూసి మళ్లీ ప్రయత్నించండి.</string>
 
     <string name="reminders_title">రిమైండర్లు</string>
     <string name="reminders_on_today">ఈరోజుకి %1$d ఆన్‌లో ఉన్నాయి</string>
@@ -195,7 +190,7 @@
     <string name="settings_text_note">మీ ఫోన్ ఫాంట్ సైజు పెంచితే, ఇక్కడ అక్షరాలు కూడా పెద్దవి అవుతాయి.</string>
     <string name="settings_language">భాష</string>
     <string name="settings_ai_helper">AI సహాయకుడు</string>
-    <string name="settings_ai_helper_value">ఈ ఫోన్‌లో, త్వరలో వస్తుంది</string>
+    <string name="settings_ai_helper_value">Gemini, ఆన్‌లైన్</string>
     <string name="settings_notifications">నోటిఫికేషన్లు</string>
     <string name="settings_sign_out">సైన్ అవుట్</string>
     <string name="profile_title">ప్రొఫైల్</string>
@@ -252,8 +247,6 @@
     <string name="state_try_again">మళ్ళీ ప్రయత్నించండి</string>
     <string name="state_retry">మళ్ళీ ప్రయత్నించు</string>
     <string name="state_save_failed">ఆ మార్పు సేవ్ కాలేదు. మీ అకౌంట్ సైన్ అవుట్ అయి ఉండవచ్చు.</string>
-    <string name="state_ai_soon_title">త్వరలో వస్తుంది</string>
-    <string name="state_ai_soon_body">ఇది మీ ఫోన్‌లోనే పనిచేస్తుంది, దీనికి మొక్కల మోడల్ కావాలి, అది రాబోయే అప్‌డేట్‌లో వస్తుంది. అప్పటివరకు ఈరోజు పేజీలో మొక్కలను చూశాను అని మార్క్ చేయవచ్చు.</string>
     <string name="today_empty_title">మీ తోట ఖాళీగా ఉంది</string>
     <string name="today_empty_body">మీ మొదటి మొక్కను చేర్చండి, దానికి నీళ్ళు కావాల్సిన రోజుల్లో అది ఇక్కడ కనిపిస్తుంది.</string>
     <string name="today_first_title">ఒక్క మొక్కతో మొదలుపెట్టండి</string>

@@ -4,8 +4,9 @@ import Foundation
 import Shared
 import UIKit
 
-/// The Add plant camera and the AI that names the plant. The photo crosses to Kotlin and back as a
-/// base64 JPEG; Gemini is asked through Firebase AI Logic (Gemini Developer API).
+/// The camera, and Gemini through Firebase AI Logic (Gemini Developer API): it names the plant on
+/// Add plant, checks a plant's health from a photo, and answers the plant helper chat. Photos cross
+/// to Kotlin and back as base64 JPEGs.
 final class PlantPhotoBridgeImpl: NSObject, PlantPhotoBridge, UIImagePickerControllerDelegate,
     UINavigationControllerDelegate {
     private static let maxSide: CGFloat = 1024
@@ -61,6 +62,36 @@ final class PlantPhotoBridgeImpl: NSObject, PlantPhotoBridge, UIImagePickerContr
         }
     }
 
+    /// The plant helper chat: `turnsJson` is a JSON array of {"role", "text"} (role "user" or
+    /// "model"), ending with the owner's question; `instructions` describe the plant and language.
+    func chat(
+        instructions: String,
+        turnsJson: String,
+        model: String,
+        onDone: @escaping (String?, String?) -> Void
+    ) {
+        guard FirebaseApp.app() != nil else { return onDone(nil, "not_set_up") }
+        guard let data = turnsJson.data(using: .utf8),
+              let turns = try? JSONDecoder().decode([ChatTurnJson].self, from: data) else {
+            return onDone(nil, "other")
+        }
+        let gemini = FirebaseAI.firebaseAI(backend: .googleAI()).generativeModel(
+            modelName: model,
+            systemInstruction: ModelContent(role: "system", parts: instructions)
+        )
+        let history = turns.map { ModelContent(role: $0.role, parts: $0.text) }
+        Task {
+            do {
+                let response = try await gemini.generateContent(history)
+                let text = response.text?.trimmingCharacters(in: .whitespacesAndNewlines)
+                let answer = (text?.isEmpty ?? true) ? nil : text
+                await MainActor.run { onDone(answer, answer == nil ? "empty" : nil) }
+            } catch {
+                await MainActor.run { onDone(nil, "other") }
+            }
+        }
+    }
+
     private func finish(with photo: String?) {
         let callback = onPhoto
         onPhoto = nil
@@ -88,4 +119,10 @@ final class PlantPhotoBridgeImpl: NSObject, PlantPhotoBridge, UIImagePickerContr
         while let presented = top?.presentedViewController { top = presented }
         return top
     }
+}
+
+/// One chat message as the Kotlin side sends it.
+private struct ChatTurnJson: Decodable {
+    let role: String
+    let text: String
 }

@@ -5,12 +5,10 @@
     <string name="action_close">بند کریں</string>
 
     <string name="ai_on_phone">AI · اس فون پر</string>
-    <string name="ai_check_on_phone">AI جانچ · اس فون پر</string>
-    <string name="ai_result_on_phone">AI نتیجہ · اس فون پر</string>
-    <string name="ai_answer_on_phone">AI جواب · اس فون پر</string>
     <string name="ai_short">AI</string>
     <string name="ai_phone">فون AI</string>
     <string name="ai_cloud">کلاؤڈ AI</string>
+    <string name="ai_gemini_cloud">AI · Gemini، کلاؤڈ میں</string>
 
     <string name="nav_today">آج</string>
     <string name="nav_garden">باغیچہ</string>
@@ -84,22 +82,18 @@
     <string name="weather_source">موسم Open-Meteo سے۔</string>
 
     <string name="scan_title_health">صحت کی جانچ</string>
-    <string name="scan_title_identify">اس پودے کا نام جانیں</string>
-    <string name="scan_title_sticker">پودے کا اسٹیکر</string>
-    <string name="scan_checking">جانچ ہو رہی ہے… %1$d%</string>
-    <string name="scan_done">ہو گیا</string>
-    <string name="scan_mode_health">صحت</string>
-    <string name="scan_mode_identify">پہچانیں</string>
-    <string name="scan_mode_sticker">اسٹیکر</string>
-    <string name="scan_flash">فلیش</string>
+    <string name="scan_intro_title">اپنے پودے کی صحت جانچیں</string>
+    <string name="scan_intro_body">پتوں کی صاف تصویر لیں۔ Gemini کیڑے، بیماری اور پانی کی گڑبڑ دیکھ کر بتاتا ہے کہ کیا کریں۔ تصویر محفوظ نہیں ہوتی۔</string>
+    <string name="scan_which_plant">یہ آپ کا کون سا پودا ہے؟ (چاہیں تو)</string>
+    <string name="scan_looking">آپ کا پودا جانچ رہے ہیں…</string>
+    <string name="scan_failed">ابھی پودے کی جانچ نہیں ہو سکی۔ انٹرنیٹ دیکھیں اور پھر کوشش کریں۔</string>
+    <string name="scan_what_to_do">کیا کریں</string>
     <string name="scan_again">پھر سے جانچیں</string>
     <string name="scan_needs_care">دیکھ بھال چاہیے</string>
     <string name="scan_looks_fine">ٹھیک لگ رہا ہے</string>
     <string name="scan_sure">%1$d% یقین</string>
-    <string name="scan_second_opinion">فون پر جانچا گیا۔ دوسری رائے چاہیے؟ Plus آزمائیں</string>
     <string name="scan_see_what_to_do">دیکھیں کیا کرنا ہے</string>
     <string name="scan_ask">اس کے بارے میں پوچھیں</string>
-    <string name="scan_camera_preview">کیمرا پری ویو</string>
 
     <string name="plant_sticker">اسٹیکر %1$s</string>
     <string name="plant_subtitle">%1$s · %2$s</string>
@@ -132,6 +126,7 @@
     <string name="talk_start">بولنا شروع کریں</string>
     <string name="talk_send">بھیجیں</string>
     <string name="talk_typing">لکھ رہا ہے</string>
+    <string name="talk_failed">ابھی جواب نہیں دے سکے۔ انٹرنیٹ دیکھیں اور پھر کوشش کریں۔</string>
 
     <string name="reminders_title">ریمائنڈر</string>
     <string name="reminders_on_today">آج کے لیے %1$d چالو</string>
@@ -195,7 +190,7 @@
     <string name="settings_text_note">لکھائی آپ کے فون کے فونٹ سائز کے ساتھ بھی بڑی ہوتی ہے۔</string>
     <string name="settings_language">زبان</string>
     <string name="settings_ai_helper">AI مددگار</string>
-    <string name="settings_ai_helper_value">اس فون پر، جلد آ رہا ہے</string>
+    <string name="settings_ai_helper_value">Gemini، آن لائن</string>
     <string name="settings_notifications">نوٹیفکیشن</string>
     <string name="settings_sign_out">سائن آؤٹ</string>
     <string name="profile_title">پروفائل</string>
@@ -252,8 +247,6 @@
     <string name="state_try_again">دوبارہ کوشش کریں</string>
     <string name="state_retry">پھر سے</string>
     <string name="state_save_failed">یہ تبدیلی محفوظ نہیں ہو سکی۔ شاید آپ کا اکاؤنٹ سائن آؤٹ ہو گیا ہو۔</string>
-    <string name="state_ai_soon_title">جلد آ رہا ہے</string>
-    <string name="state_ai_soon_body">یہ آپ کے فون پر چلتا ہے اور اسے پودوں کا ماڈل چاہیے، جو آنے والی اپڈیٹ میں آئے گا۔ تب تک آپ آج والے حصے سے پودوں پر جانچ ہو گئی کا نشان لگا سکتے ہیں۔</string>
     <string name="today_empty_title">آپ کا باغیچہ خالی ہے</string>
     <string name="today_empty_body">اپنا پہلا پودا جوڑیں۔ جن دنوں اسے پانی چاہیے، اس دن یہ یہاں دکھے گا۔</string>
     <string name="today_first_title">ایک پودے سے شروع کریں</string>
