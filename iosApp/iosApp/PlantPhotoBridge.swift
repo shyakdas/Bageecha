@@ -6,9 +6,11 @@ import UIKit
 
 /// Bageecha's own camera (`PlantCameraViewController`), and Gemini through Firebase AI Logic (Gemini
 /// Developer API): it names the plant on Add plant, checks a plant's health from a photo, and
-/// answers the plant helper chat. Photos cross to Kotlin and back as base64 JPEGs.
+/// answers the plant helper chat (streamed, so words show as they come). Photos cross to Kotlin and
+/// back as base64 JPEGs, at most 768 px a side: one of Gemini's image tiles. The main model thinks at
+/// its LOW level when Kotlin says so (`lowThinking`); each call's time is logged as "Bageecha AI".
 final class PlantPhotoBridgeImpl: NSObject, PlantPhotoBridge {
-    private static let maxSide: CGFloat = 1024
+    private static let maxSide: CGFloat = 768
     private static let quality: CGFloat = 0.85
 
     func takePhoto(texts: CameraTexts, animate: Bool, onDone: @escaping (String?) -> Void) {
@@ -23,6 +25,7 @@ final class PlantPhotoBridgeImpl: NSObject, PlantPhotoBridge {
         photoBase64: String,
         prompt: String,
         model: String,
+        lowThinking: Bool,
         onDone: @escaping (String?, String?) -> Void
     ) {
         guard FirebaseApp.app() != nil else { return onDone(nil, "not_set_up") }
@@ -31,14 +34,20 @@ final class PlantPhotoBridgeImpl: NSObject, PlantPhotoBridge {
         }
         let gemini = FirebaseAI.firebaseAI(backend: .googleAI()).generativeModel(
             modelName: model,
-            generationConfig: GenerationConfig(responseMIMEType: "application/json")
+            generationConfig: GenerationConfig(
+                responseMIMEType: "application/json",
+                thinkingConfig: Self.thinking(low: lowThinking)
+            )
         )
+        let started = Date()
         Task {
             do {
                 let response = try await gemini.generateContent(image, prompt)
+                Self.logTime("Photo answer", since: started, model: model, ended: "took")
                 let text = response.text
                 await MainActor.run { onDone(text, text == nil ? "empty" : nil) }
             } catch {
+                Self.logTime("Photo answer", since: started, model: model, ended: "failed after")
                 NSLog("Bageecha AI: %@", String(describing: error))
                 let problem = Self.problemCode(for: error)
                 await MainActor.run { onDone(nil, problem) }
@@ -48,34 +57,60 @@ final class PlantPhotoBridgeImpl: NSObject, PlantPhotoBridge {
 
     /// The plant helper chat: `turnsJson` is a JSON array of {"role", "text"} (role "user" or
     /// "model"), ending with the owner's question; `instructions` describe the plant and language.
+    /// Each piece of the answer goes to `onChunk` as it arrives; `onDone` then gets nil, or an error code.
     func chat(
         instructions: String,
         turnsJson: String,
         model: String,
-        onDone: @escaping (String?, String?) -> Void
+        lowThinking: Bool,
+        onChunk: @escaping (String) -> Void,
+        onDone: @escaping (String?) -> Void
     ) {
-        guard FirebaseApp.app() != nil else { return onDone(nil, "not_set_up") }
+        guard FirebaseApp.app() != nil else { return onDone("not_set_up") }
         guard let data = turnsJson.data(using: .utf8),
               let turns = try? JSONDecoder().decode([ChatTurnJson].self, from: data) else {
-            return onDone(nil, "other")
+            return onDone("other")
         }
         let gemini = FirebaseAI.firebaseAI(backend: .googleAI()).generativeModel(
             modelName: model,
+            generationConfig: lowThinking ? GenerationConfig(thinkingConfig: Self.thinking(low: true)) : nil,
             systemInstruction: ModelContent(role: "system", parts: instructions)
         )
         let history = turns.map { ModelContent(role: $0.role, parts: $0.text) }
+        let started = Date()
         Task {
             do {
-                let response = try await gemini.generateContent(history)
-                let text = response.text?.trimmingCharacters(in: .whitespacesAndNewlines)
-                let answer = (text?.isEmpty ?? true) ? nil : text
-                await MainActor.run { onDone(answer, answer == nil ? "empty" : nil) }
+                var first = true
+                let stream = try await gemini.generateContentStream(history)
+                for try await chunk in stream {
+                    guard let piece = chunk.text, !piece.isEmpty else { continue }
+                    if first {
+                        first = false
+                        Self.logTime("Plant chat first words", since: started, model: model, ended: "after")
+                    }
+                    await MainActor.run { onChunk(piece) }
+                }
+                Self.logTime("Plant chat", since: started, model: model, ended: "took")
+                await MainActor.run { onDone(nil) }
             } catch {
+                Self.logTime("Plant chat", since: started, model: model, ended: "failed after")
                 NSLog("Bageecha AI: %@", String(describing: error))
                 let problem = Self.problemCode(for: error)
-                await MainActor.run { onDone(nil, problem) }
+                await MainActor.run { onDone(problem) }
             }
         }
+    }
+
+    /// LOW thinking for the main model, which thinks at MEDIUM unless told; none for the lighter one.
+    private static func thinking(low: Bool) -> ThinkingConfig? {
+        low ? ThinkingConfig(thinkingLevel: .low) : nil
+    }
+
+    /// Writes how long a Gemini call took to the device log, such as
+    /// "Bageecha AI: Plant chat took 2140 ms on gemini-3.8-flash".
+    private static func logTime(_ what: String, since started: Date, model: String, ended: String) {
+        let millis = Int(Date().timeIntervalSince(started) * 1000)
+        NSLog("Bageecha AI: %@ %@ %ld ms on %@", what, ended, millis, model)
     }
 
     /// "busy" when Gemini is overloaded or out of free quota, so the shared code can try again or

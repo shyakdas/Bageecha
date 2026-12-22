@@ -73,16 +73,33 @@ interface PlantPhotoBridge {
 
     /**
      * Asks Gemini [model] about the photo through Firebase AI Logic, for a JSON answer (the plant's
-     * name, or its health); [onDone] gets the answer text, or null and an error code.
+     * name, or its health); [lowThinking] sets the model's thinking level to LOW. [onDone] gets the
+     * answer text, or null and an error code.
      */
-    fun identify(photoBase64: String, prompt: String, model: String, onDone: (String?, String?) -> Unit)
+    fun identify(
+        photoBase64: String,
+        prompt: String,
+        model: String,
+        lowThinking: Boolean,
+        onDone: (String?, String?) -> Unit,
+    )
 
     /**
-     * Continues a plant helper chat with Gemini [model] through Firebase AI Logic. [instructions] go
-     * in as the system instruction; [turnsJson] is a JSON array of {"role": "user" or "model",
-     * "text"}, ending with the owner's question. [onDone] gets the answer text, or null and an error code.
+     * Continues a plant helper chat with Gemini [model] through Firebase AI Logic, streaming the
+     * answer. [instructions] go in as the system instruction; [turnsJson] is a JSON array of
+     * {"role": "user" or "model", "text"}, ending with the owner's question; [lowThinking] sets the
+     * model's thinking level to LOW. [onChunk] gets each new piece of the answer as it arrives, on the
+     * main thread; then [onDone] gets null when the answer is complete, or an error code.
      */
-    fun chat(instructions: String, turnsJson: String, model: String, onDone: (String?, String?) -> Unit)
+    @Suppress("LongParameterList") // Swift implements it; each argument is one plain value or callback.
+    fun chat(
+        instructions: String,
+        turnsJson: String,
+        model: String,
+        lowThinking: Boolean,
+        onChunk: (String) -> Unit,
+        onDone: (String?) -> Unit,
+    )
 }
 
 /** Speech to text with Apple's Speech framework, for the plant helper's microphone button. */

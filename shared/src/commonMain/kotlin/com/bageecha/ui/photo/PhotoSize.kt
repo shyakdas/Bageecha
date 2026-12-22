@@ -3,9 +3,12 @@ package com.bageecha.ui.photo
 /** A width and height in pixels. */
 data class PixelSize(val width: Int, val height: Int)
 
-/** How big a plant photo may be before it goes to the AI: about 1,000 pixels a side, as a JPEG. */
+/**
+ * How big a plant photo may be before it goes to the AI: 768 pixels a side, as a JPEG. Gemini cuts a
+ * picture into 768-pixel tiles, so this is one tile, sent and read sooner than a bigger photo.
+ */
 object PhotoSize {
-    const val MAX_SIDE = 1024
+    const val MAX_SIDE = 768
     const val JPEG_QUALITY = 85
 
     /** A plant's own photo, kept in its document: about 320 pixels a side, well under 40 KB. */

@@ -20,7 +20,8 @@ internal class IosPlantIdentifier(
         val answer = GeminiModels.ask { model ->
             suspendCancellableCoroutine { continuation ->
                 val prompt = PlantIdPrompt.text(languageTag)
-                bridge.identify(photoBase64 = photo, prompt = prompt, model = model) { text, problem ->
+                val low = GeminiModels.usesLowThinking(model)
+                bridge.identify(photo, prompt, model, lowThinking = low) { text, problem ->
                     if (!continuation.isActive) return@identify
                     if (text != null) {
                         continuation.resume(text)

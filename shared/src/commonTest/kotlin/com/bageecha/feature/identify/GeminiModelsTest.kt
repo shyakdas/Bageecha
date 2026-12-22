@@ -1,6 +1,9 @@
 package com.bageecha.feature.identify
 
 import com.bageecha.feature.identify.domain.GeminiModels
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -57,5 +60,39 @@ class GeminiModelsTest {
         assertTrue(GeminiModels.isBusy(IllegalStateException("outer", IllegalStateException("HTTP 503"))))
         assertTrue(GeminiModels.isBusy(IllegalStateException("busy")))
         assertFalse(GeminiModels.isBusy(IllegalStateException("Unreadable photo")))
+    }
+
+    @Test
+    fun onlyTheMainModelThinksLess() {
+        assertTrue(GeminiModels.usesLowThinking(GeminiModels.PRIMARY))
+        assertFalse(GeminiModels.usesLowThinking(GeminiModels.FALLBACK))
+    }
+
+    @Test
+    fun aBusyStreamIsTriedAgainBeforeAnythingArrives() = runTest {
+        val asked = mutableListOf<String>()
+        val pieces = GeminiModels.stream(waitMillis = 10) { model ->
+            asked += model
+            if (model == GeminiModels.PRIMARY) flow<String> { error("overloaded") } else flowOf("Water", "Water it")
+        }.toList()
+        assertEquals(listOf("Water", "Water it"), pieces)
+        assertEquals(listOf(GeminiModels.PRIMARY, GeminiModels.PRIMARY, GeminiModels.FALLBACK), asked)
+    }
+
+    @Test
+    fun aStreamThatFailsAfterItStartedIsNotTriedAgain() = runTest {
+        var calls = 0
+        val pieces = mutableListOf<String>()
+        assertFailsWith<IllegalStateException> {
+            GeminiModels.stream<String>(waitMillis = 10) {
+                calls++
+                flow {
+                    emit("Water")
+                    error("overloaded")
+                }
+            }.collect { pieces += it }
+        }
+        assertEquals(1, calls)
+        assertEquals(listOf("Water"), pieces)
     }
 }
