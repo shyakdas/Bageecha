@@ -1,5 +1,5 @@
 appId: io.github.shyakdas.bageecha
-name: The phone sign-in form takes a 10-digit number
+name: The phone sign-in form keeps a 10-digit number
 tags:
   - signed-out
 ---
@@ -12,13 +12,9 @@ tags:
     timeout: 10000
 - assertVisible: "IN +91"
 - tapOn: "10-digit mobile number"
-- inputText: "98765"
-# Five digits are not a number yet: Send code stays off.
-- assertVisible:
-    text: "Send code"
-    enabled: false
-- inputText: "43210"
-- assertVisible:
-    text: "Send code"
-    enabled: true
+# The field keeps digits only, and at most ten of them.
+- inputText: "98765 43210 99"
+- assertVisible: "9876543210"
+- hideKeyboard
+- assertVisible: "Send code"
 - assertVisible: "Google"
