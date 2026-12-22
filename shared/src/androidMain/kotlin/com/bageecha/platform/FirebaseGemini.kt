@@ -45,7 +45,8 @@ internal class FirebasePlantChat : PlantChat {
         val history = turns.map { turn ->
             content(role = if (turn.fromOwner) "user" else "model") { text(turn.text) }
         }
-        val answer = model.generateContent(*history.toTypedArray())
+        require(history.isNotEmpty()) { "Nothing to answer" }
+        val answer = model.generateContent(history.first(), *history.drop(1).toTypedArray())
         checkNotNull(answer.text?.trim()?.takeIf { it.isNotEmpty() }) { "No answer" }
     }
 }
