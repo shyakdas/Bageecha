@@ -41,7 +41,7 @@ object CareSchedule {
             plantCount = plants.size,
             needCare = plants.count { it.id in openPlantIds },
             healthPercent = if (checked.isEmpty()) null else checked.sum() / checked.size,
-            photo = plants.firstNotNullOfOrNull { it.photo },
+            coverPlantId = plants.minByOrNull { it.name.lowercase() }?.id,
         )
     }
 
@@ -82,7 +82,6 @@ object CareSchedule {
         daysLate = daysLate,
         doneAt = doneAt,
         issue = issue,
-        photo = plant.photo,
     )
 
     /** Today's date in the owner's time zone. */

@@ -6,10 +6,10 @@ import com.bageecha.feature.auth.presentation.VerifyCodeViewModel
 import com.bageecha.feature.bed.presentation.BedViewModel
 import com.bageecha.feature.garden.data.FirestoreBedEditor
 import com.bageecha.feature.garden.data.FirestoreGardenRepository
-import com.bageecha.feature.garden.data.FirestorePlantPhotoEditor
+import com.bageecha.feature.garden.data.FirestorePlantPhotoRepository
 import com.bageecha.feature.garden.domain.BedEditor
 import com.bageecha.feature.garden.domain.GardenRepository
-import com.bageecha.feature.garden.domain.PlantPhotoEditor
+import com.bageecha.feature.garden.domain.PlantPhotoRepository
 import com.bageecha.feature.garden.presentation.GardenViewModel
 import com.bageecha.feature.onboarding.presentation.WelcomeViewModel
 import com.bageecha.feature.plant.presentation.PlantDetailViewModel
@@ -31,6 +31,7 @@ import com.bageecha.feature.today.presentation.TodayViewModel
 import com.bageecha.feature.weather.data.OpenMeteoWeatherRepository
 import com.bageecha.feature.weather.domain.WeatherRepository
 import com.bageecha.feature.weather.presentation.WeatherViewModel
+import com.bageecha.ui.photo.PlantPhotos
 import io.ktor.client.HttpClient
 import org.koin.core.module.Module
 import org.koin.core.module.dsl.viewModel
@@ -49,7 +50,7 @@ import org.koin.dsl.module
 val sharedDataModule = module {
     single<GardenRepository> { FirestoreGardenRepository(get(), get()) }
     single<BedEditor> { FirestoreBedEditor(get(), get()) }
-    single<PlantPhotoEditor> { FirestorePlantPhotoEditor(get(), get()) }
+    single<PlantPhotoRepository> { FirestorePlantPhotoRepository(get(), get()) }
     single<ReminderRepository> { FirestoreReminderRepository(get(), get()) }
     single<PlusRepository> { FirestorePlusRepository(get(), get()) }
     single<SettingsRepository> { StoredSettingsRepository(get()) }
@@ -58,6 +59,7 @@ val sharedDataModule = module {
 }
 
 val sharedUiModule = module {
+    single { PlantPhotos(get()) }
     viewModelOf(::WelcomeViewModel)
     viewModelOf(::SignInViewModel)
     viewModel { (phoneNumber: String) -> VerifyCodeViewModel(phoneNumber, get()) }
@@ -70,7 +72,7 @@ val sharedUiModule = module {
     }
     viewModel { RemindersViewModel(get(), get()) }
     viewModelOf(::GardenViewModel)
-    viewModel { AddPlantViewModel(get(), getOrNull(), get(), get()) }
+    viewModel { AddPlantViewModel(get(), getOrNull(), get(), get(), get()) }
     viewModelOf(::SettingsViewModel)
     viewModelOf(::PlusViewModel)
     viewModel { WeatherViewModel(get(), get(), get()) }

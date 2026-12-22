@@ -6,7 +6,6 @@ import com.bageecha.feature.garden.domain.model.CareTask
 import com.bageecha.feature.garden.domain.model.GardenStats
 import com.bageecha.feature.garden.domain.model.Plant
 import com.bageecha.feature.garden.domain.model.PlantKind
-import com.bageecha.feature.garden.domain.model.PlantPhoto
 import com.bageecha.feature.garden.domain.model.Sunlight
 import kotlinx.coroutines.flow.Flow
 
@@ -46,6 +45,4 @@ data class NewPlant(
     val sunlight: Sunlight,
     val waterEveryDays: Int,
     val feedEveryDays: Int? = null,
-    /** A small photo of the plant (see [PlantPhotoEditor]), when the owner took one. */
-    val photo: PlantPhoto? = null,
 )

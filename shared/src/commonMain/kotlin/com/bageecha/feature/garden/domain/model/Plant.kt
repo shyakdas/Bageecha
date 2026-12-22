@@ -27,8 +27,6 @@ data class Plant(
     val sticker: String? = null,
     val diagnosis: Diagnosis? = null,
     val history: List<CareEvent> = emptyList(),
-    /** The owner's own photo of the plant, or null to show its drawing. */
-    val photo: PlantPhoto? = null,
 )
 
 /** What a health check found, with the steps that fix it. */

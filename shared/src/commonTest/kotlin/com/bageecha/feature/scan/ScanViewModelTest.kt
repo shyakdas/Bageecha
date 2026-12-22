@@ -1,7 +1,7 @@
 package com.bageecha.feature.scan
 
 import com.bageecha.feature.assistant.domain.HealthCheckPrompt
-import com.bageecha.feature.garden.data.FirestorePlantPhotoEditor
+import com.bageecha.feature.garden.data.FirestorePlantPhotoRepository
 import com.bageecha.feature.garden.domain.model.PlantPhoto
 import com.bageecha.feature.scan.presentation.HealthCheckState
 import com.bageecha.feature.scan.presentation.ScanViewModel
@@ -33,7 +33,7 @@ class ScanViewModelTest : MainDispatcherTest() {
     private val store = InMemoryDocumentStore().apply { seedSmallGarden() }
     private val auth = TestAuthRepository()
     private val photoGarden = testGarden(store, auth)
-    private val photos = FirestorePlantPhotoEditor(store, auth)
+    private val photos = FirestorePlantPhotoRepository(store, auth)
 
     @Test
     fun aCheckedPhotoBecomesThePickedPlantsPhotoWhenItHasNone() = runTest {
@@ -44,9 +44,7 @@ class ScanViewModelTest : MainDispatcherTest() {
         vm.onPhotoTaken(photo)
         advanceUntilIdle()
 
-        val kept = PlantPhoto.of(TestPhotoShrinker.small(photo))
-        assertEquals(kept, photoGarden.observePlant("rose").first()?.photo)
-        assertEquals(kept, vm.uiState.value.plants.single { it.id == "rose" }.photo)
+        assertEquals(PlantPhoto.of(TestPhotoShrinker.small(photo)), photos.observePhoto("rose").first())
     }
 
     @Test
@@ -61,7 +59,7 @@ class ScanViewModelTest : MainDispatcherTest() {
         vm.onPhotoTaken(photo)
         advanceUntilIdle()
 
-        assertEquals(own, photoGarden.observePlant("tulsi").first()?.photo)
+        assertEquals(own, photos.observePhoto("tulsi").first())
         assertEquals(0, shrinker.calls)
     }
 
@@ -77,7 +75,7 @@ class ScanViewModelTest : MainDispatcherTest() {
         vm.onPhotoTaken(photo)
         advanceUntilIdle()
 
-        assertTrue(photoGarden.observePlants().first().all { it.photo == null })
+        assertTrue(photoGarden.observePlants().first().all { photos.observePhoto(it.id).first() == null })
     }
 
     @Test

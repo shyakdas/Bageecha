@@ -5,7 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.bageecha.feature.assistant.domain.HealthCheck
 import com.bageecha.feature.assistant.domain.PlantHealthChecker
 import com.bageecha.feature.garden.domain.GardenRepository
-import com.bageecha.feature.garden.domain.PlantPhotoEditor
+import com.bageecha.feature.garden.domain.PlantPhotoRepository
 import com.bageecha.feature.garden.domain.model.PlantKind
 import com.bageecha.feature.garden.domain.model.PlantPhoto
 import com.bageecha.feature.settings.domain.SettingsRepository
@@ -17,6 +17,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
@@ -27,7 +28,6 @@ data class PlantChoice(
     val id: String,
     val name: String,
     val kind: PlantKind,
-    val photo: PlantPhoto? = null,
 )
 
 /** Where the health check stands: no photo yet, the AI looking, its answer, or a problem. */
@@ -63,12 +63,12 @@ class ScanViewModel(
     private val checker: PlantHealthChecker,
     garden: GardenRepository,
     private val settings: SettingsRepository,
-    private val photos: PlantPhotoEditor? = null,
+    private val photos: PlantPhotoRepository? = null,
     private val shrinker: PhotoShrinker? = null,
 ) : ViewModel() {
     private val form = MutableStateFlow(ScanForm())
     private val plants = garden.observePlants()
-        .map { list -> list.map { PlantChoice(it.id, it.name, it.kind, it.photo) } }
+        .map { list -> list.map { PlantChoice(it.id, it.name, it.kind) } }
         .catch { emit(emptyList()) }
     private var running: Job? = null
 
@@ -114,15 +114,20 @@ class ScanViewModel(
                     },
                 )
             }
-            if (check?.isPlant == true && plant != null && plant.photo == null) keepAsPlantPhoto(plant.id, photo)
+            if (check?.isPlant == true && plant != null) keepAsPlantPhoto(plant.id, photo)
         }
     }
 
     /** Keeps a small copy of [photo] as the plant's photo, only if it still has none. */
     private suspend fun keepAsPlantPhoto(plantId: String, photo: ByteArray) {
-        val editor = photos ?: return
-        val small = shrinker?.thumbnail(photo) ?: return
-        runCatching { editor.setPhotoIfMissing(plantId, PlantPhoto.of(small)) }
+        val repository = photos ?: return
+        val shrink = shrinker ?: return
+        runCatching {
+            // Look first, so a plant that already has a photo costs no shrinking.
+            if (repository.observePhoto(plantId).first() == null) {
+                shrink.thumbnail(photo)?.let { repository.setPhotoIfMissing(plantId, PlantPhoto.of(it)) }
+            }
+        }
     }
 
     private companion object {

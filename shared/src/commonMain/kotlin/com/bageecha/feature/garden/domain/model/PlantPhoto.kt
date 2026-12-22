@@ -4,9 +4,10 @@ import kotlin.io.encoding.Base64
 import kotlin.io.encoding.ExperimentalEncodingApi
 
 /**
- * A small JPEG of the plant (about 320 pixels on its longer side), kept base64 in the plant's own
- * document so it shows on every phone the owner signs in on. Two photos are equal when their
- * bytes are, so screens only decode a photo again when it changes.
+ * A small JPEG of the plant (about 320 pixels on its longer side), kept base64 in its own document
+ * (`users/{uid}/plantPhotos/{plantId}`, see [com.bageecha.feature.garden.domain.PlantPhotoRepository])
+ * so it shows on every phone the owner signs in on. Two photos are equal when their bytes are, so
+ * screens only decode a photo again when it changes.
  */
 @OptIn(ExperimentalEncodingApi::class)
 class PlantPhoto(val base64: String) {

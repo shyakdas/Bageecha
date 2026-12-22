@@ -42,6 +42,7 @@ import com.bageecha.core.format.DateFormats
 import com.bageecha.core.time.localDate
 import com.bageecha.feature.garden.domain.model.CareEventType
 import com.bageecha.feature.garden.domain.model.Plant
+import com.bageecha.feature.garden.domain.model.PlantPhoto
 import com.bageecha.feature.plant.presentation.PlantDetailUiState
 import com.bageecha.feature.plant.presentation.components.CareHistory
 import com.bageecha.feature.plant.presentation.components.CarePlanCard
@@ -80,10 +81,10 @@ import com.bageecha.ui.components.SecondaryButton
 import com.bageecha.ui.components.Skeleton
 import com.bageecha.ui.components.StateIcon
 import com.bageecha.ui.components.StatePanel
-import com.bageecha.ui.components.rememberPlantPhoto
 import com.bageecha.ui.components.tone
 import com.bageecha.ui.locale.LocalDateNames
 import com.bageecha.ui.motion.riseIn
+import com.bageecha.ui.photo.rememberPhotoBitmap
 import com.bageecha.ui.theme.Card
 import com.bageecha.ui.theme.Danger
 import com.bageecha.ui.theme.Dimens
@@ -122,7 +123,7 @@ fun PlantDetailScreen(
     }
     if (state.askDelete) DeletePlantDialog(plant.name, onConfirmDelete, onCancelDelete)
     Column(Modifier.fillMaxSize().background(Paper).verticalScroll(rememberScrollState())) {
-        PlantHero(plant, onBack)
+        PlantHero(plant, state.photo, onBack)
         Column(
             modifier = Modifier
                 .offset(y = (-28).dp)
@@ -138,7 +139,7 @@ fun PlantDetailScreen(
                     style = MaterialTheme.typography.bodyMedium,
                     color = InkSoft,
                 )
-                PlantPhotoActions(plant.photo != null, onTakePhoto, onRemovePhoto)
+                PlantPhotoActions(state.photo != null, onTakePhoto, onRemovePhoto)
             }
             PlantStats(plant, Modifier.riseIn(1))
             plant.diagnosis?.let { diagnosis ->
@@ -165,6 +166,7 @@ fun PlantDetailScreen(
 @Composable
 private fun PlantHero(
     plant: Plant,
+    photo: PlantPhoto?,
     onBack: () -> Unit,
 ) {
     Box(
@@ -202,17 +204,17 @@ private fun PlantHero(
                 }
             }
         }
-        HeroPicture(plant)
+        HeroPicture(plant, photo)
     }
 }
 
 /** The owner's photo of the plant in a frame, or its swaying drawing when there is none. */
 @Composable
-private fun BoxScope.HeroPicture(plant: Plant) {
-    val photo = rememberPlantPhoto(plant.photo)
-    if (photo != null) {
+private fun BoxScope.HeroPicture(plant: Plant, photo: PlantPhoto?) {
+    val image = rememberPhotoBitmap(photo)
+    if (image != null) {
         Image(
-            photo,
+            image,
             contentDescription = stringResource(Res.string.plant_photo_of, plant.name),
             contentScale = ContentScale.Crop,
             modifier = Modifier

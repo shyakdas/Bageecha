@@ -141,7 +141,7 @@ private fun PlantRow(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(Dimens.Gap14),
         ) {
-            PlantPicture(plant.kind, plant.photo, artSize = 56.dp, modifier = Modifier.size(64.dp))
+            PlantPicture(plant.kind, plant.id, artSize = 56.dp, modifier = Modifier.size(64.dp))
             Column(Modifier.weight(1f)) {
                 Text(plant.name, style = MaterialTheme.typography.titleMedium, color = Ink)
                 val water = if (plant.waterEveryDays == 1) {

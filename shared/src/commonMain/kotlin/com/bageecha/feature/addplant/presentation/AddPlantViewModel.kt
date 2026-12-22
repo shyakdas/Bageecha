@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.bageecha.feature.garden.domain.GardenRepository
 import com.bageecha.feature.garden.domain.NewPlant
+import com.bageecha.feature.garden.domain.PlantPhotoRepository
 import com.bageecha.feature.garden.domain.model.PlantKind
 import com.bageecha.feature.garden.domain.model.PlantPhoto
 import com.bageecha.feature.garden.domain.model.Sunlight
@@ -70,6 +71,8 @@ class AddPlantViewModel(
     private val settings: SettingsRepository? = null,
     /** Makes the small copy of the photo that is kept with the new plant. */
     private val shrinker: PhotoShrinker? = null,
+    /** Keeps that small copy as the new plant's photo, once the plant is saved. */
+    private val photos: PlantPhotoRepository? = null,
 ) : ViewModel() {
     private val form = MutableStateFlow(Form())
     private val bedNames = garden.observeBeds().map { beds -> beds.map { it.name } }
@@ -152,10 +155,10 @@ class AddPlantViewModel(
                         sunlight = current.sunlight,
                         waterEveryDays = current.waterEveryDays,
                         feedEveryDays = current.feedEveryDays.takeIf { it > 0 },
-                        photo = shrinker?.plantPhotoFrom(current.photo),
                     ),
                 )
             }
+            result.getOrNull()?.let { plant -> photos?.keepPhoto(plant.id, current.photo, shrinker) }
             form.update {
                 it.copy(
                     isSaving = false,
@@ -187,6 +190,12 @@ private fun Form.filledFrom(guess: PlantGuess): Form = copy(
         ?: waterEveryDays,
     feedEveryDays = guess.feedEveryDays?.let(::feedStepFor) ?: feedEveryDays,
 )
+
+/** Keeps a small copy of the photo as the new plant's photo. The plant stays saved even when this fails. */
+private suspend fun PlantPhotoRepository.keepPhoto(plantId: String, check: PhotoCheck, shrinker: PhotoShrinker?) {
+    val photo = shrinker?.plantPhotoFrom(check) ?: return
+    runCatching { setPhoto(plantId, photo) }
+}
 
 /** The small copy of the photo the owner took, kept with the plant; none when it showed no plant. */
 private suspend fun PhotoShrinker.plantPhotoFrom(check: PhotoCheck): PlantPhoto? {

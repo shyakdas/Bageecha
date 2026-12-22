@@ -45,8 +45,8 @@ Detekt: `config/detekt/detekt.yml` (MagicNumber on, LongMethod 60, LongParameter
 
 ## Data layer
 
-- Repositories (`FirestoreGardenRepository`, `FirestoreReminderRepository`, `FirestorePlusRepository`,
-  `StoredSettingsRepository`) live in commonMain and talk to `core/data/DocumentStore`, documents as
+- Repositories (`FirestoreGardenRepository`, `FirestorePlantPhotoRepository`, `FirestoreReminderRepository`,
+  `FirestorePlusRepository`, `StoredSettingsRepository`) live in commonMain and talk to `core/data/DocumentStore`, documents as
   JSON with times in epoch milliseconds. Paths are in `core/data/OwnerPaths`; rules in `firebase/`.
 - Platform pieces come from `androidPlatformModule` (Firebase Android SDK, WorkManager `SyncWorker`)
   and `iosPlatformModule(auth, firestore, photos, speech)`, which wraps the Swift bridges in
@@ -56,10 +56,15 @@ Detekt: `config/detekt/detekt.yml` (MagicNumber on, LongMethod 60, LongParameter
   opens it (Android: CameraX in a full-screen dialog drawing the shared `CameraScreen`; iOS:
   `iosApp/iosApp/PlantCameraViewController.swift` with AVFoundation). Both offer "Pick from gallery"
   and shrink the photo to a 1024px JPEG (`PhotoSize`).
-- A plant's own photo (`PlantPhoto`) is a ~320px JPEG kept base64 in the `photo` field of its Firestore
-  document (no Firebase Storage on the Spark plan): `PhotoShrinker` (bound per platform) makes it,
-  `PlantPhotoEditor` sets or removes it. Draw a plant in lists and cards with `ui/components/PlantPicture`,
-  which shows the photo or falls back to `PlantArt`.
+- A plant's own photo (`PlantPhoto`) is a ~320px JPEG kept base64 in its own document,
+  `users/{uid}/plantPhotos/{plantId}` (`jpeg`, `updatedAt`), never in the plant's document, so the garden
+  flow (every plant, on every change) stays small; no Firebase Storage on the Spark plan. `PhotoShrinker`
+  (bound per platform) makes it; `PlantPhotoRepository` observes, sets or removes it, and
+  `deletePlantWithHistory` deletes it with the plant. Domain models carry no photo bytes (`Bed.coverPlantId`
+  is just an id). Draw a plant in lists and cards with `ui/components/PlantPicture(kind, plantId, ...)`: it
+  gets the photo from `LocalPlantPhotos` (`ui/photo/PlantPhotos`, one document per tile, decoded off the
+  main thread, LRU of 50 bitmaps; set in `BageechaApp`) and falls back to `PlantArt`. The local is null in
+  previews and screenshot tests, so they draw `PlantArt`. The plant page gets its photo from its ViewModel.
 - Screens show loading skeletons, empty panels and `LoadFailedPanel` from `ui/components/States.kt`;
   ViewModels load through `core/presentation/Load` + `Retry`.
 - No fake data in the app. Tests use `InMemoryDocumentStore` and `TestAuthRepository` from

@@ -60,7 +60,7 @@ fun BedCard(
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             PlantPicture(
                 kind = bed.kind,
-                photo = bed.photo,
+                plantId = bed.coverPlantId,
                 artSize = 96.dp,
                 modifier = Modifier.fillMaxWidth().height(110.dp),
             ) {

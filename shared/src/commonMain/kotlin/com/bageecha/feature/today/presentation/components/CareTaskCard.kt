@@ -82,7 +82,7 @@ fun CareTaskCard(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(Dimens.Gap14),
         ) {
-            PlantPicture(task.kind, task.photo, artSize = 64.dp, modifier = Modifier.size(72.dp)) {
+            PlantPicture(task.kind, task.plantId, artSize = 64.dp, modifier = Modifier.size(72.dp)) {
                 if (showDrops && task.isDone) WaterDrops()
             }
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Dimens.Gap4)) {

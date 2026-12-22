@@ -6,7 +6,7 @@ import com.bageecha.core.presentation.Load
 import com.bageecha.core.presentation.Retry
 import com.bageecha.core.presentation.valueOrNull
 import com.bageecha.feature.garden.domain.GardenRepository
-import com.bageecha.feature.garden.domain.PlantPhotoEditor
+import com.bageecha.feature.garden.domain.PlantPhotoRepository
 import com.bageecha.feature.garden.domain.model.Plant
 import com.bageecha.feature.garden.domain.model.PlantPhoto
 import com.bageecha.ui.photo.PhotoShrinker
@@ -15,7 +15,9 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
@@ -23,6 +25,8 @@ import kotlinx.coroutines.launch
 
 data class PlantDetailUiState(
     val plant: Plant? = null,
+    /** The owner's own photo of the plant, or null to show its drawing. */
+    val photo: PlantPhoto? = null,
     val isLoading: Boolean = true,
     val loadFailed: Boolean = false,
     val doneSteps: Set<Int> = emptySet(),
@@ -38,7 +42,7 @@ private data class DeleteState(val ask: Boolean = false, val deleting: Boolean =
 class PlantDetailViewModel(
     private val plantId: String,
     private val garden: GardenRepository,
-    private val photos: PlantPhotoEditor? = null,
+    private val photos: PlantPhotoRepository? = null,
     private val shrinker: PhotoShrinker? = null,
 ) : ViewModel() {
     private val doneSteps = MutableStateFlow(emptySet<Int>())
@@ -49,13 +53,17 @@ class PlantDetailViewModel(
     /** Emits once the plant is deleted, to leave its page. */
     val deleted: Flow<Unit> = deletedChannel.receiveAsFlow()
 
+    private val plantPhoto: Flow<PlantPhoto?> = photos?.observePhoto(plantId)?.catch { emit(null) } ?: flowOf(null)
+
     val uiState: StateFlow<PlantDetailUiState> = combine(
         retry.observe { garden.observePlant(plantId) },
+        plantPhoto,
         doneSteps,
         delete,
-    ) { load, steps, deleting ->
+    ) { load, picture, steps, deleting ->
         PlantDetailUiState(
             plant = load.valueOrNull,
+            photo = picture,
             isLoading = load is Load.Loading,
             loadFailed = load is Load.Failed,
             doneSteps = steps,
@@ -70,19 +78,19 @@ class PlantDetailViewModel(
 
     /** A photo from Bageecha's camera (null if the person backed out): a small copy becomes the plant's photo. */
     fun onPhotoTaken(photo: ByteArray?) {
-        val editor = photos ?: return
+        val repository = photos ?: return
         val shrink = shrinker
         if (photo == null || shrink == null) return
         viewModelScope.launch {
             val small = shrink.thumbnail(photo) ?: return@launch
-            runCatching { editor.setPhoto(plantId, PlantPhoto.of(small)) }
+            runCatching { repository.setPhoto(plantId, PlantPhoto.of(small)) }
         }
     }
 
     /** Takes the photo off the plant; its drawing shows again. */
     fun onRemovePhoto() {
-        val editor = photos ?: return
-        viewModelScope.launch { runCatching { editor.removePhoto(plantId) } }
+        val repository = photos ?: return
+        viewModelScope.launch { runCatching { repository.removePhoto(plantId) } }
     }
 
     fun onAskDelete() = delete.update { it.copy(ask = true) }

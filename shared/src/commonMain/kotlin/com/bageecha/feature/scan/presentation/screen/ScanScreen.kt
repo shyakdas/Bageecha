@@ -212,7 +212,7 @@ private fun PlantPicker(
                 ) {
                     PlantPicture(
                         kind = plant.kind,
-                        photo = plant.photo,
+                        plantId = plant.id,
                         artSize = 26.dp,
                         modifier = Modifier.size(30.dp),
                         shape = CircleShape,
