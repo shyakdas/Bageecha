@@ -82,6 +82,12 @@
     <string name="weather_search_failed">இப்போது தேட முடியவில்லை. இணையத்தைப் பார்த்து மீண்டும் முயலுங்கள்.</string>
     <string name="weather_nothing_found">இந்தப் பெயரில் ஊர் கிடைக்கவில்லை. வேறு எழுத்துக்கூட்டலில் முயலுங்கள்.</string>
     <string name="weather_source">வானிலை Open-Meteo-இலிருந்து.</string>
+    <string name="weather_your_area">உங்கள் பகுதி</string>
+    <string name="weather_location_title">உங்கள் தோட்டத்தின் வானிலையைப் பார்க்கவா?</string>
+    <string name="weather_location_body">உங்கள் தோட்டத்தின் வானிலையையும் தண்ணீர் ஊற்றும் குறிப்புகளையும் காட்ட Bageecha உங்கள் தோராயமான இருப்பிடத்தைப் பயன்படுத்துகிறது.</string>
+    <string name="weather_location_settings">Bageecha-க்கு இருப்பிடம் அணைக்கப்பட்டுள்ளது. அமைப்புகளைத் திறக்க அனுமதி என்பதைத் தட்டி, அதை இயக்குங்கள்.</string>
+    <string name="weather_location_allow">அனுமதி</string>
+    <string name="weather_location_not_now">இப்போது வேண்டாம்</string>
 
     <string name="scan_title_health">ஆரோக்கிய சோதனை</string>
     <string name="scan_title_identify">இது என்ன செடி?</string>

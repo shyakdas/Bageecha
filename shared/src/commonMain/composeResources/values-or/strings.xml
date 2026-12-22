@@ -88,6 +88,12 @@
     <string name="weather_search_failed">ଏବେ ଖୋଜି ହେଲା ନାହିଁ। ଇଣ୍ଟରନେଟ ଦେଖି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।</string>
     <string name="weather_nothing_found">ଏହି ନାଁରେ କୌଣସି ସହର ମିଳିଲା ନାହିଁ। ଅନ୍ୟ ବନାନରେ ଚେଷ୍ଟା କରନ୍ତୁ।</string>
     <string name="weather_source">ପାଣିପାଗ Open-Meteo ରୁ।</string>
+    <string name="weather_your_area">ଆପଣଙ୍କ ଅଞ୍ଚଳ</string>
+    <string name="weather_location_title">ଆପଣଙ୍କ ବଗିଚାର ପାଣିପାଗ ଦେଖିବେ?</string>
+    <string name="weather_location_body">ଆପଣଙ୍କ ବଗିଚାର ପାଣିପାଗ ଓ ପାଣି ଦେବା ପରାମର୍ଶ ଦେଖାଇବା ପାଇଁ Bageecha ଆପଣଙ୍କ ଆନୁମାନିକ ଲୋକେସନ ବ୍ୟବହାର କରେ।</string>
+    <string name="weather_location_settings">Bageecha ପାଇଁ ଲୋକେସନ ବନ୍ଦ ଅଛି। ସେଟିଂସ ଖୋଲିବାକୁ ଅନୁମତି ଦିଅନ୍ତୁ ଦବାନ୍ତୁ ଏବଂ ଏହାକୁ ଚାଲୁ କରନ୍ତୁ।</string>
+    <string name="weather_location_allow">ଅନୁମତି ଦିଅନ୍ତୁ</string>
+    <string name="weather_location_not_now">ଏବେ ନୁହେଁ</string>
 
     <!-- Scan -->
     <string name="scan_title_health">ସ୍ୱାସ୍ଥ୍ୟ ଯାଞ୍ଚ</string>

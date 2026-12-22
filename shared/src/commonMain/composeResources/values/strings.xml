@@ -88,6 +88,12 @@
     <string name="weather_search_failed">Couldn't search right now. Check your internet and try again.</string>
     <string name="weather_nothing_found">No town found by that name. Try another spelling.</string>
     <string name="weather_source">Weather from Open-Meteo.</string>
+    <string name="weather_your_area">Your area</string>
+    <string name="weather_location_title">See your garden's weather?</string>
+    <string name="weather_location_body">Bageecha uses your rough location to show the weather and watering tips for your garden.</string>
+    <string name="weather_location_settings">Location is off for Bageecha. Tap Allow to open Settings and turn it on.</string>
+    <string name="weather_location_allow">Allow</string>
+    <string name="weather_location_not_now">Not now</string>
 
     <!-- Scan -->
     <string name="scan_title_health">Health check</string>

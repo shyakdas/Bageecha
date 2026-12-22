@@ -130,11 +130,13 @@ class OpenMeteoWeatherRepository(
         val region: String? = null,
         val latitude: Double,
         val longitude: Double,
+        val fromDevice: Boolean = false,
     ) {
-        fun toPlace() = WeatherPlace(name, region, latitude, longitude)
+        fun toPlace() = WeatherPlace(name, region, latitude, longitude, fromDevice)
 
         companion object {
-            fun from(place: WeatherPlace) = StoredPlace(place.name, place.region, place.latitude, place.longitude)
+            fun from(place: WeatherPlace) =
+                StoredPlace(place.name, place.region, place.latitude, place.longitude, place.fromDevice)
         }
     }
 

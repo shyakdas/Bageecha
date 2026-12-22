@@ -6,6 +6,7 @@ import com.bageecha.core.data.NetworkMonitor
 import com.bageecha.core.data.SaveProblems
 import com.bageecha.feature.auth.domain.AuthRepository
 import com.bageecha.feature.identify.domain.PlantIdentifier
+import com.bageecha.feature.weather.domain.DeviceLocation
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -25,6 +26,7 @@ fun iosPlatformModule(
     auth: AuthBridge,
     firestore: FirestoreBridge,
     photos: PlantPhotoBridge,
+    location: LocationBridge,
 ): Module = module {
     single { IosDocumentStore(firestore) }
     single<DocumentStore> { get<IosDocumentStore>() }
@@ -34,6 +36,8 @@ fun iosPlatformModule(
     single<NetworkMonitor> { IosNetworkMonitor() }
     single { photos }
     single<PlantIdentifier> { IosPlantIdentifier(photos) }
+    single { location }
+    single<DeviceLocation> { IosDeviceLocation(location) }
 }
 
 /** App settings in UserDefaults. */

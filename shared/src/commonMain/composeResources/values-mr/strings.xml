@@ -88,6 +88,12 @@
     <string name="weather_search_failed">आत्ता शोधता आलं नाही. इंटरनेट तपासून पुन्हा प्रयत्न करा.</string>
     <string name="weather_nothing_found">या नावाचं गाव सापडलं नाही. दुसरं स्पेलिंग वापरून पाहा.</string>
     <string name="weather_source">हवामान Open-Meteo कडून.</string>
+    <string name="weather_your_area">तुमचा परिसर</string>
+    <string name="weather_location_title">तुमच्या बागेचं हवामान पाहायचं?</string>
+    <string name="weather_location_body">तुमच्या बागेचं हवामान आणि पाणी देण्याच्या टिप्स दाखवण्यासाठी Bageecha तुमचं अंदाजे लोकेशन वापरतं.</string>
+    <string name="weather_location_settings">Bageecha साठी लोकेशन बंद आहे. सेटिंग्ज उघडण्यासाठी परवानगी द्या दाबा आणि ते सुरू करा.</string>
+    <string name="weather_location_allow">परवानगी द्या</string>
+    <string name="weather_location_not_now">आत्ता नको</string>
 
     <!-- Scan -->
     <string name="scan_title_health">तब्येत तपासणी</string>

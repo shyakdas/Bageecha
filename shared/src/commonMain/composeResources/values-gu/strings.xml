@@ -82,6 +82,12 @@
     <string name="weather_search_failed">હમણાં શોધી ન શક્યા. ઇન્ટરનેટ તપાસી ફરી પ્રયાસ કરો.</string>
     <string name="weather_nothing_found">આ નામનું કોઈ શહેર મળ્યું નહીં. બીજી સ્પેલિંગ અજમાવો.</string>
     <string name="weather_source">હવામાન Open-Meteo પરથી.</string>
+    <string name="weather_your_area">તમારો વિસ્તાર</string>
+    <string name="weather_location_title">તમારા બગીચાનું હવામાન જોવું છે?</string>
+    <string name="weather_location_body">તમારા બગીચાનું હવામાન અને પાણી આપવાની ટિપ્સ બતાવવા Bageecha તમારું અંદાજિત લોકેશન વાપરે છે.</string>
+    <string name="weather_location_settings">Bageecha માટે લોકેશન બંધ છે. સેટિંગ્સ ખોલવા મંજૂરી આપો દબાવો અને તેને ચાલુ કરો.</string>
+    <string name="weather_location_allow">મંજૂરી આપો</string>
+    <string name="weather_location_not_now">હમણાં નહીં</string>
 
     <string name="scan_title_health">તબિયત તપાસ</string>
     <string name="scan_title_identify">આ છોડનું નામ જાણો</string>

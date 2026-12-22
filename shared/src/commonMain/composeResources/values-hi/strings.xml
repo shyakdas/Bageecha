@@ -88,6 +88,12 @@
     <string name="weather_search_failed">अभी खोज नहीं पाए। इंटरनेट देखकर फिर कोशिश करें।</string>
     <string name="weather_nothing_found">इस नाम का कोई शहर नहीं मिला। दूसरी स्पेलिंग आज़माएँ।</string>
     <string name="weather_source">मौसम Open-Meteo से।</string>
+    <string name="weather_your_area">आपका इलाका</string>
+    <string name="weather_location_title">अपने बगीचे का मौसम देखें?</string>
+    <string name="weather_location_body">Bageecha आपके बगीचे का मौसम और पानी देने के सुझाव दिखाने के लिए आपकी अनुमानित लोकेशन इस्तेमाल करता है।</string>
+    <string name="weather_location_settings">Bageecha के लिए लोकेशन बंद है। सेटिंग्स खोलने के लिए अनुमति दें दबाएँ और इसे चालू करें।</string>
+    <string name="weather_location_allow">अनुमति दें</string>
+    <string name="weather_location_not_now">अभी नहीं</string>
 
     <!-- Scan -->
     <string name="scan_title_health">सेहत की जाँच</string>

@@ -39,6 +39,16 @@ sends saved changes when the network is back (in the background too, after the a
 
 Today's temperature comes from [Open-Meteo](https://open-meteo.com), which needs no account or key.
 
+The place is the phone's rough location when the owner allows it: Android asks for
+`ACCESS_COARSE_LOCATION` (network provider, named with `Geocoder`; no Play services), iOS for
+"While using the app" with reduced accuracy (`CoreLocationBridge.swift`, named with `CLGeocoder`).
+A short note in the app comes first; once the phone won't show its own prompt again, Allow opens
+the app's Settings page. If the owner says no, they can still tap the weather line and pick a town
+by name, and Today asks again at most twice in any 7 days, never twice on one day, and only while
+no place is set. A place from the phone is read again at most once a day; a town picked by hand
+stays. The rough coordinates go to Open-Meteo for the forecast and to the phone's own geocoder
+(Google's or Apple's) for the town's name; they are kept on the phone, never in Firestore.
+
 ## Plus by hand
 
 To give someone Plus (or free access), create `plus/{their uid}` in Firestore with

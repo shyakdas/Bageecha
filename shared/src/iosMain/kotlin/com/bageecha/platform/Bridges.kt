@@ -55,3 +55,23 @@ interface PlantPhotoBridge {
      */
     fun identify(photoBase64: String, prompt: String, model: String, onDone: (String?, String?) -> Unit)
 }
+
+/**
+ * The phone's rough location for Today's weather, from CoreLocation in Swift (approximate accuracy,
+ * "While using the app"). Statuses: "granted", "not_asked", or "denied" (only Settings can change it).
+ */
+interface LocationBridge {
+    fun authorization(): String
+
+    /** Calls [onChange] with the status now and whenever it changes, also after a visit to Settings. */
+    fun listenAuthorization(onChange: (String) -> Unit): BridgeListener
+
+    /** Shows iOS's location prompt; the answer comes through [listenAuthorization]. */
+    fun requestPermission()
+
+    /** One rough fix named by CLGeocoder; [onDone] gets {"latitude", "longitude", "name", "region"}, or null. */
+    fun locate(onDone: (String?) -> Unit)
+
+    /** Opens Bageecha's page in Settings. */
+    fun openSettings()
+}

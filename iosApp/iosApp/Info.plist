@@ -40,6 +40,10 @@
 	</array>
 	<key>NSCameraUsageDescription</key>
 	<string>Take a photo of a plant so Bageecha can tell you what it is.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Bageecha uses your rough location to show the weather and watering tips for your garden.</string>
+	<key>NSLocationDefaultAccuracyReduced</key>
+	<true/>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>processing</string>

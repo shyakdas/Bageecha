@@ -33,8 +33,8 @@ import org.koin.dsl.module
 /**
  * The shared repositories, on top of what each platform provides: its [com.bageecha.core.data.DocumentStore]
  * (Firestore), [com.bageecha.feature.auth.domain.AuthRepository] (Firebase Auth),
- * [com.bageecha.core.data.KeyValueStore], [com.bageecha.core.data.NetworkMonitor] and
- * [com.bageecha.core.data.SaveProblems].
+ * [com.bageecha.core.data.KeyValueStore], [com.bageecha.core.data.NetworkMonitor],
+ * [com.bageecha.core.data.SaveProblems] and [com.bageecha.feature.weather.domain.DeviceLocation].
  */
 val sharedDataModule = module {
     single<GardenRepository> { FirestoreGardenRepository(get(), get()) }
@@ -61,7 +61,7 @@ val sharedUiModule = module {
     viewModel { AddPlantViewModel(get(), getOrNull(), get()) }
     viewModelOf(::SettingsViewModel)
     viewModelOf(::PlusViewModel)
-    viewModelOf(::WeatherViewModel)
+    viewModel { WeatherViewModel(get(), get(), get()) }
 }
 
 /** Everything the app needs, given the platform's own module. */

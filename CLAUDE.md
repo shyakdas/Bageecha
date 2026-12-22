@@ -53,4 +53,6 @@ Detekt: `config/detekt/detekt.yml` (MagicNumber on, LongMethod 60, LongParameter
   ViewModels load through `core/presentation/Load` + `Retry`.
 - No fake data in the app. Tests use `InMemoryDocumentStore` and `TestAuthRepository` from
   `commonTest/testing`; screenshot fixtures stay in `androidApp/src/test`.
+- Weather's place comes from the phone's rough location (`DeviceLocation`, bound per platform; iOS uses
+  `iosApp/iosApp/CoreLocationBridge.swift`) or a town picked by name; `LocationAskRule` limits re-asks.
 - `CareAssistant` (AI) has no binding yet, so Scan and Talk show "coming soon".
