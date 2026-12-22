@@ -89,7 +89,7 @@
 
     <string name="scan_title_health">ஆரோக்கிய சோதனை</string>
     <string name="scan_intro_title">உங்கள் செடியின் நலத்தைப் பாருங்கள்</string>
-    <string name="scan_intro_body">இலைகளைத் தெளிவாக ஒரு படம் எடுங்கள். Gemini பூச்சி, நோய், தண்ணீர் பிரச்சினைகளைப் பார்த்து என்ன செய்ய வேண்டும் என்று சொல்லும். படம் சேமிக்கப்படாது.</string>
+    <string name="scan_intro_body">இலைகளைத் தெளிவாக ஒரு படம் எடுங்கள். Gemini பூச்சி, நோய், தண்ணீர் பிரச்சினைகளைப் பார்த்து என்ன செய்ய வேண்டும் என்று சொல்லும். தேர்ந்தெடுத்த செடிக்கு இன்னும் படம் இல்லையென்றால், இதுவே அதன் படமாகும்.</string>
     <string name="scan_which_plant">இது உங்கள் எந்தச் செடி? (விருப்பம்)</string>
     <string name="scan_looking">உங்கள் செடியைப் பார்க்கிறோம்…</string>
     <string name="scan_failed">இப்போது செடியைப் பார்க்க முடியவில்லை. இணையத்தைப் பார்த்து மீண்டும் முயலுங்கள்.</string>
@@ -112,6 +112,10 @@
     <string name="plant_ai_note">AI தவறாகச் சொல்லலாம். வேகமாகப் பரவும் பிரச்சனை என்றால், அருகிலுள்ள நர்சரியில் செடியைக் காட்டுங்கள்.</string>
     <string name="plant_talk">இதைப் பற்றிப் பேசுங்கள்</string>
     <string name="plant_history">பராமரிப்பு வரலாறு</string>
+    <string name="plant_photo_add">புகைப்படம் சேர்</string>
+    <string name="plant_photo_change">புகைப்படத்தை மாற்று</string>
+    <string name="plant_photo_remove">புகைப்படத்தை நீக்கு</string>
+    <string name="plant_photo_of">%1$s புகைப்படம்</string>
     <string name="plant_delete">செடியை நீக்கு</string>
     <string name="plant_delete_title">%1$s-ஐ நீக்கவா?</string>
     <string name="plant_delete_body">அதன் பராமரிப்பு பதிவுகளும் நீங்கிவிடும். இதைத் திரும்பப் பெற முடியாது.</string>
@@ -332,7 +336,7 @@
     <string name="reminder_row_title">%1$s · %2$s</string>
     <string name="add_picture">செடி வகை</string>
     <string name="add_photo_title">புகைப்படத்தில் செடியை அறியுங்கள்</string>
-    <string name="add_photo_body">புகைப்படம் எடுங்கள், AI பெயரையும் பராமரிப்பையும் நிரப்பும். புகைப்படம் சேமிக்கப்படாது.</string>
+    <string name="add_photo_body">புகைப்படம் எடுங்கள், AI பெயரையும் பராமரிப்பையும் நிரப்பும். செடியை அடையாளம் காண புகைப்படம் அதனுடன் வைக்கப்படும்.</string>
     <string name="add_photo_take">புகைப்படம் எடு</string>
     <string name="add_photo_looking">உங்கள் செடியைப் பார்க்கிறோம்…</string>
     <string name="add_photo_result">இது %1$s போலத் தெரிகிறது</string>

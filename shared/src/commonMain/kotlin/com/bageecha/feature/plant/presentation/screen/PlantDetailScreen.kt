@@ -2,9 +2,12 @@
 
 package com.bageecha.feature.plant.presentation.screen
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -30,8 +33,10 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
 import com.bageecha.core.format.DateFormats
 import com.bageecha.core.time.localDate
@@ -41,6 +46,7 @@ import com.bageecha.feature.plant.presentation.PlantDetailUiState
 import com.bageecha.feature.plant.presentation.components.CareHistory
 import com.bageecha.feature.plant.presentation.components.CarePlanCard
 import com.bageecha.feature.plant.presentation.components.HistoryRow
+import com.bageecha.feature.plant.presentation.components.PlantPhotoActions
 import com.bageecha.feature.plant.presentation.components.PlantStats
 import com.bageecha.resources.Res
 import com.bageecha.resources.garden_go_to
@@ -59,6 +65,7 @@ import com.bageecha.resources.plant_history
 import com.bageecha.resources.plant_missing_body
 import com.bageecha.resources.plant_missing_title
 import com.bageecha.resources.plant_not_watered
+import com.bageecha.resources.plant_photo_of
 import com.bageecha.resources.plant_sticker
 import com.bageecha.resources.plant_subtitle
 import com.bageecha.resources.plant_talk
@@ -73,6 +80,7 @@ import com.bageecha.ui.components.SecondaryButton
 import com.bageecha.ui.components.Skeleton
 import com.bageecha.ui.components.StateIcon
 import com.bageecha.ui.components.StatePanel
+import com.bageecha.ui.components.rememberPlantPhoto
 import com.bageecha.ui.components.tone
 import com.bageecha.ui.locale.LocalDateNames
 import com.bageecha.ui.motion.riseIn
@@ -93,7 +101,7 @@ import org.jetbrains.compose.resources.stringResource
 import kotlin.time.Clock
 import kotlin.time.Instant
 
-/** One plant: its care at a glance, what the last check found, and its history. */
+/** One plant: its photo (or drawing), its care at a glance, what the last check found, and its history. */
 @Composable
 fun PlantDetailScreen(
     state: PlantDetailUiState,
@@ -104,6 +112,8 @@ fun PlantDetailScreen(
     onAskDelete: () -> Unit = {},
     onCancelDelete: () -> Unit = {},
     onConfirmDelete: () -> Unit = {},
+    onTakePhoto: () -> Unit = {},
+    onRemovePhoto: () -> Unit = {},
 ) {
     val plant = state.plant
     if (plant == null) {
@@ -128,6 +138,7 @@ fun PlantDetailScreen(
                     style = MaterialTheme.typography.bodyMedium,
                     color = InkSoft,
                 )
+                PlantPhotoActions(plant.photo != null, onTakePhoto, onRemovePhoto)
             }
             PlantStats(plant, Modifier.riseIn(1))
             plant.diagnosis?.let { diagnosis ->
@@ -191,6 +202,28 @@ private fun PlantHero(
                 }
             }
         }
+        HeroPicture(plant)
+    }
+}
+
+/** The owner's photo of the plant in a frame, or its swaying drawing when there is none. */
+@Composable
+private fun BoxScope.HeroPicture(plant: Plant) {
+    val photo = rememberPlantPhoto(plant.photo)
+    if (photo != null) {
+        Image(
+            photo,
+            contentDescription = stringResource(Res.string.plant_photo_of, plant.name),
+            contentScale = ContentScale.Crop,
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .padding(bottom = 44.dp)
+                .riseIn(0, 80f)
+                .size(210.dp)
+                .clip(Shapes.Card)
+                .border(4.dp, Card, Shapes.Card),
+        )
+    } else {
         PlantArt(
             plant.kind,
             size = 250.dp,

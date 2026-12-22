@@ -89,7 +89,7 @@
 
     <string name="scan_title_health">ఆరోగ్యం చెక్</string>
     <string name="scan_intro_title">మీ మొక్క ఆరోగ్యం చూడండి</string>
-    <string name="scan_intro_body">ఆకుల స్పష్టమైన ఫోటో తీయండి. Gemini పురుగులు, తెగుళ్లు, నీటి సమస్యలు చూసి ఏం చేయాలో చెబుతుంది. ఫోటో సేవ్ కాదు.</string>
+    <string name="scan_intro_body">ఆకుల స్పష్టమైన ఫోటో తీయండి. Gemini పురుగులు, తెగుళ్లు, నీటి సమస్యలు చూసి ఏం చేయాలో చెబుతుంది. ఎంచుకున్న మొక్కకు ఇంకా ఫోటో లేకపోతే, ఇదే దాని ఫోటో అవుతుంది.</string>
     <string name="scan_which_plant">ఇది మీ ఏ మొక్క? (కావాలంటే)</string>
     <string name="scan_looking">మీ మొక్కను చూస్తున్నాం…</string>
     <string name="scan_failed">ఇప్పుడు మొక్కను చూడలేకపోయాం. ఇంటర్నెట్ చూసి మళ్లీ ప్రయత్నించండి.</string>
@@ -112,6 +112,10 @@
     <string name="plant_ai_note">AI తప్పు చెప్పవచ్చు. సమస్య వేగంగా పాకుతుంటే, మొక్కను దగ్గర్లోని నర్సరీలో చూపించండి.</string>
     <string name="plant_talk">దీని గురించి మాట్లాడండి</string>
     <string name="plant_history">చేసిన పనులు</string>
+    <string name="plant_photo_add">ఫోటో జోడించండి</string>
+    <string name="plant_photo_change">ఫోటో మార్చండి</string>
+    <string name="plant_photo_remove">ఫోటో తీసివేయండి</string>
+    <string name="plant_photo_of">%1$s ఫోటో</string>
     <string name="plant_delete">మొక్కను తొలగించండి</string>
     <string name="plant_delete_title">%1$s ను తొలగించాలా?</string>
     <string name="plant_delete_body">దాని సంరక్షణ రికార్డు కూడా పోతుంది. దీన్ని వెనక్కి తీసుకోలేరు.</string>
@@ -332,7 +336,7 @@
     <string name="reminder_row_title">%1$s · %2$s</string>
     <string name="add_picture">మొక్క రకం</string>
     <string name="add_photo_title">ఫోటోతో మొక్కను గుర్తించండి</string>
-    <string name="add_photo_body">ఫోటో తీయండి, AI పేరు, సంరక్షణ నింపుతుంది. ఫోటో దాచబడదు.</string>
+    <string name="add_photo_body">ఫోటో తీయండి, AI పేరు, సంరక్షణ నింపుతుంది. మీరు మొక్కను గుర్తుపట్టేలా ఫోటో మొక్కతో పాటు ఉంటుంది.</string>
     <string name="add_photo_take">ఫోటో తీయండి</string>
     <string name="add_photo_looking">మీ మొక్కను చూస్తున్నాం…</string>
     <string name="add_photo_result">ఇది %1$s లా ఉంది</string>

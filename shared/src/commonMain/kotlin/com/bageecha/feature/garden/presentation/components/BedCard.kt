@@ -31,9 +31,8 @@ import com.bageecha.resources.Res
 import com.bageecha.resources.garden_health
 import com.bageecha.resources.garden_need_care_count
 import com.bageecha.resources.garden_plants_count
-import com.bageecha.ui.components.PlantArt
+import com.bageecha.ui.components.PlantPicture
 import com.bageecha.ui.components.softShadow
-import com.bageecha.ui.components.tone
 import com.bageecha.ui.theme.Card
 import com.bageecha.ui.theme.Care
 import com.bageecha.ui.theme.CareInk
@@ -45,7 +44,7 @@ import com.bageecha.ui.theme.LeafWash
 import com.bageecha.ui.theme.Shapes
 import org.jetbrains.compose.resources.stringResource
 
-/** A bed in the garden grid: its plant drawing, size, care count and health bar. */
+/** A bed in the garden grid: a plant's photo (or its drawing), size, care count and health bar. */
 @Composable
 fun BedCard(
     bed: Bed,
@@ -59,11 +58,12 @@ fun BedCard(
         color = Card,
     ) {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Box(
-                Modifier.fillMaxWidth().height(110.dp).background(bed.kind.tone, Shapes.Tile),
-                contentAlignment = Alignment.Center,
+            PlantPicture(
+                kind = bed.kind,
+                photo = bed.photo,
+                artSize = 96.dp,
+                modifier = Modifier.fillMaxWidth().height(110.dp),
             ) {
-                PlantArt(bed.kind, size = 96.dp)
                 if (bed.needCare > 0) {
                     Text(
                         stringResource(Res.string.garden_need_care_count, bed.needCare),

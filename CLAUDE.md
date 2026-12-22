@@ -56,6 +56,10 @@ Detekt: `config/detekt/detekt.yml` (MagicNumber on, LongMethod 60, LongParameter
   opens it (Android: CameraX in a full-screen dialog drawing the shared `CameraScreen`; iOS:
   `iosApp/iosApp/PlantCameraViewController.swift` with AVFoundation). Both offer "Pick from gallery"
   and shrink the photo to a 1024px JPEG (`PhotoSize`).
+- A plant's own photo (`PlantPhoto`) is a ~320px JPEG kept base64 in the `photo` field of its Firestore
+  document (no Firebase Storage on the Spark plan): `PhotoShrinker` (bound per platform) makes it,
+  `PlantPhotoEditor` sets or removes it. Draw a plant in lists and cards with `ui/components/PlantPicture`,
+  which shows the photo or falls back to `PlantArt`.
 - Screens show loading skeletons, empty panels and `LoadFailedPanel` from `ui/components/States.kt`;
   ViewModels load through `core/presentation/Load` + `Retry`.
 - No fake data in the app. Tests use `InMemoryDocumentStore` and `TestAuthRepository` from

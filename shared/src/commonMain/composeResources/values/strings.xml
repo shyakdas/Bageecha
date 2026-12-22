@@ -96,7 +96,7 @@
     <!-- Scan -->
     <string name="scan_title_health">Health check</string>
     <string name="scan_intro_title">Check your plant's health</string>
-    <string name="scan_intro_body">Take a clear photo of the leaves. Gemini looks for pests, disease and watering problems and tells you what to do. The photo isn't saved.</string>
+    <string name="scan_intro_body">Take a clear photo of the leaves. Gemini looks for pests, disease and watering problems and tells you what to do. If the plant you pick has no photo yet, this one becomes its photo.</string>
     <string name="scan_which_plant">Which of your plants is it? (optional)</string>
     <string name="scan_looking">Checking your plant…</string>
     <string name="scan_failed">Couldn't check the plant just now. Check your internet and try again.</string>
@@ -120,6 +120,10 @@
     <string name="plant_ai_note">AI can be wrong. For a fast-spreading problem, show the plant to a local nursery.</string>
     <string name="plant_talk">Talk about it</string>
     <string name="plant_history">Care history</string>
+    <string name="plant_photo_add">Add photo</string>
+    <string name="plant_photo_change">Change photo</string>
+    <string name="plant_photo_remove">Remove photo</string>
+    <string name="plant_photo_of">Photo of %1$s</string>
     <string name="plant_delete">Delete plant</string>
     <string name="plant_delete_title">Delete %1$s?</string>
     <string name="plant_delete_body">Its care history goes too. You can't undo this.</string>
@@ -347,7 +351,7 @@
     <string name="reminder_row_title">%1$s · %2$s</string>
     <string name="add_picture">Plant type</string>
     <string name="add_photo_title">Name it from a photo</string>
-    <string name="add_photo_body">Take a photo and AI fills in the name and care for you. The photo isn't saved.</string>
+    <string name="add_photo_body">Take a photo and AI fills in the name and care for you. The photo is kept with the plant so you can tell it apart.</string>
     <string name="add_photo_take">Take photo</string>
     <string name="add_photo_looking">Looking at your plant…</string>
     <string name="add_photo_result">Looks like %1$s</string>

@@ -13,7 +13,6 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -48,11 +47,10 @@ import com.bageecha.resources.today_mark_fed
 import com.bageecha.resources.today_mark_watered
 import com.bageecha.resources.today_undo
 import com.bageecha.resources.today_watered
-import com.bageecha.ui.components.PlantArt
+import com.bageecha.ui.components.PlantPicture
 import com.bageecha.ui.components.PrimaryButton
 import com.bageecha.ui.components.SecondaryButton
 import com.bageecha.ui.components.SoftCard
-import com.bageecha.ui.components.tone
 import com.bageecha.ui.locale.LocalDateNames
 import com.bageecha.ui.motion.bouncySpring
 import com.bageecha.ui.motion.motionEnabled
@@ -84,8 +82,7 @@ fun CareTaskCard(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(Dimens.Gap14),
         ) {
-            Box(Modifier.size(72.dp).background(task.kind.tone, Shapes.Tile), contentAlignment = Alignment.Center) {
-                PlantArt(task.kind, size = 64.dp)
+            PlantPicture(task.kind, task.photo, artSize = 64.dp, modifier = Modifier.size(72.dp)) {
                 if (showDrops && task.isDone) WaterDrops()
             }
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Dimens.Gap4)) {
