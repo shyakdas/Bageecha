@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The notification channel for push messages (news, update notes), shown in the phone's settings. -->
+    <string name="push_channel_name">Updates and news</string>
+    <string name="push_channel_description">News, garden tips and notes about new versions of Bageecha</string>
+    <!-- Bageecha's leaf green, for the small icon of a push notification. -->
+    <color name="push_accent">#FF1F7A4D</color>
+</resources>

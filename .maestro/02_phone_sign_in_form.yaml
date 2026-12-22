@@ -1,0 +1,24 @@
+appId: io.github.shyakdas.bageecha
+name: The phone sign-in form takes a 10-digit number
+tags:
+  - signed-out
+---
+- runFlow: subflows/launch_fresh.yaml
+- scrollUntilVisible:
+    element: "Get started"
+- tapOn: "Get started"
+- extendedWaitUntil:
+    visible: "Sign in to your garden"
+    timeout: 10000
+- assertVisible: "IN +91"
+- tapOn: "10-digit mobile number"
+- inputText: "98765"
+# Five digits are not a number yet: Send code stays off.
+- assertVisible:
+    text: "Send code"
+    enabled: false
+- inputText: "43210"
+- assertVisible:
+    text: "Send code"
+    enabled: true
+- assertVisible: "Google"

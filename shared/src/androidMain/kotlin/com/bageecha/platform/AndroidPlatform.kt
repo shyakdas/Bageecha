@@ -4,6 +4,9 @@ import com.bageecha.core.data.DocumentStore
 import com.bageecha.core.data.KeyValueStore
 import com.bageecha.core.data.NetworkMonitor
 import com.bageecha.core.data.SaveProblems
+import com.bageecha.feature.assistant.data.MeasuredPlantChat
+import com.bageecha.feature.assistant.data.MeasuredPlantHealthChecker
+import com.bageecha.feature.assistant.data.MeasuredPlantIdentifier
 import com.bageecha.feature.assistant.domain.PlantChat
 import com.bageecha.feature.assistant.domain.PlantHealthChecker
 import com.bageecha.feature.auth.domain.AuthRepository
@@ -28,9 +31,10 @@ val androidPlatformModule: Module = module {
     single<AuthRepository> { FirebaseAuthRepository(androidContext(), get()) }
     single<KeyValueStore> { PreferencesStore(androidContext()) }
     single<NetworkMonitor> { AndroidNetworkMonitor(androidContext()) }
-    single<PlantIdentifier> { FirebasePlantIdentifier() }
-    single<PlantHealthChecker> { FirebasePlantHealthChecker() }
-    single<PlantChat> { FirebasePlantChat() }
+    // Gemini, each call timed and reported (see AiTelemetry).
+    single<PlantIdentifier> { MeasuredPlantIdentifier(FirebasePlantIdentifier(), get()) }
+    single<PlantHealthChecker> { MeasuredPlantHealthChecker(FirebasePlantHealthChecker(), get()) }
+    single<PlantChat> { MeasuredPlantChat(FirebasePlantChat(), get()) }
     single<DeviceLocation> { AndroidDeviceLocation(androidContext()) }
     single<ReminderScheduler> { AndroidReminderScheduler(androidContext()) }
 }

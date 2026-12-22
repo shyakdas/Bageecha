@@ -2,6 +2,9 @@ package com.bageecha.feature.talk.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.bageecha.core.analytics.AnalyticsEvent
+import com.bageecha.core.analytics.AnalyticsTracker
+import com.bageecha.core.analytics.NoOpAnalyticsTracker
 import com.bageecha.feature.assistant.domain.ChatTurn
 import com.bageecha.feature.assistant.domain.PlantChat
 import com.bageecha.feature.assistant.domain.PlantChatPrompt
@@ -47,6 +50,7 @@ data class TalkUiState(
 )
 
 /** The plant helper chat: Gemini answers questions about one plant, in the app's language. */
+@Suppress("LongParameterList") // Defaults keep the tests short; Koin passes every dependency.
 class TalkViewModel(
     private val plantId: String,
     private val chat: PlantChat,
@@ -54,6 +58,7 @@ class TalkViewModel(
     private val settings: SettingsRepository,
     quickQuestions: List<String> = emptyList(),
     private val wordMillis: Long = WORD_MILLIS,
+    private val analytics: AnalyticsTracker = NoOpAnalyticsTracker,
 ) : ViewModel() {
     private val state = MutableStateFlow(
         TalkUiState(quickQuestions = quickQuestions, languageTag = settings.settings.value.language.tag),
@@ -79,7 +84,10 @@ class TalkViewModel(
 
     /** Sends what the owner typed. */
     fun onSend() {
-        if (onAsk(state.value.draft)) state.update { it.copy(draft = "") }
+        if (onAsk(state.value.draft)) {
+            analytics.logEvent(AnalyticsEvent.PlantQuestionAsked(input = "typed"))
+            state.update { it.copy(draft = "") }
+        }
     }
 
     /** Asks [question]; returns false when there is nothing to ask or an answer is still coming. */
@@ -109,7 +117,9 @@ class TalkViewModel(
     /** Speech to text finished or was stopped: what was said is asked, if anything. */
     fun onSpeechDone(words: String?) {
         state.update { it.copy(isListening = false, heard = "") }
-        if (!words.isNullOrBlank()) onAsk(words)
+        if (!words.isNullOrBlank() && onAsk(words)) {
+            analytics.logEvent(AnalyticsEvent.PlantQuestionAsked(input = "voice"))
+        }
     }
 
     private fun answer() {

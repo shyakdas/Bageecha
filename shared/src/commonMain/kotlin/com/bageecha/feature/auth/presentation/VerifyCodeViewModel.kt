@@ -2,6 +2,9 @@ package com.bageecha.feature.auth.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.bageecha.core.analytics.AnalyticsEvent
+import com.bageecha.core.analytics.AnalyticsTracker
+import com.bageecha.core.analytics.NoOpAnalyticsTracker
 import com.bageecha.feature.auth.domain.AuthRepository
 import com.bageecha.feature.auth.domain.SignInProblem
 import kotlinx.coroutines.Job
@@ -37,6 +40,7 @@ sealed interface CodeKey {
 class VerifyCodeViewModel(
     phoneNumber: String,
     private val auth: AuthRepository,
+    private val analytics: AnalyticsTracker = NoOpAnalyticsTracker,
 ) : ViewModel() {
     private val state = MutableStateFlow(VerifyCodeUiState(phoneNumber = phoneNumber))
     val uiState: StateFlow<VerifyCodeUiState> = state.asStateFlow()
@@ -52,6 +56,7 @@ class VerifyCodeViewModel(
         startTimer()
         viewModelScope.launch {
             auth.owner.filterNotNull().first()
+            analytics.logEvent(AnalyticsEvent.SignInCompleted(AnalyticsEvent.SignInMethod.Phone))
             eventChannel.send(Unit)
         }
     }
@@ -72,6 +77,7 @@ class VerifyCodeViewModel(
         viewModelScope.launch {
             val result = auth.sendCode(AuthRepository.COUNTRY_CODE + state.value.phoneNumber)
             state.update { it.copy(problem = result.exceptionOrNull()?.toProblem()) }
+            if (result.isSuccess) analytics.logEvent(AnalyticsEvent.SignInCodeSent)
         }
         startTimer()
     }
@@ -83,7 +89,11 @@ class VerifyCodeViewModel(
         viewModelScope.launch {
             val result = auth.verifyCode(current.code)
             // Signing in changes the owner, which sends the verified event above.
-            state.update { it.copy(isVerifying = false, problem = result.exceptionOrNull()?.toProblem()) }
+            val problem = result.exceptionOrNull()?.toProblem()
+            state.update { it.copy(isVerifying = false, problem = problem) }
+            problem?.let {
+                analytics.logEvent(AnalyticsEvent.SignInFailed(AnalyticsEvent.SignInMethod.Phone, it.analyticsReason))
+            }
         }
     }
 

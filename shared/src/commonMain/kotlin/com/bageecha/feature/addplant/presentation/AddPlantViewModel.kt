@@ -2,6 +2,9 @@ package com.bageecha.feature.addplant.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.bageecha.core.analytics.AnalyticsEvent
+import com.bageecha.core.analytics.AnalyticsTracker
+import com.bageecha.core.analytics.NoOpAnalyticsTracker
 import com.bageecha.feature.garden.domain.GardenRepository
 import com.bageecha.feature.garden.domain.NewPlant
 import com.bageecha.feature.garden.domain.model.PlantKind
@@ -66,6 +69,7 @@ class AddPlantViewModel(
     private val garden: GardenRepository,
     private val identifier: PlantIdentifier? = null,
     private val settings: SettingsRepository? = null,
+    private val analytics: AnalyticsTracker = NoOpAnalyticsTracker,
 ) : ViewModel() {
     private val form = MutableStateFlow(Form())
     private val bedNames = garden.observeBeds().map { beds -> beds.map { it.name } }
@@ -148,6 +152,17 @@ class AddPlantViewModel(
                     ),
                 )
             }
+            analytics.logEvent(
+                if (result.isSuccess) {
+                    AnalyticsEvent.PlantAdded(
+                        kind = current.kind.name.lowercase(),
+                        aiFilled = current.photo is PhotoCheck.Named,
+                        feedSchedule = current.feedEveryDays > 0,
+                    )
+                } else {
+                    AnalyticsEvent.PlantAddFailed
+                },
+            )
             form.update {
                 it.copy(
                     isSaving = false,

@@ -1,6 +1,17 @@
 package com.bageecha.di
 
+import com.bageecha.core.experiments.ExperimentAssignments
+import com.bageecha.core.privacy.DataSharingRepository
+import com.bageecha.core.privacy.StoredDataSharingRepository
+import com.bageecha.core.privacy.TelemetryConsent
 import com.bageecha.feature.addplant.presentation.AddPlantViewModel
+import com.bageecha.feature.announcement.data.StoredDismissedAnnouncementRepository
+import com.bageecha.feature.announcement.domain.DismissedAnnouncementRepository
+import com.bageecha.feature.announcement.domain.ReadAnnouncementUseCase
+import com.bageecha.feature.announcement.presentation.AnnouncementViewModel
+import com.bageecha.feature.appupdate.domain.CheckForceUpdateUseCase
+import com.bageecha.feature.appupdate.presentation.AppUpdateViewModel
+import com.bageecha.feature.assistant.data.AiTelemetry
 import com.bageecha.feature.auth.presentation.SignInViewModel
 import com.bageecha.feature.auth.presentation.VerifyCodeViewModel
 import com.bageecha.feature.bed.presentation.BedViewModel
@@ -20,6 +31,10 @@ import com.bageecha.feature.reminders.data.ResourceReminderTexts
 import com.bageecha.feature.reminders.domain.ReminderRepository
 import com.bageecha.feature.reminders.domain.ReminderTexts
 import com.bageecha.feature.reminders.presentation.RemindersViewModel
+import com.bageecha.feature.review.data.StoredReviewHistoryRepository
+import com.bageecha.feature.review.domain.AskForReviewUseCase
+import com.bageecha.feature.review.domain.ReviewHistoryRepository
+import com.bageecha.feature.review.domain.ReviewMoments
 import com.bageecha.feature.scan.presentation.ScanViewModel
 import com.bageecha.feature.settings.data.StoredSettingsRepository
 import com.bageecha.feature.settings.domain.SettingsRepository
@@ -48,7 +63,12 @@ import org.koin.dsl.module
  * [com.bageecha.core.data.SaveProblems] and the Gemini pieces (Firebase AI Logic):
  * [com.bageecha.feature.identify.domain.PlantIdentifier],
  * [com.bageecha.feature.assistant.domain.PlantHealthChecker] and [com.bageecha.feature.assistant.domain.PlantChat],
- * [com.bageecha.feature.weather.domain.DeviceLocation] and [com.bageecha.feature.reminders.domain.ReminderScheduler].
+ * [com.bageecha.feature.weather.domain.DeviceLocation] and [com.bageecha.feature.reminders.domain.ReminderScheduler];
+ * and Firebase telemetry: [com.bageecha.core.analytics.AnalyticsTracker], [com.bageecha.core.crash.CrashReporter],
+ * [com.bageecha.core.performance.PerformanceMonitor], [com.bageecha.core.config.FeatureFlags],
+ * [com.bageecha.feature.appupdate.domain.InstalledAppInfo],
+ * [com.bageecha.feature.appupdate.domain.SoftUpdateController] and
+ * [com.bageecha.feature.review.domain.ReviewPrompter].
  *
  * [ReminderNotifier] starts with the app and keeps the phone's reminder notifications up to date.
  */
@@ -66,26 +86,39 @@ val sharedDataModule = module {
             notifier.start(CoroutineScope(SupervisorJob() + Dispatchers.Default))
         }
     }
+
+    // Firebase telemetry and remote settings on top of the platform's own trackers.
+    single { TelemetryConsent(get(), get(), get()) }
+    single<DataSharingRepository> { StoredDataSharingRepository(get(), get()) }
+    single { ExperimentAssignments(get(), get()) }
+    single { AiTelemetry(get(), get(), get()) }
+    single { CheckForceUpdateUseCase(get(), get()) }
+    single { ReadAnnouncementUseCase(get()) }
+    single<DismissedAnnouncementRepository> { StoredDismissedAnnouncementRepository(get()) }
+    single<ReviewHistoryRepository> { StoredReviewHistoryRepository(get()) }
+    single<ReviewMoments> { AskForReviewUseCase(get(), get(), get(), get(), get()) }
 }
 
 val sharedUiModule = module {
     viewModelOf(::WelcomeViewModel)
     viewModelOf(::SignInViewModel)
-    viewModel { (phoneNumber: String) -> VerifyCodeViewModel(phoneNumber, get()) }
-    viewModel { TodayViewModel(get(), get(), get()) }
+    viewModel { (phoneNumber: String) -> VerifyCodeViewModel(phoneNumber, get(), get()) }
+    viewModel { TodayViewModel(get(), get(), get(), analytics = get(), reviewMoments = get()) }
     viewModel { ScanViewModel(get(), get(), get()) }
-    viewModel { (plantId: String) -> PlantDetailViewModel(plantId, get()) }
-    viewModel { (bedId: String) -> BedViewModel(bedId, get(), get()) }
+    viewModel { (plantId: String) -> PlantDetailViewModel(plantId, get(), get()) }
+    viewModel { (bedId: String) -> BedViewModel(bedId, get(), get(), get()) }
     viewModel { (plantId: String, questions: List<String>) ->
-        TalkViewModel(plantId, get(), get(), get(), questions)
+        TalkViewModel(plantId, get(), get(), get(), questions, analytics = get())
     }
-    viewModel { RemindersViewModel(get(), get()) }
+    viewModel { RemindersViewModel(get(), get(), analytics = get()) }
     viewModelOf(::GardenViewModel)
-    viewModel { AddPlantViewModel(get(), getOrNull(), get()) }
+    viewModel { AddPlantViewModel(get(), getOrNull(), get(), get()) }
     viewModelOf(::SettingsViewModel)
     viewModelOf(::PlusViewModel)
-    viewModel { WeatherViewModel(get(), get(), get()) }
+    viewModel { WeatherViewModel(get(), get(), get(), analytics = get()) }
     viewModel { TipsViewModel(get(), get(), get(), get()) }
+    viewModel { AppUpdateViewModel(get(), get(), get(), get()) }
+    viewModel { AnnouncementViewModel(get(), get(), get(), get()) }
 }
 
 /** Everything the app needs, given the platform's own module. */

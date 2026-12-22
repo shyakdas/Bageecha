@@ -1,0 +1,8 @@
+# Maestro end-to-end journeys for Bageecha (Android debug build). Run them with
+#   maestro test .maestro
+# on a phone or emulator with the debug APK installed. Flows tagged "signed-in" need a debug build
+# made with a real google-services.json and -Pe2eTesting=true, plus a Firebase test phone number:
+#   maestro test --include-tags signed-in -e TEST_PHONE=9999999999 -e TEST_CODE=123456 .maestro
+# See docs/firebase-features.md (End-to-end tests).
+flows:
+  - "*.yaml"

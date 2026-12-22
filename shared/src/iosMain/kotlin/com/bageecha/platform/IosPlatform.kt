@@ -4,6 +4,9 @@ import com.bageecha.core.data.DocumentStore
 import com.bageecha.core.data.KeyValueStore
 import com.bageecha.core.data.NetworkMonitor
 import com.bageecha.core.data.SaveProblems
+import com.bageecha.feature.assistant.data.MeasuredPlantChat
+import com.bageecha.feature.assistant.data.MeasuredPlantHealthChecker
+import com.bageecha.feature.assistant.data.MeasuredPlantIdentifier
 import com.bageecha.feature.assistant.domain.PlantChat
 import com.bageecha.feature.assistant.domain.PlantHealthChecker
 import com.bageecha.feature.auth.domain.AuthRepository
@@ -39,9 +42,10 @@ fun iosPlatformModule(
     single<KeyValueStore> { UserDefaultsStore() }
     single<NetworkMonitor> { IosNetworkMonitor() }
     single { photos }
-    single<PlantIdentifier> { IosPlantIdentifier(photos) }
-    single<PlantHealthChecker> { IosPlantHealthChecker(photos) }
-    single<PlantChat> { IosPlantChat(photos) }
+    // Gemini, each call timed and reported (see AiTelemetry).
+    single<PlantIdentifier> { MeasuredPlantIdentifier(IosPlantIdentifier(photos), get()) }
+    single<PlantHealthChecker> { MeasuredPlantHealthChecker(IosPlantHealthChecker(photos), get()) }
+    single<PlantChat> { MeasuredPlantChat(IosPlantChat(photos), get()) }
     single { speech }
     single { location }
     single<DeviceLocation> { IosDeviceLocation(location) }

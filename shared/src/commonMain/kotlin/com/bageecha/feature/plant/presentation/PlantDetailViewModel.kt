@@ -2,6 +2,9 @@ package com.bageecha.feature.plant.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.bageecha.core.analytics.AnalyticsEvent
+import com.bageecha.core.analytics.AnalyticsTracker
+import com.bageecha.core.analytics.NoOpAnalyticsTracker
 import com.bageecha.core.presentation.Load
 import com.bageecha.core.presentation.Retry
 import com.bageecha.core.presentation.valueOrNull
@@ -35,6 +38,7 @@ private data class DeleteState(val ask: Boolean = false, val deleting: Boolean =
 class PlantDetailViewModel(
     private val plantId: String,
     private val garden: GardenRepository,
+    private val analytics: AnalyticsTracker = NoOpAnalyticsTracker,
 ) : ViewModel() {
     private val doneSteps = MutableStateFlow(emptySet<Int>())
     private val delete = MutableStateFlow(DeleteState())
@@ -71,8 +75,14 @@ class PlantDetailViewModel(
         delete.value = DeleteState(deleting = true)
         viewModelScope.launch {
             runCatching { garden.deletePlant(plantId) }
-                .onSuccess { deletedChannel.send(Unit) }
-                .onFailure { delete.value = DeleteState() }
+                .onSuccess {
+                    analytics.logEvent(AnalyticsEvent.PlantDeleted)
+                    deletedChannel.send(Unit)
+                }
+                .onFailure {
+                    analytics.logEvent(AnalyticsEvent.PlantDeleteFailed)
+                    delete.value = DeleteState()
+                }
         }
     }
 

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application>
+        <!-- Debug builds only: a Crashlytics test crash or test non-fatal, sent with adb (the shell holds DUMP). -->
+        <receiver
+            android:name="com.bageecha.debug.TestCrashReceiver"
+            android:exported="true"
+            android:permission="android.permission.DUMP">
+            <intent-filter>
+                <action android:name="com.bageecha.debug.TEST_CRASH" />
+                <action android:name="com.bageecha.debug.TEST_NON_FATAL" />
+            </intent-filter>
+        </receiver>
+    </application>
+
+</manifest>

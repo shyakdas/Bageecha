@@ -2,6 +2,9 @@ package com.bageecha.feature.today.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.bageecha.core.analytics.AnalyticsEvent
+import com.bageecha.core.analytics.AnalyticsTracker
+import com.bageecha.core.analytics.NoOpAnalyticsTracker
 import com.bageecha.core.data.NetworkMonitor
 import com.bageecha.core.presentation.Load
 import com.bageecha.core.presentation.Retry
@@ -10,6 +13,8 @@ import com.bageecha.feature.auth.domain.AuthRepository
 import com.bageecha.feature.garden.domain.GardenRepository
 import com.bageecha.feature.garden.domain.model.CareAction
 import com.bageecha.feature.garden.domain.model.CareTask
+import com.bageecha.feature.review.domain.NoReviewMoments
+import com.bageecha.feature.review.domain.ReviewMoments
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -59,12 +64,15 @@ data class TodayUiState(
 
 private data class TodayData(val tasks: List<CareTask>, val plantCount: Int)
 
+@Suppress("LongParameterList") // Defaults keep the tests short; Koin passes every dependency.
 class TodayViewModel(
     private val garden: GardenRepository,
     private val auth: AuthRepository,
     network: NetworkMonitor,
     private val clock: Clock = Clock.System,
     private val timeZone: TimeZone = TimeZone.currentSystemDefault(),
+    private val analytics: AnalyticsTracker = NoOpAnalyticsTracker,
+    private val reviewMoments: ReviewMoments = NoReviewMoments,
 ) : ViewModel() {
     private val selectedAction = MutableStateFlow(CareAction.Water)
     private val justCompleted = MutableStateFlow<String?>(null)
@@ -101,18 +109,29 @@ class TodayViewModel(
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS), TodayUiState())
 
     fun onActionSelected(action: CareAction) {
+        if (selectedAction.value != action) analytics.logEvent(AnalyticsEvent.CareTabSelected(action.analyticsName))
         selectedAction.value = action
     }
 
     fun onToggleDone(task: CareTask) {
         justCompleted.value = if (task.isDone) null else task.id
-        viewModelScope.launch { if (task.isDone) garden.undo(task) else garden.markDone(task) }
+        viewModelScope.launch {
+            if (task.isDone) {
+                garden.undo(task)
+                analytics.logEvent(AnalyticsEvent.CareTaskUndone(task.action.analyticsName))
+            } else {
+                garden.markDone(task)
+                analytics.logEvent(AnalyticsEvent.CareTaskDone(task.action.analyticsName))
+                reviewMoments.onCareTaskDone()
+            }
+        }
     }
 
     fun onRetry() = retry.restart()
 
     /** Signing out takes the app back to Welcome (the app watches the signed-in owner). */
     fun onSignOut() {
+        analytics.logEvent(AnalyticsEvent.SignedOut)
         viewModelScope.launch { auth.signOut() }
     }
 
@@ -129,3 +148,6 @@ class TodayViewModel(
         const val EVENING_START = 17
     }
 }
+
+/** `water`, `check` or `feed`, for analytics. */
+private val CareAction.analyticsName: String get() = name.lowercase()

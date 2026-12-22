@@ -15,8 +15,9 @@ plugins {
 // google-services.json stays out of the public repo (it is in .gitignore). Put yours at
 // androidApp/google-services.json; CI writes it from the FIREBASE_CONFIG secret (base64). Without
 // either (forks, fresh clones, pull requests) a placeholder is written so the build, lint and tests
-// still run. A placeholder build sends nothing anywhere: its key only has the right shape, and the
-// manifest switches Analytics and Crashlytics off for it.
+// still run. A placeholder build sends nothing anywhere: its key only has the right shape, the
+// manifest switches Analytics, Performance, Crashlytics and messaging off for it, and
+// BuildConfig.FIREBASE_CONFIGURED gives the app no-op trackers and default Remote Config values.
 val bageechaApplicationId = "io.github.shyakdas.bageecha"
 val firebasePlaceholderProjectId = "bageecha-placeholder"
 val firebaseConfigFile: File = file("google-services.json")
@@ -78,8 +79,13 @@ android {
         manifestPlaceholders +=
             mapOf(
                 "firebaseAnalyticsDeactivated" to !isRealFirebaseConfig,
+                "firebasePerformanceDeactivated" to !isRealFirebaseConfig,
                 "firebaseCrashlyticsEnabled" to isRealFirebaseConfig,
+                "firebaseMessagingAutoInitEnabled" to isRealFirebaseConfig,
             )
+        buildConfigField("boolean", "FIREBASE_CONFIGURED", isRealFirebaseConfig.toString())
+        // -Pe2eTesting=true: a debug build the Maestro job can sign in to with a Firebase test phone number.
+        buildConfigField("boolean", "E2E_TESTING", (providers.gradleProperty("e2eTesting").orNull == "true").toString())
     }
 
     signingConfigs {
@@ -123,6 +129,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
     lint {
         abortOnError = true
@@ -170,10 +177,18 @@ dependencies {
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.analytics)
     implementation(libs.firebase.crashlytics)
+    implementation(libs.firebase.config)
+    implementation(libs.firebase.perf)
+    implementation(libs.firebase.messaging)
+    // In-app updates (the "new version" banner) and in-app review from Google Play.
+    implementation(libs.play.app.update)
+    implementation(libs.play.review)
     // App Check proves AI requests come from this app: Play Integrity for release, the debug
     // provider (a token registered in the Firebase console) for debug builds.
     implementation(libs.firebase.appcheck.playintegrity)
     debugImplementation(libs.firebase.appcheck.debug)
+    // Only for E2eSetup in debug builds: lets the Maestro job sign in with a test phone number.
+    debugImplementation(libs.firebase.auth)
     testImplementation(libs.junit)
     testImplementation(kotlin("test"))
     testImplementation(libs.paparazzi)

@@ -1,8 +1,9 @@
 import Shared
 import UserNotifications
 
-/// Shows care reminders while Bageecha is open too (iOS hides them by default when the app is in
-/// front), and opens the Reminders tab when one is tapped. The shared Kotlin code schedules them.
+/// Shows care reminders and push messages while Bageecha is open too (iOS hides them by default when
+/// the app is in front), opens the Reminders tab when a reminder is tapped, and the screen a tapped
+/// push message names. The shared Kotlin code schedules the reminders; Firebase sends the pushes.
 final class ReminderNotifications: NSObject, UNUserNotificationCenterDelegate {
     static let shared = ReminderNotifications()
 
@@ -25,6 +26,7 @@ final class ReminderNotifications: NSObject, UNUserNotificationCenterDelegate {
         withCompletionHandler completionHandler: @escaping () -> Void
     ) {
         BageechaIos.shared.notificationTapped(identifier: response.notification.request.identifier)
+        BageechaIos.shared.openFromPush(open: PushMessaging.open(from: response.notification.request.content.userInfo))
         completionHandler()
     }
 }
