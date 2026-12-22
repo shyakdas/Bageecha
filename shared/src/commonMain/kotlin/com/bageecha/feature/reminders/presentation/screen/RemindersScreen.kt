@@ -47,6 +47,7 @@ import com.bageecha.resources.reminders_none_title
 import com.bageecha.resources.reminders_on_day
 import com.bageecha.resources.reminders_on_today
 import com.bageecha.resources.reminders_title
+import com.bageecha.ui.accessibility.asHeading
 import com.bageecha.ui.components.LoadFailedPanel
 import com.bageecha.ui.components.NotificationsOffNote
 import com.bageecha.ui.components.Skeleton
@@ -169,6 +170,7 @@ private fun RemindersHeader(
                 stringResource(Res.string.reminders_title),
                 style = MaterialTheme.typography.headlineMedium,
                 color = Forest,
+                modifier = Modifier.asHeading(),
             )
             val summary = if (state.selectedDay == 0) {
                 stringResource(Res.string.reminders_on_today, state.onCount)

@@ -21,6 +21,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.bageecha.feature.today.presentation.TodayUiState
 import com.bageecha.resources.Res
@@ -50,6 +51,8 @@ fun TodayHero(
     Row(
         modifier = modifier
             .fillMaxWidth()
+            // One stop for a screen reader: "3 of 8 done", then the title and the line under it.
+            .semantics(mergeDescendants = true) {}
             .softShadow(Shapes.Card)
             .background(Brush.linearGradient(listOf(ForestRaised, ForestFill)), Shapes.Card)
             .padding(20.dp),

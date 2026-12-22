@@ -52,6 +52,7 @@ import com.bageecha.resources.signin_send_code
 import com.bageecha.resources.signin_subtitle
 import com.bageecha.resources.signin_terms
 import com.bageecha.resources.signin_title
+import com.bageecha.ui.accessibility.asHeading
 import com.bageecha.ui.components.BackButton
 import com.bageecha.ui.components.BannerTone
 import com.bageecha.ui.components.PlantArt
@@ -131,7 +132,12 @@ fun SignInScreen(
 @Composable
 private fun SignInTitle(modifier: Modifier = Modifier) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(Dimens.Gap8)) {
-        Text(stringResource(Res.string.signin_title), style = MaterialTheme.typography.headlineMedium, color = Forest)
+        Text(
+            stringResource(Res.string.signin_title),
+            style = MaterialTheme.typography.headlineMedium,
+            color = Forest,
+            modifier = Modifier.asHeading(),
+        )
         Text(stringResource(Res.string.signin_subtitle), style = MaterialTheme.typography.bodyLarge, color = InkSoft)
     }
 }

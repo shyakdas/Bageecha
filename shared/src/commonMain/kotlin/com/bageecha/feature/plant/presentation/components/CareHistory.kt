@@ -17,6 +17,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.bageecha.feature.garden.domain.model.CareEventType
 import com.bageecha.ui.components.SoftCard
@@ -37,7 +38,10 @@ fun CareHistory(
     SoftCard(modifier.fillMaxWidth()) {
         rows.forEachIndexed { index, row ->
             Row(
-                modifier = Modifier.fillMaxWidth().padding(vertical = Dimens.Gap8),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .semantics(mergeDescendants = true) {}
+                    .padding(vertical = Dimens.Gap8),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(Dimens.Gap14),
             ) {

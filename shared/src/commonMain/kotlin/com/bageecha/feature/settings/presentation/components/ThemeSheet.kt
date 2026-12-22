@@ -34,6 +34,7 @@ import com.bageecha.resources.settings_theme_dark
 import com.bageecha.resources.settings_theme_light
 import com.bageecha.resources.settings_theme_system
 import com.bageecha.resources.settings_theme_title
+import com.bageecha.ui.accessibility.asHeading
 import com.bageecha.ui.theme.Card
 import com.bageecha.ui.theme.Dimens
 import com.bageecha.ui.theme.Forest
@@ -65,6 +66,7 @@ fun ThemeSheet(
                 stringResource(Res.string.settings_theme_title),
                 style = MaterialTheme.typography.headlineSmall,
                 color = Forest,
+                modifier = Modifier.asHeading(),
             )
             Text(
                 stringResource(Res.string.settings_theme_body),

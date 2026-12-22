@@ -36,6 +36,7 @@ import com.bageecha.core.format.DateFormats
 import com.bageecha.feature.garden.domain.model.CareAction
 import com.bageecha.feature.garden.domain.model.CareTask
 import com.bageecha.resources.Res
+import com.bageecha.resources.a11y_open_plant
 import com.bageecha.resources.today_checked
 import com.bageecha.resources.today_detail_done
 import com.bageecha.resources.today_detail_due
@@ -47,6 +48,8 @@ import com.bageecha.resources.today_mark_fed
 import com.bageecha.resources.today_mark_watered
 import com.bageecha.resources.today_undo
 import com.bageecha.resources.today_watered
+import com.bageecha.ui.accessibility.announceChanges
+import com.bageecha.ui.accessibility.spokenAs
 import com.bageecha.ui.components.PlantPicture
 import com.bageecha.ui.components.PrimaryButton
 import com.bageecha.ui.components.SecondaryButton
@@ -78,7 +81,15 @@ fun CareTaskCard(
 ) {
     SoftCard(modifier = modifier.fillMaxWidth(), contentPadding = 14.dp) {
         Row(
-            modifier = Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = onOpenPlant),
+            modifier = Modifier
+                .fillMaxWidth()
+                .clickable(
+                    role = Role.Button,
+                    onClickLabel = stringResource(Res.string.a11y_open_plant),
+                    onClick = onOpenPlant,
+                )
+                // Says the card again when the job is marked done or undone.
+                .announceChanges(),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(Dimens.Gap14),
         ) {
@@ -140,18 +151,26 @@ private fun CardAction(
     onToggleDone: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    // Many cards share the same button text, so the spoken label adds the plant's name.
     when {
-        task.isDone -> SecondaryButton(onClick = onToggleDone, modifier = modifier) {
-            Text(stringResource(Res.string.today_undo))
+        task.isDone -> {
+            val label = stringResource(Res.string.today_undo)
+            SecondaryButton(onClick = onToggleDone, modifier = modifier.spokenAs("${task.plantName}, $label")) {
+                Text(label)
+            }
         }
 
-        else -> PrimaryButton(onClick = onToggleDone, modifier = modifier) {
-            val label = when (task.action) {
-                CareAction.Water -> Res.string.today_mark_watered
-                CareAction.Feed -> Res.string.today_mark_fed
-                CareAction.Check -> Res.string.today_mark_checked
+        else -> {
+            val label = stringResource(
+                when (task.action) {
+                    CareAction.Water -> Res.string.today_mark_watered
+                    CareAction.Feed -> Res.string.today_mark_fed
+                    CareAction.Check -> Res.string.today_mark_checked
+                },
+            )
+            PrimaryButton(onClick = onToggleDone, modifier = modifier.spokenAs("${task.plantName}, $label")) {
+                Text(label)
             }
-            Text(stringResource(label))
         }
     }
 }

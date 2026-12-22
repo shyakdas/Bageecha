@@ -25,6 +25,7 @@ import com.bageecha.resources.profile_version
 import com.bageecha.resources.settings_sign_out
 import com.bageecha.ui.about.PRIVACY_POLICY_URL
 import com.bageecha.ui.about.rememberAppVersion
+import com.bageecha.ui.accessibility.asHeading
 import com.bageecha.ui.components.BackButton
 import com.bageecha.ui.components.SecondaryButton
 import com.bageecha.ui.components.SoftCard
@@ -64,6 +65,7 @@ fun ProfileScreen(
                 stringResource(Res.string.profile_title),
                 style = MaterialTheme.typography.headlineMedium,
                 color = Forest,
+                modifier = Modifier.asHeading(),
             )
         }
         ProfileCard(state, Modifier.riseIn(0))

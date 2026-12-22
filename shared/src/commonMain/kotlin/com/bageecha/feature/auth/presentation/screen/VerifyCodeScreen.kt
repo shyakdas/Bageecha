@@ -42,6 +42,7 @@ import com.bageecha.resources.code_subtitle
 import com.bageecha.resources.code_title
 import com.bageecha.resources.code_verify
 import com.bageecha.resources.code_verify_continue
+import com.bageecha.ui.accessibility.asHeading
 import com.bageecha.ui.components.BackButton
 import com.bageecha.ui.components.BannerTone
 import com.bageecha.ui.components.PrimaryButton
@@ -75,6 +76,7 @@ fun VerifyCodeScreen(
                     stringResource(Res.string.code_title),
                     style = MaterialTheme.typography.headlineMedium,
                     color = Forest,
+                    modifier = Modifier.asHeading(),
                 )
                 SubtitleWithNumber(formatPhone(state.phoneNumber))
             }

@@ -43,6 +43,7 @@ import com.bageecha.feature.scan.presentation.PlantChoice
 import com.bageecha.feature.scan.presentation.ScanUiState
 import com.bageecha.feature.scan.presentation.components.HealthResult
 import com.bageecha.resources.Res
+import com.bageecha.resources.a11y_your_photo
 import com.bageecha.resources.add_photo_not_plant
 import com.bageecha.resources.add_photo_retake
 import com.bageecha.resources.add_photo_take
@@ -53,6 +54,7 @@ import com.bageecha.resources.scan_intro_title
 import com.bageecha.resources.scan_title_health
 import com.bageecha.resources.scan_which_plant
 import com.bageecha.resources.state_try_again
+import com.bageecha.ui.accessibility.asHeading
 import com.bageecha.ui.components.AiWaitingPhoto
 import com.bageecha.ui.components.AiWaitingText
 import com.bageecha.ui.components.BackButton
@@ -107,6 +109,7 @@ fun ScanScreen(
                 stringResource(Res.string.scan_title_health),
                 style = MaterialTheme.typography.headlineMedium,
                 color = Forest,
+                modifier = Modifier.asHeading(),
             )
         }
         if (state.plants.isNotEmpty()) {
@@ -232,7 +235,12 @@ private fun Photo(photo: ByteArray) {
         contentAlignment = Alignment.Center,
     ) {
         if (image != null) {
-            Image(image, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+            Image(
+                image,
+                contentDescription = stringResource(Res.string.a11y_your_photo),
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxSize(),
+            )
         }
     }
 }

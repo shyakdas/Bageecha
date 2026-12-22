@@ -66,6 +66,7 @@ import com.bageecha.resources.add_saved
 import com.bageecha.resources.add_sunlight
 import com.bageecha.resources.add_title
 import com.bageecha.resources.add_water_every
+import com.bageecha.ui.accessibility.asHeading
 import com.bageecha.ui.components.BackButton
 import com.bageecha.ui.components.BannerTone
 import com.bageecha.ui.components.ChoiceChip
@@ -158,6 +159,7 @@ private fun AddPlantHeader(onBack: () -> Unit) {
             stringResource(Res.string.add_title),
             style = MaterialTheme.typography.headlineMedium,
             color = Forest,
+            modifier = Modifier.asHeading(),
         )
     }
 }

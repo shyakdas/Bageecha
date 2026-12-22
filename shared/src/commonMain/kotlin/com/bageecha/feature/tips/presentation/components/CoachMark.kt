@@ -67,6 +67,7 @@ import com.bageecha.resources.tips_today_list_body
 import com.bageecha.resources.tips_today_tab_body
 import com.bageecha.resources.tips_today_title
 import com.bageecha.resources.tips_today_water_body
+import com.bageecha.ui.accessibility.asHeading
 import com.bageecha.ui.components.PrimaryButton
 import com.bageecha.ui.components.SecondaryButton
 import com.bageecha.ui.components.softShadow
@@ -222,7 +223,12 @@ private fun CoachCard(
                 style = MaterialTheme.typography.titleMedium,
                 color = InkSoft,
             )
-            Text(stringResource(step.title), style = MaterialTheme.typography.titleLarge, color = Forest)
+            Text(
+                stringResource(step.title),
+                style = MaterialTheme.typography.titleLarge,
+                color = Forest,
+                modifier = Modifier.asHeading(),
+            )
             Text(stringResource(bodyFor(step, target)), style = MaterialTheme.typography.bodyLarge, color = Ink)
             PrimaryButton(onClick = onPrimary, modifier = Modifier.fillMaxWidth()) {
                 Text(stringResource(button.label))

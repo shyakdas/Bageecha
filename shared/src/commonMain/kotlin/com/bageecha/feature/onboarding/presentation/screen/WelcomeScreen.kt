@@ -48,6 +48,7 @@ import com.bageecha.resources.welcome_get_started
 import com.bageecha.resources.welcome_intro
 import com.bageecha.resources.welcome_kicker
 import com.bageecha.resources.welcome_language
+import com.bageecha.ui.accessibility.asHeading
 import com.bageecha.ui.components.ChoiceChip
 import com.bageecha.ui.components.PlantArt
 import com.bageecha.ui.components.PrimaryButton
@@ -129,7 +130,7 @@ private fun WelcomeHero(modifier: Modifier = Modifier) {
                 text = stringResource(Res.string.app_name),
                 style = MaterialTheme.typography.displayLarge,
                 color = Color.White,
-                modifier = Modifier.padding(top = 6.dp),
+                modifier = Modifier.asHeading().padding(top = 6.dp),
             )
         }
         Ground(Modifier.align(Alignment.BottomCenter))

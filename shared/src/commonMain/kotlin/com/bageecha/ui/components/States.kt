@@ -53,6 +53,7 @@ import com.bageecha.resources.state_opening
 import com.bageecha.resources.state_retry
 import com.bageecha.resources.state_save_failed
 import com.bageecha.resources.state_try_again
+import com.bageecha.ui.accessibility.asHeading
 import com.bageecha.ui.motion.bob
 import com.bageecha.ui.motion.motionEnabled
 import com.bageecha.ui.theme.CareInk
@@ -133,7 +134,7 @@ fun StatePanel(
             style = MaterialTheme.typography.headlineSmall,
             color = Forest,
             textAlign = TextAlign.Center,
-            modifier = Modifier.widthIn(max = 320.dp).padding(top = Dimens.Gap6),
+            modifier = Modifier.asHeading().widthIn(max = 320.dp).padding(top = Dimens.Gap6),
         )
         Text(
             body,

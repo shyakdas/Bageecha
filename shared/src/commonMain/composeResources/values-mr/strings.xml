@@ -487,4 +487,10 @@
     </string-array>
     <string name="time_am">म.पू.</string>
     <string name="time_pm">म.उ.</string>
+    <!-- Screen reader (TalkBack / VoiceOver) labels -->
+    <string name="a11y_reminder_switch">%1$s, %2$s वाजता</string>
+    <string name="a11y_open_plant">रोप उघडा</string>
+    <string name="a11y_your_photo">तुमच्या रोपाचा फोटो</string>
+    <string name="a11y_health_not_checked">अजून तपासले नाही</string>
+    <string name="a11y_you_said">तुम्ही म्हणालात: %1$s</string>
 </resources>

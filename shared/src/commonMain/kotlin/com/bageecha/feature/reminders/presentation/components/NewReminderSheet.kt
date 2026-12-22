@@ -30,6 +30,7 @@ import com.bageecha.resources.reminders_what
 import com.bageecha.resources.reminders_when
 import com.bageecha.resources.reminders_where
 import com.bageecha.resources.reminders_whole_garden
+import com.bageecha.ui.accessibility.asHeading
 import com.bageecha.ui.components.ChoiceChip
 import com.bageecha.ui.components.PrimaryButton
 import com.bageecha.ui.components.SecondaryButton
@@ -70,6 +71,7 @@ fun NewReminderSheet(
                 stringResource(if (draft.isEditing) Res.string.reminders_edit else Res.string.reminders_new),
                 style = MaterialTheme.typography.headlineSmall,
                 color = Forest,
+                modifier = Modifier.asHeading(),
             )
             ChipGroup(
                 label = stringResource(Res.string.reminders_what),

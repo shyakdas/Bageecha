@@ -17,6 +17,8 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.unit.dp
 import com.bageecha.feature.garden.domain.model.GardenStats
 import com.bageecha.resources.Res
@@ -84,6 +86,8 @@ private fun StatTile(
     LaunchedEffect(value) { shown.animateTo(value.toFloat(), tween(if (animate) 1_200 else 0, 200)) }
     Column(
         modifier
+            // The number counts up on screen; a screen reader gets the real value straight away.
+            .clearAndSetSemantics { contentDescription = "$value $label" }
             .softShadow(Shapes.Tile, 6.dp)
             .background(background, Shapes.Tile)
             .padding(horizontal = 14.dp, vertical = 12.dp),

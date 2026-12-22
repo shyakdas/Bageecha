@@ -46,6 +46,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.bageecha.resources.Res
+import com.bageecha.resources.a11y_your_photo
 import com.bageecha.resources.add_photo_retake
 import com.bageecha.resources.add_photo_take
 import com.bageecha.resources.camera_close
@@ -124,7 +125,12 @@ fun CameraScreen(
 private fun ReviewPhoto(photo: ByteArray) {
     val image = remember(photo) { runCatching { photo.decodeToImageBitmap() }.getOrNull() }
     if (image != null) {
-        Image(image, contentDescription = null, contentScale = ContentScale.Fit, modifier = Modifier.fillMaxSize())
+        Image(
+            image,
+            contentDescription = stringResource(Res.string.a11y_your_photo),
+            contentScale = ContentScale.Fit,
+            modifier = Modifier.fillMaxSize(),
+        )
     }
 }
 

@@ -31,6 +31,7 @@ import com.bageecha.feature.settings.domain.AppLanguage
 import com.bageecha.resources.Res
 import com.bageecha.resources.settings_language_body
 import com.bageecha.resources.settings_language_title
+import com.bageecha.ui.accessibility.asHeading
 import com.bageecha.ui.theme.Card
 import com.bageecha.ui.theme.Dimens
 import com.bageecha.ui.theme.Forest
@@ -61,6 +62,7 @@ fun LanguageSheet(
                 stringResource(Res.string.settings_language_title),
                 style = MaterialTheme.typography.headlineSmall,
                 color = Forest,
+                modifier = Modifier.asHeading(),
             )
             Text(
                 stringResource(Res.string.settings_language_body),

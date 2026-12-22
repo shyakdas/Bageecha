@@ -26,6 +26,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
 import com.bageecha.feature.addplant.presentation.PhotoCheck
 import com.bageecha.resources.Res
+import com.bageecha.resources.a11y_your_photo
 import com.bageecha.resources.add_photo_body
 import com.bageecha.resources.add_photo_failed
 import com.bageecha.resources.add_photo_filled
@@ -170,7 +171,7 @@ private fun Thumbnail(photo: ByteArray) {
         if (image != null) {
             Image(
                 image,
-                contentDescription = null,
+                contentDescription = stringResource(Res.string.a11y_your_photo),
                 contentScale = ContentScale.Crop,
                 modifier = Modifier.size(84.dp),
             )

@@ -33,12 +33,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.bageecha.feature.talk.presentation.ChatMessage
 import com.bageecha.resources.Res
+import com.bageecha.resources.a11y_you_said
 import com.bageecha.resources.ai_gemini_cloud
 import com.bageecha.resources.state_try_again
 import com.bageecha.resources.talk_failed
@@ -69,9 +71,18 @@ fun ChatBubble(
         contentAlignment = if (message.fromOwner) Alignment.CenterEnd else Alignment.CenterStart,
     ) {
         val shape = if (message.fromOwner) OwnerShape else AiShape
+        val youSaid = stringResource(Res.string.a11y_you_said, message.text)
         Column(
             modifier = Modifier
                 .widthIn(max = 300.dp)
+                // Each bubble is one stop; the owner's own bubbles say who wrote them.
+                .then(
+                    if (message.fromOwner && !message.failed) {
+                        Modifier.clearAndSetSemantics { contentDescription = youSaid }
+                    } else {
+                        Modifier.semantics(mergeDescendants = true) {}
+                    },
+                )
                 .then(if (message.fromOwner) Modifier else Modifier.softShadow(shape, 2.dp))
                 .background(if (message.fromOwner) ForestFill else Card, shape)
                 .padding(horizontal = Dimens.Gap16, vertical = Dimens.Gap12),
