@@ -91,6 +91,6 @@ class ScreenReaderTest {
     private fun hasRole(role: Role) = SemanticsMatcher.expectValue(SemanticsProperties.Role, role)
 
     private fun hasClickLabel(label: String) = SemanticsMatcher("onClick label is $label") { node ->
-        node.config.getOrNull(SemanticsActions.OnClick)?.label == label
+        node.config.getOrElseNullable(SemanticsActions.OnClick) { null }?.label == label
     }
 }
