@@ -20,6 +20,7 @@ import com.bageecha.resources.settings_usage_data
 import com.bageecha.resources.settings_usage_data_hint
 import com.bageecha.ui.components.BageechaSwitch
 import com.bageecha.ui.components.SoftCard
+import com.bageecha.ui.components.switchRow
 import com.bageecha.ui.theme.Dimens
 import com.bageecha.ui.theme.Forest
 import com.bageecha.ui.theme.Ink
@@ -73,6 +74,7 @@ private fun PrivacySwitchRow(
     Row(
         Modifier
             .fillMaxWidth()
+            .switchRow(checked, onCheckedChange)
             .padding(horizontal = Dimens.Gap14, vertical = Dimens.Gap10),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Dimens.Gap12),
@@ -81,6 +83,6 @@ private fun PrivacySwitchRow(
             Text(label, style = MaterialTheme.typography.titleSmall, color = Ink)
             Text(hint, style = MaterialTheme.typography.bodySmall, color = InkSoft)
         }
-        BageechaSwitch(checked = checked, onCheckedChange = onCheckedChange)
+        BageechaSwitch(checked = checked, onCheckedChange = null)
     }
 }

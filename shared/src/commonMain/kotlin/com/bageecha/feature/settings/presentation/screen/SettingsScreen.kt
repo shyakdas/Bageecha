@@ -48,10 +48,12 @@ import com.bageecha.resources.settings_show_tips
 import com.bageecha.resources.settings_show_tips_value
 import com.bageecha.resources.settings_theme
 import com.bageecha.resources.settings_title
+import com.bageecha.ui.accessibility.asHeading
 import com.bageecha.ui.components.BageechaSwitch
 import com.bageecha.ui.components.NotificationsOffNote
 import com.bageecha.ui.components.SoftCard
 import com.bageecha.ui.components.softShadow
+import com.bageecha.ui.components.switchRow
 import com.bageecha.ui.motion.riseIn
 import com.bageecha.ui.theme.Dimens
 import com.bageecha.ui.theme.Forest
@@ -90,7 +92,12 @@ fun SettingsScreen(
             ),
         verticalArrangement = Arrangement.spacedBy(Dimens.Gap14),
     ) {
-        Text(stringResource(Res.string.settings_title), style = MaterialTheme.typography.headlineMedium, color = Forest)
+        Text(
+            stringResource(Res.string.settings_title),
+            style = MaterialTheme.typography.headlineMedium,
+            color = Forest,
+            modifier = Modifier.asHeading(),
+        )
         ProfileCard(state, Modifier.riseIn(0), onClick = actions.onOpenProfile)
         PlusBanner(state.isPlus, actions.onOpenPlus, Modifier.riseIn(1))
         TextSizeCard(state.settings.textSize, actions.onTextSize, Modifier.riseIn(2))
@@ -171,7 +178,10 @@ private fun SettingsRows(
         )
         RowDivider()
         Row(
-            Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 10.dp),
+            Modifier
+                .fillMaxWidth()
+                .switchRow(state.settings.notificationsOn, actions.onNotifications)
+                .padding(horizontal = 14.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
@@ -180,7 +190,7 @@ private fun SettingsRows(
                 color = Ink,
                 modifier = Modifier.weight(1f),
             )
-            BageechaSwitch(checked = state.settings.notificationsOn, onCheckedChange = actions.onNotifications)
+            BageechaSwitch(checked = state.settings.notificationsOn, onCheckedChange = null)
         }
         if (state.settings.notificationsOn && notificationsBlocked) {
             NotificationsOffNote(

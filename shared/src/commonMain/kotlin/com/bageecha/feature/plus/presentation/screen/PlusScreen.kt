@@ -68,6 +68,7 @@ import com.bageecha.resources.plus_title
 import com.bageecha.resources.plus_usage
 import com.bageecha.resources.plus_yearly
 import com.bageecha.resources.plus_yearly_note
+import com.bageecha.ui.accessibility.asHeading
 import com.bageecha.ui.components.BackButton
 import com.bageecha.ui.components.PrimaryButton
 import com.bageecha.ui.components.SegmentedTabs
@@ -169,6 +170,7 @@ private fun PlusHeader(
                 stringResource(Res.string.plus_title),
                 style = MaterialTheme.typography.headlineMedium,
                 color = Color.White,
+                modifier = Modifier.asHeading(),
             )
             Text(stringResource(Res.string.plus_body), style = MaterialTheme.typography.bodyMedium, color = MintInk)
         }

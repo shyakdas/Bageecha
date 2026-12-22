@@ -33,6 +33,7 @@ import com.bageecha.resources.ai_on_phone
 import com.bageecha.resources.plant_ai_note
 import com.bageecha.resources.plant_steps_done
 import com.bageecha.resources.scan_needs_care
+import com.bageecha.ui.accessibility.asHeading
 import com.bageecha.ui.components.AiBadge
 import com.bageecha.ui.components.SoftCard
 import com.bageecha.ui.motion.bouncySpring
@@ -77,7 +78,7 @@ fun CarePlanCard(
             diagnosis.title,
             style = MaterialTheme.typography.titleLarge,
             color = Forest,
-            modifier = Modifier.padding(vertical = Dimens.Gap12),
+            modifier = Modifier.asHeading().padding(vertical = Dimens.Gap12),
         )
         diagnosis.steps.forEachIndexed { index, step ->
             StepRow(text = step, done = index in doneSteps, onToggle = { onToggleStep(index) })

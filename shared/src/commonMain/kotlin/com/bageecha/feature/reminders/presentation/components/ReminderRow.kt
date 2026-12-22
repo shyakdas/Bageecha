@@ -22,11 +22,16 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.bageecha.core.format.DateFormats
 import com.bageecha.feature.reminders.domain.Reminder
 import com.bageecha.resources.Res
+import com.bageecha.resources.a11y_reminder_switch
 import com.bageecha.resources.reminder_row_title
+import com.bageecha.resources.reminders_edit
 import com.bageecha.resources.reminders_every_day
 import com.bageecha.resources.reminders_whole_garden
 import com.bageecha.ui.components.BageechaSwitch
@@ -50,19 +55,29 @@ fun ReminderRow(
 ) {
     val fade by animateFloatAsState(if (reminder.isOn) 1f else 0.55f, label = "reminderFade")
     val style = reminder.type.style
+    val time = DateFormats.time(reminder.time, dropZeroMinutes = true, names = LocalDateNames.current)
+    val place = reminder.bedName ?: stringResource(Res.string.reminders_whole_garden)
+    val title = stringResource(Res.string.reminder_row_title, stringResource(style.label), place)
+    val repeat = repeatText(reminder)
+    val editLabel = stringResource(Res.string.reminders_edit)
     Row(
         modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Dimens.Gap12),
     ) {
         Text(
-            DateFormats.time(reminder.time, dropZeroMinutes = true, names = LocalDateNames.current),
+            time,
             style = MaterialTheme.typography.labelMedium,
             color = Forest,
-            modifier = Modifier.width(64.dp),
+            // Read as part of the card next to it, so the reminder is one stop for a screen reader.
+            modifier = Modifier.width(64.dp).clearAndSetSemantics {},
         )
         SoftCard(
-            Modifier.weight(1f).clip(Shapes.Tile).clickable(role = Role.Button, onClick = onEdit),
+            Modifier
+                .weight(1f)
+                .clip(Shapes.Tile)
+                .clickable(role = Role.Button, onClickLabel = editLabel, onClick = onEdit)
+                .semantics { contentDescription = "$time, $title, $repeat" },
             shape = Shapes.Tile,
             contentPadding = 12.dp,
         ) {
@@ -77,15 +92,14 @@ fun ReminderRow(
                     Icon(style.icon, contentDescription = null, tint = style.ink)
                 }
                 Column(Modifier.weight(1f).alpha(fade)) {
-                    val place = reminder.bedName ?: stringResource(Res.string.reminders_whole_garden)
-                    Text(
-                        stringResource(Res.string.reminder_row_title, stringResource(style.label), place),
-                        style = MaterialTheme.typography.titleSmall,
-                        color = Ink,
-                    )
-                    Text(repeatText(reminder), style = MaterialTheme.typography.bodySmall, color = InkSoft)
+                    Text(title, style = MaterialTheme.typography.titleSmall, color = Ink)
+                    Text(repeat, style = MaterialTheme.typography.bodySmall, color = InkSoft)
                 }
-                BageechaSwitch(checked = reminder.isOn, onCheckedChange = { onToggle() })
+                BageechaSwitch(
+                    checked = reminder.isOn,
+                    onCheckedChange = { onToggle() },
+                    label = stringResource(Res.string.a11y_reminder_switch, title, time),
+                )
             }
         }
     }

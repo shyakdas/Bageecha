@@ -49,6 +49,7 @@ import com.bageecha.resources.garden_no_match_title
 import com.bageecha.resources.garden_none_need_care
 import com.bageecha.resources.garden_search
 import com.bageecha.resources.garden_title
+import com.bageecha.ui.accessibility.asHeading
 import com.bageecha.ui.components.LoadFailedPanel
 import com.bageecha.ui.components.NamingBanner
 import com.bageecha.ui.components.PlantArt
@@ -185,7 +186,7 @@ private fun LazyGridScope.titleRow(onAddPlant: () -> Unit) {
                 stringResource(Res.string.garden_title),
                 style = MaterialTheme.typography.headlineMedium,
                 color = Forest,
-                modifier = Modifier.weight(1f),
+                modifier = Modifier.asHeading().weight(1f),
             )
             PrimaryButton(
                 onClick = onAddPlant,

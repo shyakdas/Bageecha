@@ -64,6 +64,7 @@ import com.bageecha.resources.today_profile
 import com.bageecha.resources.today_tab_check
 import com.bageecha.resources.today_tab_feed
 import com.bageecha.resources.today_tab_water
+import com.bageecha.ui.accessibility.asHeading
 import com.bageecha.ui.components.BannerTone
 import com.bageecha.ui.components.LoadFailedPanel
 import com.bageecha.ui.components.PlantArt
@@ -212,7 +213,12 @@ private fun TodayHeader(
                 Greeting.Afternoon -> Res.string.today_greeting_afternoon
                 Greeting.Evening -> Res.string.today_greeting_evening
             }
-            Text(stringResource(greeting), style = MaterialTheme.typography.headlineMedium, color = Forest)
+            Text(
+                stringResource(greeting),
+                style = MaterialTheme.typography.headlineMedium,
+                color = Forest,
+                modifier = Modifier.asHeading(),
+            )
         }
         val profileLabel = stringResource(Res.string.today_profile)
         Surface(
@@ -293,6 +299,7 @@ private fun FirstPlantCard(
                 style = MaterialTheme.typography.titleLarge,
                 color = Forest,
                 textAlign = TextAlign.Center,
+                modifier = Modifier.asHeading(),
             )
             Text(
                 stringResource(Res.string.today_first_body),
@@ -327,7 +334,12 @@ private fun EmptyTab(state: TodayUiState) {
             CareAction.Check -> Res.string.today_none_check
             CareAction.Feed -> Res.string.today_none_feed
         }
-        Text(stringResource(title), style = MaterialTheme.typography.titleMedium, color = Forest)
+        Text(
+            stringResource(title),
+            style = MaterialTheme.typography.titleMedium,
+            color = Forest,
+            modifier = Modifier.asHeading(),
+        )
         val other = state.busiestOtherTab
         val body = when (other?.action) {
             null -> stringResource(Res.string.today_none_body)

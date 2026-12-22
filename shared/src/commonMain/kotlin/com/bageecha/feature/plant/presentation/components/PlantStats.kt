@@ -12,9 +12,13 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.bageecha.feature.garden.domain.model.Plant
 import com.bageecha.resources.Res
+import com.bageecha.resources.a11y_health_not_checked
 import com.bageecha.resources.plant_health
 import com.bageecha.resources.plant_sun
 import com.bageecha.resources.plant_water
@@ -45,9 +49,18 @@ fun PlantStats(
         }
         StatCard(stringResource(Res.string.plant_water), water, Modifier.weight(1f))
         StatCard(stringResource(Res.string.plant_sun), stringResource(plant.sunlight.label), Modifier.weight(1f))
-        SoftCard(Modifier.weight(1f).height(96.dp), shape = Shapes.Tile, contentPadding = 10.dp) {
+        val health = plant.healthPercent
+        val healthLabel = stringResource(Res.string.plant_health)
+        val healthSpoken = health?.let { "$it%" } ?: stringResource(Res.string.a11y_health_not_checked)
+        SoftCard(
+            Modifier
+                .weight(1f)
+                .height(96.dp)
+                .clearAndSetSemantics { contentDescription = "$healthLabel, $healthSpoken" },
+            shape = Shapes.Tile,
+            contentPadding = 10.dp,
+        ) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                val health = plant.healthPercent
                 ProgressRing(
                     progress = (health ?: 0) / 100f,
                     size = 40.dp,
@@ -59,7 +72,7 @@ fun PlantStats(
                     // A dash until the plant has had a health check.
                     Text(health?.let { "$it%" } ?: "–", style = MaterialTheme.typography.titleMedium, color = Forest)
                     Text(
-                        stringResource(Res.string.plant_health),
+                        healthLabel,
                         style = MaterialTheme.typography.bodySmall,
                         color = InkSoft,
                     )
@@ -75,7 +88,11 @@ private fun StatCard(
     value: String,
     modifier: Modifier = Modifier,
 ) {
-    SoftCard(modifier.height(96.dp), shape = Shapes.Tile, contentPadding = 12.dp) {
+    SoftCard(
+        modifier.height(96.dp).semantics(mergeDescendants = true) {},
+        shape = Shapes.Tile,
+        contentPadding = 12.dp,
+    ) {
         Text(label, style = MaterialTheme.typography.bodySmall, color = InkSoft)
         Text(value, style = MaterialTheme.typography.titleSmall, color = Forest, modifier = Modifier.weight(1f))
     }

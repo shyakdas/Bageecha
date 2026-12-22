@@ -31,9 +31,11 @@ import androidx.compose.ui.unit.dp
 import com.bageecha.feature.bed.presentation.BedUiState
 import com.bageecha.feature.bed.presentation.components.BedDialogs
 import com.bageecha.feature.bed.presentation.components.BedEditButtons
+import com.bageecha.feature.garden.domain.model.Bed
 import com.bageecha.feature.garden.domain.model.NamingState
 import com.bageecha.feature.garden.domain.model.Plant
 import com.bageecha.resources.Res
+import com.bageecha.resources.a11y_open_plant
 import com.bageecha.resources.bed_empty_body
 import com.bageecha.resources.bed_empty_title
 import com.bageecha.resources.bed_missing_body
@@ -45,6 +47,7 @@ import com.bageecha.resources.plant_naming
 import com.bageecha.resources.plant_tap_to_name
 import com.bageecha.resources.plant_water_daily
 import com.bageecha.resources.plant_water_every
+import com.bageecha.ui.accessibility.asHeading
 import com.bageecha.ui.components.BackButton
 import com.bageecha.ui.components.LoadFailedPanel
 import com.bageecha.ui.components.NamingBanner
@@ -80,24 +83,7 @@ fun BedScreen(
         contentPadding = PaddingValues(Dimens.ScreenPadding),
         verticalArrangement = Arrangement.spacedBy(Dimens.Gap12),
     ) {
-        item(key = "top") {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(Dimens.Gap14),
-            ) {
-                BackButton(onClick = onBack)
-                Column {
-                    Text(bed?.bed?.name.orEmpty(), style = MaterialTheme.typography.headlineMedium, color = Forest)
-                    bed?.let {
-                        Text(
-                            stringResource(Res.string.bed_summary, it.bed.plantCount, it.bed.needCare),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = InkSoft,
-                        )
-                    }
-                }
-            }
-        }
+        item(key = "top") { BedTopBar(bed?.bed, onBack) }
         when {
             state.loadFailed -> item(key = "failed") { LoadFailedPanel(onRetry, null, Modifier.padding(top = 40.dp)) }
 
@@ -148,13 +134,49 @@ private fun LazyListScope.plantList(
     }
 }
 
+/** The back button, the bed's name as the screen's heading, and how many plants need care. */
+@Composable
+private fun BedTopBar(
+    bed: Bed?,
+    onBack: () -> Unit,
+) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(Dimens.Gap14),
+    ) {
+        BackButton(onClick = onBack)
+        Column {
+            Text(
+                bed?.name.orEmpty(),
+                style = MaterialTheme.typography.headlineMedium,
+                color = Forest,
+                modifier = Modifier.asHeading(),
+            )
+            bed?.let {
+                Text(
+                    stringResource(Res.string.bed_summary, it.plantCount, it.needCare),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = InkSoft,
+                )
+            }
+        }
+    }
+}
+
 @Composable
 private fun PlantRow(
     plant: Plant,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    SoftCard(modifier.fillMaxWidth().clickable(role = Role.Button, onClick = onClick), contentPadding = 12.dp) {
+    SoftCard(
+        modifier.fillMaxWidth().clickable(
+            role = Role.Button,
+            onClickLabel = stringResource(Res.string.a11y_open_plant),
+            onClick = onClick,
+        ),
+        contentPadding = 12.dp,
+    ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(Dimens.Gap14),

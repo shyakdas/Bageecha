@@ -36,6 +36,8 @@ import com.bageecha.resources.scan_needs_care
 import com.bageecha.resources.scan_see_what_to_do
 import com.bageecha.resources.scan_sure
 import com.bageecha.resources.scan_what_to_do
+import com.bageecha.ui.accessibility.announceChanges
+import com.bageecha.ui.accessibility.asHeading
 import com.bageecha.ui.components.AiBadge
 import com.bageecha.ui.components.PrimaryButton
 import com.bageecha.ui.components.SecondaryButton
@@ -84,7 +86,13 @@ fun HealthResult(
             )
         }
         AiBadge(stringResource(Res.string.ai_gemini_cloud))
-        Text(check.title, style = MaterialTheme.typography.headlineSmall, color = Forest)
+        Text(
+            check.title,
+            style = MaterialTheme.typography.headlineSmall,
+            color = Forest,
+            // The answer arrives after a wait, so it is read out as soon as it shows.
+            modifier = Modifier.asHeading().announceChanges(),
+        )
         ConfidenceBar(check.confidencePercent)
         if (check.steps.isNotEmpty()) Steps(check.steps)
         if (onSeeWhatToDo != null && onAsk != null) {

@@ -58,6 +58,7 @@ import com.bageecha.resources.weather_tip_hot
 import com.bageecha.resources.weather_tip_mild
 import com.bageecha.resources.weather_tip_rain
 import com.bageecha.resources.weather_your_area
+import com.bageecha.ui.accessibility.asHeading
 import com.bageecha.ui.components.PrimaryButton
 import com.bageecha.ui.location.rememberLocationPermission
 import com.bageecha.ui.theme.Card
@@ -186,6 +187,7 @@ private fun TownSheet(
                 stringResource(Res.string.weather_sheet_title),
                 style = MaterialTheme.typography.headlineSmall,
                 color = Forest,
+                modifier = Modifier.asHeading(),
             )
             Text(
                 stringResource(Res.string.weather_sheet_body),

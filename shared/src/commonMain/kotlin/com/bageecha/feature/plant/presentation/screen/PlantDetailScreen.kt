@@ -82,6 +82,7 @@ import com.bageecha.resources.plant_talk
 import com.bageecha.resources.plant_watered_days_ago
 import com.bageecha.resources.plant_watered_today
 import com.bageecha.resources.plant_watered_yesterday
+import com.bageecha.ui.accessibility.asHeading
 import com.bageecha.ui.components.BackButton
 import com.bageecha.ui.components.LoadFailedPanel
 import com.bageecha.ui.components.PlantArt
@@ -149,7 +150,12 @@ fun PlantDetailScreen(
             verticalArrangement = Arrangement.spacedBy(Dimens.Gap16),
         ) {
             Column(Modifier.riseIn(0)) {
-                Text(plant.name, style = MaterialTheme.typography.displaySmall, color = Forest)
+                Text(
+                    plant.name,
+                    style = MaterialTheme.typography.displaySmall,
+                    color = Forest,
+                    modifier = Modifier.asHeading(),
+                )
                 Text(
                     stringResource(Res.string.plant_subtitle, plant.bedName, lastWatered(plant)),
                     style = MaterialTheme.typography.bodyMedium,
@@ -166,7 +172,12 @@ fun PlantDetailScreen(
                 Icon(Icons.AutoMirrored.Rounded.Chat, contentDescription = null, modifier = Modifier.size(Dimens.Icon))
                 Text(stringResource(Res.string.plant_talk), maxLines = 1)
             }
-            Text(stringResource(Res.string.plant_history), style = MaterialTheme.typography.titleLarge, color = Forest)
+            Text(
+                stringResource(Res.string.plant_history),
+                style = MaterialTheme.typography.titleLarge,
+                color = Forest,
+                modifier = Modifier.asHeading(),
+            )
             CareHistory(historyRows(plant), Modifier.riseIn(4))
             SecondaryButton(
                 onClick = onAskDelete,
