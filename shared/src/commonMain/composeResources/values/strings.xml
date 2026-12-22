@@ -131,6 +131,13 @@
     <string name="plant_delete_body">Its care history goes too. You can't undo this.</string>
     <string name="plant_delete_confirm">Delete</string>
     <string name="plant_delete_keep">Keep it</string>
+    <string name="plant_rename">Rename</string>
+    <string name="plant_rename_title">Rename plant</string>
+    <string name="plant_rename_label">Plant name</string>
+    <string name="plant_naming">Naming…</string>
+    <string name="plant_tap_to_name">Tap to name</string>
+    <string name="plant_naming_note">AI is naming this plant from its photo.</string>
+    <string name="plant_naming_failed_note">AI couldn’t name this plant. Tap Rename to name it yourself.</string>
     <string name="sun_full">Full sun</string>
     <string name="sun_half">Half shade</string>
     <string name="sun_shade">Shade</string>
@@ -390,6 +397,7 @@
     <string name="add_photo_result">Looks like %1$s</string>
     <string name="add_photo_filled">Filled in below. Change anything that's off.</string>
     <string name="add_photo_retake">Retake</string>
+    <string name="add_photo_save_now">You can save now. AI will finish the name in the background.</string>
     <string name="add_photo_not_plant">No plant in this photo. Try again, close to the leaves.</string>
     <string name="add_photo_failed">Couldn't name the plant just now. Check your internet, or fill it in yourself.</string>
     <string name="camera_hint">Fit the plant inside the frame</string>
@@ -410,6 +418,11 @@
     <string name="add_feed_every">Feed every</string>
     <string name="add_feed_off">Off</string>
     <string name="add_save_failed">Couldn’t add the plant. Check the details and try again.</string>
+    <string name="add_placeholder_name">New plant %1$d</string>
+    <string name="naming_progress_one">Naming 1 plant…</string>
+    <string name="naming_progress">Naming %1$d plants…</string>
+    <string name="naming_failed_one">1 plant needs a name. Open it and tap Rename.</string>
+    <string name="naming_failed">%1$d plants need a name. Open each one and tap Rename.</string>
     <string name="kind_money">Money plant</string>
     <string name="kind_hibiscus">Hibiscus</string>
     <string name="kind_tulsi">Tulsi</string>

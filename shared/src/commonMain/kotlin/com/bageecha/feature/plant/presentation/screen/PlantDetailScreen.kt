@@ -9,6 +9,9 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -23,6 +26,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.Chat
 import androidx.compose.material.icons.rounded.DeleteOutline
+import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.QrCode2
 import androidx.compose.material.icons.rounded.SearchOff
 import androidx.compose.material3.AlertDialog
@@ -41,6 +45,7 @@ import androidx.compose.ui.unit.dp
 import com.bageecha.core.format.DateFormats
 import com.bageecha.core.time.localDate
 import com.bageecha.feature.garden.domain.model.CareEventType
+import com.bageecha.feature.garden.domain.model.NamingState
 import com.bageecha.feature.garden.domain.model.Plant
 import com.bageecha.feature.garden.domain.model.PlantPhoto
 import com.bageecha.feature.plant.presentation.PlantDetailUiState
@@ -48,6 +53,7 @@ import com.bageecha.feature.plant.presentation.components.CareHistory
 import com.bageecha.feature.plant.presentation.components.CarePlanCard
 import com.bageecha.feature.plant.presentation.components.HistoryRow
 import com.bageecha.feature.plant.presentation.components.PlantPhotoActions
+import com.bageecha.feature.plant.presentation.components.PlantRenameDialog
 import com.bageecha.feature.plant.presentation.components.PlantStats
 import com.bageecha.resources.Res
 import com.bageecha.resources.garden_go_to
@@ -65,8 +71,11 @@ import com.bageecha.resources.plant_delete_title
 import com.bageecha.resources.plant_history
 import com.bageecha.resources.plant_missing_body
 import com.bageecha.resources.plant_missing_title
+import com.bageecha.resources.plant_naming_failed_note
+import com.bageecha.resources.plant_naming_note
 import com.bageecha.resources.plant_not_watered
 import com.bageecha.resources.plant_photo_of
+import com.bageecha.resources.plant_rename
 import com.bageecha.resources.plant_sticker
 import com.bageecha.resources.plant_subtitle
 import com.bageecha.resources.plant_talk
@@ -85,11 +94,14 @@ import com.bageecha.ui.components.tone
 import com.bageecha.ui.locale.LocalDateNames
 import com.bageecha.ui.motion.riseIn
 import com.bageecha.ui.photo.rememberPhotoBitmap
+import com.bageecha.ui.theme.AiInk
 import com.bageecha.ui.theme.Card
+import com.bageecha.ui.theme.CareInk
 import com.bageecha.ui.theme.Danger
 import com.bageecha.ui.theme.Dimens
 import com.bageecha.ui.theme.Forest
 import com.bageecha.ui.theme.InkSoft
+import com.bageecha.ui.theme.Leaf
 import com.bageecha.ui.theme.OnLime
 import com.bageecha.ui.theme.Paper
 import com.bageecha.ui.theme.Shapes
@@ -115,6 +127,9 @@ fun PlantDetailScreen(
     onConfirmDelete: () -> Unit = {},
     onTakePhoto: () -> Unit = {},
     onRemovePhoto: () -> Unit = {},
+    onAskRename: () -> Unit = {},
+    onRenameDraft: (String?) -> Unit = {},
+    onSaveRename: () -> Unit = {},
 ) {
     val plant = state.plant
     if (plant == null) {
@@ -122,6 +137,7 @@ fun PlantDetailScreen(
         return
     }
     if (state.askDelete) DeletePlantDialog(plant.name, onConfirmDelete, onCancelDelete)
+    state.renameDraft?.let { draft -> PlantRenameDialog(draft, onRenameDraft, onSaveRename) { onRenameDraft(null) } }
     Column(Modifier.fillMaxSize().background(Paper).verticalScroll(rememberScrollState())) {
         PlantHero(plant, state.photo, onBack)
         Column(
@@ -139,7 +155,8 @@ fun PlantDetailScreen(
                     style = MaterialTheme.typography.bodyMedium,
                     color = InkSoft,
                 )
-                PlantPhotoActions(state.photo != null, onTakePhoto, onRemovePhoto)
+                NamingNote(plant.namingState)
+                PlantActions(state, onAskRename, onTakePhoto, onRemovePhoto)
             }
             PlantStats(plant, Modifier.riseIn(1))
             plant.diagnosis?.let { diagnosis ->
@@ -160,6 +177,54 @@ fun PlantDetailScreen(
                 Text(stringResource(Res.string.plant_delete), maxLines = 1)
             }
         }
+    }
+}
+
+/** While the AI names a plant added from a photo, or once it couldn't, a line saying so. */
+@Composable
+private fun NamingNote(naming: NamingState) {
+    val note = when (naming) {
+        NamingState.Pending -> Res.string.plant_naming_note
+        NamingState.Failed -> Res.string.plant_naming_failed_note
+        NamingState.None -> return
+    }
+    Text(
+        stringResource(note),
+        style = MaterialTheme.typography.bodyLarge,
+        color = if (naming == NamingState.Pending) AiInk else CareInk,
+        modifier = Modifier.padding(top = Dimens.Gap8),
+    )
+}
+
+/** Rename, and add, change or remove the photo; they wrap onto a second line when the words are long. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun PlantActions(
+    state: PlantDetailUiState,
+    onAskRename: () -> Unit,
+    onTakePhoto: () -> Unit,
+    onRemovePhoto: () -> Unit,
+) {
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(Dimens.Gap16),
+        verticalArrangement = Arrangement.Center,
+    ) {
+        if (state.canRename) {
+            TextButton(onClick = onAskRename, contentPadding = PaddingValues(vertical = Dimens.Gap4)) {
+                Icon(
+                    Icons.Rounded.Edit,
+                    contentDescription = null,
+                    tint = Leaf,
+                    modifier = Modifier.size(Dimens.IconSmall),
+                )
+                Text(
+                    stringResource(Res.string.plant_rename),
+                    color = Leaf,
+                    modifier = Modifier.padding(start = Dimens.Gap4),
+                )
+            }
+        }
+        PlantPhotoActions(state.photo != null, onTakePhoto, onRemovePhoto)
     }
 }
 

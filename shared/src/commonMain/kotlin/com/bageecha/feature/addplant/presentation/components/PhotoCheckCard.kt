@@ -32,6 +32,7 @@ import com.bageecha.resources.add_photo_filled
 import com.bageecha.resources.add_photo_not_plant
 import com.bageecha.resources.add_photo_result
 import com.bageecha.resources.add_photo_retake
+import com.bageecha.resources.add_photo_save_now
 import com.bageecha.resources.add_photo_take
 import com.bageecha.resources.add_photo_title
 import com.bageecha.resources.ai_cloud
@@ -55,13 +56,15 @@ import org.jetbrains.compose.resources.stringResource
 
 /**
  * Take a photo and the cloud AI names the plant and fills in the form below. The photo is sent for
- * that answer, and a small copy of it is kept with the new plant as its photo.
+ * that answer, and a small copy of it is kept with the new plant as its photo. With [canNameLater],
+ * the owner is told while the AI looks that they can save straight away.
  */
 @Composable
 fun PhotoCheckCard(
     check: PhotoCheck,
     onPhotoTaken: (ByteArray?) -> Unit,
     modifier: Modifier = Modifier,
+    canNameLater: Boolean = false,
 ) {
     val takePhoto = rememberTakePhoto(onPhotoTaken)
     SoftCard(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Dimens.Gap10)) {
@@ -70,6 +73,13 @@ fun PhotoCheckCard(
 
             is PhotoCheck.Looking -> PhotoRow(check.photo, waiting = true) {
                 AiWaitingText(rememberAiWaitStage(check.photo))
+                if (canNameLater) {
+                    Text(
+                        stringResource(Res.string.add_photo_save_now),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = Forest,
+                    )
+                }
             }
 
             is PhotoCheck.Named -> PhotoRow(check.photo) { NamedPlant(check, takePhoto) }

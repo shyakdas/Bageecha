@@ -131,6 +131,13 @@
     <string name="plant_delete_body">ଏହାର ଯତ୍ନର ସବୁ ରେକର୍ଡ ମଧ୍ୟ ଚାଲିଯିବ। ଏହା ଫେରାଇ ହେବ ନାହିଁ।</string>
     <string name="plant_delete_confirm">ହଟାନ୍ତୁ</string>
     <string name="plant_delete_keep">ରହିବାକୁ ଦିଅନ୍ତୁ</string>
+    <string name="plant_rename">ନାମ ବଦଳାନ୍ତୁ</string>
+    <string name="plant_rename_title">ଗଛର ନାମ ବଦଳାନ୍ତୁ</string>
+    <string name="plant_rename_label">ଗଛର ନାମ</string>
+    <string name="plant_naming">ନାମ ଦିଆଯାଉଛି…</string>
+    <string name="plant_tap_to_name">ନାମ ଦେବାକୁ ଦବାନ୍ତୁ</string>
+    <string name="plant_naming_note">AI ଫଟୋ ଦେଖି ଏହି ଗଛର ନାମ ଦେଉଛି।</string>
+    <string name="plant_naming_failed_note">AI ଏହି ଗଛର ନାମ କହିପାରିଲା ନାହିଁ। ନାମ ବଦଳାନ୍ତୁ ଦବାଇ ନିଜେ ନାମ ଦିଅନ୍ତୁ।</string>
     <string name="sun_full">ପୂରା ଖରା</string>
     <string name="sun_half">ଅଧା ଛାଇ</string>
     <string name="sun_shade">ଛାଇ</string>
@@ -390,6 +397,7 @@
     <string name="add_photo_result">ଏହା %1$s ପରି ଲାଗୁଛି</string>
     <string name="add_photo_filled">ତଳେ ଭରିଦିଆଯାଇଛି। କିଛି ଭୁଲ ଥିଲେ ବଦଳାନ୍ତୁ।</string>
     <string name="add_photo_retake">ପୁଣି ନିଅନ୍ତୁ</string>
+    <string name="add_photo_save_now">ଆପଣ ଏବେ ହିଁ ସେଭ କରିପାରିବେ। AI ପରେ ନିଜେ ନାଁ ଭରିଦେବ।</string>
     <string name="add_photo_not_plant">ଏହି ଫଟୋରେ ଗଛ ନାହିଁ। ପତ୍ର ପାଖରୁ ପୁଣି ନିଅନ୍ତୁ।</string>
     <string name="add_photo_failed">ଏବେ ଗଛ ଚିହ୍ନି ହେଲା ନାହିଁ। ଇଣ୍ଟରନେଟ ଦେଖନ୍ତୁ, ବା ନିଜେ ଭରନ୍ତୁ।</string>
     <string name="camera_hint">ଗଛକୁ ଫ୍ରେମ ଭିତରେ ରଖନ୍ତୁ</string>
@@ -410,6 +418,11 @@
     <string name="add_feed_every">କେତେ ଦିନରେ ଥରେ ଖତ</string>
     <string name="add_feed_off">ବନ୍ଦ</string>
     <string name="add_save_failed">ଗଛଟି ଯୋଡ଼ାଯାଇପାରିଲା ନାହିଁ। ତଥ୍ୟ ଦେଖି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।</string>
+    <string name="add_placeholder_name">ନୂଆ ଗଛ %1$d</string>
+    <string name="naming_progress_one">1ଟି ଗଛର ନାମ ଦିଆଯାଉଛି…</string>
+    <string name="naming_progress">%1$dଟି ଗଛର ନାମ ଦିଆଯାଉଛି…</string>
+    <string name="naming_failed_one">1ଟି ଗଛର ନାମ ଦରକାର। ଏହାକୁ ଖୋଲି ନାମ ବଦଳାନ୍ତୁ ଦବାନ୍ତୁ।</string>
+    <string name="naming_failed">%1$dଟି ଗଛର ନାମ ଦରକାର। ପ୍ରତ୍ୟେକକୁ ଖୋଲି ନାମ ବଦଳାନ୍ତୁ ଦବାନ୍ତୁ।</string>
     <string name="kind_money">ମନି ପ୍ଲାଣ୍ଟ</string>
     <string name="kind_hibiscus">ମନ୍ଦାର</string>
     <string name="kind_tulsi">ତୁଳସୀ</string>

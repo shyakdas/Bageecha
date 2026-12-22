@@ -30,5 +30,8 @@ fun PlantDetailRoute(
         onConfirmDelete = viewModel::onConfirmDelete,
         onTakePhoto = takePhoto,
         onRemovePhoto = viewModel::onRemovePhoto,
+        onAskRename = viewModel::onAskRename,
+        onRenameDraft = viewModel::onRenameDraft,
+        onSaveRename = viewModel::onSaveRename,
     )
 }

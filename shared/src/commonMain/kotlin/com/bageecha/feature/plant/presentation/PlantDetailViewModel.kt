@@ -9,7 +9,9 @@ import com.bageecha.core.presentation.Load
 import com.bageecha.core.presentation.Retry
 import com.bageecha.core.presentation.valueOrNull
 import com.bageecha.feature.garden.domain.GardenRepository
+import com.bageecha.feature.garden.domain.PlantEditor
 import com.bageecha.feature.garden.domain.PlantPhotoRepository
+import com.bageecha.feature.garden.domain.model.CareRanges
 import com.bageecha.feature.garden.domain.model.Plant
 import com.bageecha.feature.garden.domain.model.PlantPhoto
 import com.bageecha.ui.photo.PhotoShrinker
@@ -35,6 +37,10 @@ data class PlantDetailUiState(
     val doneSteps: Set<Int> = emptySet(),
     val askDelete: Boolean = false,
     val isDeleting: Boolean = false,
+    /** The name being typed in the rename box, or null while it is closed. */
+    val renameDraft: String? = null,
+    /** Whether the plant can be renamed here. */
+    val canRename: Boolean = false,
 ) {
     /** Loaded, and there is no such plant: removed, or an old link. */
     val isMissing: Boolean get() = !isLoading && !loadFailed && plant == null && !isDeleting
@@ -48,8 +54,11 @@ class PlantDetailViewModel(
     private val photos: PlantPhotoRepository? = null,
     private val shrinker: PhotoShrinker? = null,
     private val analytics: AnalyticsTracker = NoOpAnalyticsTracker,
+    /** Renames the plant; without it there is no Rename. */
+    private val editor: PlantEditor? = null,
 ) : ViewModel() {
     private val doneSteps = MutableStateFlow(emptySet<Int>())
+    private val renameDraft = MutableStateFlow<String?>(null)
     private val delete = MutableStateFlow(DeleteState())
     private val retry = Retry()
     private val deletedChannel = Channel<Unit>(Channel.BUFFERED)
@@ -64,7 +73,8 @@ class PlantDetailViewModel(
         plantPhoto,
         doneSteps,
         delete,
-    ) { load, picture, steps, deleting ->
+        renameDraft,
+    ) { load, picture, steps, deleting, draft ->
         PlantDetailUiState(
             plant = load.valueOrNull,
             photo = picture,
@@ -73,6 +83,8 @@ class PlantDetailViewModel(
             doneSteps = steps,
             askDelete = deleting.ask,
             isDeleting = deleting.deleting,
+            renameDraft = draft,
+            canRename = editor != null,
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS), PlantDetailUiState())
 
@@ -95,6 +107,25 @@ class PlantDetailViewModel(
     fun onRemovePhoto() {
         val repository = photos ?: return
         viewModelScope.launch { runCatching { repository.removePhoto(plantId) } }
+    }
+
+    /** Opens the rename box with the plant's name in it. */
+    fun onAskRename() {
+        renameDraft.value = uiState.value.plant?.name.orEmpty()
+    }
+
+    /** The name typed so far; null closes the box without saving. */
+    fun onRenameDraft(name: String?) {
+        renameDraft.value = name?.take(CareRanges.MAX_NAME_LENGTH)
+    }
+
+    /** Saves the typed name; the plant then stops waiting for the AI to name it. */
+    fun onSaveRename() {
+        val name = renameDraft.value?.trim().orEmpty()
+        val renamer = editor
+        if (name.isEmpty() || renamer == null) return
+        renameDraft.value = null
+        viewModelScope.launch { runCatching { renamer.rename(plantId, name) } }
     }
 
     fun onAskDelete() = delete.update { it.copy(ask = true) }

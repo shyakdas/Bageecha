@@ -5,6 +5,7 @@ import com.bageecha.core.time.toInstantOrNull
 import com.bageecha.feature.garden.domain.model.CareAction
 import com.bageecha.feature.garden.domain.model.CareEvent
 import com.bageecha.feature.garden.domain.model.CareEventType
+import com.bageecha.feature.garden.domain.model.NamingState
 import com.bageecha.feature.garden.domain.model.Plant
 import com.bageecha.feature.garden.domain.model.PlantKind
 import com.bageecha.feature.garden.domain.model.Sunlight
@@ -21,7 +22,9 @@ internal data class BedDocument(
 
 /**
  * `users/{uid}/plants/{plantId}`. Each care field keeps the time before the last one too, so a job
- * marked done by mistake can be undone the same day.
+ * marked done by mistake can be undone the same day. [naming] is "pending" while the AI still has to
+ * name a plant saved before it had named it from its photo, "care" while it only has to fill in the
+ * care of one the owner named, "failed" when it couldn't name it, and null otherwise.
  */
 @Serializable
 internal data class PlantDocument(
@@ -41,7 +44,18 @@ internal data class PlantDocument(
     val healthPercent: Int? = null,
     val issue: String? = null,
     val sticker: String? = null,
+    val naming: String? = null,
 ) {
+    val namingState: NamingState
+        get() = when (naming) {
+            NAMING_PENDING -> NamingState.Pending
+            NAMING_FAILED -> NamingState.Failed
+            else -> NamingState.None
+        }
+
+    /** The AI still has to look at the plant's photo: to name it, or only to fill in its care. */
+    val isWaiting: Boolean get() = naming == NAMING_PENDING || naming == NAMING_CARE
+
     fun toPlant(id: String, bedName: String, history: List<CareEvent> = emptyList()) = Plant(
         id = id,
         name = name,
@@ -59,6 +73,7 @@ internal data class PlantDocument(
         issue = issue,
         sticker = sticker,
         history = history,
+        namingState = namingState,
     )
 
     fun last(action: CareAction): Long? = when (action) {
@@ -74,6 +89,11 @@ internal data class PlantDocument(
     }
 
     companion object {
+        const val NAMING_FIELD = "naming"
+        const val NAMING_PENDING = "pending"
+        const val NAMING_CARE = "care"
+        const val NAMING_FAILED = "failed"
+
         fun lastField(action: CareAction): String = when (action) {
             CareAction.Water -> "lastWateredAt"
             CareAction.Feed -> "lastFedAt"

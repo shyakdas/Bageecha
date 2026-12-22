@@ -123,6 +123,13 @@
     <string name="plant_delete_body">ഇതിന്റെ പരിചരണ രേഖകളും പോകും. ഇത് തിരിച്ചെടുക്കാൻ കഴിയില്ല.</string>
     <string name="plant_delete_confirm">നീക്കുക</string>
     <string name="plant_delete_keep">നിലനിർത്തുക</string>
+    <string name="plant_rename">പേര് മാറ്റുക</string>
+    <string name="plant_rename_title">ചെടിയുടെ പേര് മാറ്റുക</string>
+    <string name="plant_rename_label">ചെടിയുടെ പേര്</string>
+    <string name="plant_naming">പേരിടുന്നു…</string>
+    <string name="plant_tap_to_name">പേരിടാൻ അമർത്തൂ</string>
+    <string name="plant_naming_note">AI ഫോട്ടോ നോക്കി ഈ ചെടിക്ക് പേരിടുന്നു.</string>
+    <string name="plant_naming_failed_note">AI-ക്ക് ഈ ചെടിയുടെ പേര് പറയാനായില്ല. പേര് മാറ്റുക അമർത്തി സ്വയം പേരിടൂ.</string>
     <string name="sun_full">മുഴുവൻ വെയിൽ</string>
     <string name="sun_half">പാതി തണൽ</string>
     <string name="sun_shade">തണൽ</string>
@@ -375,6 +382,7 @@
     <string name="add_photo_result">ഇത് %1$s ആണെന്ന് തോന്നുന്നു</string>
     <string name="add_photo_filled">താഴെ പൂരിപ്പിച്ചിട്ടുണ്ട്. തെറ്റുണ്ടെങ്കിൽ മാറ്റൂ.</string>
     <string name="add_photo_retake">വീണ്ടും എടുക്കുക</string>
+    <string name="add_photo_save_now">നിങ്ങൾക്ക് ഇപ്പോൾത്തന്നെ സേവ് ചെയ്യാം. AI പിന്നീട് തനിയെ പേര് പൂരിപ്പിക്കും.</string>
     <string name="add_photo_not_plant">ഈ ഫോട്ടോയിൽ ചെടിയില്ല. ഇലകളോട് അടുത്ത് വീണ്ടും എടുക്കൂ.</string>
     <string name="add_photo_failed">ഇപ്പോൾ ചെടി തിരിച്ചറിയാനായില്ല. ഇന്റർനെറ്റ് നോക്കൂ, അല്ലെങ്കിൽ സ്വയം പൂരിപ്പിക്കൂ.</string>
     <string name="camera_hint">ചെടി ഫ്രെയിമിനുള്ളിൽ വരുത്തൂ</string>
@@ -395,6 +403,11 @@
     <string name="add_feed_every">വളമിടേണ്ടത്</string>
     <string name="add_feed_off">വേണ്ട</string>
     <string name="add_save_failed">ചെടി ചേർക്കാനായില്ല. വിവരങ്ങൾ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കൂ.</string>
+    <string name="add_placeholder_name">പുതിയ ചെടി %1$d</string>
+    <string name="naming_progress_one">1 ചെടിക്ക് പേരിടുന്നു…</string>
+    <string name="naming_progress">%1$d ചെടികൾക്ക് പേരിടുന്നു…</string>
+    <string name="naming_failed_one">1 ചെടിക്ക് പേര് വേണം. അത് തുറന്ന് പേര് മാറ്റുക അമർത്തൂ.</string>
+    <string name="naming_failed">%1$d ചെടികൾക്ക് പേര് വേണം. ഓരോന്നും തുറന്ന് പേര് മാറ്റുക അമർത്തൂ.</string>
     <string name="kind_money">മണി പ്ലാന്റ്</string>
     <string name="kind_hibiscus">ചെമ്പരത്തി</string>
     <string name="kind_tulsi">തുളസി</string>

@@ -131,6 +131,13 @@
     <string name="plant_delete_body">इसकी देखभाल का पूरा रिकॉर्ड भी हट जाएगा। यह वापस नहीं होगा।</string>
     <string name="plant_delete_confirm">हटाएँ</string>
     <string name="plant_delete_keep">रहने दें</string>
+    <string name="plant_rename">नाम बदलें</string>
+    <string name="plant_rename_title">पौधे का नाम बदलें</string>
+    <string name="plant_rename_label">पौधे का नाम</string>
+    <string name="plant_naming">नाम रखा जा रहा है…</string>
+    <string name="plant_tap_to_name">नाम देने के लिए दबाएँ</string>
+    <string name="plant_naming_note">AI फ़ोटो देखकर इस पौधे का नाम रख रहा है।</string>
+    <string name="plant_naming_failed_note">AI इस पौधे का नाम नहीं बता पाया। नाम बदलें दबाकर खुद नाम दें।</string>
     <string name="sun_full">पूरी धूप</string>
     <string name="sun_half">आधी छाँव</string>
     <string name="sun_shade">छाँव</string>
@@ -390,6 +397,7 @@
     <string name="add_photo_result">यह %1$s लगता है</string>
     <string name="add_photo_filled">नीचे भर दिया है। जो गलत लगे, बदल दें।</string>
     <string name="add_photo_retake">फिर से लें</string>
+    <string name="add_photo_save_now">आप अभी सेव कर सकते हैं। AI नाम बाद में अपने-आप भर देगा।</string>
     <string name="add_photo_not_plant">इस फ़ोटो में पौधा नहीं दिखा। पत्तों के पास से फिर लें।</string>
     <string name="add_photo_failed">अभी पौधा पहचान नहीं पाए। इंटरनेट देखें, या खुद भर दें।</string>
     <string name="camera_hint">पौधे को फ़्रेम के अंदर रखें</string>
@@ -410,6 +418,11 @@
     <string name="add_feed_every">कितने दिन में खाद</string>
     <string name="add_feed_off">बंद</string>
     <string name="add_save_failed">पौधा नहीं जुड़ पाया। जानकारी देखें और फिर कोशिश करें।</string>
+    <string name="add_placeholder_name">नया पौधा %1$d</string>
+    <string name="naming_progress_one">1 पौधे का नाम रखा जा रहा है…</string>
+    <string name="naming_progress">%1$d पौधों के नाम रखे जा रहे हैं…</string>
+    <string name="naming_failed_one">1 पौधे को नाम चाहिए। उसे खोलें और नाम बदलें दबाएँ।</string>
+    <string name="naming_failed">%1$d पौधों को नाम चाहिए। हर एक को खोलें और नाम बदलें दबाएँ।</string>
     <string name="kind_money">मनी प्लांट</string>
     <string name="kind_hibiscus">गुड़हल</string>
     <string name="kind_tulsi">तुलसी</string>

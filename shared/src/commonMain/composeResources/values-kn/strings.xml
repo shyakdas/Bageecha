@@ -123,6 +123,13 @@
     <string name="plant_delete_body">ಅದರ ಆರೈಕೆಯ ದಾಖಲೆಯೂ ಹೋಗುತ್ತದೆ. ಇದನ್ನು ವಾಪಸ್ ಪಡೆಯಲು ಆಗುವುದಿಲ್ಲ.</string>
     <string name="plant_delete_confirm">ಅಳಿಸಿ</string>
     <string name="plant_delete_keep">ಇರಲಿ</string>
+    <string name="plant_rename">ಹೆಸರು ಬದಲಿಸಿ</string>
+    <string name="plant_rename_title">ಗಿಡದ ಹೆಸರು ಬದಲಿಸಿ</string>
+    <string name="plant_rename_label">ಗಿಡದ ಹೆಸರು</string>
+    <string name="plant_naming">ಹೆಸರಿಡುತ್ತಿದ್ದೇವೆ…</string>
+    <string name="plant_tap_to_name">ಹೆಸರಿಡಲು ಒತ್ತಿ</string>
+    <string name="plant_naming_note">AI ಫೋಟೋ ನೋಡಿ ಈ ಗಿಡಕ್ಕೆ ಹೆಸರಿಡುತ್ತಿದೆ.</string>
+    <string name="plant_naming_failed_note">AI ಗೆ ಈ ಗಿಡದ ಹೆಸರು ಹೇಳಲು ಆಗಲಿಲ್ಲ. ಹೆಸರು ಬದಲಿಸಿ ಒತ್ತಿ ನೀವೇ ಹೆಸರಿಡಿ.</string>
     <string name="sun_full">ಪೂರ್ತಿ ಬಿಸಿಲು</string>
     <string name="sun_half">ಅರ್ಧ ನೆರಳು</string>
     <string name="sun_shade">ನೆರಳು</string>
@@ -375,6 +382,7 @@
     <string name="add_photo_result">ಇದು %1$s ತರಹ ಕಾಣುತ್ತದೆ</string>
     <string name="add_photo_filled">ಕೆಳಗೆ ತುಂಬಿದ್ದೇವೆ. ಏನಾದರೂ ತಪ್ಪಿದ್ದರೆ ಬದಲಿಸಿ.</string>
     <string name="add_photo_retake">ಮತ್ತೆ ತೆಗೆಯಿರಿ</string>
+    <string name="add_photo_save_now">ನೀವು ಈಗಲೇ ಸೇವ್ ಮಾಡಬಹುದು. AI ನಂತರ ತಾನಾಗಿಯೇ ಹೆಸರು ತುಂಬುತ್ತದೆ.</string>
     <string name="add_photo_not_plant">ಈ ಫೋಟೋದಲ್ಲಿ ಗಿಡ ಇಲ್ಲ. ಎಲೆಗಳ ಹತ್ತಿರದಿಂದ ಮತ್ತೆ ತೆಗೆಯಿರಿ.</string>
     <string name="add_photo_failed">ಈಗ ಗಿಡ ಗುರುತಿಸಲು ಆಗಲಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ನೋಡಿ, ಅಥವಾ ನೀವೇ ತುಂಬಿ.</string>
     <string name="camera_hint">ಗಿಡವನ್ನು ಚೌಕಟ್ಟಿನ ಒಳಗೆ ಇಡಿ</string>
@@ -395,6 +403,11 @@
     <string name="add_feed_every">ಎಷ್ಟು ದಿನಕ್ಕೊಮ್ಮೆ ಗೊಬ್ಬರ</string>
     <string name="add_feed_off">ಆಫ್</string>
     <string name="add_save_failed">ಗಿಡ ಸೇರಿಸಲು ಆಗಲಿಲ್ಲ. ವಿವರಗಳನ್ನು ನೋಡಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="add_placeholder_name">ಹೊಸ ಗಿಡ %1$d</string>
+    <string name="naming_progress_one">1 ಗಿಡಕ್ಕೆ ಹೆಸರಿಡುತ್ತಿದ್ದೇವೆ…</string>
+    <string name="naming_progress">%1$d ಗಿಡಗಳಿಗೆ ಹೆಸರಿಡುತ್ತಿದ್ದೇವೆ…</string>
+    <string name="naming_failed_one">1 ಗಿಡಕ್ಕೆ ಹೆಸರು ಬೇಕು. ಅದನ್ನು ತೆರೆದು ಹೆಸರು ಬದಲಿಸಿ ಒತ್ತಿ.</string>
+    <string name="naming_failed">%1$d ಗಿಡಗಳಿಗೆ ಹೆಸರು ಬೇಕು. ಪ್ರತಿಯೊಂದನ್ನು ತೆರೆದು ಹೆಸರು ಬದಲಿಸಿ ಒತ್ತಿ.</string>
     <string name="kind_money">ಮನಿ ಪ್ಲಾಂಟ್</string>
     <string name="kind_hibiscus">ದಾಸವಾಳ</string>
     <string name="kind_tulsi">ತುಳಸಿ</string>
