@@ -2,8 +2,8 @@ package com.bageecha.feature.auth.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.bageecha.feature.auth.data.FakeAuthRepository
 import com.bageecha.feature.auth.domain.AuthRepository
+import com.bageecha.feature.auth.domain.SignInProblem
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
@@ -11,6 +11,8 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -19,11 +21,10 @@ data class VerifyCodeUiState(
     val phoneNumber: String,
     val code: String = "",
     val secondsLeft: Int = VerifyCodeViewModel.RESEND_SECONDS,
-    val suggestedCode: String? = null,
     val isVerifying: Boolean = false,
-    val showError: Boolean = false,
+    val problem: SignInProblem? = null,
 ) {
-    val isComplete: Boolean get() = code.length == FakeAuthRepository.CODE_LENGTH
+    val isComplete: Boolean get() = code.length == AuthRepository.CODE_LENGTH
 }
 
 /** Keys on the code screen's number pad. */
@@ -36,15 +37,13 @@ sealed interface CodeKey {
 class VerifyCodeViewModel(
     phoneNumber: String,
     private val auth: AuthRepository,
-    private val smsDelayMillis: Long = SMS_DELAY_MILLIS,
-    private val autofillStepMillis: Long = AUTOFILL_STEP_MILLIS,
 ) : ViewModel() {
     private val state = MutableStateFlow(VerifyCodeUiState(phoneNumber = phoneNumber))
     val uiState: StateFlow<VerifyCodeUiState> = state.asStateFlow()
 
     private val eventChannel = Channel<Unit>(Channel.BUFFERED)
 
-    /** Emits once the code is accepted. */
+    /** Emits once the owner is signed in, by the typed code or by the phone reading the text. */
     val verified: Flow<Unit> = eventChannel.receiveAsFlow()
 
     private var timer: Job? = null
@@ -52,8 +51,8 @@ class VerifyCodeViewModel(
     init {
         startTimer()
         viewModelScope.launch {
-            delay(smsDelayMillis)
-            state.update { if (it.code.isEmpty()) it.copy(suggestedCode = FakeAuthRepository.DemoCode) else it }
+            auth.owner.filterNotNull().first()
+            eventChannel.send(Unit)
         }
     }
 
@@ -64,36 +63,27 @@ class VerifyCodeViewModel(
                 CodeKey.Delete -> current.code.dropLast(1)
                 is CodeKey.Digit -> if (current.isComplete) current.code else current.code + key.value
             }
-            current.copy(code = code, suggestedCode = null, showError = false)
-        }
-    }
-
-    /** Types the code from Messages one digit at a time, like the system autofill. */
-    fun onUseSuggestedCode() {
-        val suggestion = state.value.suggestedCode ?: return
-        state.update { it.copy(code = "", suggestedCode = null) }
-        viewModelScope.launch {
-            suggestion.forEach { digit ->
-                delay(autofillStepMillis)
-                state.update { it.copy(code = it.code + digit) }
-            }
+            current.copy(code = code, problem = null)
         }
     }
 
     fun onResend() {
         if (state.value.secondsLeft > 0) return
-        viewModelScope.launch { auth.sendCode(state.value.phoneNumber) }
+        viewModelScope.launch {
+            val result = auth.sendCode(AuthRepository.COUNTRY_CODE + state.value.phoneNumber)
+            state.update { it.copy(problem = result.exceptionOrNull()?.toProblem()) }
+        }
         startTimer()
     }
 
     fun onVerify() {
         val current = state.value
         if (!current.isComplete || current.isVerifying) return
-        state.update { it.copy(isVerifying = true) }
+        state.update { it.copy(isVerifying = true, problem = null) }
         viewModelScope.launch {
-            val result = auth.verifyCode(current.phoneNumber, current.code)
-            state.update { it.copy(isVerifying = false, showError = result.isFailure) }
-            if (result.isSuccess) eventChannel.send(Unit)
+            val result = auth.verifyCode(current.code)
+            // Signing in changes the owner, which sends the verified event above.
+            state.update { it.copy(isVerifying = false, problem = result.exceptionOrNull()?.toProblem()) }
         }
     }
 
@@ -109,9 +99,8 @@ class VerifyCodeViewModel(
     }
 
     companion object {
-        const val RESEND_SECONDS = 24
-        private const val SMS_DELAY_MILLIS = 1_100L
-        private const val AUTOFILL_STEP_MILLIS = 120L
+        /** Firebase lets a new code be sent after about a minute. */
+        const val RESEND_SECONDS = 60
         private const val ONE_SECOND_MILLIS = 1_000L
     }
 }

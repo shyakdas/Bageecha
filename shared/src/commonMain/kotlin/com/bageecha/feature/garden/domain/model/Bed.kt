@@ -7,8 +7,8 @@ data class Bed(
     val kind: PlantKind,
     val plantCount: Int,
     val needCare: Int,
-    val healthPercent: Int,
-    val featuredPlantId: String,
+    /** The average of the plants' last health checks, or null when none has been checked. */
+    val healthPercent: Int?,
 )
 
 /** Totals shown at the top of My garden. */
@@ -16,4 +16,10 @@ data class GardenStats(
     val plants: Int,
     val beds: Int,
     val needCare: Int,
+)
+
+/** A bed with its plants, for the bed screen. */
+data class BedWithPlants(
+    val bed: Bed,
+    val plants: List<Plant>,
 )

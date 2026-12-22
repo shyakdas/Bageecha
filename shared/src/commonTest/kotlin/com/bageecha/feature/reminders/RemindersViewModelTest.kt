@@ -1,12 +1,16 @@
 package com.bageecha.feature.reminders
 
-import com.bageecha.feature.reminders.data.FakeReminderRepository
+import com.bageecha.feature.reminders.data.FirestoreReminderRepository
 import com.bageecha.feature.reminders.domain.ReminderType
 import com.bageecha.feature.reminders.presentation.NewReminderDraft
 import com.bageecha.feature.reminders.presentation.RemindersViewModel
 import com.bageecha.testing.FixedClock
+import com.bageecha.testing.InMemoryDocumentStore
 import com.bageecha.testing.MainDispatcherTest
+import com.bageecha.testing.TestAuthRepository
 import com.bageecha.testing.keepCollecting
+import com.bageecha.testing.seedSmallGarden
+import com.bageecha.testing.testGarden
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
 import kotlinx.datetime.DayOfWeek
@@ -16,14 +20,16 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
-import kotlin.time.ExperimentalTime
 
-@OptIn(ExperimentalTime::class)
 class RemindersViewModelTest : MainDispatcherTest() {
-    private fun viewModel() = RemindersViewModel(FakeReminderRepository(), FixedClock, TimeZone.UTC)
+    private val store = InMemoryDocumentStore().apply { seedSmallGarden() }
+    private val auth = TestAuthRepository()
+    private val reminders = FirestoreReminderRepository(store, auth, FixedClock)
+
+    private fun viewModel() = RemindersViewModel(reminders, testGarden(store, auth), FixedClock, TimeZone.UTC)
 
     @Test
-    fun showsTodaysRemindersInTimeOrder() = runTest {
+    fun startsEmptyWithTheWeekAndTheBeds() = runTest {
         val vm = viewModel()
         keepCollecting(vm.uiState)
         advanceUntilIdle()
@@ -31,36 +37,9 @@ class RemindersViewModelTest : MainDispatcherTest() {
         val state = vm.uiState.value
         assertEquals(7, state.days.size)
         assertEquals(DayOfWeek.MONDAY, state.days.first().dayOfWeek)
-        assertEquals(
-            listOf("Water terrace pots", "Check the hibiscus", "Mist the ferns"),
-            state.reminders.map {
-                it.title
-            },
-        )
-        assertEquals(3, state.onCount)
-    }
-
-    @Test
-    fun pickingADayShowsThatDay() = runTest {
-        val vm = viewModel()
-        keepCollecting(vm.uiState)
-        vm.onDaySelected(6)
-        advanceUntilIdle()
-
-        assertEquals(DayOfWeek.SUNDAY, vm.uiState.value.days[6].dayOfWeek)
-        assertTrue(vm.uiState.value.reminders.any { it.title == "Feed the roses" })
-    }
-
-    @Test
-    fun switchingOffAReminderLowersTheCount() = runTest {
-        val vm = viewModel()
-        keepCollecting(vm.uiState)
-        advanceUntilIdle()
-
-        vm.onToggle(vm.uiState.value.reminders.first())
-        advanceUntilIdle()
-        assertFalse(vm.uiState.value.reminders.first().isOn)
-        assertEquals(2, vm.uiState.value.onCount)
+        assertFalse(state.isLoading)
+        assertFalse(state.hasAny)
+        assertEquals(setOf("Terrace pots", "Front garden"), state.bedNames.toSet())
     }
 
     @Test
@@ -68,12 +47,52 @@ class RemindersViewModelTest : MainDispatcherTest() {
         val vm = viewModel()
         keepCollecting(vm.uiState)
         vm.onOpenSheet()
-        vm.onDraftChanged(NewReminderDraft(ReminderType.Mist, "Back fence", LocalTime(8, 0)))
+        vm.onDraftChanged(NewReminderDraft(ReminderType.Mist, "Front garden", LocalTime(8, 0)))
         vm.onSave()
         advanceUntilIdle()
 
         val state = vm.uiState.value
         assertFalse(state.showSheet)
-        assertTrue(state.reminders.any { it.title == "Mist back fence" && it.time == LocalTime(8, 0) })
+        val saved = state.reminders.single()
+        assertEquals(ReminderType.Mist, saved.type)
+        assertEquals("Front garden", saved.bedName)
+        assertTrue(saved.isDaily)
+        assertEquals(1, state.onCount)
+    }
+
+    @Test
+    fun switchingOffAReminderLowersTheCount() = runTest {
+        reminders.add(ReminderType.Water, null, LocalTime(7, 0))
+        val vm = viewModel()
+        keepCollecting(vm.uiState)
+        advanceUntilIdle()
+
+        vm.onToggle(vm.uiState.value.reminders.first())
+        advanceUntilIdle()
+        assertFalse(vm.uiState.value.reminders.first().isOn)
+        assertEquals(0, vm.uiState.value.onCount)
+    }
+
+    @Test
+    fun aDayWithoutRemindersIsEmptyButNotTheWholeList() = runTest {
+        reminders.add(ReminderType.Feed, null, LocalTime(7, 0), days = setOf(DayOfWeek.SUNDAY))
+        val vm = viewModel()
+        keepCollecting(vm.uiState)
+        advanceUntilIdle()
+        assertTrue(vm.uiState.value.isDayEmpty)
+
+        vm.onDaySelected(6)
+        advanceUntilIdle()
+        assertEquals(DayOfWeek.SUNDAY, vm.uiState.value.days[6].dayOfWeek)
+        assertEquals(1, vm.uiState.value.reminders.size)
+    }
+
+    @Test
+    fun aRefusedReadShowsTheError() = runTest {
+        store.failReads = true
+        val vm = viewModel()
+        keepCollecting(vm.uiState)
+        advanceUntilIdle()
+        assertTrue(vm.uiState.value.loadFailed)
     }
 }

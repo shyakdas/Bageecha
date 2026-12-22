@@ -24,7 +24,6 @@ fun SettingsRoute(
             onCloseLanguages = viewModel::onCloseLanguages,
             onLanguagePicked = viewModel::onLanguagePicked,
             onNotifications = viewModel::onNotifications,
-            onToggleOwnKey = viewModel::onToggleOwnKey,
             onSignOut = viewModel::onSignOut,
         ),
     )

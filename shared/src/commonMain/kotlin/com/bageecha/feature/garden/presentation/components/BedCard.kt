@@ -52,7 +52,6 @@ fun BedCard(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val healthLabel = stringResource(Res.string.garden_health, bed.healthPercent)
     Surface(
         onClick = onClick,
         modifier = modifier.softShadow(Shapes.Card),
@@ -84,7 +83,10 @@ fun BedCard(
                 style = MaterialTheme.typography.bodySmall,
                 color = InkSoft,
             )
-            HealthBar(bed.healthPercent, Modifier.semantics { contentDescription = healthLabel })
+            bed.healthPercent?.let { health ->
+                val healthLabel = stringResource(Res.string.garden_health, health)
+                HealthBar(health, Modifier.semantics { contentDescription = healthLabel })
+            }
         }
     }
 }

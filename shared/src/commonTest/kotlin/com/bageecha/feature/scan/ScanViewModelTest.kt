@@ -1,10 +1,9 @@
 package com.bageecha.feature.scan
 
-import com.bageecha.feature.assistant.data.FakeCareAssistant
 import com.bageecha.feature.assistant.domain.ScanMode
 import com.bageecha.feature.scan.presentation.ScanViewModel
 import com.bageecha.testing.MainDispatcherTest
-import kotlinx.coroutines.test.advanceTimeBy
+import com.bageecha.testing.ScriptedAssistant
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
@@ -15,34 +14,37 @@ import kotlin.test.assertTrue
 
 class ScanViewModelTest : MainDispatcherTest() {
     @Test
-    fun checkRunsToAResult() = runTest {
-        val vm = ScanViewModel(FakeCareAssistant())
-        advanceTimeBy(500)
-        assertTrue(vm.uiState.value.isChecking)
-        assertTrue(vm.uiState.value.progress in 1..99)
-
+    fun withoutTheModelTheScreenSaysComingSoon() = runTest {
+        val vm = ScanViewModel(assistant = null)
         advanceUntilIdle()
-        val result = vm.uiState.value.result
+        assertFalse(vm.uiState.value.isAvailable)
+        assertNull(vm.uiState.value.result)
+    }
+
+    @Test
+    fun checkRunsToAResult() = runTest {
+        val vm = ScanViewModel(ScriptedAssistant())
+        assertTrue(vm.uiState.value.isChecking)
+        advanceUntilIdle()
+
         assertEquals(100, vm.uiState.value.progress)
-        assertEquals(92, result?.confidencePercent)
-        assertTrue(result?.needsCare == true)
+        assertEquals(ScriptedAssistant.CONFIDENCE, vm.uiState.value.result?.confidencePercent)
     }
 
     @Test
     fun changingModeStartsAgain() = runTest {
-        val vm = ScanViewModel(FakeCareAssistant())
+        val vm = ScanViewModel(ScriptedAssistant())
         advanceUntilIdle()
         vm.onModeSelected(ScanMode.Identify)
         assertNull(vm.uiState.value.result)
 
         advanceUntilIdle()
-        assertFalse(vm.uiState.value.result?.needsCare ?: true)
-        assertEquals(ScanMode.Identify, vm.uiState.value.mode)
+        assertEquals(false, vm.uiState.value.result?.needsCare)
     }
 
     @Test
     fun flashToggles() {
-        val vm = ScanViewModel(FakeCareAssistant())
+        val vm = ScanViewModel(assistant = null)
         vm.onToggleFlash()
         assertTrue(vm.uiState.value.flashOn)
     }

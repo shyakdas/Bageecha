@@ -2,6 +2,10 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- Firebase sync, and the offline banner. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
     <!-- Firebase Analytics would add the advertising ID permission; Bageecha never reads it. -->
     <uses-permission
         android:name="com.google.android.gms.permission.AD_ID"

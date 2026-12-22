@@ -26,6 +26,8 @@ import com.bageecha.feature.today.presentation.TodayUiState
 import com.bageecha.resources.Res
 import com.bageecha.resources.today_all_done
 import com.bageecha.resources.today_all_done_sub
+import com.bageecha.resources.today_empty_body
+import com.bageecha.resources.today_empty_title
 import com.bageecha.resources.today_need_you
 import com.bageecha.resources.today_need_you_one
 import com.bageecha.resources.today_need_you_sub
@@ -80,15 +82,16 @@ fun TodayHero(
             }
         }
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            val title = when (state.openCount) {
-                0 -> stringResource(Res.string.today_all_done)
-                1 -> stringResource(Res.string.today_need_you_one)
+            val title = when {
+                !state.hasPlants -> stringResource(Res.string.today_empty_title)
+                state.openCount == 0 -> stringResource(Res.string.today_all_done)
+                state.openCount == 1 -> stringResource(Res.string.today_need_you_one)
                 else -> stringResource(Res.string.today_need_you, state.openCount)
             }
-            val body = if (state.openCount == 0) {
-                stringResource(Res.string.today_all_done_sub)
-            } else {
-                stringResource(Res.string.today_need_you_sub, state.minutesLeft)
+            val body = when {
+                !state.hasPlants -> stringResource(Res.string.today_empty_body)
+                state.openCount == 0 -> stringResource(Res.string.today_all_done_sub)
+                else -> stringResource(Res.string.today_need_you_sub, state.minutesLeft)
             }
             Text(title, style = MaterialTheme.typography.titleLarge, color = Color.White)
             Text(body, style = MaterialTheme.typography.bodyMedium, color = MintInk)

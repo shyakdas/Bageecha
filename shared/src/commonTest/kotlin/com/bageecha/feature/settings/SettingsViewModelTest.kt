@@ -1,15 +1,18 @@
 package com.bageecha.feature.settings
 
-import com.bageecha.feature.auth.data.FakeAuthRepository
-import com.bageecha.feature.auth.domain.SignInMethod
-import com.bageecha.feature.garden.data.FakeGardenRepository
-import com.bageecha.feature.plus.data.FakePlusRepository
-import com.bageecha.feature.settings.data.InMemorySettingsRepository
+import com.bageecha.feature.plus.data.FirestorePlusRepository
+import com.bageecha.feature.settings.data.StoredSettingsRepository
 import com.bageecha.feature.settings.domain.AppLanguage
 import com.bageecha.feature.settings.domain.TextSize
 import com.bageecha.feature.settings.presentation.SettingsViewModel
+import com.bageecha.testing.FixedClock
+import com.bageecha.testing.InMemoryDocumentStore
 import com.bageecha.testing.MainDispatcherTest
+import com.bageecha.testing.MemoryKeyValueStore
+import com.bageecha.testing.TestAuthRepository
 import com.bageecha.testing.keepCollecting
+import com.bageecha.testing.seedSmallGarden
+import com.bageecha.testing.testGarden
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
@@ -20,35 +23,40 @@ import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 class SettingsViewModelTest : MainDispatcherTest() {
-    private val auth = FakeAuthRepository()
-    private val settings = InMemorySettingsRepository()
+    private val store = InMemoryDocumentStore().apply { seedSmallGarden() }
+    private val auth = TestAuthRepository()
+    private val phone = MemoryKeyValueStore()
+    private val settings = StoredSettingsRepository(phone)
 
-    private fun viewModel() = SettingsViewModel(settings, auth, FakeGardenRepository(), FakePlusRepository())
+    private fun viewModel() = SettingsViewModel(
+        settings,
+        auth,
+        testGarden(store, auth),
+        FirestorePlusRepository(store, auth, FixedClock),
+    )
 
     @Test
     fun showsTheOwnerAndTheirGarden() = runTest {
-        auth.signInWith(SignInMethod.Google)
         val vm = viewModel()
         keepCollecting(vm.uiState)
         advanceUntilIdle()
 
-        assertEquals("Ruchira", vm.uiState.value.owner?.name)
-        assertEquals(500, vm.uiState.value.plantCount)
+        assertEquals("Asha", vm.uiState.value.owner?.name)
+        assertEquals(3, vm.uiState.value.plantCount)
+        assertFalse(vm.uiState.value.isPlus)
     }
 
     @Test
-    fun changesAreSaved() = runTest {
+    fun changesAreSavedOnThePhone() = runTest {
         val vm = viewModel()
         keepCollecting(vm.uiState)
         vm.onTextSize(TextSize.Largest)
         vm.onNotifications(false)
-        vm.onToggleOwnKey()
         advanceUntilIdle()
 
-        val saved = settings.settings.value
-        assertEquals(TextSize.Largest, saved.textSize)
-        assertFalse(saved.notificationsOn)
-        assertTrue(saved.ownAiKeyAdded)
+        val reopened = StoredSettingsRepository(phone).settings.value
+        assertEquals(TextSize.Largest, reopened.textSize)
+        assertFalse(reopened.notificationsOn)
     }
 
     @Test
@@ -67,7 +75,6 @@ class SettingsViewModelTest : MainDispatcherTest() {
 
     @Test
     fun signOutClearsTheOwner() = runTest {
-        auth.signInWith(SignInMethod.Phone)
         val vm = viewModel()
         vm.onSignOut()
         vm.signedOut.first()

@@ -11,6 +11,7 @@ fun TodayRoute(
     onOpenPlant: (String) -> Unit,
     onScan: () -> Unit,
     onOpenSettings: () -> Unit,
+    onAddPlant: () -> Unit,
     viewModel: TodayViewModel = koinViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -21,5 +22,8 @@ fun TodayRoute(
         onOpenPlant = onOpenPlant,
         onScan = onScan,
         onOpenSettings = onOpenSettings,
+        onAddPlant = onAddPlant,
+        onRetry = viewModel::onRetry,
+        onSignOut = viewModel::onSignOut,
     )
 }

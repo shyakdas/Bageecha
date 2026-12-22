@@ -32,6 +32,9 @@ sealed interface AppDestination {
     data class PlantDetail(val plantId: String) : AppDestination
 
     @Serializable
+    data class Bed(val bedId: String) : AppDestination
+
+    @Serializable
     data class Talk(val plantId: String) : AppDestination
 
     @Serializable

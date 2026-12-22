@@ -3,8 +3,8 @@
 Bageecha is a plant care app for home gardeners: today's list (water / check / feed), a photo health
 check, a voice plant helper, reminders, beds and Bageecha Plus. Kotlin Multiplatform for **Android and
 iOS**: `:shared` holds domain, data, ViewModels and the Compose Multiplatform UI; `:androidApp` and
-`iosApp/` are thin shells. Right now all data is **fake and in memory** (UI preview); the backend
-comes next.
+`iosApp/` are thin shells. Data is **real**: Firebase Auth and Cloud Firestore,
+offline first (Firestore's phone copy plus a background sync job). Console steps: `firebase/README.md`.
 
 ## Build and verify
 
@@ -26,7 +26,7 @@ Detekt: `config/detekt/detekt.yml` (MagicNumber on, LongMethod 60, LongParameter
 
 ## Conventions
 
-- Feature layout: `feature/<x>/domain` (interfaces, models, no Compose), `data` (fakes now, real later),
+- Feature layout: `feature/<x>/domain` (interfaces, models, no Compose), `data` (Firestore repositories),
   `presentation/XxxViewModel.kt` + `screen/XxxRoute.kt` (gets the ViewModel with `koinViewModel()`) +
   `screen/XxxScreen.kt` (stateless: state in, lambdas out) + `components/`.
 - State: `MutableStateFlow` + `asStateFlow()` or `combine(...).stateIn(WhileSubscribed(5_000))`.
@@ -41,8 +41,16 @@ Detekt: `config/detekt/detekt.yml` (MagicNumber on, LongMethod 60, LongParameter
 - Commits and PR titles: Conventional Commits with a lowercase subject (`feat(today): add x`); PR body of
   at least 20 characters. Branch prefixes `feat/ fix/ chore/ docs/ test/ refactor/`.
 
-## Swapping in the backend
+## Data layer
 
-Each fake implements a domain interface bound in `di/SharedModules.kt`: `GardenRepository`,
-`ReminderRepository`, `CareAssistant`, `AuthRepository`, `SettingsRepository`, `PlusRepository`,
-`WeatherRepository`. Replace the binding; screens and ViewModels don't change.
+- Repositories (`FirestoreGardenRepository`, `FirestoreReminderRepository`, `FirestorePlusRepository`,
+  `StoredSettingsRepository`) live in commonMain and talk to `core/data/DocumentStore`, documents as
+  JSON with times in epoch milliseconds. Paths are in `core/data/OwnerPaths`; rules in `firebase/`.
+- Platform pieces come from `androidPlatformModule` (Firebase Android SDK, WorkManager `SyncWorker`)
+  and `iosPlatformModule(auth, firestore)`, which wraps the Swift bridges in
+  `iosApp/iosApp/FirebaseBridges.swift` (Firebase iOS SDK by SwiftPM, `BackgroundSync` with BGTaskScheduler).
+- Screens show loading skeletons, empty panels and `LoadFailedPanel` from `ui/components/States.kt`;
+  ViewModels load through `core/presentation/Load` + `Retry`.
+- No fake data in the app. Tests use `InMemoryDocumentStore` and `TestAuthRepository` from
+  `commonTest/testing`; screenshot fixtures stay in `androidApp/src/test`.
+- `CareAssistant` (AI) has no binding yet, so Scan and Talk show "coming soon".

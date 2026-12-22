@@ -31,5 +31,4 @@ data class AppSettings(
     val language: AppLanguage = AppLanguage.English,
     val textSize: TextSize = TextSize.Default,
     val notificationsOn: Boolean = true,
-    val ownAiKeyAdded: Boolean = false,
 )

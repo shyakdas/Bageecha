@@ -22,7 +22,6 @@ fun VerifyCodeRoute(
         state = state,
         onBack = onBack,
         onKey = viewModel::onKey,
-        onUseSuggestedCode = viewModel::onUseSuggestedCode,
         onResend = viewModel::onResend,
         onVerify = viewModel::onVerify,
     )

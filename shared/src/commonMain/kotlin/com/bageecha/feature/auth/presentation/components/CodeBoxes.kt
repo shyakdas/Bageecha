@@ -33,10 +33,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import com.bageecha.feature.auth.data.FakeAuthRepository
+import com.bageecha.feature.auth.domain.AuthRepository
 import com.bageecha.resources.Res
 import com.bageecha.resources.code_box
 import com.bageecha.ui.motion.bouncySpring
+import com.bageecha.ui.theme.Danger
 import com.bageecha.ui.theme.Forest
 import com.bageecha.ui.theme.Leaf
 import com.bageecha.ui.theme.LeafWash
@@ -44,25 +45,43 @@ import com.bageecha.ui.theme.Outline
 import com.bageecha.ui.theme.Shapes
 import org.jetbrains.compose.resources.stringResource
 
-/** Six digit boxes. The next box shows a blinking caret; all turn green once full. */
+/** Six digit boxes. The next box shows a blinking caret; all turn green once full, red for a wrong code. */
 @Composable
 fun CodeBoxes(
     code: String,
     modifier: Modifier = Modifier,
+    isError: Boolean = false,
 ) {
-    val full = code.length == FakeAuthRepository.CODE_LENGTH
+    val full = code.length == AuthRepository.CODE_LENGTH
     Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        repeat(FakeAuthRepository.CODE_LENGTH) { index ->
+        repeat(AuthRepository.CODE_LENGTH) { index ->
             val digit = code.getOrNull(index)
             val active = index == code.length
             val label = stringResource(Res.string.code_box, index + 1)
-            val background by animateColorAsState(if (full) LeafWash else Color.White, label = "boxBackground")
+            val background by animateColorAsState(
+                if (full &&
+                    !isError
+                ) {
+                    LeafWash
+                } else {
+                    Color.White
+                },
+                label = "boxBackground",
+            )
             Box(
                 modifier = Modifier
                     .weight(1f)
                     .height(60.dp)
                     .background(background, Shapes.Small)
-                    .border(if (full || active) 2.dp else 1.dp, if (full || active) Leaf else Outline, Shapes.Small)
+                    .border(
+                        width = if (isError || full || active) 2.dp else 1.dp,
+                        color = when {
+                            isError -> Danger
+                            full || active -> Leaf
+                            else -> Outline
+                        },
+                        shape = Shapes.Small,
+                    )
                     .semantics { contentDescription = label },
                 contentAlignment = Alignment.Center,
             ) {

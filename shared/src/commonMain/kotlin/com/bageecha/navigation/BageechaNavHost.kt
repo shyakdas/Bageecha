@@ -17,6 +17,7 @@ import androidx.navigation.toRoute
 import com.bageecha.feature.addplant.presentation.screen.AddPlantRoute
 import com.bageecha.feature.auth.presentation.screen.SignInRoute
 import com.bageecha.feature.auth.presentation.screen.VerifyCodeRoute
+import com.bageecha.feature.bed.presentation.screen.BedRoute
 import com.bageecha.feature.garden.presentation.screen.GardenRoute
 import com.bageecha.feature.onboarding.presentation.screen.WelcomeRoute
 import com.bageecha.feature.plant.presentation.screen.PlantDetailRoute
@@ -31,11 +32,12 @@ import com.bageecha.feature.today.presentation.screen.TodayRoute
 @Composable
 fun BageechaNavHost(
     navController: NavHostController,
+    startDestination: AppDestination,
     modifier: Modifier = Modifier,
 ) {
     NavHost(
         navController = navController,
-        startDestination = AppDestination.Welcome,
+        startDestination = startDestination,
         modifier = modifier,
         enterTransition = { slideIn() },
         exitTransition = { fadeOut(tween(FADE_MILLIS)) },
@@ -74,11 +76,12 @@ private fun NavGraphBuilder.mainTabs(navController: NavHostController) {
             onOpenPlant = { navController.navigate(AppDestination.PlantDetail(it)) },
             onScan = { navController.navigate(AppDestination.Scan) },
             onOpenSettings = { navController.openTab(MainTab.Settings) },
+            onAddPlant = { navController.navigate(AppDestination.AddPlant) },
         )
     }
     composable<AppDestination.Garden>(enterTransition = { tabFade() }, popEnterTransition = { tabFade() }) {
         GardenRoute(
-            onOpenPlant = { navController.navigate(AppDestination.PlantDetail(it)) },
+            onOpenBed = { navController.navigate(AppDestination.Bed(it)) },
             onAddPlant = { navController.navigate(AppDestination.AddPlant) },
         )
     }
@@ -88,7 +91,8 @@ private fun NavGraphBuilder.mainTabs(navController: NavHostController) {
     composable<AppDestination.Settings>(enterTransition = { tabFade() }, popEnterTransition = { tabFade() }) {
         SettingsRoute(
             onOpenPlus = { navController.navigate(AppDestination.Plus) },
-            onSignedOut = { navController.signOut() },
+            // The app root sends everyone back to Welcome when the owner signs out.
+            onSignedOut = {},
         )
     }
 }
@@ -109,6 +113,14 @@ private fun NavGraphBuilder.innerScreens(navController: NavHostController) {
             onTalk = { navController.navigate(AppDestination.Talk(it)) },
         )
     }
+    composable<AppDestination.Bed> { entry ->
+        BedRoute(
+            bedId = entry.toRoute<AppDestination.Bed>().bedId,
+            onBack = { navController.popBackStack() },
+            onOpenPlant = { navController.navigate(AppDestination.PlantDetail(it)) },
+            onAddPlant = { navController.navigate(AppDestination.AddPlant) },
+        )
+    }
     composable<AppDestination.Talk> { entry ->
         TalkRoute(plantId = entry.toRoute<AppDestination.Talk>().plantId, onBack = { navController.popBackStack() })
     }
@@ -125,10 +137,11 @@ private fun NavGraphBuilder.innerScreens(navController: NavHostController) {
 
 /** After sign-in: Today becomes the bottom of the stack, so Back leaves the app. */
 private fun NavHostController.openHome() = navigate(AppDestination.Today) {
-    popUpTo(AppDestination.Welcome) { inclusive = true }
+    popUpTo(graph.id) { inclusive = true }
 }
 
-private fun NavHostController.signOut() = navigate(AppDestination.Welcome) {
+/** Back to Welcome with nothing behind it, after signing out here or on another phone. */
+fun NavHostController.signOut() = navigate(AppDestination.Welcome) {
     popUpTo(graph.id) { inclusive = true }
 }
 

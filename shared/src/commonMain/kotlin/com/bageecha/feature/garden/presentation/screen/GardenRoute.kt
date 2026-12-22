@@ -8,7 +8,7 @@ import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
 fun GardenRoute(
-    onOpenPlant: (String) -> Unit,
+    onOpenBed: (String) -> Unit,
     onAddPlant: () -> Unit,
     viewModel: GardenViewModel = koinViewModel(),
 ) {
@@ -17,7 +17,8 @@ fun GardenRoute(
         state = state,
         onQueryChanged = viewModel::onQueryChanged,
         onFilterSelected = viewModel::onFilterSelected,
-        onOpenPlant = onOpenPlant,
+        onOpenBed = onOpenBed,
         onAddPlant = onAddPlant,
+        onRetry = viewModel::onRetry,
     )
 }

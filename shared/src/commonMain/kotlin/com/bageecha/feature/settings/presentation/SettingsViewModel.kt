@@ -73,8 +73,6 @@ class SettingsViewModel(
 
     fun onNotifications(on: Boolean) = settings.setNotificationsOn(on)
 
-    fun onToggleOwnKey() = settings.setOwnAiKeyAdded(!settings.settings.value.ownAiKeyAdded)
-
     fun onSignOut() {
         viewModelScope.launch {
             auth.signOut()

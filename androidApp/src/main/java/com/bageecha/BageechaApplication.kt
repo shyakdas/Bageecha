@@ -2,6 +2,7 @@ package com.bageecha
 
 import android.app.Application
 import com.bageecha.di.sharedModules
+import com.bageecha.platform.androidPlatformModule
 import org.koin.android.ext.koin.androidContext
 import org.koin.core.context.startKoin
 
@@ -10,7 +11,7 @@ class BageechaApplication : Application() {
         super.onCreate()
         startKoin {
             androidContext(this@BageechaApplication)
-            modules(sharedModules)
+            modules(sharedModules(androidPlatformModule))
         }
     }
 }

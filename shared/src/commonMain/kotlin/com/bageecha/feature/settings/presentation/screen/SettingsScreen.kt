@@ -35,24 +35,19 @@ import com.bageecha.feature.settings.presentation.SettingsUiState
 import com.bageecha.feature.settings.presentation.components.LanguageSheet
 import com.bageecha.feature.settings.presentation.components.TextSizeCard
 import com.bageecha.resources.Res
-import com.bageecha.resources.method_facebook
 import com.bageecha.resources.method_google
 import com.bageecha.resources.method_phone
 import com.bageecha.resources.settings_ai_helper
 import com.bageecha.resources.settings_ai_helper_value
 import com.bageecha.resources.settings_language
-import com.bageecha.resources.settings_morning_reminder
-import com.bageecha.resources.settings_morning_time
 import com.bageecha.resources.settings_notifications
-import com.bageecha.resources.settings_own_key
-import com.bageecha.resources.settings_own_key_add
-import com.bageecha.resources.settings_own_key_added
 import com.bageecha.resources.settings_plus
 import com.bageecha.resources.settings_plus_body
 import com.bageecha.resources.settings_plus_on
 import com.bageecha.resources.settings_sign_out
 import com.bageecha.resources.settings_signed_in_with
 import com.bageecha.resources.settings_title
+import com.bageecha.resources.settings_your_garden
 import com.bageecha.ui.components.BageechaSwitch
 import com.bageecha.ui.components.SecondaryButton
 import com.bageecha.ui.components.SoftCard
@@ -122,13 +117,20 @@ private fun ProfileCard(
             horizontalArrangement = Arrangement.spacedBy(Dimens.Gap14),
         ) {
             Box(Modifier.size(52.dp).background(Lime, CircleShape), contentAlignment = Alignment.Center) {
-                Text(owner?.name?.take(1).orEmpty(), style = MaterialTheme.typography.titleLarge, color = Forest)
+                Text(
+                    owner?.name?.take(1)?.uppercase().orEmpty(),
+                    style = MaterialTheme.typography.titleLarge,
+                    color = Forest,
+                )
             }
             Column {
-                Text(owner?.name.orEmpty(), style = MaterialTheme.typography.titleMedium, color = Ink)
+                Text(
+                    owner?.name ?: stringResource(Res.string.settings_your_garden),
+                    style = MaterialTheme.typography.titleMedium,
+                    color = Ink,
+                )
                 val method = when (owner?.method) {
                     SignInMethod.Google -> stringResource(Res.string.method_google)
-                    SignInMethod.Facebook -> stringResource(Res.string.method_facebook)
                     else -> stringResource(Res.string.method_phone)
                 }
                 Text(
@@ -193,26 +195,10 @@ private fun SettingsRows(
         )
         RowDivider()
         SettingRow(
-            stringResource(Res.string.settings_morning_reminder),
-            stringResource(Res.string.settings_morning_time),
-            InkSoft,
-        )
-        RowDivider()
-        SettingRow(
             stringResource(Res.string.settings_ai_helper),
             stringResource(Res.string.settings_ai_helper_value),
             InkSoft,
         )
-        RowDivider()
-        val keyValue =
-            stringResource(
-                if (state.settings.ownAiKeyAdded) {
-                    Res.string.settings_own_key_added
-                } else {
-                    Res.string.settings_own_key_add
-                },
-            )
-        SettingRow(stringResource(Res.string.settings_own_key), keyValue, Leaf, actions.onToggleOwnKey)
         RowDivider()
         Row(
             Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 10.dp),

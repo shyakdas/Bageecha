@@ -22,6 +22,10 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.unit.dp
 import com.bageecha.core.format.DateFormats
 import com.bageecha.feature.reminders.domain.Reminder
+import com.bageecha.resources.Res
+import com.bageecha.resources.reminder_row_title
+import com.bageecha.resources.reminders_every_day
+import com.bageecha.resources.reminders_whole_garden
 import com.bageecha.ui.components.BageechaSwitch
 import com.bageecha.ui.components.SoftCard
 import com.bageecha.ui.theme.Dimens
@@ -29,6 +33,8 @@ import com.bageecha.ui.theme.Forest
 import com.bageecha.ui.theme.Ink
 import com.bageecha.ui.theme.InkSoft
 import com.bageecha.ui.theme.Shapes
+import kotlinx.datetime.DayOfWeek
+import org.jetbrains.compose.resources.stringResource
 
 /** A reminder: its time on the left, then what it is and its on/off switch. */
 @Composable
@@ -62,11 +68,24 @@ fun ReminderRow(
                     Icon(style.icon, contentDescription = null, tint = style.ink)
                 }
                 Column(Modifier.weight(1f).alpha(fade)) {
-                    Text(reminder.title, style = MaterialTheme.typography.titleSmall, color = Ink)
-                    Text(reminder.detail, style = MaterialTheme.typography.bodySmall, color = InkSoft)
+                    val place = reminder.bedName ?: stringResource(Res.string.reminders_whole_garden)
+                    Text(
+                        stringResource(Res.string.reminder_row_title, stringResource(style.label), place),
+                        style = MaterialTheme.typography.titleSmall,
+                        color = Ink,
+                    )
+                    Text(repeatText(reminder), style = MaterialTheme.typography.bodySmall, color = InkSoft)
                 }
                 BageechaSwitch(checked = reminder.isOn, onCheckedChange = { onToggle() })
             }
         }
     }
+}
+
+/** "Every day", or the days it repeats on, such as "Mon, Thu". */
+@Composable
+private fun repeatText(reminder: Reminder): String = if (reminder.isDaily) {
+    stringResource(Res.string.reminders_every_day)
+} else {
+    DayOfWeek.entries.filter { it in reminder.days }.joinToString(", ") { DateFormats.shortDayName(it) }
 }

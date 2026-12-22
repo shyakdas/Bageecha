@@ -1,61 +1,70 @@
 package com.bageecha.feature.plant
 
-import com.bageecha.feature.garden.data.FakeGardenRepository
+import com.bageecha.feature.garden.domain.model.CareEventType
 import com.bageecha.feature.plant.presentation.PlantDetailViewModel
+import com.bageecha.testing.InMemoryDocumentStore
 import com.bageecha.testing.MainDispatcherTest
+import com.bageecha.testing.TestAuthRepository
 import com.bageecha.testing.keepCollecting
-import kotlinx.coroutines.test.advanceTimeBy
-import kotlinx.coroutines.test.runCurrent
+import com.bageecha.testing.seedSmallGarden
+import com.bageecha.testing.testGarden
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
+import kotlin.test.assertTrue
 
 class PlantDetailViewModelTest : MainDispatcherTest() {
-    @Test
-    fun loadsThePlantAndItsCarePlan() = runTest {
-        val vm = PlantDetailViewModel("hibiscus", FakeGardenRepository())
-        keepCollecting(vm.uiState)
-        runCurrent()
+    private val store = InMemoryDocumentStore().apply { seedSmallGarden() }
+    private val auth = TestAuthRepository()
+    private val garden = testGarden(store, auth)
 
-        val plant = vm.uiState.value.plant
-        assertNotNull(plant)
-        assertEquals(3, plant.diagnosis?.steps?.size)
+    @Test
+    fun loadsThePlantWithItsBedAndHistory() = runTest {
+        val money = garden.observeTodayTasks().first().first { it.plantId == "money" }
+        garden.markDone(money)
+
+        val vm = PlantDetailViewModel("money", garden)
+        keepCollecting(vm.uiState)
+        advanceUntilIdle()
+
+        val plant = assertNotNull(vm.uiState.value.plant)
+        assertEquals("Terrace pots", plant.bedName)
+        assertEquals(listOf(CareEventType.Water), plant.history.map { it.type })
+        assertFalse(vm.uiState.value.isMissing)
     }
 
     @Test
     fun stepsTickOnAndOff() = runTest {
-        val vm = PlantDetailViewModel("hibiscus", FakeGardenRepository())
+        val vm = PlantDetailViewModel("rose", garden)
         keepCollecting(vm.uiState)
         vm.onToggleStep(1)
         vm.onToggleStep(2)
         vm.onToggleStep(1)
-        runCurrent()
+        advanceUntilIdle()
         assertEquals(setOf(2), vm.uiState.value.doneSteps)
     }
 
     @Test
-    fun voiceNoteKeepsItsLength() = runTest {
-        val vm = PlantDetailViewModel("hibiscus", FakeGardenRepository())
+    fun anUnknownPlantIsMissing() = runTest {
+        val vm = PlantDetailViewModel("nope", garden)
         keepCollecting(vm.uiState)
-        vm.onToggleRecording()
-        advanceTimeBy(3_500)
-        vm.onToggleRecording()
-        runCurrent()
-
-        val state = vm.uiState.value
-        assertFalse(state.isRecording)
-        assertEquals(3, state.voiceNotes.single().seconds)
+        advanceUntilIdle()
+        assertNull(vm.uiState.value.plant)
+        assertTrue(vm.uiState.value.isMissing)
     }
 
     @Test
-    fun unknownPlantShowsNothing() = runTest {
-        val vm = PlantDetailViewModel("nope", FakeGardenRepository())
+    fun aRefusedReadShowsTheError() = runTest {
+        store.failReads = true
+        val vm = PlantDetailViewModel("money", garden)
         keepCollecting(vm.uiState)
-        runCurrent()
-        assertNull(vm.uiState.value.plant)
-        assertFalse(vm.uiState.value.isLoading)
+        advanceUntilIdle()
+        assertTrue(vm.uiState.value.loadFailed)
+        assertFalse(vm.uiState.value.isMissing)
     }
 }

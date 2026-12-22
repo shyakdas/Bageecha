@@ -1,0 +1,22 @@
+package com.bageecha.platform
+
+import com.bageecha.core.data.DocumentStore
+import com.bageecha.core.data.KeyValueStore
+import com.bageecha.core.data.NetworkMonitor
+import com.bageecha.core.data.SaveProblems
+import com.bageecha.feature.auth.domain.AuthRepository
+import org.koin.android.ext.koin.androidApplication
+import org.koin.android.ext.koin.androidContext
+import org.koin.core.module.Module
+import org.koin.dsl.module
+
+/** Android's Firebase, settings and network pieces for the shared app. */
+val androidPlatformModule: Module = module {
+    single(createdAtStart = true) { ActivityTracker(androidApplication()) }
+    single { FirestoreDocumentStore(androidContext()) }
+    single<DocumentStore> { get<FirestoreDocumentStore>() }
+    single<SaveProblems> { get<FirestoreDocumentStore>() }
+    single<AuthRepository> { FirebaseAuthRepository(androidContext(), get()) }
+    single<KeyValueStore> { PreferencesStore(androidContext()) }
+    single<NetworkMonitor> { AndroidNetworkMonitor(androidContext()) }
+}

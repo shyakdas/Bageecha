@@ -2,7 +2,6 @@ package com.bageecha.feature.talk.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.bageecha.feature.assistant.data.FakeCareAssistant
 import com.bageecha.feature.assistant.domain.CareAssistant
 import com.bageecha.feature.garden.domain.GardenRepository
 import com.bageecha.feature.garden.domain.model.PlantKind
@@ -11,6 +10,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
@@ -31,36 +31,33 @@ data class TalkUiState(
     val isTyping: Boolean = false,
     val isListening: Boolean = false,
     val heard: String = "",
-    val quickQuestions: List<String> = FakeCareAssistant.QuickQuestions,
+    val quickQuestions: List<String> = emptyList(),
+    /** False until the plant helper ships; the screen then says it is coming soon. */
+    val isAvailable: Boolean = true,
 )
 
 class TalkViewModel(
     private val plantId: String,
-    private val assistant: CareAssistant,
+    private val assistant: CareAssistant?,
     garden: GardenRepository,
-    firstQuestion: String,
-    firstAnswer: String,
+    quickQuestions: List<String> = emptyList(),
     private val wordMillis: Long = WORD_MILLIS,
 ) : ViewModel() {
     private val state = MutableStateFlow(
-        TalkUiState(
-            messages = listOf(
-                ChatMessage(0, fromOwner = true, text = firstQuestion),
-                ChatMessage(1, fromOwner = false, text = firstAnswer),
-            ),
-        ),
+        TalkUiState(quickQuestions = quickQuestions, isAvailable = assistant != null),
     )
     val uiState: StateFlow<TalkUiState> = state.asStateFlow()
     private var listening: Job? = null
 
     init {
         viewModelScope.launch {
-            val plant = garden.observePlant(plantId).filterNotNull().first()
+            val plant = garden.observePlant(plantId).catch { emit(null) }.filterNotNull().first()
             state.update { it.copy(plantName = plant.name, plantKind = plant.kind) }
         }
     }
 
     fun onAsk(question: String) {
+        val assistant = assistant ?: return
         if (state.value.isTyping) return
         state.update { it.copy(messages = it.messages + message(fromOwner = true, text = question), isTyping = true) }
         viewModelScope.launch {
@@ -92,6 +89,7 @@ class TalkViewModel(
 
     /** First tap starts listening; the second sends what was heard. */
     fun onMicTapped() {
+        val assistant = assistant ?: return
         if (state.value.isListening) {
             listening?.cancel()
             val heard = state.value.heard

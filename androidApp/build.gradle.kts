@@ -160,7 +160,7 @@ detekt {
 }
 
 dependencies {
-    // Screens, ViewModels, fake data and Compose all come from :shared (Compose Multiplatform).
+    // Screens, ViewModels, the data layer and Compose all come from :shared (Compose Multiplatform).
     implementation(project(":shared"))
     implementation(platform(libs.koin.bom))
     implementation(libs.koin.android)

@@ -5,8 +5,9 @@ import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.bageecha.feature.talk.presentation.TalkViewModel
 import com.bageecha.resources.Res
-import com.bageecha.resources.talk_first_answer
-import com.bageecha.resources.talk_first_question
+import com.bageecha.resources.talk_quick_fungus
+import com.bageecha.resources.talk_quick_remind
+import com.bageecha.resources.talk_quick_steps
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.parameter.parametersOf
@@ -26,10 +27,13 @@ fun TalkRoute(
     )
 }
 
-/** The chat opens on the question that brought the owner here, as in the prototype. */
+/** Ready questions the owner can tap instead of typing. */
 @Composable
 private fun talkViewModel(plantId: String): TalkViewModel {
-    val question = stringResource(Res.string.talk_first_question)
-    val answer = stringResource(Res.string.talk_first_answer)
-    return koinViewModel { parametersOf(plantId, question, answer) }
+    val questions = listOf(
+        stringResource(Res.string.talk_quick_steps),
+        stringResource(Res.string.talk_quick_remind),
+        stringResource(Res.string.talk_quick_fungus),
+    )
+    return koinViewModel { parametersOf(plantId, questions) }
 }

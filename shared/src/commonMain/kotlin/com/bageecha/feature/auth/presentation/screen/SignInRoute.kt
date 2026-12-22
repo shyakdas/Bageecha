@@ -29,6 +29,6 @@ fun SignInRoute(
         onBack = onBack,
         onPhoneChanged = viewModel::onPhoneChanged,
         onSendCode = viewModel::onSendCode,
-        onSignInWith = viewModel::onSignInWith,
+        onSignInWithGoogle = viewModel::onSignInWithGoogle,
     )
 }

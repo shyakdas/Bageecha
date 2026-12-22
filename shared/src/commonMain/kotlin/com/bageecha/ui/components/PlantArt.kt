@@ -11,6 +11,13 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.bageecha.feature.garden.domain.model.PlantKind
 import com.bageecha.resources.Res
+import com.bageecha.resources.kind_fern
+import com.bageecha.resources.kind_herbs
+import com.bageecha.resources.kind_hibiscus
+import com.bageecha.resources.kind_jasmine
+import com.bageecha.resources.kind_money
+import com.bageecha.resources.kind_rose
+import com.bageecha.resources.kind_tulsi
 import com.bageecha.resources.plant_fern
 import com.bageecha.resources.plant_herbs
 import com.bageecha.resources.plant_hibiscus
@@ -27,6 +34,7 @@ import com.bageecha.ui.theme.ToneMoney
 import com.bageecha.ui.theme.ToneRose
 import com.bageecha.ui.theme.ToneTulsi
 import org.jetbrains.compose.resources.DrawableResource
+import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.painterResource
 
 /** A drawn potted plant. Decorative: the plant's name is always shown next to it. */
@@ -67,4 +75,16 @@ val PlantKind.tone: Color
         PlantKind.Fern -> ToneFern
         PlantKind.Jasmine -> ToneJasmine
         PlantKind.Herbs -> ToneHerbs
+    }
+
+/** The kind's everyday name, for pickers and screen readers. */
+val PlantKind.nameRes: StringResource
+    get() = when (this) {
+        PlantKind.Money -> Res.string.kind_money
+        PlantKind.Hibiscus -> Res.string.kind_hibiscus
+        PlantKind.Tulsi -> Res.string.kind_tulsi
+        PlantKind.Rose -> Res.string.kind_rose
+        PlantKind.Fern -> Res.string.kind_fern
+        PlantKind.Jasmine -> Res.string.kind_jasmine
+        PlantKind.Herbs -> Res.string.kind_herbs
     }

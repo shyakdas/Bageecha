@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -17,6 +18,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.NotificationsNone
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -38,9 +40,15 @@ import com.bageecha.feature.reminders.presentation.components.ReminderRow
 import com.bageecha.resources.Res
 import com.bageecha.resources.reminders_add
 import com.bageecha.resources.reminders_empty
+import com.bageecha.resources.reminders_none_body
+import com.bageecha.resources.reminders_none_title
 import com.bageecha.resources.reminders_on_day
 import com.bageecha.resources.reminders_on_today
 import com.bageecha.resources.reminders_title
+import com.bageecha.ui.components.LoadFailedPanel
+import com.bageecha.ui.components.Skeleton
+import com.bageecha.ui.components.StateIcon
+import com.bageecha.ui.components.StatePanel
 import com.bageecha.ui.components.softShadow
 import com.bageecha.ui.motion.riseIn
 import com.bageecha.ui.theme.Dimens
@@ -61,6 +69,7 @@ fun RemindersScreen(
     onCloseSheet: () -> Unit,
     onDraftChanged: (NewReminderDraft) -> Unit,
     onSave: () -> Unit,
+    onRetry: () -> Unit = {},
 ) {
     LazyColumn(
         modifier = Modifier.fillMaxSize().background(Paper).statusBarsPadding(),
@@ -74,7 +83,27 @@ fun RemindersScreen(
     ) {
         item(key = "header") { RemindersHeader(state, onOpenSheet, Modifier.riseIn(0)) }
         item(key = "days") { DayStrip(state.days, state.selectedDay, onDaySelected, Modifier.riseIn(1)) }
-        if (state.reminders.isEmpty()) {
+        when {
+            state.loadFailed -> item(key = "failed") {
+                LoadFailedPanel(onRetry, null, Modifier.padding(top = Dimens.Gap24))
+            }
+
+            state.isLoading -> items(3, key = { "loading-$it" }) {
+                Skeleton(Modifier.fillMaxWidth().height(72.dp), shape = Shapes.Tile)
+            }
+
+            !state.hasAny -> item(key = "none") {
+                StatePanel(
+                    title = stringResource(Res.string.reminders_none_title),
+                    body = stringResource(Res.string.reminders_none_body),
+                    modifier = Modifier.padding(top = Dimens.Gap24),
+                    primaryLabel = stringResource(Res.string.reminders_add),
+                    onPrimary = onOpenSheet,
+                    primaryIcon = Icons.Rounded.Add,
+                ) { StateIcon(Icons.Rounded.NotificationsNone) }
+            }
+        }
+        if (state.isDayEmpty) {
             item(key = "empty") {
                 Text(
                     stringResource(Res.string.reminders_empty),
@@ -92,6 +121,7 @@ fun RemindersScreen(
     if (state.showSheet) {
         NewReminderSheet(
             draft = state.draft,
+            bedNames = state.bedNames,
             onDraftChanged = onDraftChanged,
             onSave = onSave,
             onDismiss = onCloseSheet,

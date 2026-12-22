@@ -17,5 +17,6 @@ fun RemindersRoute(viewModel: RemindersViewModel = koinViewModel()) {
         onCloseSheet = viewModel::onCloseSheet,
         onDraftChanged = viewModel::onDraftChanged,
         onSave = viewModel::onSave,
+        onRetry = viewModel::onRetry,
     )
 }
