@@ -34,7 +34,7 @@ import com.bageecha.resources.today_need_you_sub
 import com.bageecha.resources.today_progress_of
 import com.bageecha.ui.components.ProgressRing
 import com.bageecha.ui.components.softShadow
-import com.bageecha.ui.theme.Forest
+import com.bageecha.ui.theme.ForestFill
 import com.bageecha.ui.theme.ForestRaised
 import com.bageecha.ui.theme.Lime
 import com.bageecha.ui.theme.MintInk
@@ -51,7 +51,7 @@ fun TodayHero(
         modifier = modifier
             .fillMaxWidth()
             .softShadow(Shapes.Card)
-            .background(Brush.linearGradient(listOf(ForestRaised, Forest)), Shapes.Card)
+            .background(Brush.linearGradient(listOf(ForestRaised, ForestFill)), Shapes.Card)
             .padding(20.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(18.dp),

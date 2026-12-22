@@ -14,25 +14,19 @@ import kotlinx.coroutines.flow.stateIn
 data class PlusUiState(
     val status: PlusStatus = PlusStatus(),
     val period: BillingPeriod = BillingPeriod.Yearly,
-    val showAdvanced: Boolean = false,
 )
 
 class PlusViewModel(
     plus: PlusRepository,
 ) : ViewModel() {
     private val period = MutableStateFlow(BillingPeriod.Yearly)
-    private val advanced = MutableStateFlow(false)
 
-    val uiState: StateFlow<PlusUiState> = combine(plus.status, period, advanced) { status, billing, open ->
-        PlusUiState(status = status, period = billing, showAdvanced = open)
+    val uiState: StateFlow<PlusUiState> = combine(plus.status, period) { status, billing ->
+        PlusUiState(status = status, period = billing)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS), PlusUiState())
 
     fun onPeriodSelected(selected: BillingPeriod) {
         period.value = selected
-    }
-
-    fun onToggleAdvanced() {
-        advanced.value = !advanced.value
     }
 
     private companion object {

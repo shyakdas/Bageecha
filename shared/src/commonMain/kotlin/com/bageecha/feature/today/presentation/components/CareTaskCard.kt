@@ -53,6 +53,7 @@ import com.bageecha.ui.components.PrimaryButton
 import com.bageecha.ui.components.SecondaryButton
 import com.bageecha.ui.components.SoftCard
 import com.bageecha.ui.components.tone
+import com.bageecha.ui.locale.LocalDateNames
 import com.bageecha.ui.motion.bouncySpring
 import com.bageecha.ui.motion.motionEnabled
 import com.bageecha.ui.theme.CareInk
@@ -167,7 +168,10 @@ private fun taskDetail(task: CareTask): String {
         doneAt != null -> stringResource(
             Res.string.today_detail_done,
             bed,
-            DateFormats.time(doneAt.toLocalDateTime(TimeZone.currentSystemDefault()).time),
+            DateFormats.time(
+                doneAt.toLocalDateTime(TimeZone.currentSystemDefault()).time,
+                names = LocalDateNames.current,
+            ),
         )
 
         task.daysLate == 1 -> stringResource(Res.string.today_detail_late_one, bed)

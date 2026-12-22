@@ -22,12 +22,12 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.bageecha.ui.motion.gentleSpring
+import com.bageecha.ui.theme.Card
 import com.bageecha.ui.theme.Forest
 import com.bageecha.ui.theme.InkSoft
 import com.bageecha.ui.theme.Line
@@ -57,7 +57,7 @@ fun SegmentedTabs(
                 .width(tabWidth)
                 .fillMaxHeight()
                 .shadow(2.dp, Shapes.Small)
-                .background(Color.White, Shapes.Small),
+                .background(Card, Shapes.Small),
         )
         Row(Modifier.fillMaxWidth().fillMaxHeight().selectableGroup()) {
             labels.forEachIndexed { index, label ->

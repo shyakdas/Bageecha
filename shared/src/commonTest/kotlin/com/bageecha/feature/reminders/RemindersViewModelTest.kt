@@ -95,4 +95,54 @@ class RemindersViewModelTest : MainDispatcherTest() {
         advanceUntilIdle()
         assertTrue(vm.uiState.value.loadFailed)
     }
+
+    @Test
+    fun editingAReminderChangesItAndKeepsItOn() = runTest {
+        reminders.add(ReminderType.Water, null, LocalTime(7, 0))
+        val vm = viewModel()
+        keepCollecting(vm.uiState)
+        advanceUntilIdle()
+
+        vm.onEdit(vm.uiState.value.reminders.single())
+        advanceUntilIdle()
+        val draft = vm.uiState.value.draft
+        assertTrue(vm.uiState.value.showSheet)
+        assertTrue(draft.isEditing)
+        val changed = draft.copy(type = ReminderType.Feed, bedName = "Front garden", days = setOf(DayOfWeek.MONDAY))
+        vm.onDraftChanged(changed)
+        vm.onSave()
+        advanceUntilIdle()
+
+        val saved = vm.uiState.value.reminders.single()
+        assertEquals(ReminderType.Feed, saved.type)
+        assertEquals("Front garden", saved.bedName)
+        assertEquals(setOf(DayOfWeek.MONDAY), saved.days)
+        assertTrue(saved.isOn)
+    }
+
+    @Test
+    fun aReminderWithNoDaysCanNotBeSaved() = runTest {
+        val vm = viewModel()
+        keepCollecting(vm.uiState)
+        vm.onOpenSheet()
+        vm.onDraftChanged(NewReminderDraft(days = emptySet()))
+        vm.onSave()
+        advanceUntilIdle()
+        assertTrue(vm.uiState.value.showSheet)
+        assertFalse(vm.uiState.value.hasAny)
+    }
+
+    @Test
+    fun deletingAReminderRemovesIt() = runTest {
+        reminders.add(ReminderType.Water, null, LocalTime(7, 0))
+        val vm = viewModel()
+        keepCollecting(vm.uiState)
+        advanceUntilIdle()
+
+        vm.onEdit(vm.uiState.value.reminders.single())
+        vm.onDelete()
+        advanceUntilIdle()
+        assertFalse(vm.uiState.value.showSheet)
+        assertFalse(vm.uiState.value.hasAny)
+    }
 }

@@ -16,4 +16,15 @@ interface ReminderRepository {
         time: LocalTime,
         days: Set<DayOfWeek> = DayOfWeek.entries.toSet(),
     ): Reminder
+
+    /** Changes what, where, when and which days; keeps it on or off as it was. */
+    suspend fun update(
+        reminderId: String,
+        type: ReminderType,
+        bedName: String?,
+        time: LocalTime,
+        days: Set<DayOfWeek>,
+    )
+
+    suspend fun delete(reminderId: String)
 }

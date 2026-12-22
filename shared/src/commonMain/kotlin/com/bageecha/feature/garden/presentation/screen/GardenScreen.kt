@@ -28,7 +28,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.bageecha.feature.garden.domain.model.PlantKind
 import com.bageecha.feature.garden.presentation.BedFilter
@@ -55,6 +54,7 @@ import com.bageecha.ui.components.Skeleton
 import com.bageecha.ui.components.StateIcon
 import com.bageecha.ui.components.StatePanel
 import com.bageecha.ui.motion.riseIn
+import com.bageecha.ui.theme.Card
 import com.bageecha.ui.theme.Dimens
 import com.bageecha.ui.theme.Forest
 import com.bageecha.ui.theme.InkMuted
@@ -204,8 +204,8 @@ private fun LazyGridScope.gardenControls(
             leadingIcon = { Icon(Icons.Rounded.Search, contentDescription = null, tint = InkSoft) },
             shape = Shapes.Tile,
             colors = OutlinedTextFieldDefaults.colors(
-                focusedContainerColor = Color.White,
-                unfocusedContainerColor = Color.White,
+                focusedContainerColor = Card,
+                unfocusedContainerColor = Card,
                 focusedBorderColor = Leaf,
                 unfocusedBorderColor = Outline,
                 cursorColor = Leaf,

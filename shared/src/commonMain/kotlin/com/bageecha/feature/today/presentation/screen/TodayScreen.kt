@@ -69,14 +69,17 @@ import com.bageecha.ui.components.SegmentedTabs
 import com.bageecha.ui.components.Skeleton
 import com.bageecha.ui.components.SoftCard
 import com.bageecha.ui.components.StatusBanner
+import com.bageecha.ui.locale.LocalDateNames
 import com.bageecha.ui.motion.bob
 import com.bageecha.ui.motion.riseIn
 import com.bageecha.ui.theme.Dimens
 import com.bageecha.ui.theme.Forest
+import com.bageecha.ui.theme.ForestFill
 import com.bageecha.ui.theme.InkSoft
 import com.bageecha.ui.theme.Leaf
 import com.bageecha.ui.theme.LeafWash
 import com.bageecha.ui.theme.Lime
+import com.bageecha.ui.theme.OnLime
 import com.bageecha.ui.theme.Paper
 import com.bageecha.ui.theme.Shapes
 import org.jetbrains.compose.resources.stringResource
@@ -93,6 +96,7 @@ fun TodayScreen(
     onAddPlant: () -> Unit = {},
     onRetry: () -> Unit = {},
     onSignOut: () -> Unit = {},
+    weather: @Composable (Modifier) -> Unit = {},
 ) {
     Box(Modifier.fillMaxSize().background(Paper)) {
         LazyColumn(
@@ -105,7 +109,7 @@ fun TodayScreen(
             ),
             verticalArrangement = Arrangement.spacedBy(Dimens.Gap14),
         ) {
-            item(key = "header") { TodayHeader(state, onOpenSettings, Modifier.riseIn(0)) }
+            item(key = "header") { HeaderAndWeather(state, onOpenSettings, weather) }
             if (state.isOffline) {
                 item(key = "offline") {
                     StatusBanner(stringResource(Res.string.state_offline), BannerTone.Offline, Modifier.animateItem())
@@ -156,6 +160,19 @@ fun TodayScreen(
     }
 }
 
+/** The date and greeting, with the weather line for the owner's town under them. */
+@Composable
+private fun HeaderAndWeather(
+    state: TodayUiState,
+    onOpenSettings: () -> Unit,
+    weather: @Composable (Modifier) -> Unit,
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(Dimens.Gap14)) {
+        TodayHeader(state, onOpenSettings, Modifier.riseIn(0))
+        weather(Modifier.riseIn(1))
+    }
+}
+
 @Composable
 private fun TodayHeader(
     state: TodayUiState,
@@ -165,7 +182,11 @@ private fun TodayHeader(
     Row(modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f)) {
             state.now?.let {
-                Text(DateFormats.dayAndDate(it.date), style = MaterialTheme.typography.labelMedium, color = InkSoft)
+                Text(
+                    DateFormats.dayAndDate(it.date, LocalDateNames.current),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = InkSoft,
+                )
             }
             val greeting = when (state.greeting) {
                 Greeting.Morning -> Res.string.today_greeting_morning
@@ -182,7 +203,7 @@ private fun TodayHeader(
             modifier = Modifier.size(46.dp).semantics { contentDescription = profileLabel },
         ) {
             Box(contentAlignment = Alignment.Center) {
-                Text(text = state.ownerInitial, style = MaterialTheme.typography.titleMedium, color = Forest)
+                Text(text = state.ownerInitial, style = MaterialTheme.typography.titleMedium, color = OnLime)
             }
         }
     }
@@ -200,7 +221,7 @@ private fun tabLabel(tab: ActionTab): String = when (tab.action) {
 private fun TodaySkeleton() {
     Column(verticalArrangement = Arrangement.spacedBy(Dimens.Gap14)) {
         Row(
-            Modifier.fillMaxWidth().background(Forest, Shapes.Card).padding(18.dp),
+            Modifier.fillMaxWidth().background(ForestFill, Shapes.Card).padding(18.dp),
             horizontalArrangement = Arrangement.spacedBy(18.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {

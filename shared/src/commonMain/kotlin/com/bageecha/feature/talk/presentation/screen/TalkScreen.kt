@@ -25,7 +25,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.bageecha.feature.talk.presentation.TalkUiState
 import com.bageecha.feature.talk.presentation.components.ChatBubble
@@ -43,6 +42,7 @@ import com.bageecha.ui.components.BackButton
 import com.bageecha.ui.components.ChoiceChip
 import com.bageecha.ui.components.PlantArt
 import com.bageecha.ui.components.tone
+import com.bageecha.ui.theme.Card
 import com.bageecha.ui.theme.Dimens
 import com.bageecha.ui.theme.Forest
 import com.bageecha.ui.theme.InkMuted
@@ -129,7 +129,7 @@ private fun TalkFooter(
     onMicTapped: () -> Unit,
 ) {
     Column(
-        Modifier.fillMaxWidth().background(Color.White.copy(alpha = 0.6f)).padding(vertical = Dimens.Gap12),
+        Modifier.fillMaxWidth().background(Card.copy(alpha = 0.6f)).padding(vertical = Dimens.Gap12),
         verticalArrangement = Arrangement.spacedBy(Dimens.Gap8),
     ) {
         LazyRow(

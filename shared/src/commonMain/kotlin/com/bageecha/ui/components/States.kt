@@ -64,6 +64,7 @@ import com.bageecha.ui.theme.CareWash
 import com.bageecha.ui.theme.Danger
 import com.bageecha.ui.theme.Dimens
 import com.bageecha.ui.theme.Forest
+import com.bageecha.ui.theme.ForestFill
 import com.bageecha.ui.theme.ForestRaised
 import com.bageecha.ui.theme.Ink
 import com.bageecha.ui.theme.InkSoft
@@ -241,7 +242,7 @@ fun OpeningScreen() {
     Column(
         Modifier
             .fillMaxSize()
-            .background(Brush.verticalGradient(listOf(ForestRaised, Forest)))
+            .background(Brush.verticalGradient(listOf(ForestRaised, ForestFill)))
             .semantics { liveRegion = LiveRegionMode.Polite },
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(Dimens.Gap16, Alignment.CenterVertically),

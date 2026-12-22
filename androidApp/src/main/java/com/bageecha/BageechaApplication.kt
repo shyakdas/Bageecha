@@ -9,6 +9,7 @@ import org.koin.core.context.startKoin
 class BageechaApplication : Application() {
     override fun onCreate() {
         super.onCreate()
+        installAppCheck()
         startKoin {
             androidContext(this@BageechaApplication)
             modules(sharedModules(androidPlatformModule))

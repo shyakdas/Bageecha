@@ -20,22 +20,30 @@ import com.bageecha.feature.reminders.domain.ReminderType
 import com.bageecha.feature.reminders.presentation.NewReminderDraft
 import com.bageecha.feature.reminders.presentation.RemindersViewModel
 import com.bageecha.resources.Res
+import com.bageecha.resources.reminders_days
+import com.bageecha.resources.reminders_delete
+import com.bageecha.resources.reminders_edit
 import com.bageecha.resources.reminders_new
 import com.bageecha.resources.reminders_save
+import com.bageecha.resources.reminders_save_changes
 import com.bageecha.resources.reminders_what
 import com.bageecha.resources.reminders_when
 import com.bageecha.resources.reminders_where
 import com.bageecha.resources.reminders_whole_garden
 import com.bageecha.ui.components.ChoiceChip
 import com.bageecha.ui.components.PrimaryButton
+import com.bageecha.ui.components.SecondaryButton
+import com.bageecha.ui.locale.LocalDateNames
+import com.bageecha.ui.theme.Danger
 import com.bageecha.ui.theme.Dimens
 import com.bageecha.ui.theme.Forest
 import com.bageecha.ui.theme.InkSoft
 import com.bageecha.ui.theme.Paper
 import com.bageecha.ui.theme.Shapes
+import kotlinx.datetime.DayOfWeek
 import org.jetbrains.compose.resources.stringResource
 
-/** Pick what, where and when; the reminder repeats daily. */
+/** Pick what, where, when and on which days. Opened on a reminder, it changes or deletes that one. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun NewReminderSheet(
@@ -44,6 +52,7 @@ fun NewReminderSheet(
     onDraftChanged: (NewReminderDraft) -> Unit,
     onSave: () -> Unit,
     onDismiss: () -> Unit,
+    onDelete: () -> Unit = {},
 ) {
     ModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -58,7 +67,7 @@ fun NewReminderSheet(
             verticalArrangement = Arrangement.spacedBy(Dimens.Gap16),
         ) {
             Text(
-                stringResource(Res.string.reminders_new),
+                stringResource(if (draft.isEditing) Res.string.reminders_edit else Res.string.reminders_new),
                 style = MaterialTheme.typography.headlineSmall,
                 color = Forest,
             )
@@ -78,13 +87,23 @@ fun NewReminderSheet(
             )
             ChipGroup(
                 label = stringResource(Res.string.reminders_when),
-                options = RemindersViewModel.TimeOptions,
+                options = (RemindersViewModel.TimeOptions + draft.time).distinct().sorted(),
                 selected = draft.time,
-                text = { DateFormats.time(it) },
+                text = { DateFormats.time(it, names = LocalDateNames.current) },
                 onPick = { onDraftChanged(draft.copy(time = it)) },
             )
-            PrimaryButton(onClick = onSave, modifier = Modifier.fillMaxWidth()) {
-                Text(stringResource(Res.string.reminders_save))
+            DaysGroup(
+                selected = draft.days,
+                onChange = { onDraftChanged(draft.copy(days = it)) },
+            )
+            PrimaryButton(onClick = onSave, enabled = draft.canSave, modifier = Modifier.fillMaxWidth()) {
+                val label = if (draft.isEditing) Res.string.reminders_save_changes else Res.string.reminders_save
+                Text(stringResource(label))
+            }
+            if (draft.isEditing) {
+                SecondaryButton(onClick = onDelete, contentColor = Danger, modifier = Modifier.fillMaxWidth()) {
+                    Text(stringResource(Res.string.reminders_delete))
+                }
             }
         }
     }
@@ -107,6 +126,33 @@ private fun <T> ChipGroup(
         ) {
             options.forEach { option ->
                 ChoiceChip(text = text(option), selected = option == selected, onClick = { onPick(option) })
+            }
+        }
+    }
+}
+
+/** Which days it repeats on, Monday first; any mix, at least one. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun DaysGroup(
+    selected: Set<DayOfWeek>,
+    onChange: (Set<DayOfWeek>) -> Unit,
+) {
+    val names = LocalDateNames.current
+    Column(verticalArrangement = Arrangement.spacedBy(Dimens.Gap8)) {
+        Text(stringResource(Res.string.reminders_days), style = MaterialTheme.typography.labelMedium, color = InkSoft)
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(Dimens.Gap8),
+            verticalArrangement = Arrangement.spacedBy(Dimens.Gap8),
+        ) {
+            DayOfWeek.entries.forEach { day ->
+                val on = day in selected
+                ChoiceChip(
+                    text = DateFormats.shortDayName(day, names),
+                    selected = on,
+                    onClick = { onChange(if (on) selected - day else selected + day) },
+                    accessibilityLabel = names.daysFull.getOrElse(day.ordinal) { day.name },
+                )
             }
         }
     }

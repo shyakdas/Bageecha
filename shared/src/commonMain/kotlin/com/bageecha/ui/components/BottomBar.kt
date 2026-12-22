@@ -34,9 +34,10 @@ import androidx.compose.ui.unit.dp
 import com.bageecha.navigation.MainTab
 import com.bageecha.ui.motion.gentleSpring
 import com.bageecha.ui.theme.Dimens
-import com.bageecha.ui.theme.Forest
+import com.bageecha.ui.theme.ForestFill
 import com.bageecha.ui.theme.Lime
 import com.bageecha.ui.theme.MintInk
+import com.bageecha.ui.theme.OnLime
 import com.bageecha.ui.theme.Shapes
 import org.jetbrains.compose.resources.stringResource
 
@@ -52,7 +53,7 @@ fun BottomBar(
             .fillMaxWidth()
             .height(Dimens.BottomBarHeight)
             .softShadow(Shapes.Card, 14.dp)
-            .background(Forest, Shapes.Card)
+            .background(ForestFill, Shapes.Card)
             .padding(horizontal = 8.dp)
             .selectableGroup(),
         horizontalArrangement = Arrangement.spacedBy(4.dp),
@@ -86,7 +87,7 @@ private fun RowScope.BottomBarItem(
         Icon(
             tab.icon,
             contentDescription = null,
-            tint = if (selected) Forest else MintInk,
+            tint = if (selected) OnLime else MintInk,
             modifier = Modifier.size(Dimens.Icon),
         )
         AnimatedVisibility(
@@ -97,7 +98,7 @@ private fun RowScope.BottomBarItem(
             Text(
                 text = label,
                 style = MaterialTheme.typography.labelMedium,
-                color = Forest,
+                color = OnLime,
                 maxLines = 1,
                 modifier = Modifier.padding(start = Dimens.Gap8),
             )

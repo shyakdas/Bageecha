@@ -4,6 +4,7 @@ import com.bageecha.feature.plus.data.FirestorePlusRepository
 import com.bageecha.feature.settings.data.StoredSettingsRepository
 import com.bageecha.feature.settings.domain.AppLanguage
 import com.bageecha.feature.settings.domain.TextSize
+import com.bageecha.feature.settings.domain.ThemeMode
 import com.bageecha.feature.settings.presentation.SettingsViewModel
 import com.bageecha.testing.FixedClock
 import com.bageecha.testing.InMemoryDocumentStore
@@ -79,5 +80,21 @@ class SettingsViewModelTest : MainDispatcherTest() {
         vm.onSignOut()
         vm.signedOut.first()
         assertNull(auth.owner.value)
+    }
+
+    @Test
+    fun pickingAThemeSavesItAndClosesTheSheet() = runTest {
+        val vm = viewModel()
+        keepCollecting(vm.uiState)
+        assertEquals(ThemeMode.System, vm.uiState.value.settings.themeMode)
+        vm.onOpenThemes()
+        advanceUntilIdle()
+        assertTrue(vm.uiState.value.showThemeSheet)
+        assertFalse(vm.uiState.value.showLanguageSheet)
+
+        vm.onThemePicked(ThemeMode.Dark)
+        advanceUntilIdle()
+        assertFalse(vm.uiState.value.showThemeSheet)
+        assertEquals(ThemeMode.Dark, vm.uiState.value.settings.themeMode)
     }
 }

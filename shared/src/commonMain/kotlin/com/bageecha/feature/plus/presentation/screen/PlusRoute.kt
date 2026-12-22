@@ -16,6 +16,5 @@ fun PlusRoute(
         state = state,
         onBack = onBack,
         onPeriodSelected = viewModel::onPeriodSelected,
-        onToggleAdvanced = viewModel::onToggleAdvanced,
     )
 }

@@ -10,9 +10,11 @@ import com.bageecha.ui.theme.BageechaTheme
 /**
  * Snapshots [content] the way a preview renders it: inspection mode and reduced motion on, so
  * entrance animations render their final frame. Paparazzi does not set LocalInspectionMode itself.
+ * [dark] draws it in the dark theme.
  */
 fun Paparazzi.stillSnapshot(
     name: String? = null,
+    dark: Boolean = false,
     content: @Composable () -> Unit,
 ) {
     snapshot(name = name) {
@@ -20,7 +22,7 @@ fun Paparazzi.stillSnapshot(
             LocalInspectionMode provides true,
             LocalReduceMotion provides true,
         ) {
-            BageechaTheme(content = content)
+            BageechaTheme(dark = dark, content = content)
         }
     }
 }

@@ -36,6 +36,7 @@ import com.bageecha.resources.scan_needs_care
 import com.bageecha.ui.components.AiBadge
 import com.bageecha.ui.components.SoftCard
 import com.bageecha.ui.motion.bouncySpring
+import com.bageecha.ui.theme.Card
 import com.bageecha.ui.theme.CareBorder
 import com.bageecha.ui.theme.CareInk
 import com.bageecha.ui.theme.CareWash
@@ -56,7 +57,7 @@ fun CarePlanCard(
     onToggleStep: (Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    SoftCard(modifier.fillMaxWidth().border(1.dp, CareBorder.copy(alpha = 0.6f), Shapes.Card), color = Color.White) {
+    SoftCard(modifier.fillMaxWidth().border(1.dp, CareBorder.copy(alpha = 0.6f), Shapes.Card), color = Card) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
                 stringResource(Res.string.scan_needs_care),
@@ -96,7 +97,7 @@ private fun StepRow(
     done: Boolean,
     onToggle: () -> Unit,
 ) {
-    val box by animateColorAsState(if (done) Leaf else Color.White, label = "stepBox")
+    val box by animateColorAsState(if (done) Leaf else Card, label = "stepBox")
     val tick by animateFloatAsState(if (done) 1f else 0f, bouncySpring(), label = "stepTick")
     Row(
         modifier = Modifier
@@ -116,7 +117,7 @@ private fun StepRow(
             Icon(
                 Icons.Rounded.Check,
                 contentDescription = null,
-                tint = Color.White,
+                tint = Card,
                 modifier = Modifier.size(18.dp).scale(tick),
             )
         }

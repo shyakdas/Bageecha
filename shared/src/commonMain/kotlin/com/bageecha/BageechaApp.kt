@@ -37,18 +37,21 @@ import com.bageecha.navigation.signOut
 import com.bageecha.ui.components.BottomBar
 import com.bageecha.ui.components.OpeningScreen
 import com.bageecha.ui.components.SaveProblemToast
+import com.bageecha.ui.locale.ProvideAppLanguage
 import com.bageecha.ui.motion.LocalReduceMotion
 import com.bageecha.ui.motion.systemReduceMotion
 import com.bageecha.ui.theme.BageechaTheme
 import com.bageecha.ui.theme.Dimens
 import com.bageecha.ui.theme.Paper
+import com.bageecha.ui.theme.SystemAppearance
+import com.bageecha.ui.theme.isDark
 import kotlinx.coroutines.delay
 import org.koin.compose.koinInject
 
 /**
- * The shared app root for Android and iOS: theme, the in-app text size on top of the phone's own,
- * reduced motion, the navigation graph, the floating bottom bar on the four main tabs, and the
- * app-wide states (opening, signed out elsewhere, a change the cloud refused).
+ * The shared app root for Android and iOS: the chosen app language, theme, the in-app text size on
+ * top of the phone's own, reduced motion, the navigation graph, the floating bottom bar on the four
+ * main tabs, and the app-wide states (opening, signed out elsewhere, a change the cloud refused).
  */
 @Composable
 fun BageechaApp(
@@ -63,8 +66,12 @@ fun BageechaApp(
         LocalDensity provides Density(density.density, density.fontScale * settings.textSize.scale),
         LocalReduceMotion provides systemReduceMotion(),
     ) {
-        BageechaTheme {
-            if (authReady) AppContent(auth, saveProblems) else OpeningScreen()
+        ProvideAppLanguage(settings.language) {
+            val dark = settings.themeMode.isDark()
+            SystemAppearance(settings.themeMode, dark)
+            BageechaTheme(dark = dark) {
+                if (authReady) AppContent(auth, saveProblems) else OpeningScreen()
+            }
         }
     }
 }

@@ -33,6 +33,7 @@ fun AddPlantRoute(
             onMoreFeedDays = viewModel::onMoreFeedDays,
             onSave = { viewModel.onSave(defaultName, defaultBed) },
             onSeeGarden = onSeeGarden,
+            onPhotoTaken = viewModel::onPhotoTaken,
         ),
     )
 }

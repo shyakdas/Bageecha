@@ -39,8 +39,9 @@ import com.bageecha.resources.talk_reminder_set
 import com.bageecha.resources.talk_typing
 import com.bageecha.ui.components.AiBadge
 import com.bageecha.ui.components.softShadow
+import com.bageecha.ui.theme.Card
 import com.bageecha.ui.theme.Dimens
-import com.bageecha.ui.theme.Forest
+import com.bageecha.ui.theme.ForestFill
 import com.bageecha.ui.theme.Ink
 import com.bageecha.ui.theme.InkMuted
 import com.bageecha.ui.theme.Leaf
@@ -63,7 +64,7 @@ fun ChatBubble(
             modifier = Modifier
                 .widthIn(max = 300.dp)
                 .then(if (message.fromOwner) Modifier else Modifier.softShadow(shape, 2.dp))
-                .background(if (message.fromOwner) Forest else Color.White, shape)
+                .background(if (message.fromOwner) ForestFill else Card, shape)
                 .padding(horizontal = Dimens.Gap16, vertical = Dimens.Gap12),
             verticalArrangement = Arrangement.spacedBy(Dimens.Gap8),
         ) {
@@ -106,7 +107,7 @@ fun TypingDots(modifier: Modifier = Modifier) {
     )
     Row(
         modifier
-            .background(Color.White, AiShape)
+            .background(Card, AiShape)
             .padding(horizontal = 16.dp, vertical = 14.dp)
             .semantics { contentDescription = label },
         horizontalArrangement = Arrangement.spacedBy(6.dp),

@@ -2,17 +2,13 @@
 
 package com.bageecha.feature.plus.presentation.screen
 
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
-import androidx.compose.animation.expandVertically
-import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -32,8 +28,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.CheckCircle
-import androidx.compose.material.icons.rounded.ExpandLess
-import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -49,7 +43,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.bageecha.feature.plus.domain.BillingPeriod
@@ -57,12 +50,12 @@ import com.bageecha.feature.plus.domain.PlusPrices
 import com.bageecha.feature.plus.presentation.PlusUiState
 import com.bageecha.feature.plus.presentation.components.PlanCompare
 import com.bageecha.resources.Res
-import com.bageecha.resources.plus_advanced
-import com.bageecha.resources.plus_advanced_body
+import com.bageecha.resources.plus_badge_free
 import com.bageecha.resources.plus_body
 import com.bageecha.resources.plus_demo_note
 import com.bageecha.resources.plus_fair_use
-import com.bageecha.resources.plus_free_left
+import com.bageecha.resources.plus_free_card_body
+import com.bageecha.resources.plus_free_card_title
 import com.bageecha.resources.plus_kicker
 import com.bageecha.resources.plus_legal
 import com.bageecha.resources.plus_monthly
@@ -81,8 +74,10 @@ import com.bageecha.ui.components.SegmentedTabs
 import com.bageecha.ui.components.SoftCard
 import com.bageecha.ui.motion.motionEnabled
 import com.bageecha.ui.motion.riseIn
+import com.bageecha.ui.theme.Card
 import com.bageecha.ui.theme.Dimens
 import com.bageecha.ui.theme.Forest
+import com.bageecha.ui.theme.ForestFill
 import com.bageecha.ui.theme.ForestRaised
 import com.bageecha.ui.theme.InkMuted
 import com.bageecha.ui.theme.InkSoft
@@ -90,6 +85,7 @@ import com.bageecha.ui.theme.Leaf
 import com.bageecha.ui.theme.LeafWash
 import com.bageecha.ui.theme.Lime
 import com.bageecha.ui.theme.MintInk
+import com.bageecha.ui.theme.OnLime
 import com.bageecha.ui.theme.Paper
 import com.bageecha.ui.theme.Shapes
 import org.jetbrains.compose.resources.stringResource
@@ -100,7 +96,6 @@ fun PlusScreen(
     state: PlusUiState,
     onBack: () -> Unit,
     onPeriodSelected: (BillingPeriod) -> Unit,
-    onToggleAdvanced: () -> Unit,
 ) {
     Column(Modifier.fillMaxSize().background(Paper).verticalScroll(rememberScrollState())) {
         PlusHeader(state, onBack)
@@ -108,7 +103,7 @@ fun PlusScreen(
             Modifier.navigationBarsPadding().padding(Dimens.ScreenPadding),
             verticalArrangement = Arrangement.spacedBy(Dimens.Gap16),
         ) {
-            PlanCompare(state.period, Modifier.riseIn(0))
+            PlanCompare(state.period, isPlus = state.status.isSubscribed, modifier = Modifier.riseIn(0))
             SegmentedTabs(
                 labels = listOf(
                     "${stringResource(
@@ -122,8 +117,11 @@ fun PlusScreen(
                 onSelect = { onPeriodSelected(BillingPeriod.entries[it]) },
                 modifier = Modifier.riseIn(1),
             )
-            UsageCard(state, Modifier.riseIn(2))
-            AdvancedCard(state.showAdvanced, onToggleAdvanced, Modifier.riseIn(3))
+            if (state.status.isSubscribed) {
+                UsageCard(state, Modifier.riseIn(2))
+            } else {
+                FreePlanCard(state, Modifier.riseIn(2))
+            }
             StartArea(state)
             Text(
                 stringResource(Res.string.plus_legal),
@@ -143,7 +141,7 @@ private fun PlusHeader(
     Box(
         Modifier
             .fillMaxWidth()
-            .background(Brush.linearGradient(listOf(ForestRaised, Forest)), HeaderShape)
+            .background(Brush.linearGradient(listOf(ForestRaised, ForestFill)), HeaderShape)
             .clip(HeaderShape),
     ) {
         GlowOrb(Modifier.align(Alignment.TopEnd).offset(x = 40.dp, y = (-20).dp))
@@ -152,17 +150,17 @@ private fun PlusHeader(
             verticalArrangement = Arrangement.spacedBy(Dimens.Gap10),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                BackButton(onClick = onBack, containerColor = Color.White.copy(alpha = 0.9f))
+                BackButton(onClick = onBack, containerColor = Card.copy(alpha = 0.9f))
                 Box(Modifier.weight(1f))
                 val badge = if (state.status.isSubscribed) {
                     stringResource(Res.string.plus_on)
                 } else {
-                    stringResource(Res.string.plus_free_left, state.status.freeChecksLeft)
+                    stringResource(Res.string.plus_badge_free, state.status.freeChecksLeft)
                 }
                 Text(
                     badge,
                     style = MaterialTheme.typography.labelSmall,
-                    color = Forest,
+                    color = OnLime,
                     modifier = Modifier.background(Lime, Shapes.Pill).padding(horizontal = 10.dp, vertical = 5.dp),
                 )
             }
@@ -235,34 +233,23 @@ private fun UsageCard(
     }
 }
 
+/** Says plainly that this person is on the free plan, what stays free and what Plus would add. */
 @Composable
-private fun AdvancedCard(
-    open: Boolean,
-    onToggle: () -> Unit,
+private fun FreePlanCard(
+    state: PlusUiState,
     modifier: Modifier = Modifier,
 ) {
-    SoftCard(modifier.fillMaxWidth().clickable(role = Role.Button, onClick = onToggle)) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(
-                stringResource(Res.string.plus_advanced),
-                style = MaterialTheme.typography.titleSmall,
-                color = Forest,
-                modifier = Modifier.weight(1f),
-            )
-            Icon(
-                if (open) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,
-                contentDescription = null,
-                tint = Forest,
-            )
-        }
-        AnimatedVisibility(visible = open, enter = expandVertically(), exit = shrinkVertically()) {
-            Text(
-                stringResource(Res.string.plus_advanced_body),
-                style = MaterialTheme.typography.bodySmall,
-                color = InkSoft,
-                modifier = Modifier.padding(top = Dimens.Gap8),
-            )
-        }
+    SoftCard(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Dimens.Gap8)) {
+        Text(
+            stringResource(Res.string.plus_free_card_title),
+            style = MaterialTheme.typography.titleMedium,
+            color = Forest,
+        )
+        Text(
+            stringResource(Res.string.plus_free_card_body, state.status.freeChecksLeft),
+            style = MaterialTheme.typography.bodySmall,
+            color = InkSoft,
+        )
     }
 }
 

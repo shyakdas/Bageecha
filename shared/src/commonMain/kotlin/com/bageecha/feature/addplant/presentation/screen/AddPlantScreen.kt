@@ -45,6 +45,7 @@ import androidx.compose.ui.unit.dp
 import com.bageecha.feature.addplant.presentation.AddPlantUiState
 import com.bageecha.feature.addplant.presentation.AddPlantViewModel
 import com.bageecha.feature.addplant.presentation.components.ConfettiBurst
+import com.bageecha.feature.addplant.presentation.components.PhotoCheckCard
 import com.bageecha.feature.garden.domain.model.PlantKind
 import com.bageecha.feature.plant.presentation.components.label
 import com.bageecha.resources.Res
@@ -75,6 +76,7 @@ import com.bageecha.ui.components.StatusBanner
 import com.bageecha.ui.components.nameRes
 import com.bageecha.ui.components.tone
 import com.bageecha.ui.motion.riseIn
+import com.bageecha.ui.theme.Card
 import com.bageecha.ui.theme.Dimens
 import com.bageecha.ui.theme.Forest
 import com.bageecha.ui.theme.InkMuted
@@ -82,12 +84,13 @@ import com.bageecha.ui.theme.InkSoft
 import com.bageecha.ui.theme.Leaf
 import com.bageecha.ui.theme.LeafWash
 import com.bageecha.ui.theme.Lime
+import com.bageecha.ui.theme.OnLime
 import com.bageecha.ui.theme.Outline
 import com.bageecha.ui.theme.Paper
 import com.bageecha.ui.theme.Shapes
 import org.jetbrains.compose.resources.stringResource
 
-/** Add a plant: its picture, name and bed, then sunlight, watering and feeding. */
+/** Add a plant: a photo the AI names it from, or its picture, name and bed; then sunlight, watering and feeding. */
 @Composable
 fun AddPlantScreen(
     state: AddPlantUiState,
@@ -115,6 +118,7 @@ fun AddPlantScreen(
                     color = Forest,
                 )
             }
+            if (state.canIdentify) PhotoCheckCard(state.photo, actions.onPhotoTaken, Modifier.riseIn(0))
             KindPicker(state.kind, actions.onKindPicked, Modifier.riseIn(0))
             TextInput(
                 label = stringResource(Res.string.add_name),
@@ -233,8 +237,8 @@ private fun TextInput(
             placeholder = { Text(hint, color = InkMuted) },
             shape = Shapes.Tile,
             colors = OutlinedTextFieldDefaults.colors(
-                focusedContainerColor = Color.White,
-                unfocusedContainerColor = Color.White,
+                focusedContainerColor = Card,
+                unfocusedContainerColor = Card,
                 focusedBorderColor = Leaf,
                 unfocusedBorderColor = Outline,
                 cursorColor = Leaf,
@@ -323,7 +327,7 @@ private fun SaveArea(
             PrimaryButton(
                 onClick = actions.onSeeGarden,
                 containerColor = Lime,
-                contentColor = Forest,
+                contentColor = OnLime,
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Icon(Icons.Rounded.Check, contentDescription = null)

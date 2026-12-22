@@ -15,6 +15,9 @@ enum class AppLanguage(val nativeName: String, val englishName: String, val tag:
     Malayalam("മലയാളം", "Malayalam", "ml"),
 }
 
+/** Light or dark: follow the phone by default, or keep one by hand. */
+enum class ThemeMode { System, Light, Dark }
+
 /** The in-app text size, on top of the phone's own font size. */
 enum class TextSize(val scale: Float) {
     Small(SMALL),
@@ -30,5 +33,6 @@ private const val LARGEST = 1.3f
 data class AppSettings(
     val language: AppLanguage = AppLanguage.English,
     val textSize: TextSize = TextSize.Default,
+    val themeMode: ThemeMode = ThemeMode.System,
     val notificationsOn: Boolean = true,
 )

@@ -42,11 +42,14 @@ import com.bageecha.resources.talk_listening
 import com.bageecha.resources.talk_send
 import com.bageecha.resources.talk_start
 import com.bageecha.ui.motion.motionEnabled
+import com.bageecha.ui.theme.Card
 import com.bageecha.ui.theme.Dimens
 import com.bageecha.ui.theme.Forest
+import com.bageecha.ui.theme.ForestFill
 import com.bageecha.ui.theme.InkMuted
 import com.bageecha.ui.theme.Leaf
 import com.bageecha.ui.theme.Lime
+import com.bageecha.ui.theme.OnLime
 import com.bageecha.ui.theme.Outline
 import org.jetbrains.compose.resources.stringResource
 
@@ -61,7 +64,7 @@ fun TalkInputBar(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .background(Color.White, RoundedCornerShape(26.dp))
+            .background(Card, RoundedCornerShape(26.dp))
             .border(if (isListening) 2.dp else 1.dp, if (isListening) Leaf else Outline, RoundedCornerShape(26.dp))
             .padding(start = Dimens.Gap16, top = 8.dp, bottom = 8.dp, end = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -116,14 +119,14 @@ private fun MicButton(
         Surface(
             onClick = onClick,
             shape = CircleShape,
-            color = if (isListening) Lime else Forest,
+            color = if (isListening) Lime else ForestFill,
             modifier = Modifier.size(56.dp).semantics { contentDescription = label },
         ) {
             Box(contentAlignment = Alignment.Center) {
                 Icon(
                     if (isListening) Icons.AutoMirrored.Rounded.Send else Icons.Rounded.Mic,
                     contentDescription = null,
-                    tint = if (isListening) Forest else Color.White,
+                    tint = if (isListening) OnLime else Color.White,
                 )
             }
         }

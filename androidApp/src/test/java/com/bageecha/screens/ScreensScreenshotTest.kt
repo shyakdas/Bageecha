@@ -186,6 +186,7 @@ class ScreensScreenshotTest {
             ),
             onDaySelected = {},
             onToggle = {},
+            onEdit = {},
             onOpenSheet = {},
             onCloseSheet = {},
             onDraftChanged = {},
@@ -195,7 +196,7 @@ class ScreensScreenshotTest {
 
     @Test
     fun remindersEmpty() = paparazzi.stillSnapshot {
-        RemindersScreen(RemindersUiState(days = week, isLoading = false), {}, {}, {}, {}, {}, {})
+        RemindersScreen(RemindersUiState(days = week, isLoading = false), {}, {}, {}, {}, {}, {}, {})
     }
 
     @Test
@@ -257,12 +258,19 @@ class ScreensScreenshotTest {
     }
 
     @Test
+    fun settingsDark() = paparazzi.stillSnapshot(dark = true) {
+        SettingsScreen(
+            state = SettingsUiState(owner = Owner("owner-1", "Asha", SignInMethod.Google), plantCount = 57),
+            actions = SettingsActions(),
+        )
+    }
+
+    @Test
     fun plus() = paparazzi.stillSnapshot {
         PlusScreen(
             state = PlusUiState(status = PlusStatus(checksUsed = 7)),
             onBack = {},
             onPeriodSelected = {},
-            onToggleAdvanced = {},
         )
     }
 

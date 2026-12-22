@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.bageecha.feature.today.presentation.TodayViewModel
+import com.bageecha.feature.weather.presentation.WeatherCard
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
@@ -25,5 +26,6 @@ fun TodayRoute(
         onAddPlant = onAddPlant,
         onRetry = viewModel::onRetry,
         onSignOut = viewModel::onSignOut,
+        weather = { modifier -> WeatherCard(modifier) },
     )
 }

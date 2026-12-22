@@ -49,6 +49,9 @@ class InMemoryDocumentStore : DocumentStore, SaveProblems {
 
     fun document(path: String): JsonObject? = documents.value[path]
 
+    /** Every stored document's path. */
+    fun paths(): Set<String> = documents.value.keys
+
     private fun <T> guarded(source: Flow<T>): Flow<T> = flow {
         check(!failReads) { "PERMISSION_DENIED" }
         source.distinctUntilChanged().collect { emit(it) }

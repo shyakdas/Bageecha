@@ -23,7 +23,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
@@ -35,6 +34,7 @@ import com.bageecha.resources.garden_plants_count
 import com.bageecha.ui.components.PlantArt
 import com.bageecha.ui.components.softShadow
 import com.bageecha.ui.components.tone
+import com.bageecha.ui.theme.Card
 import com.bageecha.ui.theme.Care
 import com.bageecha.ui.theme.CareInk
 import com.bageecha.ui.theme.CareWash
@@ -56,7 +56,7 @@ fun BedCard(
         onClick = onClick,
         modifier = modifier.softShadow(Shapes.Card),
         shape = Shapes.Card,
-        color = Color.White,
+        color = Card,
     ) {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Box(

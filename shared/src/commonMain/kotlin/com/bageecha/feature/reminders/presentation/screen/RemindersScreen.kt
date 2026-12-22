@@ -50,11 +50,13 @@ import com.bageecha.ui.components.Skeleton
 import com.bageecha.ui.components.StateIcon
 import com.bageecha.ui.components.StatePanel
 import com.bageecha.ui.components.softShadow
+import com.bageecha.ui.locale.LocalDateNames
 import com.bageecha.ui.motion.riseIn
 import com.bageecha.ui.theme.Dimens
 import com.bageecha.ui.theme.Forest
 import com.bageecha.ui.theme.InkSoft
 import com.bageecha.ui.theme.Lime
+import com.bageecha.ui.theme.OnLime
 import com.bageecha.ui.theme.Paper
 import com.bageecha.ui.theme.Shapes
 import org.jetbrains.compose.resources.stringResource
@@ -65,10 +67,12 @@ fun RemindersScreen(
     state: RemindersUiState,
     onDaySelected: (Int) -> Unit,
     onToggle: (Reminder) -> Unit,
+    onEdit: (Reminder) -> Unit,
     onOpenSheet: () -> Unit,
     onCloseSheet: () -> Unit,
     onDraftChanged: (NewReminderDraft) -> Unit,
     onSave: () -> Unit,
+    onDelete: () -> Unit = {},
     onRetry: () -> Unit = {},
 ) {
     LazyColumn(
@@ -115,7 +119,7 @@ fun RemindersScreen(
             }
         }
         items(state.reminders, key = { it.id }) { reminder ->
-            ReminderRow(reminder, onToggle = { onToggle(reminder) }, modifier = Modifier.animateItem())
+            ReminderRow(reminder, { onToggle(reminder) }, { onEdit(reminder) }, Modifier.animateItem())
         }
     }
     if (state.showSheet) {
@@ -124,6 +128,7 @@ fun RemindersScreen(
             bedNames = state.bedNames,
             onDraftChanged = onDraftChanged,
             onSave = onSave,
+            onDelete = onDelete,
             onDismiss = onCloseSheet,
         )
     }
@@ -145,7 +150,8 @@ private fun RemindersHeader(
             val summary = if (state.selectedDay == 0) {
                 stringResource(Res.string.reminders_on_today, state.onCount)
             } else {
-                val day = state.days.getOrNull(state.selectedDay)?.let { DateFormats.shortDay(it) }.orEmpty()
+                val names = LocalDateNames.current
+                val day = state.days.getOrNull(state.selectedDay)?.let { DateFormats.shortDay(it, names) }.orEmpty()
                 stringResource(Res.string.reminders_on_day, state.onCount, day)
             }
             Text(summary, style = MaterialTheme.typography.bodyMedium, color = InkSoft)
@@ -158,7 +164,7 @@ private fun RemindersHeader(
             modifier = Modifier.size(48.dp).softShadow(Shapes.Small, 6.dp).semantics { contentDescription = addLabel },
         ) {
             Box(contentAlignment = Alignment.Center) {
-                Icon(Icons.Rounded.Add, contentDescription = null, tint = Forest)
+                Icon(Icons.Rounded.Add, contentDescription = null, tint = OnLime)
             }
         }
     }

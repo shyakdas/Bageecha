@@ -19,11 +19,14 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.Chat
+import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material.icons.rounded.QrCode2
 import androidx.compose.material.icons.rounded.SearchOff
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -47,6 +50,11 @@ import com.bageecha.resources.history_fed
 import com.bageecha.resources.history_today
 import com.bageecha.resources.history_watered
 import com.bageecha.resources.history_yesterday
+import com.bageecha.resources.plant_delete
+import com.bageecha.resources.plant_delete_body
+import com.bageecha.resources.plant_delete_confirm
+import com.bageecha.resources.plant_delete_keep
+import com.bageecha.resources.plant_delete_title
 import com.bageecha.resources.plant_history
 import com.bageecha.resources.plant_missing_body
 import com.bageecha.resources.plant_missing_title
@@ -61,14 +69,19 @@ import com.bageecha.ui.components.BackButton
 import com.bageecha.ui.components.LoadFailedPanel
 import com.bageecha.ui.components.PlantArt
 import com.bageecha.ui.components.PrimaryButton
+import com.bageecha.ui.components.SecondaryButton
 import com.bageecha.ui.components.Skeleton
 import com.bageecha.ui.components.StateIcon
 import com.bageecha.ui.components.StatePanel
 import com.bageecha.ui.components.tone
+import com.bageecha.ui.locale.LocalDateNames
 import com.bageecha.ui.motion.riseIn
+import com.bageecha.ui.theme.Card
+import com.bageecha.ui.theme.Danger
 import com.bageecha.ui.theme.Dimens
 import com.bageecha.ui.theme.Forest
 import com.bageecha.ui.theme.InkSoft
+import com.bageecha.ui.theme.OnLime
 import com.bageecha.ui.theme.Paper
 import com.bageecha.ui.theme.Shapes
 import kotlinx.datetime.DateTimeUnit
@@ -88,12 +101,16 @@ fun PlantDetailScreen(
     onTalk: () -> Unit,
     onToggleStep: (Int) -> Unit,
     onRetry: () -> Unit = {},
+    onAskDelete: () -> Unit = {},
+    onCancelDelete: () -> Unit = {},
+    onConfirmDelete: () -> Unit = {},
 ) {
     val plant = state.plant
     if (plant == null) {
-        PlantNotShown(state, onBack, onRetry)
+        if (!state.isDeleting) PlantNotShown(state, onBack, onRetry)
         return
     }
+    if (state.askDelete) DeletePlantDialog(plant.name, onConfirmDelete, onCancelDelete)
     Column(Modifier.fillMaxSize().background(Paper).verticalScroll(rememberScrollState())) {
         PlantHero(plant, onBack)
         Column(
@@ -122,6 +139,14 @@ fun PlantDetailScreen(
             }
             Text(stringResource(Res.string.plant_history), style = MaterialTheme.typography.titleLarge, color = Forest)
             CareHistory(historyRows(plant), Modifier.riseIn(4))
+            SecondaryButton(
+                onClick = onAskDelete,
+                contentColor = Danger,
+                modifier = Modifier.fillMaxWidth().padding(top = Dimens.Gap8),
+            ) {
+                Icon(Icons.Rounded.DeleteOutline, contentDescription = null, modifier = Modifier.size(Dimens.Icon))
+                Text(stringResource(Res.string.plant_delete), maxLines = 1)
+            }
         }
     }
 }
@@ -141,7 +166,7 @@ private fun PlantHero(
             Modifier.fillMaxWidth().statusBarsPadding().padding(Dimens.Gap16),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            BackButton(onClick = onBack, containerColor = Color.White.copy(alpha = 0.8f))
+            BackButton(onClick = onBack, containerColor = Card.copy(alpha = 0.8f))
             Box(Modifier.weight(1f))
             plant.sticker?.let { sticker ->
                 Row(
@@ -155,13 +180,13 @@ private fun PlantHero(
                     Icon(
                         Icons.Rounded.QrCode2,
                         contentDescription = null,
-                        tint = Forest,
+                        tint = OnLime,
                         modifier = Modifier.size(Dimens.IconSmall),
                     )
                     Text(
                         stringResource(Res.string.plant_sticker, sticker),
                         style = MaterialTheme.typography.labelMedium,
-                        color = Forest,
+                        color = OnLime,
                     )
                 }
             }
@@ -193,11 +218,12 @@ private fun whenText(at: Instant): String {
     val zone = TimeZone.currentSystemDefault()
     val local = at.toLocalDateTime(zone)
     val today = Clock.System.now().localDate(zone)
-    val time = DateFormats.time(local.time)
+    val names = LocalDateNames.current
+    val time = DateFormats.time(local.time, names = names)
     return when (local.date) {
         today -> stringResource(Res.string.history_today, time)
         today.minus(1, DateTimeUnit.DAY) -> stringResource(Res.string.history_yesterday, time)
-        else -> DateFormats.dayAndMonth(local.date)
+        else -> DateFormats.dayAndMonth(local.date, names)
     }
 }
 
@@ -254,4 +280,29 @@ private fun PlantNotShown(
             }
         }
     }
+}
+
+/** Asks before deleting, because the plant's care history goes with it. */
+@Composable
+private fun DeletePlantDialog(
+    name: String,
+    onConfirm: () -> Unit,
+    onDismiss: () -> Unit,
+) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        containerColor = Card,
+        title = { Text(stringResource(Res.string.plant_delete_title, name), color = Forest) },
+        text = { Text(stringResource(Res.string.plant_delete_body), color = InkSoft) },
+        confirmButton = {
+            TextButton(onClick = onConfirm) {
+                Text(stringResource(Res.string.plant_delete_confirm), color = Danger)
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) {
+                Text(stringResource(Res.string.plant_delete_keep), color = Forest)
+            }
+        },
+    )
 }

@@ -9,6 +9,7 @@ import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
@@ -45,11 +46,13 @@ import com.bageecha.resources.plus_name
 import com.bageecha.resources.plus_per_month
 import com.bageecha.resources.plus_per_year
 import com.bageecha.resources.plus_price
+import com.bageecha.resources.plus_your_plan
 import com.bageecha.ui.components.AiBadge
 import com.bageecha.ui.components.AiBadgeTone
 import com.bageecha.ui.components.softShadow
+import com.bageecha.ui.theme.Card
 import com.bageecha.ui.theme.Dimens
-import com.bageecha.ui.theme.Forest
+import com.bageecha.ui.theme.ForestFill
 import com.bageecha.ui.theme.Ink
 import com.bageecha.ui.theme.InkSoft
 import com.bageecha.ui.theme.Leaf
@@ -63,6 +66,7 @@ import org.jetbrains.compose.resources.stringResource
 @Composable
 fun PlanCompare(
     period: BillingPeriod,
+    isPlus: Boolean,
     modifier: Modifier = Modifier,
 ) {
     Row(modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(Dimens.Gap10)) {
@@ -77,10 +81,11 @@ fun PlanCompare(
                 )
             },
             features = listOf(Res.string.plus_free_1, Res.string.plus_free_2, Res.string.plus_free_3),
-            background = Color.White,
+            background = Card,
             ink = Ink,
             sub = InkSoft,
             tick = Leaf,
+            isCurrent = !isPlus,
             modifier = Modifier.weight(1f),
         )
         PlanColumn(
@@ -88,10 +93,11 @@ fun PlanCompare(
             badge = { AiBadge(stringResource(Res.string.ai_cloud), tone = AiBadgeTone.Dark) },
             price = { PlusPrice(period) },
             features = listOf(Res.string.plus_feature_1, Res.string.plus_feature_2, Res.string.plus_feature_3),
-            background = Forest,
+            background = ForestFill,
             ink = Color.White,
             sub = MintInk,
             tick = Lime,
+            isCurrent = isPlus,
             modifier = Modifier.weight(1f),
         )
     }
@@ -138,6 +144,7 @@ private fun PlanColumn(
     ink: Color,
     sub: Color,
     tick: Color,
+    isCurrent: Boolean,
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -145,6 +152,7 @@ private fun PlanColumn(
         verticalArrangement = Arrangement.spacedBy(Dimens.Gap8),
     ) {
         Text(name, style = MaterialTheme.typography.titleMedium, color = ink)
+        if (isCurrent) YourPlanTag(ink = ink)
         badge()
         price()
         features.forEach { feature ->
@@ -159,4 +167,15 @@ private fun PlanColumn(
             }
         }
     }
+}
+
+/** "Your plan", on the column for the plan this person has now. */
+@Composable
+private fun YourPlanTag(ink: Color) {
+    Text(
+        stringResource(Res.string.plus_your_plan),
+        style = MaterialTheme.typography.labelSmall,
+        color = ink,
+        modifier = Modifier.border(1.dp, ink, Shapes.Pill).padding(horizontal = 8.dp, vertical = 2.dp),
+    )
 }

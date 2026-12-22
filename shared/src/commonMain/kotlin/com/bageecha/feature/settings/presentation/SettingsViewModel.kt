@@ -10,6 +10,7 @@ import com.bageecha.feature.settings.domain.AppLanguage
 import com.bageecha.feature.settings.domain.AppSettings
 import com.bageecha.feature.settings.domain.SettingsRepository
 import com.bageecha.feature.settings.domain.TextSize
+import com.bageecha.feature.settings.domain.ThemeMode
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -26,7 +27,11 @@ data class SettingsUiState(
     val settings: AppSettings = AppSettings(),
     val isPlus: Boolean = false,
     val showLanguageSheet: Boolean = false,
+    val showThemeSheet: Boolean = false,
 )
+
+/** The bottom sheet open over Settings, if any. */
+enum class SettingsSheet { Language, Theme }
 
 class SettingsViewModel(
     private val settings: SettingsRepository,
@@ -34,7 +39,7 @@ class SettingsViewModel(
     garden: GardenRepository,
     plus: PlusRepository,
 ) : ViewModel() {
-    private val languageSheet = MutableStateFlow(false)
+    private val openSheet = MutableStateFlow<SettingsSheet?>(null)
     private val signedOutChannel = Channel<Unit>(Channel.BUFFERED)
 
     /** Emits once the owner has signed out. */
@@ -45,30 +50,40 @@ class SettingsViewModel(
         garden.observeStats(),
         settings.settings,
         plus.status,
-        languageSheet,
+        openSheet,
     ) { owner, stats, current, plusStatus, sheet ->
         SettingsUiState(
             owner = owner,
             plantCount = stats.plants,
             settings = current,
             isPlus = plusStatus.isSubscribed,
-            showLanguageSheet = sheet,
+            showLanguageSheet = sheet == SettingsSheet.Language,
+            showThemeSheet = sheet == SettingsSheet.Theme,
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS), SettingsUiState())
 
     fun onTextSize(textSize: TextSize) = settings.setTextSize(textSize)
 
     fun onOpenLanguages() {
-        languageSheet.value = true
-    }
-
-    fun onCloseLanguages() {
-        languageSheet.value = false
+        openSheet.value = SettingsSheet.Language
     }
 
     fun onLanguagePicked(language: AppLanguage) {
         settings.setLanguage(language)
-        languageSheet.value = false
+        openSheet.value = null
+    }
+
+    fun onOpenThemes() {
+        openSheet.value = SettingsSheet.Theme
+    }
+
+    fun onThemePicked(mode: ThemeMode) {
+        settings.setThemeMode(mode)
+        openSheet.value = null
+    }
+
+    fun onCloseSheet() {
+        openSheet.value = null
     }
 
     fun onNotifications(on: Boolean) = settings.setNotificationsOn(on)

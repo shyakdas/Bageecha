@@ -18,6 +18,7 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.datetime.DatePeriod
+import kotlinx.datetime.DayOfWeek
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalTime
 import kotlinx.datetime.TimeZone
@@ -25,12 +26,22 @@ import kotlinx.datetime.plus
 import kotlinx.datetime.toLocalDateTime
 import kotlin.time.Clock
 
-/** The choices in the New reminder sheet. A null bed means the whole garden. */
+/**
+ * The choices in the reminder sheet. A null bed means the whole garden. [editingId] is the
+ * reminder being changed, or null for a new one.
+ */
 data class NewReminderDraft(
     val type: ReminderType = ReminderType.Water,
     val bedName: String? = null,
     val time: LocalTime = RemindersViewModel.TimeOptions.first(),
-)
+    val days: Set<DayOfWeek> = DayOfWeek.entries.toSet(),
+    val editingId: String? = null,
+) {
+    val isEditing: Boolean get() = editingId != null
+
+    /** A reminder has to repeat on at least one day. */
+    val canSave: Boolean get() = days.isNotEmpty()
+}
 
 data class RemindersUiState(
     val days: List<LocalDate> = emptyList(),
@@ -100,12 +111,42 @@ class RemindersViewModel(
 
     fun onCloseSheet() = local.update { it.copy(showSheet = false) }
 
+    /** Opens the sheet on an existing reminder, to change or delete it. */
+    fun onEdit(reminder: Reminder) = local.update {
+        it.copy(
+            showSheet = true,
+            draft = NewReminderDraft(
+                type = reminder.type,
+                bedName = reminder.bedName,
+                time = reminder.time,
+                days = reminder.days,
+                editingId = reminder.id,
+            ),
+        )
+    }
+
     fun onDraftChanged(draft: NewReminderDraft) = local.update { it.copy(draft = draft) }
 
     fun onSave() {
         val draft = local.value.draft
+        if (!draft.canSave) return
         local.update { it.copy(showSheet = false) }
-        viewModelScope.launch { runCatching { repository.add(draft.type, draft.bedName, draft.time) } }
+        viewModelScope.launch {
+            runCatching {
+                val id = draft.editingId
+                if (id == null) {
+                    repository.add(draft.type, draft.bedName, draft.time, draft.days)
+                } else {
+                    repository.update(id, draft.type, draft.bedName, draft.time, draft.days)
+                }
+            }
+        }
+    }
+
+    fun onDelete() {
+        val id = local.value.draft.editingId ?: return
+        local.update { it.copy(showSheet = false) }
+        viewModelScope.launch { runCatching { repository.delete(id) } }
     }
 
     companion object {
