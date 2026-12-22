@@ -9,6 +9,7 @@ import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
@@ -45,6 +46,7 @@ import com.bageecha.resources.plus_name
 import com.bageecha.resources.plus_per_month
 import com.bageecha.resources.plus_per_year
 import com.bageecha.resources.plus_price
+import com.bageecha.resources.plus_your_plan
 import com.bageecha.ui.components.AiBadge
 import com.bageecha.ui.components.AiBadgeTone
 import com.bageecha.ui.components.softShadow
@@ -63,6 +65,7 @@ import org.jetbrains.compose.resources.stringResource
 @Composable
 fun PlanCompare(
     period: BillingPeriod,
+    isPlus: Boolean,
     modifier: Modifier = Modifier,
 ) {
     Row(modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(Dimens.Gap10)) {
@@ -81,6 +84,7 @@ fun PlanCompare(
             ink = Ink,
             sub = InkSoft,
             tick = Leaf,
+            isCurrent = !isPlus,
             modifier = Modifier.weight(1f),
         )
         PlanColumn(
@@ -92,6 +96,7 @@ fun PlanCompare(
             ink = Color.White,
             sub = MintInk,
             tick = Lime,
+            isCurrent = isPlus,
             modifier = Modifier.weight(1f),
         )
     }
@@ -138,6 +143,7 @@ private fun PlanColumn(
     ink: Color,
     sub: Color,
     tick: Color,
+    isCurrent: Boolean,
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -145,6 +151,7 @@ private fun PlanColumn(
         verticalArrangement = Arrangement.spacedBy(Dimens.Gap8),
     ) {
         Text(name, style = MaterialTheme.typography.titleMedium, color = ink)
+        if (isCurrent) YourPlanTag(ink = ink)
         badge()
         price()
         features.forEach { feature ->
@@ -159,4 +166,15 @@ private fun PlanColumn(
             }
         }
     }
+}
+
+/** "Your plan", on the column for the plan this person has now. */
+@Composable
+private fun YourPlanTag(ink: Color) {
+    Text(
+        stringResource(Res.string.plus_your_plan),
+        style = MaterialTheme.typography.labelSmall,
+        color = ink,
+        modifier = Modifier.border(1.dp, ink, Shapes.Pill).padding(horizontal = 8.dp, vertical = 2.dp),
+    )
 }

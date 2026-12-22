@@ -262,7 +262,6 @@ class ScreensScreenshotTest {
             state = PlusUiState(status = PlusStatus(checksUsed = 7)),
             onBack = {},
             onPeriodSelected = {},
-            onToggleAdvanced = {},
         )
     }
 

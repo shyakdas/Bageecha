@@ -41,8 +41,10 @@ import com.bageecha.resources.settings_ai_helper
 import com.bageecha.resources.settings_ai_helper_value
 import com.bageecha.resources.settings_language
 import com.bageecha.resources.settings_notifications
+import com.bageecha.resources.settings_plan_free
+import com.bageecha.resources.settings_plan_plus
 import com.bageecha.resources.settings_plus
-import com.bageecha.resources.settings_plus_body
+import com.bageecha.resources.settings_plus_free
 import com.bageecha.resources.settings_plus_on
 import com.bageecha.resources.settings_sign_out
 import com.bageecha.resources.settings_signed_in_with
@@ -59,6 +61,7 @@ import com.bageecha.ui.theme.Forest
 import com.bageecha.ui.theme.Ink
 import com.bageecha.ui.theme.InkSoft
 import com.bageecha.ui.theme.Leaf
+import com.bageecha.ui.theme.LeafWash
 import com.bageecha.ui.theme.Lime
 import com.bageecha.ui.theme.Line
 import com.bageecha.ui.theme.MintInk
@@ -138,6 +141,7 @@ private fun ProfileCard(
                     style = MaterialTheme.typography.bodySmall,
                     color = InkSoft,
                 )
+                PlanTag(state.isPlus, Modifier.padding(top = 6.dp))
             }
         }
     }
@@ -170,7 +174,7 @@ private fun PlusBanner(
                     color = Color.White,
                 )
                 Text(
-                    stringResource(if (isPlus) Res.string.settings_plus_on else Res.string.settings_plus_body),
+                    stringResource(if (isPlus) Res.string.settings_plus_on else Res.string.settings_plus_free),
                     style = MaterialTheme.typography.bodySmall,
                     color = MintInk,
                 )
@@ -239,3 +243,19 @@ private fun SettingRow(
 
 @Composable
 private fun RowDivider() = HorizontalDivider(Modifier.padding(horizontal = 14.dp), color = Line)
+
+/** "Free plan" or "Plus member", so nobody on the free plan reads the Plus card as theirs. */
+@Composable
+private fun PlanTag(
+    isPlus: Boolean,
+    modifier: Modifier = Modifier,
+) {
+    Text(
+        stringResource(if (isPlus) Res.string.settings_plan_plus else Res.string.settings_plan_free),
+        style = MaterialTheme.typography.labelSmall,
+        color = Forest,
+        modifier = modifier
+            .background(if (isPlus) Lime else LeafWash, Shapes.Pill)
+            .padding(horizontal = 10.dp, vertical = 3.dp),
+    )
+}

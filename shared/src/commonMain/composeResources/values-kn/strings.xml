@@ -158,8 +158,10 @@
     <string name="settings_title">ಸೆಟ್ಟಿಂಗ್ಸ್</string>
     <string name="settings_signed_in_with">%1$s ಮೂಲಕ ಸೈನ್ ಇನ್ ಆಗಿದೆ · %2$d ಗಿಡಗಳು</string>
     <string name="settings_plus">Bageecha Plus</string>
-    <string name="settings_plus_body">ಫೋನ್‌ಗೆ ಸರಿಯಾಗಿ ಗೊತ್ತಾಗದಿದ್ದಾಗ ಇನ್ನೂ ಬಲವಾದ AI</string>
     <string name="settings_plus_on">Plus ಆನ್ ಆಗಿದೆ</string>
+    <string name="settings_plus_free">ನೀವು ಉಚಿತ ಪ್ಲಾನ್‌ನಲ್ಲಿದ್ದೀರಿ. Plus ನಲ್ಲಿ ಏನು ಹೆಚ್ಚು ಸಿಗುತ್ತದೆ ನೋಡಿ.</string>
+    <string name="settings_plan_free">ಉಚಿತ ಪ್ಲಾನ್</string>
+    <string name="settings_plan_plus">Plus ಸದಸ್ಯ</string>
     <string name="settings_text_size">ಅಕ್ಷರದ ಗಾತ್ರ</string>
     <string name="settings_text_small">ಸಣ್ಣ</string>
     <string name="settings_text_default">ಸಾಮಾನ್ಯ</string>
@@ -187,9 +189,12 @@
     <string name="plus_kicker">Bageecha Plus</string>
     <string name="plus_title">ಕಷ್ಟದ ಗಿಡದ ಸಮಸ್ಯೆಗಳಿಗೆ ಇನ್ನೂ ಸರಿಯಾದ ಚೆಕ್</string>
     <string name="plus_body">ಫೋನ್‌ನಲ್ಲೇ ಆಗುವ ಉಚಿತ ಚೆಕ್ ಯಾವಾಗಲೂ ನಿಮ್ಮದೇ. ಫೋನ್‌ಗೆ ಸರಿಯಾಗಿ ಗೊತ್ತಾಗದಿದ್ದಾಗ Plus ಇನ್ನೂ ಬಲವಾದ ಕ್ಲೌಡ್ AI ಬಳಸುತ್ತದೆ.</string>
-    <string name="plus_free_left">ಇನ್ನೂ %1$d ಉಚಿತ ಚೆಕ್ ಉಳಿದಿವೆ</string>
     <string name="plus_free">ಉಚಿತ</string>
     <string name="plus_free_price">₹0</string>
+    <string name="plus_badge_free">ಉಚಿತ ಪ್ಲಾನ್ · ಪ್ರಯತ್ನಿಸಲು %1$d ಕ್ಲೌಡ್ ಚೆಕ್</string>
+    <string name="plus_your_plan">ನಿಮ್ಮ ಪ್ಲಾನ್</string>
+    <string name="plus_free_card_title">ನೀವು ಉಚಿತ ಪ್ಲಾನ್‌ನಲ್ಲಿದ್ದೀರಿ</string>
+    <string name="plus_free_card_body">ಫೋನ್‌ನಲ್ಲಿ ಚೆಕ್, ಇಂಟರ್ನೆಟ್ ಇಲ್ಲದೆ ಬಳಕೆ, ರಿಮೈಂಡರ್ ಮತ್ತು ನಿಮ್ಮ ತೋಟ ಉಚಿತವಾಗಿಯೇ ಇರುತ್ತವೆ. Plus ಪ್ರಯತ್ನಿಸಲು ನಿಮ್ಮ ಬಳಿ %1$d ಕ್ಲೌಡ್ ಚೆಕ್‌ಗಳಿವೆ.</string>
     <string name="plus_free_1">ಫೋನ್‌ನಲ್ಲೇ ಚೆಕ್</string>
     <string name="plus_free_2">ಇಂಟರ್ನೆಟ್ ಇಲ್ಲದೆಯೂ ಕೆಲಸ ಮಾಡುತ್ತದೆ</string>
     <string name="plus_free_3">ರಿಮೈಂಡರ್ ಮತ್ತು ತೋಟ</string>
@@ -207,8 +212,6 @@
     <string name="plus_this_month">ಈ ತಿಂಗಳು</string>
     <string name="plus_usage">%2$d ರಲ್ಲಿ %1$d ಚೆಕ್</string>
     <string name="plus_fair_use">ಫೇರ್ ಯೂಸ್ ಅಡಿಯಲ್ಲಿ ತಿಂಗಳಿಗೆ %1$d ಕ್ಲೌಡ್ ಚೆಕ್ ಮತ್ತು %2$d ನಿಮಿಷ ವಾಯ್ಸ್ ಚಾಟ್ ಸಿಗುತ್ತದೆ. ಅದರ ನಂತರ, 1ನೇ ತಾರೀಖಿನವರೆಗೆ ಚೆಕ್ ಫೋನ್‌ನಲ್ಲೇ ನಡೆಯುತ್ತದೆ.</string>
-    <string name="plus_advanced">ಅಡ್ವಾನ್ಸ್ಡ್: ನಿಮ್ಮದೇ AI ಕೀ ಬಳಸಿ</string>
-    <string name="plus_advanced_body">Gemini, Claude ಅಥವಾ OpenAI API ಕೀ ಇರುವ ಡೆವಲಪರ್‌ಗಳಿಗಾಗಿ. ಕೀ ಈ ಫೋನ್‌ನಲ್ಲೇ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಆಗಿ ಇರುತ್ತದೆ, ನೀವು ಆ ಕಂಪನಿಗೆ ನೇರವಾಗಿ ಹಣ ಕೊಡುತ್ತೀರಿ. ಚಾಟ್ ಸಬ್‌ಸ್ಕ್ರಿಪ್ಷನ್ ಇಲ್ಲಿ ಬಳಸಲು ಆಗುವುದಿಲ್ಲ.</string>
     <string name="plus_start_yearly">ವರ್ಷಕ್ಕೆ ₹%1$d ಗೆ Plus ಶುರು ಮಾಡಿ</string>
     <string name="plus_start_monthly">ತಿಂಗಳಿಗೆ ₹%1$d ಗೆ Plus ಶುರು ಮಾಡಿ</string>
     <string name="plus_on">Plus ಆನ್ ಆಗಿದೆ</string>

@@ -158,8 +158,10 @@
     <string name="settings_title">સેટિંગ્સ</string>
     <string name="settings_signed_in_with">%1$s થી સાઇન ઇન · %2$d છોડ</string>
     <string name="settings_plus">Bageecha Plus</string>
-    <string name="settings_plus_body">ફોનને ખાતરી ન હોય ત્યારે વધુ મજબૂત AI</string>
     <string name="settings_plus_on">Plus ચાલુ છે</string>
+    <string name="settings_plus_free">તમે ફ્રી પ્લાન પર છો. Plus માં શું વધારે મળે છે તે જુઓ.</string>
+    <string name="settings_plan_free">ફ્રી પ્લાન</string>
+    <string name="settings_plan_plus">Plus સભ્ય</string>
     <string name="settings_text_size">અક્ષરનું કદ</string>
     <string name="settings_text_small">નાનું</string>
     <string name="settings_text_default">સામાન્ય</string>
@@ -187,9 +189,12 @@
     <string name="plus_kicker">Bageecha Plus</string>
     <string name="plus_title">છોડની અઘરી તકલીફો માટે વધુ સચોટ તપાસ</string>
     <string name="plus_body">ફોન પરની મફત તપાસ હંમેશાં તમારી જ રહેશે. ફોનને ખાતરી ન હોય ત્યારે Plus વધુ મજબૂત ક્લાઉડ AI ઉમેરે છે.</string>
-    <string name="plus_free_left">%1$d મફત તપાસ બાકી</string>
     <string name="plus_free">મફત</string>
     <string name="plus_free_price">₹0</string>
+    <string name="plus_badge_free">ફ્રી પ્લાન · અજમાવવા %1$d ક્લાઉડ ચેક</string>
+    <string name="plus_your_plan">તમારો પ્લાન</string>
+    <string name="plus_free_card_title">તમે ફ્રી પ્લાન પર છો</string>
+    <string name="plus_free_card_body">ફોન પર ચેક, ઇન્ટરનેટ વગર ઉપયોગ, રિમાઇન્ડર અને તમારો બગીચો ફ્રી જ રહે છે. Plus અજમાવવા તમારી પાસે %1$d ક્લાઉડ ચેક છે.</string>
     <string name="plus_free_1">ફોન પર તપાસ</string>
     <string name="plus_free_2">ઇન્ટરનેટ વગર ચાલે</string>
     <string name="plus_free_3">રિમાઇન્ડર અને બગીચો</string>
@@ -207,8 +212,6 @@
     <string name="plus_this_month">આ મહિને</string>
     <string name="plus_usage">%2$d માંથી %1$d તપાસ</string>
     <string name="plus_fair_use">યોગ્ય વપરાશમાં દર મહિને %1$d ક્લાઉડ તપાસ અને %2$d મિનિટ વૉઇસ ચૅટ મળે છે. એ પછી, આવતા મહિનાની 1 તારીખ સુધી તપાસ ફોન પર જ થશે.</string>
-    <string name="plus_advanced">ઍડવાન્સ્ડ: તમારી પોતાની AI કી વાપરો</string>
-    <string name="plus_advanced_body">Gemini, Claude અથવા OpenAI ની API કી ધરાવતા ડેવલપર્સ માટે. કી આ ફોન પર એન્ક્રિપ્ટ થઈને રહે છે અને તમે એ કંપનીને સીધા પૈસા ચૂકવો છો. ચૅટ સબ્સ્ક્રિપ્શન અહીં વાપરી શકાતું નથી.</string>
     <string name="plus_start_yearly">વર્ષે ₹%1$d માં Plus શરૂ કરો</string>
     <string name="plus_start_monthly">મહિને ₹%1$d માં Plus શરૂ કરો</string>
     <string name="plus_on">Plus ચાલુ છે</string>

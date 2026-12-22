@@ -171,8 +171,10 @@
     <string name="settings_title">ସେଟିଂସ</string>
     <string name="settings_signed_in_with">%1$s ଦ୍ୱାରା ସାଇନ ଇନ · %2$dଟି ଗଛ</string>
     <string name="settings_plus">Bageecha Plus</string>
-    <string name="settings_plus_body">ଫୋନ ନିଶ୍ଚିତ ନ ହେଲେ ଅଧିକ ଶକ୍ତିଶାଳୀ AI</string>
     <string name="settings_plus_on">Plus ଚାଲୁ ଅଛି</string>
+    <string name="settings_plus_free">ଆପଣ ଫ୍ରି ପ୍ଲାନରେ ଅଛନ୍ତି। Plus ରେ କ’ଣ ଅଧିକ ମିଳେ ଦେଖନ୍ତୁ।</string>
+    <string name="settings_plan_free">ଫ୍ରି ପ୍ଲାନ</string>
+    <string name="settings_plan_plus">Plus ସଦସ୍ୟ</string>
     <string name="settings_text_size">ଲେଖାର ଆକାର</string>
     <string name="settings_text_small">ଛୋଟ</string>
     <string name="settings_text_default">ସାଧାରଣ</string>
@@ -201,9 +203,12 @@
     <string name="plus_kicker">Bageecha Plus</string>
     <string name="plus_title">ଗଛର କଠିନ ସମସ୍ୟା ପାଇଁ ଆହୁରି ଭଲ ଯାଞ୍ଚ</string>
     <string name="plus_body">ଫୋନ ଭିତରର ମାଗଣା ଯାଞ୍ଚ ସବୁଦିନ ପାଇଁ ଆପଣଙ୍କର ରହିବ। ଫୋନ ନିଶ୍ଚିତ ନ ହେଲେ Plus ଅଧିକ ଶକ୍ତିଶାଳୀ କ୍ଲାଉଡ AI ଯୋଡ଼େ।</string>
-    <string name="plus_free_left">ଆଉ %1$dଟି ମାଗଣା ଯାଞ୍ଚ ବାକି</string>
     <string name="plus_free">ମାଗଣା</string>
     <string name="plus_free_price">₹0</string>
+    <string name="plus_badge_free">ଫ୍ରି ପ୍ଲାନ · ଚେଷ୍ଟା ପାଇଁ %1$dଟି କ୍ଲାଉଡ ଚେକ</string>
+    <string name="plus_your_plan">ଆପଣଙ୍କ ପ୍ଲାନ</string>
+    <string name="plus_free_card_title">ଆପଣ ଫ୍ରି ପ୍ଲାନରେ ଅଛନ୍ତି</string>
+    <string name="plus_free_card_body">ଫୋନରେ ଚେକ, ଇଣ୍ଟରନେଟ ବିନା ବ୍ୟବହାର, ରିମାଇଣ୍ଡର ଆଉ ଆପଣଙ୍କ ବଗିଚା ମାଗଣା ରହିବ। Plus ଚେଷ୍ଟା କରିବାକୁ ଆପଣଙ୍କ ପାଖରେ %1$dଟି କ୍ଲାଉଡ ଚେକ ଅଛି।</string>
     <string name="plus_free_1">ଫୋନରେ ହିଁ ଯାଞ୍ଚ</string>
     <string name="plus_free_2">ଇଣ୍ଟରନେଟ ବିନା ବି ଚାଲେ</string>
     <string name="plus_free_3">ରିମାଇଣ୍ଡର ଓ ବଗିଚା</string>
@@ -221,8 +226,6 @@
     <string name="plus_this_month">ଏହି ମାସ</string>
     <string name="plus_usage">%2$dଟିରୁ %1$dଟି ଯାଞ୍ଚ</string>
     <string name="plus_fair_use">ଫେୟାର ୟୁଜରେ ମାସକୁ %1$dଟି କ୍ଲାଉଡ ଯାଞ୍ଚ ଓ %2$d ମିନିଟ ଭଏସ ଚାଟ ମିଳେ। ତା’ପରେ ପରବର୍ତ୍ତୀ ମାସର 1 ତାରିଖ ଯାଏଁ ଯାଞ୍ଚ ଫୋନରେ ହିଁ ହେବ।</string>
-    <string name="plus_advanced">ଆଡଭାନ୍ସଡ: ନିଜର AI କି ବ୍ୟବହାର କରନ୍ତୁ</string>
-    <string name="plus_advanced_body">ଯେଉଁ ଡେଭଲପରଙ୍କ ପାଖରେ Gemini, Claude ବା OpenAIର API କି ଅଛି, ସେମାନଙ୍କ ପାଇଁ। କି ଏହି ଫୋନରେ ଏନକ୍ରିପ୍ଟ ହୋଇ ରହେ ଓ ଆପଣ ସିଧାସଳଖ ସେହି କମ୍ପାନୀକୁ ଟଙ୍କା ଦିଅନ୍ତି। ଚାଟ ସବସ୍କ୍ରିପସନ ଏଠାରେ କାମ କରିବ ନାହିଁ।</string>
     <string name="plus_start_yearly">ବର୍ଷକୁ ₹%1$dରେ Plus ଆରମ୍ଭ କରନ୍ତୁ</string>
     <string name="plus_start_monthly">ମାସକୁ ₹%1$dରେ Plus ଆରମ୍ଭ କରନ୍ତୁ</string>
     <string name="plus_on">Plus ଚାଲୁ ଅଛି</string>

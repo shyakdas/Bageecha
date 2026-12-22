@@ -158,8 +158,10 @@
     <string name="settings_title">அமைப்புகள்</string>
     <string name="settings_signed_in_with">%1$s மூலம் உள்நுழைந்துள்ளீர்கள் · %2$d செடிகள்</string>
     <string name="settings_plus">Bageecha Plus</string>
-    <string name="settings_plus_body">போனுக்கு உறுதியில்லாதபோது இன்னும் வலுவான AI</string>
     <string name="settings_plus_on">Plus இயக்கத்தில் உள்ளது</string>
+    <string name="settings_plus_free">நீங்கள் இலவச திட்டத்தில் இருக்கிறீர்கள். Plus-இல் என்ன கூடுதலாகக் கிடைக்கும் என்று பாருங்கள்.</string>
+    <string name="settings_plan_free">இலவச திட்டம்</string>
+    <string name="settings_plan_plus">Plus உறுப்பினர்</string>
     <string name="settings_text_size">எழுத்து அளவு</string>
     <string name="settings_text_small">சிறியது</string>
     <string name="settings_text_default">இயல்பு</string>
@@ -187,9 +189,12 @@
     <string name="plus_kicker">Bageecha Plus</string>
     <string name="plus_title">கடினமான செடி பிரச்சனைகளுக்குத் துல்லியமான சோதனை</string>
     <string name="plus_body">போனிலேயே நடக்கும் இலவச சோதனை எப்போதும் உங்களுக்கு உண்டு. போனுக்கு உறுதியில்லாதபோது, Plus இன்னும் வலுவான கிளவுட் AI-ஐச் சேர்க்கிறது.</string>
-    <string name="plus_free_left">%1$d இலவச சோதனைகள் மீதம்</string>
     <string name="plus_free">இலவசம்</string>
     <string name="plus_free_price">₹0</string>
+    <string name="plus_badge_free">இலவச திட்டம் · முயற்சிக்க %1$d கிளவுட் சோதனைகள்</string>
+    <string name="plus_your_plan">உங்கள் திட்டம்</string>
+    <string name="plus_free_card_title">நீங்கள் இலவச திட்டத்தில் இருக்கிறீர்கள்</string>
+    <string name="plus_free_card_body">போனில் சோதனை, இணையம் இல்லாமல் பயன்பாடு, நினைவூட்டல்கள், உங்கள் தோட்டம் எல்லாம் இலவசம்தான். Plus-ஐ முயற்சிக்க உங்களிடம் %1$d கிளவுட் சோதனைகள் உள்ளன.</string>
     <string name="plus_free_1">போனிலேயே சோதனை</string>
     <string name="plus_free_2">இணையம் இல்லாமலும் வேலை செய்யும்</string>
     <string name="plus_free_3">நினைவூட்டல்கள், தோட்டம்</string>
@@ -207,8 +212,6 @@
     <string name="plus_this_month">இந்த மாதம்</string>
     <string name="plus_usage">%2$d-இல் %1$d சோதனைகள்</string>
     <string name="plus_fair_use">நியாயமான பயன்பாட்டில் மாதத்திற்கு %1$d கிளவுட் சோதனைகளும் %2$d நிமிட குரல் அரட்டையும் அடங்கும். அதன் பிறகு, அடுத்த மாதம் 1-ஆம் தேதி வரை சோதனைகள் போனிலேயே நடக்கும்.</string>
-    <string name="plus_advanced">மேம்பட்டது: உங்கள் சொந்த AI கீயைப் பயன்படுத்துங்கள்</string>
-    <string name="plus_advanced_body">Gemini, Claude அல்லது OpenAI API கீ உள்ள டெவலப்பர்களுக்கு. கீ இந்த போனில் என்க்ரிப்ட் செய்து வைக்கப்படும், அந்த நிறுவனத்துக்கு நீங்களே நேரடியாகப் பணம் செலுத்துவீர்கள். சாட் சப்ஸ்கிரிப்ஷனை இங்கே பயன்படுத்த முடியாது.</string>
     <string name="plus_start_yearly">வருடத்திற்கு ₹%1$d-க்கு Plus தொடங்குங்கள்</string>
     <string name="plus_start_monthly">மாதத்திற்கு ₹%1$d-க்கு Plus தொடங்குங்கள்</string>
     <string name="plus_on">Plus இயக்கத்தில் உள்ளது</string>

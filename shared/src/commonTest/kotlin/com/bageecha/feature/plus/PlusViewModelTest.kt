@@ -55,13 +55,11 @@ class PlusViewModelTest : MainDispatcherTest() {
     }
 
     @Test
-    fun periodAndDetailsCanChange() = runTest {
+    fun periodCanChange() = runTest {
         val vm = viewModel()
         keepCollecting(vm.uiState)
         vm.onPeriodSelected(BillingPeriod.Monthly)
-        vm.onToggleAdvanced()
         advanceUntilIdle()
         assertEquals(BillingPeriod.Monthly, vm.uiState.value.period)
-        assertTrue(vm.uiState.value.showAdvanced)
     }
 }

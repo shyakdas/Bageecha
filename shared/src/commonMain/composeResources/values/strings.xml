@@ -171,8 +171,10 @@
     <string name="settings_title">Settings</string>
     <string name="settings_signed_in_with">Signed in with %1$s · %2$d plants</string>
     <string name="settings_plus">Bageecha Plus</string>
-    <string name="settings_plus_body">Stronger AI when the phone isn't sure</string>
     <string name="settings_plus_on">Plus is on</string>
+    <string name="settings_plus_free">You're on the free plan. See what Plus adds.</string>
+    <string name="settings_plan_free">Free plan</string>
+    <string name="settings_plan_plus">Plus member</string>
     <string name="settings_text_size">Text size</string>
     <string name="settings_text_small">Small</string>
     <string name="settings_text_default">Default</string>
@@ -201,9 +203,12 @@
     <string name="plus_kicker">Bageecha Plus</string>
     <string name="plus_title">Sharper checks for tricky plant problems</string>
     <string name="plus_body">The free on-device check stays yours forever. Plus adds a stronger cloud AI when the phone isn't sure.</string>
-    <string name="plus_free_left">%1$d free checks left</string>
     <string name="plus_free">Free</string>
     <string name="plus_free_price">₹0</string>
+    <string name="plus_badge_free">Free plan · %1$d cloud checks to try</string>
+    <string name="plus_your_plan">Your plan</string>
+    <string name="plus_free_card_title">You're on the free plan</string>
+    <string name="plus_free_card_body">Phone checks, offline use, reminders and your garden stay free. You have %1$d cloud checks to try what Plus adds.</string>
     <string name="plus_free_1">Checks on the phone</string>
     <string name="plus_free_2">Works offline</string>
     <string name="plus_free_3">Reminders and garden</string>
@@ -221,8 +226,6 @@
     <string name="plus_this_month">This month</string>
     <string name="plus_usage">%1$d of %2$d checks</string>
     <string name="plus_fair_use">Fair use covers %1$d cloud checks and %2$d minutes of voice chat a month. After that, checks run on the phone until the 1st.</string>
-    <string name="plus_advanced">Advanced: use your own AI key</string>
-    <string name="plus_advanced_body">For developers with a Gemini, Claude or OpenAI API key. The key stays encrypted on this phone and you pay that company directly. A chat subscription can't be used here.</string>
     <string name="plus_start_yearly">Start Plus for ₹%1$d a year</string>
     <string name="plus_start_monthly">Start Plus for ₹%1$d a month</string>
     <string name="plus_on">Plus is on</string>

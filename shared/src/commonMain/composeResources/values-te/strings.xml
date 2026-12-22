@@ -158,8 +158,10 @@
     <string name="settings_title">సెట్టింగ్‌లు</string>
     <string name="settings_signed_in_with">%1$s తో సైన్ ఇన్ అయ్యారు · %2$d మొక్కలు</string>
     <string name="settings_plus">Bageecha Plus</string>
-    <string name="settings_plus_body">ఫోన్‌కి సరిగ్గా తెలియనప్పుడు ఇంకా బలమైన AI</string>
     <string name="settings_plus_on">Plus ఆన్‌లో ఉంది</string>
+    <string name="settings_plus_free">మీరు ఫ్రీ ప్లాన్‌లో ఉన్నారు. Plus లో ఏమి అదనంగా వస్తుందో చూడండి.</string>
+    <string name="settings_plan_free">ఫ్రీ ప్లాన్</string>
+    <string name="settings_plan_plus">Plus సభ్యులు</string>
     <string name="settings_text_size">అక్షరాల సైజు</string>
     <string name="settings_text_small">చిన్నది</string>
     <string name="settings_text_default">మామూలు</string>
@@ -187,9 +189,12 @@
     <string name="plus_kicker">Bageecha Plus</string>
     <string name="plus_title">కష్టమైన మొక్కల సమస్యలకు ఇంకా బాగా చెక్</string>
     <string name="plus_body">ఫోన్‌లోనే జరిగే ఉచిత చెక్ ఎప్పటికీ మీదే. ఫోన్‌కి సరిగ్గా తెలియనప్పుడు Plus ఇంకా బలమైన క్లౌడ్ AI ని వాడుతుంది.</string>
-    <string name="plus_free_left">ఇంకా %1$d ఉచిత చెక్‌లు ఉన్నాయి</string>
     <string name="plus_free">ఉచితం</string>
     <string name="plus_free_price">₹0</string>
+    <string name="plus_badge_free">ఫ్రీ ప్లాన్ · ప్రయత్నించడానికి %1$d క్లౌడ్ చెక్‌లు</string>
+    <string name="plus_your_plan">మీ ప్లాన్</string>
+    <string name="plus_free_card_title">మీరు ఫ్రీ ప్లాన్‌లో ఉన్నారు</string>
+    <string name="plus_free_card_body">ఫోన్‌లో చెక్‌లు, ఇంటర్నెట్ లేకుండా వాడకం, రిమైండర్లు, మీ తోట ఉచితంగానే ఉంటాయి. Plus ప్రయత్నించడానికి మీ దగ్గర %1$d క్లౌడ్ చెక్‌లు ఉన్నాయి.</string>
     <string name="plus_free_1">ఫోన్‌లోనే చెక్</string>
     <string name="plus_free_2">ఇంటర్నెట్ లేకపోయినా పనిచేస్తుంది</string>
     <string name="plus_free_3">రిమైండర్లు, తోట</string>
@@ -207,8 +212,6 @@
     <string name="plus_this_month">ఈ నెల</string>
     <string name="plus_usage">%2$d లో %1$d చెక్‌లు</string>
     <string name="plus_fair_use">ఫెయిర్ యూజ్ కింద నెలకు %1$d క్లౌడ్ చెక్‌లు, %2$d నిమిషాల వాయిస్ చాట్ వస్తాయి. ఆ తర్వాత, 1వ తేదీ వరకు చెక్‌లు ఫోన్‌లోనే జరుగుతాయి.</string>
-    <string name="plus_advanced">అడ్వాన్స్‌డ్: మీ సొంత AI కీ వాడండి</string>
-    <string name="plus_advanced_body">Gemini, Claude లేదా OpenAI API కీ ఉన్న డెవలపర్ల కోసం. కీ ఈ ఫోన్‌లోనే ఎన్‌క్రిప్ట్ అయి ఉంటుంది, మీరు ఆ కంపెనీకి నేరుగా డబ్బు కడతారు. చాట్ సబ్‌స్క్రిప్షన్ ఇక్కడ పనిచేయదు.</string>
     <string name="plus_start_yearly">ఏడాదికి ₹%1$d తో Plus మొదలుపెట్టండి</string>
     <string name="plus_start_monthly">నెలకు ₹%1$d తో Plus మొదలుపెట్టండి</string>
     <string name="plus_on">Plus ఆన్‌లో ఉంది</string>

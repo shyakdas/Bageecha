@@ -171,8 +171,10 @@
     <string name="settings_title">সেটিংস</string>
     <string name="settings_signed_in_with">%1$s দিয়ে সাইন ইন · %2$d-টা গাছ</string>
     <string name="settings_plus">Bageecha Plus</string>
-    <string name="settings_plus_body">ফোন নিশ্চিত না হলে আরও জোরালো AI</string>
     <string name="settings_plus_on">Plus চালু আছে</string>
+    <string name="settings_plus_free">আপনি ফ্রি প্ল্যানে আছেন। দেখুন Plus-এ কী বাড়তি পাওয়া যায়।</string>
+    <string name="settings_plan_free">ফ্রি প্ল্যান</string>
+    <string name="settings_plan_plus">Plus সদস্য</string>
     <string name="settings_text_size">লেখার মাপ</string>
     <string name="settings_text_small">ছোট</string>
     <string name="settings_text_default">স্বাভাবিক</string>
@@ -201,9 +203,12 @@
     <string name="plus_kicker">Bageecha Plus</string>
     <string name="plus_title">গাছের কঠিন সমস্যায় আরও ভালো পরীক্ষা</string>
     <string name="plus_body">ফোনের ভেতরের ফ্রি পরীক্ষা চিরকাল আপনারই থাকবে। ফোন নিশ্চিত না হলে Plus আরও জোরালো ক্লাউড AI যোগ করে।</string>
-    <string name="plus_free_left">আর %1$d-টা ফ্রি পরীক্ষা বাকি</string>
     <string name="plus_free">ফ্রি</string>
     <string name="plus_free_price">₹0</string>
+    <string name="plus_badge_free">ফ্রি প্ল্যান · চেষ্টা করার জন্য %1$d-টা ক্লাউড চেক</string>
+    <string name="plus_your_plan">আপনার প্ল্যান</string>
+    <string name="plus_free_card_title">আপনি ফ্রি প্ল্যানে আছেন</string>
+    <string name="plus_free_card_body">ফোনে চেক, ইন্টারনেট ছাড়া ব্যবহার, রিমাইন্ডার আর আপনার বাগান ফ্রি-ই থাকবে। Plus চেষ্টা করে দেখতে আপনার কাছে %1$d-টা ক্লাউড চেক আছে।</string>
     <string name="plus_free_1">ফোনেই পরীক্ষা</string>
     <string name="plus_free_2">ইন্টারনেট ছাড়াও চলে</string>
     <string name="plus_free_3">রিমাইন্ডার আর বাগান</string>
@@ -221,8 +226,6 @@
     <string name="plus_this_month">এই মাসে</string>
     <string name="plus_usage">%2$d-টার মধ্যে %1$d-টা পরীক্ষা</string>
     <string name="plus_fair_use">ফেয়ার ইউজে মাসে %1$d-টা ক্লাউড পরীক্ষা আর %2$d মিনিট ভয়েস চ্যাট পাবেন। তারপর পরের মাসের 1 তারিখ পর্যন্ত পরীক্ষা ফোনেই হবে।</string>
-    <string name="plus_advanced">অ্যাডভান্সড: নিজের AI কী ব্যবহার করুন</string>
-    <string name="plus_advanced_body">যাঁদের Gemini, Claude বা OpenAI-এর API কী আছে, সেই ডেভেলপারদের জন্য। কী এই ফোনেই এনক্রিপ্ট করা থাকে আর টাকা আপনি সরাসরি সেই কোম্পানিকে দেন। চ্যাটের সাবস্ক্রিপশন এখানে কাজে লাগবে না।</string>
     <string name="plus_start_yearly">বছরে ₹%1$d দিয়ে Plus শুরু করুন</string>
     <string name="plus_start_monthly">মাসে ₹%1$d দিয়ে Plus শুরু করুন</string>
     <string name="plus_on">Plus চালু আছে</string>

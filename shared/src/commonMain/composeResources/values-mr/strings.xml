@@ -171,8 +171,10 @@
     <string name="settings_title">सेटिंग्ज</string>
     <string name="settings_signed_in_with">%1$s ने साइन इन · %2$d झाडे</string>
     <string name="settings_plus">Bageecha Plus</string>
-    <string name="settings_plus_body">फोनला खात्री नसेल तेव्हा जास्त हुशार AI</string>
     <string name="settings_plus_on">Plus चालू आहे</string>
+    <string name="settings_plus_free">तुम्ही फ्री प्लॅनवर आहात. Plus मध्ये काय मिळतं ते पाहा.</string>
+    <string name="settings_plan_free">फ्री प्लॅन</string>
+    <string name="settings_plan_plus">Plus सदस्य</string>
     <string name="settings_text_size">अक्षरांचा आकार</string>
     <string name="settings_text_small">लहान</string>
     <string name="settings_text_default">नेहमीचा</string>
@@ -201,9 +203,12 @@
     <string name="plus_kicker">Bageecha Plus</string>
     <string name="plus_title">झाडांच्या अवघड समस्यांसाठी आणखी अचूक तपासणी</string>
     <string name="plus_body">फोनवरची मोफत तपासणी कायम तुमचीच राहील. फोनला खात्री नसेल तेव्हा Plus जास्त हुशार क्लाउड AI जोडते.</string>
-    <string name="plus_free_left">%1$d मोफत तपासण्या बाकी</string>
     <string name="plus_free">मोफत</string>
     <string name="plus_free_price">₹0</string>
+    <string name="plus_badge_free">फ्री प्लॅन · वापरून पाहण्यासाठी %1$d क्लाउड तपासण्या</string>
+    <string name="plus_your_plan">तुमचा प्लॅन</string>
+    <string name="plus_free_card_title">तुम्ही फ्री प्लॅनवर आहात</string>
+    <string name="plus_free_card_body">फोनवरची तपासणी, इंटरनेटशिवाय वापर, रिमाइंडर आणि तुमची बाग मोफतच राहतात. Plus वापरून पाहण्यासाठी तुमच्याकडे %1$d क्लाउड तपासण्या आहेत.</string>
     <string name="plus_free_1">फोनवरच तपासणी</string>
     <string name="plus_free_2">इंटरनेटशिवाय चालते</string>
     <string name="plus_free_3">रिमाइंडर आणि बाग</string>
@@ -221,8 +226,6 @@
     <string name="plus_this_month">या महिन्यात</string>
     <string name="plus_usage">%2$d पैकी %1$d तपासण्या</string>
     <string name="plus_fair_use">फेअर यूजमध्ये दर महिन्याला %1$d क्लाउड तपासण्या आणि %2$d मिनिटे आवाजातल्या गप्पा येतात. त्यानंतर पुढच्या महिन्याच्या 1 तारखेपर्यंत तपासण्या फोनवरच होतील.</string>
-    <string name="plus_advanced">ॲडव्हान्स: तुमची स्वतःची AI की (key) वापरा</string>
-    <string name="plus_advanced_body">ज्या डेव्हलपर्सकडे Gemini, Claude किंवा OpenAI ची API की आहे त्यांच्यासाठी. की याच फोनवर सुरक्षित (एन्क्रिप्टेड) राहते आणि तुम्ही थेट त्या कंपनीला पैसे देता. चॅटचे सबस्क्रिप्शन इथे वापरता येत नाही.</string>
     <string name="plus_start_yearly">Plus सुरू करा, ₹%1$d दर वर्षी</string>
     <string name="plus_start_monthly">Plus सुरू करा, ₹%1$d दर महिन्याला</string>
     <string name="plus_on">Plus चालू आहे</string>

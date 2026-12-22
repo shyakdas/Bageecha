@@ -158,8 +158,10 @@
     <string name="settings_title">ക്രമീകരണം</string>
     <string name="settings_signed_in_with">%1$s വഴി സൈൻ ഇൻ ചെയ്തു · %2$d ചെടികൾ</string>
     <string name="settings_plus">Bageecha Plus</string>
-    <string name="settings_plus_body">ഫോണിന് ഉറപ്പില്ലാത്തപ്പോൾ കൂടുതൽ ശക്തമായ AI</string>
     <string name="settings_plus_on">Plus ഓണാണ്</string>
+    <string name="settings_plus_free">നിങ്ങൾ സൗജന്യ പ്ലാനിലാണ്. Plus-ൽ എന്തൊക്കെ കൂടുതൽ കിട്ടുമെന്ന് നോക്കൂ.</string>
+    <string name="settings_plan_free">സൗജന്യ പ്ലാൻ</string>
+    <string name="settings_plan_plus">Plus അംഗം</string>
     <string name="settings_text_size">അക്ഷര വലുപ്പം</string>
     <string name="settings_text_small">ചെറുത്</string>
     <string name="settings_text_default">സാധാരണ</string>
@@ -187,9 +189,12 @@
     <string name="plus_kicker">Bageecha Plus</string>
     <string name="plus_title">ബുദ്ധിമുട്ടുള്ള ചെടി പ്രശ്നങ്ങൾക്ക് കൂടുതൽ കൃത്യമായ പരിശോധന</string>
     <string name="plus_body">ഫോണിൽ തന്നെ നടക്കുന്ന സൗജന്യ പരിശോധന എന്നും നിങ്ങൾക്കുള്ളതാണ്. ഫോണിന് ഉറപ്പില്ലാത്തപ്പോൾ Plus കൂടുതൽ ശക്തമായ ക്ലൗഡ് AI ചേർക്കുന്നു.</string>
-    <string name="plus_free_left">%1$d സൗജന്യ പരിശോധനകൾ ബാക്കി</string>
     <string name="plus_free">സൗജന്യം</string>
     <string name="plus_free_price">₹0</string>
+    <string name="plus_badge_free">സൗജന്യ പ്ലാൻ · പരീക്ഷിക്കാൻ %1$d ക്ലൗഡ് പരിശോധന</string>
+    <string name="plus_your_plan">നിങ്ങളുടെ പ്ലാൻ</string>
+    <string name="plus_free_card_title">നിങ്ങൾ സൗജന്യ പ്ലാനിലാണ്</string>
+    <string name="plus_free_card_body">ഫോണിലെ പരിശോധന, ഇന്റർനെറ്റ് ഇല്ലാതെയുള്ള ഉപയോഗം, റിമൈൻഡറുകൾ, നിങ്ങളുടെ തോട്ടം എല്ലാം സൗജന്യമായി തുടരും. Plus പരീക്ഷിക്കാൻ നിങ്ങൾക്ക് %1$d ക്ലൗഡ് പരിശോധനകളുണ്ട്.</string>
     <string name="plus_free_1">ഫോണിൽ തന്നെ പരിശോധന</string>
     <string name="plus_free_2">ഇന്റർനെറ്റ് ഇല്ലാതെയും പ്രവർത്തിക്കും</string>
     <string name="plus_free_3">റിമൈൻഡറുകളും തോട്ടവും</string>
@@ -207,8 +212,6 @@
     <string name="plus_this_month">ഈ മാസം</string>
     <string name="plus_usage">%2$d-ൽ %1$d പരിശോധനകൾ</string>
     <string name="plus_fair_use">ന്യായമായ ഉപയോഗത്തിൽ മാസം %1$d ക്ലൗഡ് പരിശോധനകളും %2$d മിനിറ്റ് വോയ്സ് ചാറ്റും ഉൾപ്പെടും. അതിനുശേഷം, അടുത്ത മാസം 1-ാം തീയതി വരെ പരിശോധനകൾ ഫോണിൽ തന്നെ നടക്കും.</string>
-    <string name="plus_advanced">അഡ്വാൻസ്ഡ്: നിങ്ങളുടെ സ്വന്തം AI കീ ഉപയോഗിക്കൂ</string>
-    <string name="plus_advanced_body">Gemini, Claude അല്ലെങ്കിൽ OpenAI API കീ ഉള്ള ഡെവലപ്പർമാർക്ക്. കീ ഈ ഫോണിൽ എൻക്രിപ്റ്റ് ചെയ്ത് സൂക്ഷിക്കും, ആ കമ്പനിക്ക് നിങ്ങൾ നേരിട്ട് പണം നൽകും. ചാറ്റ് സബ്സ്ക്രിപ്ഷൻ ഇവിടെ ഉപയോഗിക്കാനാവില്ല.</string>
     <string name="plus_start_yearly">വർഷം ₹%1$d-ന് Plus തുടങ്ങൂ</string>
     <string name="plus_start_monthly">മാസം ₹%1$d-ന് Plus തുടങ്ങൂ</string>
     <string name="plus_on">Plus ഓണാണ്</string>
