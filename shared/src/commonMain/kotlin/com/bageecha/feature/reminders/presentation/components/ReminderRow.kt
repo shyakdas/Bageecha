@@ -28,6 +28,7 @@ import com.bageecha.resources.reminders_every_day
 import com.bageecha.resources.reminders_whole_garden
 import com.bageecha.ui.components.BageechaSwitch
 import com.bageecha.ui.components.SoftCard
+import com.bageecha.ui.locale.LocalDateNames
 import com.bageecha.ui.theme.Dimens
 import com.bageecha.ui.theme.Forest
 import com.bageecha.ui.theme.Ink
@@ -51,7 +52,7 @@ fun ReminderRow(
         horizontalArrangement = Arrangement.spacedBy(Dimens.Gap12),
     ) {
         Text(
-            DateFormats.time(reminder.time, dropZeroMinutes = true),
+            DateFormats.time(reminder.time, dropZeroMinutes = true, names = LocalDateNames.current),
             style = MaterialTheme.typography.labelMedium,
             color = Forest,
             modifier = Modifier.width(64.dp),
@@ -87,5 +88,6 @@ fun ReminderRow(
 private fun repeatText(reminder: Reminder): String = if (reminder.isDaily) {
     stringResource(Res.string.reminders_every_day)
 } else {
-    DayOfWeek.entries.filter { it in reminder.days }.joinToString(", ") { DateFormats.shortDayName(it) }
+    val names = LocalDateNames.current
+    DayOfWeek.entries.filter { it in reminder.days }.joinToString(", ") { DateFormats.shortDayName(it, names) }
 }

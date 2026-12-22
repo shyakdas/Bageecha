@@ -28,6 +28,7 @@ import com.bageecha.resources.reminders_where
 import com.bageecha.resources.reminders_whole_garden
 import com.bageecha.ui.components.ChoiceChip
 import com.bageecha.ui.components.PrimaryButton
+import com.bageecha.ui.locale.LocalDateNames
 import com.bageecha.ui.theme.Dimens
 import com.bageecha.ui.theme.Forest
 import com.bageecha.ui.theme.InkSoft
@@ -80,7 +81,7 @@ fun NewReminderSheet(
                 label = stringResource(Res.string.reminders_when),
                 options = RemindersViewModel.TimeOptions,
                 selected = draft.time,
-                text = { DateFormats.time(it) },
+                text = { DateFormats.time(it, names = LocalDateNames.current) },
                 onPick = { onDraftChanged(draft.copy(time = it)) },
             )
             PrimaryButton(onClick = onSave, modifier = Modifier.fillMaxWidth()) {

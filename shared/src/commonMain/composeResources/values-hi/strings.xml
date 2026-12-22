@@ -1,0 +1,358 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Bageecha</string>
+    <string name="action_back">वापस</string>
+    <string name="action_close">बंद करें</string>
+
+    <!-- AI badges: every AI answer says it is AI and where it ran. -->
+    <string name="ai_on_phone">AI · इसी फ़ोन पर</string>
+    <string name="ai_check_on_phone">AI जाँच · इसी फ़ोन पर</string>
+    <string name="ai_result_on_phone">AI नतीजा · इसी फ़ोन पर</string>
+    <string name="ai_answer_on_phone">AI जवाब · इसी फ़ोन पर</string>
+    <string name="ai_short">AI</string>
+    <string name="ai_phone">फ़ोन AI</string>
+    <string name="ai_cloud">क्लाउड AI</string>
+
+    <!-- Bottom navigation -->
+    <string name="nav_today">आज</string>
+    <string name="nav_garden">बगीचा</string>
+    <string name="nav_reminders">रिमाइंडर</string>
+    <string name="nav_settings">सेटिंग्स</string>
+
+    <!-- Welcome -->
+    <string name="welcome_kicker">आपका बगीचा, रोज़ एक लिस्ट</string>
+    <string name="welcome_intro">पत्ते की फ़ोटो लें, देखभाल की सलाह पाएँ, और देखें कि आज किन पौधों को आपकी ज़रूरत है।</string>
+    <string name="welcome_feature_health">एक फ़ोटो से पौधे की सेहत की जाँच</string>
+    <string name="welcome_feature_list">आज किन पौधों का ध्यान रखना है, एक ही लिस्ट में</string>
+    <string name="welcome_feature_reminders">हर पौधे के हिसाब से रिमाइंडर</string>
+    <string name="welcome_language">अपनी भाषा चुनें</string>
+    <string name="welcome_get_started">शुरू करें</string>
+
+    <!-- Sign in -->
+    <string name="signin_title">अपने बगीचे में साइन इन करें</string>
+    <string name="signin_subtitle">आपके पौधे आपके अकाउंट में रहते हैं, किसी भी फ़ोन पर।</string>
+    <string name="signin_phone_label">फ़ोन नंबर</string>
+    <string name="signin_country_code">IN +91</string>
+    <string name="signin_phone_hint">10 अंकों का मोबाइल नंबर</string>
+    <string name="signin_send_code">कोड भेजें</string>
+    <string name="signin_or">या इससे आगे बढ़ें</string>
+    <string name="signin_google">Google</string>
+    <string name="signin_terms">आगे बढ़कर आप शर्तें और प्राइवेसी पॉलिसी मानते हैं।</string>
+    <string name="signin_error">यह नहीं हो पाया। अपना इंटरनेट देखें और फिर से कोशिश करें।</string>
+
+    <!-- Code -->
+    <string name="code_title">कोड डालें</string>
+    <string name="code_subtitle">हमने %1$s पर 6 अंकों का कोड भेजा है।</string>
+    <string name="code_from_messages">मैसेज से कोड</string>
+    <string name="code_tap_to_fill">%1$s · भरने के लिए छुएँ</string>
+    <string name="code_resend_in">0:%1$s में कोड फिर भेजें</string>
+    <string name="code_resend">कोड फिर भेजें</string>
+    <string name="code_change_number">नंबर बदलें</string>
+    <string name="code_verify">वेरिफ़ाई करें</string>
+    <string name="code_verify_continue">वेरिफ़ाई करके आगे बढ़ें</string>
+    <string name="code_delete">मिटाएँ</string>
+    <string name="code_box">अंक %1$d</string>
+
+    <!-- Today -->
+    <string name="today_greeting_morning">सुप्रभात</string>
+    <string name="today_greeting_afternoon">नमस्ते</string>
+    <string name="today_greeting_evening">शुभ संध्या</string>
+    <string name="today_progress_of">%1$d में से</string>
+    <string name="today_need_you">%1$d पौधों को आपकी ज़रूरत है</string>
+    <string name="today_need_you_one">1 पौधे को आपकी ज़रूरत है</string>
+    <string name="today_need_you_sub">लगभग %1$d मिनट।</string>
+    <string name="today_all_done">आज का सब काम हो गया</string>
+    <string name="today_all_done_sub">बहुत बढ़िया। आज और कुछ बाकी नहीं है।</string>
+    <string name="today_tab_water">पानी %1$d</string>
+    <string name="today_tab_check">जाँच %1$d</string>
+    <string name="today_tab_feed">खाद %1$d</string>
+    <string name="today_mark_watered">पानी दे दिया</string>
+    <string name="today_mark_fed">खाद दे दी</string>
+    <string name="today_undo">वापस लें</string>
+    <string name="today_watered">पानी दिया</string>
+    <string name="today_fed">खाद दी</string>
+    <string name="today_checked">जाँच की</string>
+    <string name="today_scan">पौधा स्कैन करें</string>
+    <string name="today_profile">सेटिंग्स खोलें</string>
+
+    <!-- Scan -->
+    <string name="scan_title_health">सेहत की जाँच</string>
+    <string name="scan_title_identify">यह कौन-सा पौधा है</string>
+    <string name="scan_title_sticker">पौधे का स्टिकर</string>
+    <string name="scan_checking">जाँच हो रही है… %1$d%</string>
+    <string name="scan_done">हो गया</string>
+    <string name="scan_mode_health">सेहत</string>
+    <string name="scan_mode_identify">पहचानें</string>
+    <string name="scan_mode_sticker">स्टिकर</string>
+    <string name="scan_flash">फ़्लैश</string>
+    <string name="scan_again">फिर जाँचें</string>
+    <string name="scan_needs_care">देखभाल चाहिए</string>
+    <string name="scan_looks_fine">ठीक लग रहा है</string>
+    <string name="scan_sure">%1$d% पक्का</string>
+    <string name="scan_second_opinion">आपके फ़ोन पर जाँचा गया। दूसरी राय चाहिए? Plus आज़माएँ</string>
+    <string name="scan_see_what_to_do">देखें क्या करना है</string>
+    <string name="scan_ask">इसके बारे में पूछें</string>
+    <string name="scan_camera_preview">कैमरा प्रीव्यू</string>
+
+    <!-- Plant detail -->
+    <string name="plant_sticker">स्टिकर %1$s</string>
+    <string name="plant_subtitle">%1$s · %2$s</string>
+    <string name="plant_water">पानी</string>
+    <string name="plant_water_every">हर %1$d दिन में</string>
+    <string name="plant_water_daily">रोज़</string>
+    <string name="plant_sun">धूप</string>
+    <string name="plant_health">सेहत</string>
+    <string name="plant_steps_done">%2$d में से %1$d हो गए</string>
+    <string name="plant_ai_note">AI गलत भी हो सकता है। अगर बीमारी तेज़ी से फैल रही हो, तो पौधा पास की नर्सरी में दिखाएँ।</string>
+    <string name="plant_talk">इसके बारे में बात करें</string>
+    <string name="plant_history">देखभाल का रिकॉर्ड</string>
+    <string name="sun_full">पूरी धूप</string>
+    <string name="sun_half">आधी छाँव</string>
+    <string name="sun_shade">छाँव</string>
+    <string name="sun_morning">सुबह की धूप</string>
+
+    <!-- Talk -->
+    <string name="talk_helper">%1$s सहायक</string>
+    <string name="talk_languages">11 भारतीय भाषाओं में जवाब</string>
+    <string name="talk_today">आज</string>
+    <string name="talk_reminder_set">रिमाइंडर लग गया: %1$s</string>
+    <string name="talk_ai_can_be_wrong">जवाब AI से आते हैं और गलत भी हो सकते हैं।</string>
+    <string name="talk_ask_hint">अपनी भाषा में पूछें: हिन्दी, বাংলা, தமிழ்…</string>
+    <string name="talk_listening">सुन रहे हैं…</string>
+    <string name="talk_start">बोलना शुरू करें</string>
+    <string name="talk_send">भेजें</string>
+    <string name="talk_typing">लिख रहा है</string>
+
+    <!-- Reminders -->
+    <string name="reminders_title">रिमाइंडर</string>
+    <string name="reminders_on_today">आज %1$d चालू</string>
+    <string name="reminders_on_day">%2$s को %1$d चालू</string>
+    <string name="reminders_add">रिमाइंडर जोड़ें</string>
+    <string name="reminders_empty">इस दिन कोई रिमाइंडर नहीं है।</string>
+    <string name="reminders_new">नया रिमाइंडर</string>
+    <string name="reminders_what">क्या</string>
+    <string name="reminders_where">कहाँ</string>
+    <string name="reminders_when">कब</string>
+    <string name="reminders_save">रिमाइंडर सेव करें</string>
+    <string name="reminder_water">पानी</string>
+    <string name="reminder_feed">खाद</string>
+    <string name="reminder_mist">छिड़काव</string>
+    <string name="reminder_check">जाँच</string>
+
+    <!-- Garden -->
+    <string name="garden_title">मेरा बगीचा</string>
+    <string name="garden_add_plant">पौधा जोड़ें</string>
+    <string name="garden_stat_plants">पौधे</string>
+    <string name="garden_stat_beds">क्यारियाँ</string>
+    <string name="garden_stat_need_care">देखभाल चाहिए</string>
+    <string name="garden_search">क्यारी और पौधे खोजें</string>
+    <string name="garden_filter_all">सभी क्यारियाँ</string>
+    <string name="garden_filter_care">देखभाल चाहिए</string>
+    <string name="garden_plants_count">%1$d पौधे</string>
+    <string name="garden_need_care_count">%1$d को देखभाल चाहिए</string>
+    <string name="garden_health">सेहत %1$d%</string>
+
+    <!-- Add a plant -->
+    <string name="add_title">पौधा जोड़ें</string>
+    <string name="add_name">नाम</string>
+    <string name="add_name_hint">पौधे का नाम</string>
+    <string name="add_bed">क्यारी</string>
+    <string name="add_sunlight">धूप</string>
+    <string name="add_water_every">कितने दिन में पानी</string>
+    <string name="add_days">%1$d दिन</string>
+    <string name="add_every_day">रोज़</string>
+    <string name="add_fewer_days">कम दिन</string>
+    <string name="add_more_days">ज़्यादा दिन</string>
+    <string name="add_save">पौधा सेव करें</string>
+    <string name="add_saved">%1$s जुड़ गया · बगीचा देखें</string>
+    <string name="add_default_name">पौधा</string>
+
+    <!-- Settings -->
+    <string name="settings_title">सेटिंग्स</string>
+    <string name="settings_signed_in_with">%1$s से साइन इन · %2$d पौधे</string>
+    <string name="settings_plus">Bageecha Plus</string>
+    <string name="settings_plus_body">जब फ़ोन को पक्का पता न हो, तब ज़्यादा समझदार AI</string>
+    <string name="settings_plus_on">Plus चालू है</string>
+    <string name="settings_text_size">अक्षरों का साइज़</string>
+    <string name="settings_text_small">छोटा</string>
+    <string name="settings_text_default">सामान्य</string>
+    <string name="settings_text_large">बड़ा</string>
+    <string name="settings_text_largest">सबसे बड़ा</string>
+    <string name="settings_preview_name">मनी प्लांट</string>
+    <string name="settings_preview_body">छत के गमले · आज करना है</string>
+    <string name="settings_text_note">फ़ोन का फ़ॉन्ट साइज़ बढ़ाने पर अक्षर भी बड़े हो जाते हैं।</string>
+    <string name="settings_language">भाषा</string>
+    <string name="settings_ai_helper">AI सहायक</string>
+    <string name="settings_ai_helper_value">इसी फ़ोन पर, जल्द आ रहा है</string>
+    <string name="settings_notifications">नोटिफ़िकेशन</string>
+    <string name="settings_sign_out">साइन आउट</string>
+    <string name="settings_language_title">ऐप की भाषा</string>
+    <string name="settings_language_body">ऐप, देखभाल की सलाह और आवाज़ वाली बातचीत इसी भाषा में होगी।</string>
+    <string name="settings_theme">थीम</string>
+    <string name="settings_theme_title">ऐप की थीम</string>
+    <string name="settings_theme_body">फ़ोन के हिसाब से चलने दें, या Bageecha को हमेशा लाइट या डार्क रखें।</string>
+    <string name="settings_theme_system">फ़ोन जैसा</string>
+    <string name="settings_theme_light">लाइट</string>
+    <string name="settings_theme_dark">डार्क</string>
+    <string name="method_phone">फ़ोन</string>
+    <string name="method_google">Google</string>
+
+    <!-- Plus -->
+    <string name="plus_kicker">Bageecha Plus</string>
+    <string name="plus_title">पौधों की मुश्किल परेशानियों के लिए बेहतर जाँच</string>
+    <string name="plus_body">फ़ोन पर मुफ़्त जाँच हमेशा आपकी रहेगी। जब फ़ोन को पक्का पता न हो, तब Plus ज़्यादा समझदार क्लाउड AI जोड़ता है।</string>
+    <string name="plus_free_left">%1$d मुफ़्त जाँच बाकी</string>
+    <string name="plus_free">मुफ़्त</string>
+    <string name="plus_free_price">₹0</string>
+    <string name="plus_free_1">फ़ोन पर ही जाँच</string>
+    <string name="plus_free_2">बिना इंटरनेट चलता है</string>
+    <string name="plus_free_3">रिमाइंडर और बगीचा</string>
+    <string name="plus_name">Plus</string>
+    <string name="plus_feature_1">क्लाउड पर बेहतर जाँच</string>
+    <string name="plus_feature_2">11 भाषाओं में आवाज़ से बातचीत</string>
+    <string name="plus_feature_3">आज़माने के लिए 10 मुफ़्त जाँच</string>
+    <string name="plus_price">₹%1$d</string>
+    <string name="plus_per_month">हर महीने</string>
+    <string name="plus_per_year">हर साल</string>
+    <string name="plus_monthly">महीने का</string>
+    <string name="plus_monthly_note">₹%1$d हर महीने</string>
+    <string name="plus_yearly">साल का</string>
+    <string name="plus_yearly_note">%1$d% बचत</string>
+    <string name="plus_this_month">इस महीने</string>
+    <string name="plus_usage">%2$d में से %1$d जाँच</string>
+    <string name="plus_fair_use">फ़ेयर यूज़ में हर महीने %1$d क्लाउड जाँच और %2$d मिनट आवाज़ वाली बातचीत शामिल है। उसके बाद, अगले महीने की 1 तारीख तक जाँच फ़ोन पर ही होगी।</string>
+    <string name="plus_advanced">एडवांस: अपनी AI की (key) लगाएँ</string>
+    <string name="plus_advanced_body">उन डेवलपर्स के लिए जिनके पास Gemini, Claude या OpenAI की API की है। की इसी फ़ोन पर सुरक्षित (एन्क्रिप्टेड) रहती है और आप सीधे उसी कंपनी को पैसे देते हैं। चैट वाला सब्सक्रिप्शन यहाँ काम नहीं करेगा।</string>
+    <string name="plus_start_yearly">Plus शुरू करें, ₹%1$d हर साल</string>
+    <string name="plus_start_monthly">Plus शुरू करें, ₹%1$d हर महीने</string>
+    <string name="plus_on">Plus चालू है</string>
+    <string name="plus_legal">पैसे Google Play से कटेंगे। Play Store की सब्सक्रिप्शन में जाकर कभी भी बंद कर सकते हैं। दाम में GST शामिल है।</string>
+    <string name="plus_demo_note">Play Store पर ऐप आने के साथ पेमेंट शुरू होगा। अभी कोई पैसा नहीं कट रहा है।</string>
+
+    <!-- Loading, empty and error states -->
+    <string name="state_opening">आपका बगीचा खुल रहा है…</string>
+    <string name="state_offline">आप ऑफ़लाइन हैं। बदलाव इसी फ़ोन पर सेव हो रहे हैं और इंटरनेट आते ही सिंक हो जाएँगे।</string>
+    <string name="state_failed_title">कुछ गड़बड़ हो गई</string>
+    <string name="state_failed_body">हमारी तरफ़ से कुछ गड़बड़ हो गई। आपके पौधे सुरक्षित हैं। थोड़ी देर में फिर कोशिश करें।</string>
+    <string name="state_try_again">फिर कोशिश करें</string>
+    <string name="state_retry">दोबारा करें</string>
+    <string name="state_save_failed">यह बदलाव सेव नहीं हो पाया। हो सकता है आपका अकाउंट साइन आउट हो गया हो।</string>
+    <string name="state_ai_soon_title">जल्द आ रहा है</string>
+    <string name="state_ai_soon_body">यह आपके फ़ोन पर चलता है और इसके लिए पौधों वाला मॉडल चाहिए, जो अगले अपडेट में आएगा। तब तक आप “आज” में पौधों की जाँच हो गई, यह मार्क कर सकते हैं।</string>
+    <string name="today_empty_title">आपका बगीचा खाली है</string>
+    <string name="today_empty_body">अपना पहला पौधा जोड़ें। जिस दिन उसे पानी चाहिए होगा, उस दिन वह यहाँ दिखेगा।</string>
+    <string name="today_first_title">एक पौधे से शुरू करें</string>
+    <string name="today_first_body">उसे नाम दें, क्यारी चुनें और बताएँ कि कितने दिन में पानी चाहिए। बाकी बातें कभी भी जोड़ सकते हैं।</string>
+    <string name="today_first_button">अपना पहला पौधा जोड़ें</string>
+    <string name="today_none_water">आज किसी पौधे को पानी नहीं देना</string>
+    <string name="today_none_check">आज किसी पौधे की जाँच नहीं करनी</string>
+    <string name="today_none_feed">आज किसी पौधे को खाद नहीं देनी</string>
+    <string name="today_none_body">बाकी पौधों की बारी किसी और दिन है।</string>
+    <string name="today_none_other_water">%1$d पौधों को अभी भी पानी चाहिए।</string>
+    <string name="today_none_other_check">%1$d पौधों की जाँच अभी बाकी है।</string>
+    <string name="today_none_other_feed">%1$d पौधों को अभी भी खाद चाहिए।</string>
+    <string name="today_detail_done">%1$s · हो गया %2$s</string>
+    <string name="today_detail_due">%1$s · आज करना है</string>
+    <string name="today_detail_late">%1$s · %2$d दिन देर</string>
+    <string name="today_detail_late_one">%1$s · 1 दिन देर</string>
+    <string name="today_mark_checked">जाँच कर ली</string>
+    <string name="garden_empty_title">अभी कोई क्यारी नहीं</string>
+    <string name="garden_empty_body">एक पौधा जोड़ें और उसके लिए क्यारी चुनें, जैसे छत के गमले या आगे का बगीचा। क्यारियों से बड़ा बगीचा भी आसानी से संभलता है।</string>
+    <string name="garden_no_match_title">“%1$s” से मिलती कोई क्यारी या पौधा नहीं</string>
+    <string name="garden_no_match_body">स्पेलिंग देखें, या अगर यह आपके बगीचे में नया है तो इसे जोड़ें।</string>
+    <string name="garden_clear_search">खोज हटाएँ</string>
+    <string name="garden_none_need_care">अभी किसी को देखभाल की ज़रूरत नहीं है।</string>
+    <string name="garden_go_to">मेरे बगीचे पर जाएँ</string>
+    <string name="bed_summary">%1$d पौधे · %2$d को देखभाल चाहिए</string>
+    <string name="bed_empty_title">इस क्यारी में कोई पौधा नहीं</string>
+    <string name="bed_empty_body">एक पौधा जोड़ें और उसके लिए यह क्यारी चुनें।</string>
+    <string name="bed_missing_title">क्यारी नहीं मिली</string>
+    <string name="bed_missing_body">शायद इसे किसी दूसरे फ़ोन से हटा दिया गया है।</string>
+    <string name="plant_missing_title">पौधा नहीं मिला</string>
+    <string name="plant_missing_body">शायद इसे किसी दूसरे फ़ोन से हटा दिया गया है।</string>
+    <string name="plant_not_watered">अभी पानी नहीं दिया</string>
+    <string name="plant_watered_today">आज पानी दिया</string>
+    <string name="plant_watered_yesterday">कल पानी दिया</string>
+    <string name="plant_watered_days_ago">%1$d दिन पहले पानी दिया</string>
+    <string name="history_watered">पानी दिया</string>
+    <string name="history_fed">खाद दी</string>
+    <string name="history_checked">जाँच की</string>
+    <string name="history_added">%1$s में जोड़ा</string>
+    <string name="history_today">आज %1$s</string>
+    <string name="history_yesterday">कल %1$s</string>
+    <string name="reminders_none_title">अभी कोई रिमाइंडर नहीं</string>
+    <string name="reminders_none_body">किसी क्यारी या पूरे बगीचे के लिए लगाएँ, जैसे रोज़ सुबह 7 बजे पानी।</string>
+    <string name="reminders_whole_garden">पूरा बगीचा</string>
+    <string name="reminders_every_day">रोज़</string>
+    <string name="reminder_row_title">%1$s · %2$s</string>
+    <string name="add_picture">पौधे की किस्म</string>
+    <string name="add_bed_hint">क्यारी, जैसे छत के गमले</string>
+    <string name="add_default_bed">मेरा बगीचा</string>
+    <string name="add_feed_every">कितने दिन में खाद</string>
+    <string name="add_feed_off">बंद</string>
+    <string name="add_save_failed">पौधा नहीं जुड़ पाया। जानकारी देखें और फिर कोशिश करें।</string>
+    <string name="kind_money">मनी प्लांट</string>
+    <string name="kind_hibiscus">गुड़हल</string>
+    <string name="kind_tulsi">तुलसी</string>
+    <string name="kind_rose">गुलाब</string>
+    <string name="kind_fern">फ़र्न</string>
+    <string name="kind_jasmine">चमेली</string>
+    <string name="kind_herbs">जड़ी-बूटियाँ</string>
+    <string name="signin_problem_wrong_code">यह कोड सही नहीं है। देखकर फिर से डालें।</string>
+    <string name="signin_problem_too_many">इस फ़ोन से बहुत बार कोशिश हो गई। कुछ मिनट रुकें, या Google से आगे बढ़ें।</string>
+    <string name="signin_problem_not_set_up">साइन इन अभी शुरू नहीं हुआ है। बाद में फिर कोशिश करें।</string>
+    <string name="settings_your_garden">आपका बगीचा</string>
+    <string name="talk_quick_steps">इस हफ़्ते मुझे क्या करना चाहिए?</string>
+    <string name="talk_quick_remind">मुझे इसे पानी देना याद दिलाना</string>
+    <string name="talk_quick_fungus">क्या यह फफूंद है?</string>
+
+    <!-- Dates and times. Days start on Monday; months start in January. -->
+    <string-array name="date_days_full">
+        <item>सोमवार</item>
+        <item>मंगलवार</item>
+        <item>बुधवार</item>
+        <item>गुरुवार</item>
+        <item>शुक्रवार</item>
+        <item>शनिवार</item>
+        <item>रविवार</item>
+    </string-array>
+    <string-array name="date_days_short">
+        <item>सोम</item>
+        <item>मंगल</item>
+        <item>बुध</item>
+        <item>गुरु</item>
+        <item>शुक्र</item>
+        <item>शनि</item>
+        <item>रवि</item>
+    </string-array>
+    <string-array name="date_months_full">
+        <item>जनवरी</item>
+        <item>फ़रवरी</item>
+        <item>मार्च</item>
+        <item>अप्रैल</item>
+        <item>मई</item>
+        <item>जून</item>
+        <item>जुलाई</item>
+        <item>अगस्त</item>
+        <item>सितंबर</item>
+        <item>अक्टूबर</item>
+        <item>नवंबर</item>
+        <item>दिसंबर</item>
+    </string-array>
+    <string-array name="date_months_short">
+        <item>जन॰</item>
+        <item>फ़र॰</item>
+        <item>मार्च</item>
+        <item>अप्रैल</item>
+        <item>मई</item>
+        <item>जून</item>
+        <item>जुल॰</item>
+        <item>अग॰</item>
+        <item>सित॰</item>
+        <item>अक्टू॰</item>
+        <item>नव॰</item>
+        <item>दिस॰</item>
+    </string-array>
+    <string name="time_am">AM</string>
+    <string name="time_pm">PM</string>
+</resources>

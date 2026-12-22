@@ -65,6 +65,7 @@ import com.bageecha.ui.components.Skeleton
 import com.bageecha.ui.components.StateIcon
 import com.bageecha.ui.components.StatePanel
 import com.bageecha.ui.components.tone
+import com.bageecha.ui.locale.LocalDateNames
 import com.bageecha.ui.motion.riseIn
 import com.bageecha.ui.theme.Dimens
 import com.bageecha.ui.theme.Forest
@@ -193,11 +194,12 @@ private fun whenText(at: Instant): String {
     val zone = TimeZone.currentSystemDefault()
     val local = at.toLocalDateTime(zone)
     val today = Clock.System.now().localDate(zone)
-    val time = DateFormats.time(local.time)
+    val names = LocalDateNames.current
+    val time = DateFormats.time(local.time, names = names)
     return when (local.date) {
         today -> stringResource(Res.string.history_today, time)
         today.minus(1, DateTimeUnit.DAY) -> stringResource(Res.string.history_yesterday, time)
-        else -> DateFormats.dayAndMonth(local.date)
+        else -> DateFormats.dayAndMonth(local.date, names)
     }
 }
 

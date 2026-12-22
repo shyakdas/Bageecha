@@ -31,11 +31,9 @@ import androidx.compose.ui.unit.dp
 import com.bageecha.feature.settings.domain.AppLanguage
 import com.bageecha.resources.Res
 import com.bageecha.resources.settings_language_body
-import com.bageecha.resources.settings_language_soon
 import com.bageecha.resources.settings_language_title
 import com.bageecha.ui.theme.Dimens
 import com.bageecha.ui.theme.Forest
-import com.bageecha.ui.theme.InkMuted
 import com.bageecha.ui.theme.InkSoft
 import com.bageecha.ui.theme.Leaf
 import com.bageecha.ui.theme.LeafWash
@@ -68,12 +66,6 @@ fun LanguageSheet(
                 stringResource(Res.string.settings_language_body),
                 style = MaterialTheme.typography.bodyMedium,
                 color = InkSoft,
-                modifier = Modifier.padding(top = 4.dp),
-            )
-            Text(
-                stringResource(Res.string.settings_language_soon),
-                style = MaterialTheme.typography.bodySmall,
-                color = InkMuted,
                 modifier = Modifier.padding(top = 4.dp, bottom = Dimens.Gap12),
             )
             LazyColumn(

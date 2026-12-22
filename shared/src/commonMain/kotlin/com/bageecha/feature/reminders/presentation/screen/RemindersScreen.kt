@@ -50,6 +50,7 @@ import com.bageecha.ui.components.Skeleton
 import com.bageecha.ui.components.StateIcon
 import com.bageecha.ui.components.StatePanel
 import com.bageecha.ui.components.softShadow
+import com.bageecha.ui.locale.LocalDateNames
 import com.bageecha.ui.motion.riseIn
 import com.bageecha.ui.theme.Dimens
 import com.bageecha.ui.theme.Forest
@@ -145,7 +146,8 @@ private fun RemindersHeader(
             val summary = if (state.selectedDay == 0) {
                 stringResource(Res.string.reminders_on_today, state.onCount)
             } else {
-                val day = state.days.getOrNull(state.selectedDay)?.let { DateFormats.shortDay(it) }.orEmpty()
+                val names = LocalDateNames.current
+                val day = state.days.getOrNull(state.selectedDay)?.let { DateFormats.shortDay(it, names) }.orEmpty()
                 stringResource(Res.string.reminders_on_day, state.onCount, day)
             }
             Text(summary, style = MaterialTheme.typography.bodyMedium, color = InkSoft)

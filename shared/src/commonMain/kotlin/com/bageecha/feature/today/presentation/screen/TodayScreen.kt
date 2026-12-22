@@ -69,6 +69,7 @@ import com.bageecha.ui.components.SegmentedTabs
 import com.bageecha.ui.components.Skeleton
 import com.bageecha.ui.components.SoftCard
 import com.bageecha.ui.components.StatusBanner
+import com.bageecha.ui.locale.LocalDateNames
 import com.bageecha.ui.motion.bob
 import com.bageecha.ui.motion.riseIn
 import com.bageecha.ui.theme.Dimens
@@ -165,7 +166,11 @@ private fun TodayHeader(
     Row(modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f)) {
             state.now?.let {
-                Text(DateFormats.dayAndDate(it.date), style = MaterialTheme.typography.labelMedium, color = InkSoft)
+                Text(
+                    DateFormats.dayAndDate(it.date, LocalDateNames.current),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = InkSoft,
+                )
             }
             val greeting = when (state.greeting) {
                 Greeting.Morning -> Res.string.today_greeting_morning

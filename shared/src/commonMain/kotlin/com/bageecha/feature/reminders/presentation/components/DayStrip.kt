@@ -24,6 +24,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.bageecha.core.format.DateFormats
+import com.bageecha.ui.locale.LocalDateNames
 import com.bageecha.ui.theme.Forest
 import com.bageecha.ui.theme.InkSoft
 import com.bageecha.ui.theme.Lime
@@ -51,7 +52,7 @@ fun DayStrip(
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 Text(
-                    DateFormats.shortDay(day),
+                    DateFormats.shortDay(day, LocalDateNames.current),
                     style = MaterialTheme.typography.labelSmall,
                     color = if (on) Lime else InkSoft,
                 )
