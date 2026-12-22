@@ -31,6 +31,7 @@ import com.bageecha.feature.reminders.presentation.screen.RemindersScreen
 import com.bageecha.feature.scan.presentation.ScanUiState
 import com.bageecha.feature.scan.presentation.screen.ScanScreen
 import com.bageecha.feature.settings.presentation.SettingsUiState
+import com.bageecha.feature.settings.presentation.screen.ProfileScreen
 import com.bageecha.feature.settings.presentation.screen.SettingsActions
 import com.bageecha.feature.settings.presentation.screen.SettingsScreen
 import com.bageecha.feature.talk.presentation.ChatMessage
@@ -262,6 +263,16 @@ class ScreensScreenshotTest {
         SettingsScreen(
             state = SettingsUiState(owner = Owner("owner-1", "Asha", SignInMethod.Google), plantCount = 57),
             actions = SettingsActions(),
+        )
+    }
+
+    @Test
+    fun profile() = paparazzi.stillSnapshot {
+        ProfileScreen(
+            state = SettingsUiState(owner = Owner("owner-1", "Asha", SignInMethod.Google), plantCount = 57),
+            onBack = {},
+            onSignOut = {},
+            appVersion = "1.0.0 (1)",
         )
     }
 

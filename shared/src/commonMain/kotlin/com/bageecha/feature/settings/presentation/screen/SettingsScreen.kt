@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
@@ -30,42 +29,32 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
-import com.bageecha.feature.auth.domain.SignInMethod
 import com.bageecha.feature.settings.presentation.SettingsUiState
 import com.bageecha.feature.settings.presentation.components.LanguageSheet
+import com.bageecha.feature.settings.presentation.components.ProfileCard
 import com.bageecha.feature.settings.presentation.components.TextSizeCard
 import com.bageecha.feature.settings.presentation.components.ThemeSheet
 import com.bageecha.feature.settings.presentation.components.label
 import com.bageecha.resources.Res
-import com.bageecha.resources.method_google
-import com.bageecha.resources.method_phone
 import com.bageecha.resources.settings_ai_helper
 import com.bageecha.resources.settings_ai_helper_value
 import com.bageecha.resources.settings_language
 import com.bageecha.resources.settings_notifications
-import com.bageecha.resources.settings_plan_free
-import com.bageecha.resources.settings_plan_plus
 import com.bageecha.resources.settings_plus
 import com.bageecha.resources.settings_plus_free
 import com.bageecha.resources.settings_plus_on
-import com.bageecha.resources.settings_sign_out
-import com.bageecha.resources.settings_signed_in_with
 import com.bageecha.resources.settings_theme
 import com.bageecha.resources.settings_title
-import com.bageecha.resources.settings_your_garden
 import com.bageecha.ui.components.BageechaSwitch
-import com.bageecha.ui.components.SecondaryButton
 import com.bageecha.ui.components.SoftCard
 import com.bageecha.ui.components.softShadow
 import com.bageecha.ui.motion.riseIn
-import com.bageecha.ui.theme.Danger
 import com.bageecha.ui.theme.Dimens
 import com.bageecha.ui.theme.Forest
 import com.bageecha.ui.theme.ForestFill
 import com.bageecha.ui.theme.Ink
 import com.bageecha.ui.theme.InkSoft
 import com.bageecha.ui.theme.Leaf
-import com.bageecha.ui.theme.LeafWash
 import com.bageecha.ui.theme.Lime
 import com.bageecha.ui.theme.Line
 import com.bageecha.ui.theme.MintInk
@@ -74,7 +63,7 @@ import com.bageecha.ui.theme.Paper
 import com.bageecha.ui.theme.Shapes
 import org.jetbrains.compose.resources.stringResource
 
-/** Account, Plus, text size, language, AI and notifications. */
+/** Profile, Plus, text size, language, theme, AI and notifications. Sign out lives in Profile. */
 @Composable
 fun SettingsScreen(
     state: SettingsUiState,
@@ -96,62 +85,16 @@ fun SettingsScreen(
         verticalArrangement = Arrangement.spacedBy(Dimens.Gap14),
     ) {
         Text(stringResource(Res.string.settings_title), style = MaterialTheme.typography.headlineMedium, color = Forest)
-        ProfileCard(state, Modifier.riseIn(0))
+        ProfileCard(state, Modifier.riseIn(0), onClick = actions.onOpenProfile)
         PlusBanner(state.isPlus, actions.onOpenPlus, Modifier.riseIn(1))
         TextSizeCard(state.settings.textSize, actions.onTextSize, Modifier.riseIn(2))
         SettingsRows(state, actions, Modifier.riseIn(3))
-        SecondaryButton(
-            onClick = actions.onSignOut,
-            contentColor = Danger,
-            modifier = Modifier.fillMaxWidth().riseIn(4),
-        ) {
-            Text(stringResource(Res.string.settings_sign_out))
-        }
     }
     if (state.showLanguageSheet) {
         LanguageSheet(state.settings.language, actions.onLanguagePicked, actions.onCloseSheet)
     }
     if (state.showThemeSheet) {
         ThemeSheet(state.settings.themeMode, actions.onThemePicked, actions.onCloseSheet)
-    }
-}
-
-@Composable
-private fun ProfileCard(
-    state: SettingsUiState,
-    modifier: Modifier = Modifier,
-) {
-    val owner = state.owner
-    SoftCard(modifier.fillMaxWidth()) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(Dimens.Gap14),
-        ) {
-            Box(Modifier.size(52.dp).background(Lime, CircleShape), contentAlignment = Alignment.Center) {
-                Text(
-                    owner?.name?.take(1)?.uppercase().orEmpty(),
-                    style = MaterialTheme.typography.titleLarge,
-                    color = OnLime,
-                )
-            }
-            Column {
-                Text(
-                    owner?.name ?: stringResource(Res.string.settings_your_garden),
-                    style = MaterialTheme.typography.titleMedium,
-                    color = Ink,
-                )
-                val method = when (owner?.method) {
-                    SignInMethod.Google -> stringResource(Res.string.method_google)
-                    else -> stringResource(Res.string.method_phone)
-                }
-                Text(
-                    stringResource(Res.string.settings_signed_in_with, method, state.plantCount),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = InkSoft,
-                )
-                PlanTag(state.isPlus, Modifier.padding(top = 6.dp))
-            }
-        }
     }
 }
 
@@ -235,7 +178,7 @@ private fun SettingsRows(
 }
 
 @Composable
-private fun SettingRow(
+internal fun SettingRow(
     label: String,
     value: String,
     valueColor: Color,
@@ -257,20 +200,4 @@ private fun SettingRow(
 }
 
 @Composable
-private fun RowDivider() = HorizontalDivider(Modifier.padding(horizontal = 14.dp), color = Line)
-
-/** "Free plan" or "Plus member", so nobody on the free plan reads the Plus card as theirs. */
-@Composable
-private fun PlanTag(
-    isPlus: Boolean,
-    modifier: Modifier = Modifier,
-) {
-    Text(
-        stringResource(if (isPlus) Res.string.settings_plan_plus else Res.string.settings_plan_free),
-        style = MaterialTheme.typography.labelSmall,
-        color = if (isPlus) OnLime else Forest,
-        modifier = modifier
-            .background(if (isPlus) Lime else LeafWash, Shapes.Pill)
-            .padding(horizontal = 10.dp, vertical = 3.dp),
-    )
-}
+internal fun RowDivider() = HorizontalDivider(Modifier.padding(horizontal = 14.dp), color = Line)

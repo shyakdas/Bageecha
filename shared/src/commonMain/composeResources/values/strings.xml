@@ -211,6 +211,10 @@
     <string name="settings_ai_helper_value">On this phone, coming soon</string>
     <string name="settings_notifications">Notifications</string>
     <string name="settings_sign_out">Sign out</string>
+    <string name="profile_title">Profile</string>
+    <string name="profile_open">Open your profile</string>
+    <string name="profile_privacy">Privacy policy</string>
+    <string name="profile_version">App version</string>
     <string name="settings_language_title">App language</string>
     <string name="settings_language_body">The app, care tips and voice chat use this language.</string>
     <string name="settings_theme">Theme</string>

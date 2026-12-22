@@ -198,6 +198,10 @@
     <string name="settings_ai_helper_value">આ ફોન પર, જલ્દી આવે છે</string>
     <string name="settings_notifications">નોટિફિકેશન</string>
     <string name="settings_sign_out">સાઇન આઉટ</string>
+    <string name="profile_title">પ્રોફાઇલ</string>
+    <string name="profile_open">તમારી પ્રોફાઇલ ખોલો</string>
+    <string name="profile_privacy">ગોપનીયતા નીતિ</string>
+    <string name="profile_version">ઍપ વર્ઝન</string>
     <string name="settings_language_title">ઍપની ભાષા</string>
     <string name="settings_language_body">ઍપ, સંભાળની ટિપ્સ અને વૉઇસ ચૅટ આ ભાષામાં ચાલશે.</string>
     <string name="settings_theme">થીમ</string>

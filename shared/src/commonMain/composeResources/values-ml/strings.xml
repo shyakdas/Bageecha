@@ -198,6 +198,10 @@
     <string name="settings_ai_helper_value">ഈ ഫോണിൽ, ഉടൻ വരുന്നു</string>
     <string name="settings_notifications">അറിയിപ്പുകൾ</string>
     <string name="settings_sign_out">സൈൻ ഔട്ട്</string>
+    <string name="profile_title">പ്രൊഫൈൽ</string>
+    <string name="profile_open">നിങ്ങളുടെ പ്രൊഫൈൽ തുറക്കുക</string>
+    <string name="profile_privacy">സ്വകാര്യതാ നയം</string>
+    <string name="profile_version">ആപ്പ് പതിപ്പ്</string>
     <string name="settings_language_title">ആപ്പിന്റെ ഭാഷ</string>
     <string name="settings_language_body">ആപ്പും പരിചരണ ടിപ്പുകളും വോയ്സ് ചാറ്റും ഈ ഭാഷയിലായിരിക്കും.</string>
     <string name="settings_theme">തീം</string>

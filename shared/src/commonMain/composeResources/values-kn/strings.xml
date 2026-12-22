@@ -198,6 +198,10 @@
     <string name="settings_ai_helper_value">ಈ ಫೋನ್‌ನಲ್ಲಿ, ಬೇಗ ಬರಲಿದೆ</string>
     <string name="settings_notifications">ನೋಟಿಫಿಕೇಶನ್</string>
     <string name="settings_sign_out">ಸೈನ್ ಔಟ್</string>
+    <string name="profile_title">ಪ್ರೊಫೈಲ್</string>
+    <string name="profile_open">ನಿಮ್ಮ ಪ್ರೊಫೈಲ್ ತೆರೆಯಿರಿ</string>
+    <string name="profile_privacy">ಪ್ರೈವಸಿ ಪಾಲಿಸಿ</string>
+    <string name="profile_version">ಆ್ಯಪ್ ಆವೃತ್ತಿ</string>
     <string name="settings_language_title">ಆ್ಯಪ್ ಭಾಷೆ</string>
     <string name="settings_language_body">ಆ್ಯಪ್, ಗಿಡದ ಆರೈಕೆ ಸಲಹೆಗಳು ಮತ್ತು ವಾಯ್ಸ್ ಚಾಟ್ ಎಲ್ಲಾ ಈ ಭಾಷೆಯಲ್ಲೇ ಇರುತ್ತವೆ.</string>
     <string name="settings_theme">ಥೀಮ್</string>

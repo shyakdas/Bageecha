@@ -198,6 +198,10 @@
     <string name="settings_ai_helper_value">اس فون پر، جلد آ رہا ہے</string>
     <string name="settings_notifications">نوٹیفکیشن</string>
     <string name="settings_sign_out">سائن آؤٹ</string>
+    <string name="profile_title">پروفائل</string>
+    <string name="profile_open">اپنا پروفائل کھولیں</string>
+    <string name="profile_privacy">پرائیویسی پالیسی</string>
+    <string name="profile_version">ایپ ورژن</string>
     <string name="settings_language_title">ایپ کی زبان</string>
     <string name="settings_language_body">ایپ، دیکھ بھال کے مشورے اور وائس چیٹ اسی زبان میں ہوں گے۔</string>
     <string name="settings_theme">تھیم</string>

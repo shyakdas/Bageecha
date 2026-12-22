@@ -198,6 +198,10 @@
     <string name="settings_ai_helper_value">ఈ ఫోన్‌లో, త్వరలో వస్తుంది</string>
     <string name="settings_notifications">నోటిఫికేషన్లు</string>
     <string name="settings_sign_out">సైన్ అవుట్</string>
+    <string name="profile_title">ప్రొఫైల్</string>
+    <string name="profile_open">మీ ప్రొఫైల్ తెరవండి</string>
+    <string name="profile_privacy">ప్రైవసీ పాలసీ</string>
+    <string name="profile_version">యాప్ వెర్షన్</string>
     <string name="settings_language_title">యాప్ భాష</string>
     <string name="settings_language_body">యాప్, మొక్కల చిట్కాలు, వాయిస్ చాట్ అన్నీ ఈ భాషలోనే ఉంటాయి.</string>
     <string name="settings_theme">థీమ్</string>

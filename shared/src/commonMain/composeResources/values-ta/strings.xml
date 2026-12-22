@@ -198,6 +198,10 @@
     <string name="settings_ai_helper_value">இந்த போனில், விரைவில் வரும்</string>
     <string name="settings_notifications">அறிவிப்புகள்</string>
     <string name="settings_sign_out">வெளியேறு</string>
+    <string name="profile_title">சுயவிவரம்</string>
+    <string name="profile_open">உங்கள் சுயவிவரத்தைத் திறக்கவும்</string>
+    <string name="profile_privacy">தனியுரிமைக் கொள்கை</string>
+    <string name="profile_version">ஆப் பதிப்பு</string>
     <string name="settings_language_title">ஆப் மொழி</string>
     <string name="settings_language_body">ஆப், பராமரிப்பு டிப்ஸ், குரல் அரட்டை எல்லாம் இந்த மொழியில் இருக்கும்.</string>
     <string name="settings_theme">தீம்</string>

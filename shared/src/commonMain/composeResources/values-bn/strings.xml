@@ -211,6 +211,10 @@
     <string name="settings_ai_helper_value">এই ফোনে, শিগগির আসছে</string>
     <string name="settings_notifications">নোটিফিকেশন</string>
     <string name="settings_sign_out">সাইন আউট</string>
+    <string name="profile_title">প্রোফাইল</string>
+    <string name="profile_open">আপনার প্রোফাইল খুলুন</string>
+    <string name="profile_privacy">গোপনীয়তা নীতি</string>
+    <string name="profile_version">অ্যাপের সংস্করণ</string>
     <string name="settings_language_title">অ্যাপের ভাষা</string>
     <string name="settings_language_body">অ্যাপ, যত্নের টিপ আর ভয়েস চ্যাট এই ভাষাতেই চলবে।</string>
     <string name="settings_theme">থিম</string>

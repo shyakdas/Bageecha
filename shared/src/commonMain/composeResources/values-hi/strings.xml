@@ -211,6 +211,10 @@
     <string name="settings_ai_helper_value">इसी फ़ोन पर, जल्द आ रहा है</string>
     <string name="settings_notifications">नोटिफ़िकेशन</string>
     <string name="settings_sign_out">साइन आउट</string>
+    <string name="profile_title">प्रोफ़ाइल</string>
+    <string name="profile_open">अपनी प्रोफ़ाइल खोलें</string>
+    <string name="profile_privacy">प्राइवेसी पॉलिसी</string>
+    <string name="profile_version">ऐप वर्ज़न</string>
     <string name="settings_language_title">ऐप की भाषा</string>
     <string name="settings_language_body">ऐप, देखभाल की सलाह और आवाज़ वाली बातचीत इसी भाषा में होगी।</string>
     <string name="settings_theme">थीम</string>

@@ -24,6 +24,7 @@ import com.bageecha.feature.plant.presentation.screen.PlantDetailRoute
 import com.bageecha.feature.plus.presentation.screen.PlusRoute
 import com.bageecha.feature.reminders.presentation.screen.RemindersRoute
 import com.bageecha.feature.scan.presentation.screen.ScanRoute
+import com.bageecha.feature.settings.presentation.screen.ProfileRoute
 import com.bageecha.feature.settings.presentation.screen.SettingsRoute
 import com.bageecha.feature.talk.presentation.screen.TalkRoute
 import com.bageecha.feature.today.presentation.screen.TodayRoute
@@ -90,9 +91,8 @@ private fun NavGraphBuilder.mainTabs(navController: NavHostController) {
     }
     composable<AppDestination.Settings>(enterTransition = { tabFade() }, popEnterTransition = { tabFade() }) {
         SettingsRoute(
+            onOpenProfile = { navController.navigate(AppDestination.Profile) },
             onOpenPlus = { navController.navigate(AppDestination.Plus) },
-            // The app root sends everyone back to Welcome when the owner signs out.
-            onSignedOut = {},
         )
     }
 }
@@ -132,6 +132,9 @@ private fun NavGraphBuilder.innerScreens(navController: NavHostController) {
     }
     composable<AppDestination.Plus> {
         PlusRoute(onBack = { navController.popBackStack() })
+    }
+    composable<AppDestination.Profile> {
+        ProfileRoute(onBack = { navController.popBackStack() })
     }
 }
 

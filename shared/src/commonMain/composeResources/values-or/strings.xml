@@ -211,6 +211,10 @@
     <string name="settings_ai_helper_value">ଏହି ଫୋନରେ, ଶୀଘ୍ର ଆସୁଛି</string>
     <string name="settings_notifications">ନୋଟିଫିକେସନ</string>
     <string name="settings_sign_out">ସାଇନ ଆଉଟ</string>
+    <string name="profile_title">ପ୍ରୋଫାଇଲ୍</string>
+    <string name="profile_open">ଆପଣଙ୍କ ପ୍ରୋଫାଇଲ୍ ଖୋଲନ୍ତୁ</string>
+    <string name="profile_privacy">ଗୋପନୀୟତା ନୀତି</string>
+    <string name="profile_version">ଆପ୍ ସଂସ୍କରଣ</string>
     <string name="settings_language_title">ଆପର ଭାଷା</string>
     <string name="settings_language_body">ଆପ, ଯତ୍ନର ଟିପ୍ସ ଓ ଭଏସ ଚାଟ ଏହି ଭାଷାରେ ଚାଲିବ।</string>
     <string name="settings_theme">ଥିମ</string>
