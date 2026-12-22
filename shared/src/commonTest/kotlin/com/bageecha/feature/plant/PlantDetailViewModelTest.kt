@@ -1,10 +1,13 @@
 package com.bageecha.feature.plant
 
+import com.bageecha.feature.garden.data.FirestorePlantPhotoEditor
 import com.bageecha.feature.garden.domain.model.CareEventType
+import com.bageecha.feature.garden.domain.model.PlantPhoto
 import com.bageecha.feature.plant.presentation.PlantDetailViewModel
 import com.bageecha.testing.InMemoryDocumentStore
 import com.bageecha.testing.MainDispatcherTest
 import com.bageecha.testing.TestAuthRepository
+import com.bageecha.testing.TestPhotoShrinker
 import com.bageecha.testing.keepCollecting
 import com.bageecha.testing.seedSmallGarden
 import com.bageecha.testing.testGarden
@@ -23,6 +26,24 @@ class PlantDetailViewModelTest : MainDispatcherTest() {
     private val store = InMemoryDocumentStore().apply { seedSmallGarden() }
     private val auth = TestAuthRepository()
     private val garden = testGarden(store, auth)
+
+    @Test
+    fun aNewPhotoIsSavedSmallAndCanBeRemoved() = runTest {
+        val vm = PlantDetailViewModel("money", garden, FirestorePlantPhotoEditor(store, auth), TestPhotoShrinker())
+        keepCollecting(vm.uiState)
+        vm.onPhotoTaken(null)
+        advanceUntilIdle()
+        assertNull(vm.uiState.value.plant?.photo)
+
+        vm.onPhotoTaken(byteArrayOf(9, 8))
+        advanceUntilIdle()
+        assertEquals(PlantPhoto.of(TestPhotoShrinker.small(byteArrayOf(9, 8))), vm.uiState.value.plant?.photo)
+
+        vm.onRemovePhoto()
+        advanceUntilIdle()
+        assertNull(vm.uiState.value.plant?.photo)
+        assertEquals("Money plant", vm.uiState.value.plant?.name)
+    }
 
     @Test
     fun loadsThePlantWithItsBedAndHistory() = runTest {

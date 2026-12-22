@@ -6,8 +6,10 @@ import com.bageecha.feature.auth.presentation.VerifyCodeViewModel
 import com.bageecha.feature.bed.presentation.BedViewModel
 import com.bageecha.feature.garden.data.FirestoreBedEditor
 import com.bageecha.feature.garden.data.FirestoreGardenRepository
+import com.bageecha.feature.garden.data.FirestorePlantPhotoEditor
 import com.bageecha.feature.garden.domain.BedEditor
 import com.bageecha.feature.garden.domain.GardenRepository
+import com.bageecha.feature.garden.domain.PlantPhotoEditor
 import com.bageecha.feature.garden.presentation.GardenViewModel
 import com.bageecha.feature.onboarding.presentation.WelcomeViewModel
 import com.bageecha.feature.plant.presentation.PlantDetailViewModel
@@ -42,11 +44,12 @@ import org.koin.dsl.module
  * [com.bageecha.core.data.SaveProblems] and the Gemini pieces (Firebase AI Logic):
  * [com.bageecha.feature.identify.domain.PlantIdentifier],
  * [com.bageecha.feature.assistant.domain.PlantHealthChecker] and [com.bageecha.feature.assistant.domain.PlantChat],
- * and [com.bageecha.feature.weather.domain.DeviceLocation].
+ * [com.bageecha.feature.weather.domain.DeviceLocation] and [com.bageecha.ui.photo.PhotoShrinker].
  */
 val sharedDataModule = module {
     single<GardenRepository> { FirestoreGardenRepository(get(), get()) }
     single<BedEditor> { FirestoreBedEditor(get(), get()) }
+    single<PlantPhotoEditor> { FirestorePlantPhotoEditor(get(), get()) }
     single<ReminderRepository> { FirestoreReminderRepository(get(), get()) }
     single<PlusRepository> { FirestorePlusRepository(get(), get()) }
     single<SettingsRepository> { StoredSettingsRepository(get()) }
@@ -59,15 +62,15 @@ val sharedUiModule = module {
     viewModelOf(::SignInViewModel)
     viewModel { (phoneNumber: String) -> VerifyCodeViewModel(phoneNumber, get()) }
     viewModel { TodayViewModel(get(), get(), get()) }
-    viewModel { ScanViewModel(get(), get(), get()) }
-    viewModel { (plantId: String) -> PlantDetailViewModel(plantId, get()) }
+    viewModel { ScanViewModel(get(), get(), get(), get(), get()) }
+    viewModel { (plantId: String) -> PlantDetailViewModel(plantId, get(), get(), get()) }
     viewModel { (bedId: String) -> BedViewModel(bedId, get(), get()) }
     viewModel { (plantId: String, questions: List<String>) ->
         TalkViewModel(plantId, get(), get(), get(), questions)
     }
     viewModel { RemindersViewModel(get(), get()) }
     viewModelOf(::GardenViewModel)
-    viewModel { AddPlantViewModel(get(), getOrNull(), get()) }
+    viewModel { AddPlantViewModel(get(), getOrNull(), get(), get()) }
     viewModelOf(::SettingsViewModel)
     viewModelOf(::PlusViewModel)
     viewModel { WeatherViewModel(get(), get(), get()) }

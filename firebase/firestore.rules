@@ -5,9 +5,15 @@ rules_version = '2';
 // document is read-only for its owner and is written by hand or by a server.
 service cloud.firestore {
   match /databases/{database}/documents {
-    // users/{uid}/beds, users/{uid}/plants (and each plant's events), users/{uid}/reminders
+    // users/{uid}/beds, users/{uid}/plants (and each plant's events), users/{uid}/reminders.
+    // A plant's optional `photo` field holds a small JPEG (about 320 px, base64, usually under
+    // 60 KB); the cap keeps every document far below Firestore's 1 MiB limit.
     match /users/{uid}/{document=**} {
-      allow read, write: if request.auth != null && request.auth.uid == uid;
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && (!('photo' in request.resource.data)
+          || request.resource.data.photo == null
+          || (request.resource.data.photo is string && request.resource.data.photo.size() <= 200000));
     }
 
     // plus/{uid}: plusUntil, checkLimit, voiceMinutesLimit, checksUsed, trialChecksUsed

@@ -8,6 +8,10 @@ object PhotoSize {
     const val MAX_SIDE = 1024
     const val JPEG_QUALITY = 85
 
+    /** A plant's own photo, kept in its document: about 320 pixels a side, well under 40 KB. */
+    const val THUMBNAIL_SIDE = 320
+    const val THUMBNAIL_QUALITY = 70
+
     /**
      * The largest power-of-two step for decoding a [width] by [height] photo (Android's
      * `inSampleSize`) that still leaves its longer side at least [maxSide], so the last resize to

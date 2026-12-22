@@ -7,6 +7,7 @@ import com.bageecha.feature.garden.domain.model.CareEvent
 import com.bageecha.feature.garden.domain.model.CareEventType
 import com.bageecha.feature.garden.domain.model.Plant
 import com.bageecha.feature.garden.domain.model.PlantKind
+import com.bageecha.feature.garden.domain.model.PlantPhoto
 import com.bageecha.feature.garden.domain.model.Sunlight
 import kotlinx.serialization.Serializable
 import kotlin.time.Instant
@@ -41,6 +42,8 @@ internal data class PlantDocument(
     val healthPercent: Int? = null,
     val issue: String? = null,
     val sticker: String? = null,
+    /** A small JPEG of the plant, base64 (see [PlantPhoto]). Firestore keeps a document under 1 MiB. */
+    val photo: String? = null,
 ) {
     fun toPlant(id: String, bedName: String, history: List<CareEvent> = emptyList()) = Plant(
         id = id,
@@ -59,6 +62,7 @@ internal data class PlantDocument(
         issue = issue,
         sticker = sticker,
         history = history,
+        photo = photo?.takeIf { it.isNotEmpty() }?.let(::PlantPhoto),
     )
 
     fun last(action: CareAction): Long? = when (action) {
@@ -74,6 +78,8 @@ internal data class PlantDocument(
     }
 
     companion object {
+        const val PHOTO_FIELD = "photo"
+
         fun lastField(action: CareAction): String = when (action) {
             CareAction.Water -> "lastWateredAt"
             CareAction.Feed -> "lastFedAt"

@@ -17,6 +17,8 @@ data class CareTask(
     /** When it was done today, or null while it is still open. */
     val doneAt: Instant? = null,
     val issue: String? = null,
+    /** The plant's own photo, or null to show its drawing. */
+    val photo: PlantPhoto? = null,
 ) {
     val id: String get() = "$plantId-${action.name}"
     val isDone: Boolean get() = doneAt != null

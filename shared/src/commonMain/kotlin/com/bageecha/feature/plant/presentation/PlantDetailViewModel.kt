@@ -6,7 +6,10 @@ import com.bageecha.core.presentation.Load
 import com.bageecha.core.presentation.Retry
 import com.bageecha.core.presentation.valueOrNull
 import com.bageecha.feature.garden.domain.GardenRepository
+import com.bageecha.feature.garden.domain.PlantPhotoEditor
 import com.bageecha.feature.garden.domain.model.Plant
+import com.bageecha.feature.garden.domain.model.PlantPhoto
+import com.bageecha.ui.photo.PhotoShrinker
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -35,6 +38,8 @@ private data class DeleteState(val ask: Boolean = false, val deleting: Boolean =
 class PlantDetailViewModel(
     private val plantId: String,
     private val garden: GardenRepository,
+    private val photos: PlantPhotoEditor? = null,
+    private val shrinker: PhotoShrinker? = null,
 ) : ViewModel() {
     private val doneSteps = MutableStateFlow(emptySet<Int>())
     private val delete = MutableStateFlow(DeleteState())
@@ -62,6 +67,23 @@ class PlantDetailViewModel(
     fun onToggleStep(index: Int) = doneSteps.update { if (index in it) it - index else it + index }
 
     fun onRetry() = retry.restart()
+
+    /** A photo from Bageecha's camera (null if the person backed out): a small copy becomes the plant's photo. */
+    fun onPhotoTaken(photo: ByteArray?) {
+        val editor = photos ?: return
+        val shrink = shrinker
+        if (photo == null || shrink == null) return
+        viewModelScope.launch {
+            val small = shrink.thumbnail(photo) ?: return@launch
+            runCatching { editor.setPhoto(plantId, PlantPhoto.of(small)) }
+        }
+    }
+
+    /** Takes the photo off the plant; its drawing shows again. */
+    fun onRemovePhoto() {
+        val editor = photos ?: return
+        viewModelScope.launch { runCatching { editor.removePhoto(plantId) } }
+    }
 
     fun onAskDelete() = delete.update { it.copy(ask = true) }
 
