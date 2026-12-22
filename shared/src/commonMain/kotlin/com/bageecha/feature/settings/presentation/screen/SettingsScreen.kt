@@ -48,6 +48,7 @@ import com.bageecha.resources.settings_show_tips_value
 import com.bageecha.resources.settings_theme
 import com.bageecha.resources.settings_title
 import com.bageecha.ui.components.BageechaSwitch
+import com.bageecha.ui.components.NotificationsOffNote
 import com.bageecha.ui.components.SoftCard
 import com.bageecha.ui.components.softShadow
 import com.bageecha.ui.motion.riseIn
@@ -70,6 +71,8 @@ import org.jetbrains.compose.resources.stringResource
 fun SettingsScreen(
     state: SettingsUiState,
     actions: SettingsActions,
+    // The phone has Bageecha's notifications off; shown under the switch while it is on.
+    notificationsBlocked: Boolean = false,
 ) {
     Column(
         Modifier
@@ -90,7 +93,7 @@ fun SettingsScreen(
         ProfileCard(state, Modifier.riseIn(0), onClick = actions.onOpenProfile)
         PlusBanner(state.isPlus, actions.onOpenPlus, Modifier.riseIn(1))
         TextSizeCard(state.settings.textSize, actions.onTextSize, Modifier.riseIn(2))
-        SettingsRows(state, actions, Modifier.riseIn(3))
+        SettingsRows(state, actions, notificationsBlocked, Modifier.riseIn(3))
     }
     if (state.showLanguageSheet) {
         LanguageSheet(state.settings.language, actions.onLanguagePicked, actions.onCloseSheet)
@@ -141,6 +144,7 @@ private fun PlusBanner(
 private fun SettingsRows(
     state: SettingsUiState,
     actions: SettingsActions,
+    notificationsBlocked: Boolean,
     modifier: Modifier = Modifier,
 ) {
     SoftCard(modifier.fillMaxWidth(), contentPadding = 4.dp) {
@@ -175,6 +179,12 @@ private fun SettingsRows(
                 modifier = Modifier.weight(1f),
             )
             BageechaSwitch(checked = state.settings.notificationsOn, onCheckedChange = actions.onNotifications)
+        }
+        if (state.settings.notificationsOn && notificationsBlocked) {
+            NotificationsOffNote(
+                onTurnOn = actions.onTurnOnPhoneNotifications,
+                modifier = Modifier.padding(start = 14.dp, end = 4.dp, bottom = 6.dp),
+            )
         }
         RowDivider()
         SettingRow(

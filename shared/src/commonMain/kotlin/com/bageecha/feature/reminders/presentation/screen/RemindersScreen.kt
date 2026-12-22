@@ -48,7 +48,9 @@ import com.bageecha.resources.reminders_on_day
 import com.bageecha.resources.reminders_on_today
 import com.bageecha.resources.reminders_title
 import com.bageecha.ui.components.LoadFailedPanel
+import com.bageecha.ui.components.NotificationsOffNote
 import com.bageecha.ui.components.Skeleton
+import com.bageecha.ui.components.SoftCard
 import com.bageecha.ui.components.StateIcon
 import com.bageecha.ui.components.StatePanel
 import com.bageecha.ui.components.softShadow
@@ -63,7 +65,10 @@ import com.bageecha.ui.theme.Paper
 import com.bageecha.ui.theme.Shapes
 import org.jetbrains.compose.resources.stringResource
 
-/** Every reminder for the picked day, with a sheet to add one. */
+/**
+ * Every reminder for the picked day, with a sheet to add one, and a note when the phone keeps
+ * Bageecha's notifications off.
+ */
 @Composable
 fun RemindersScreen(
     state: RemindersUiState,
@@ -76,6 +81,9 @@ fun RemindersScreen(
     onSave: () -> Unit,
     onDelete: () -> Unit = {},
     onRetry: () -> Unit = {},
+    // The phone has Bageecha's notifications off, so the reminders would stay silent.
+    notificationsBlocked: Boolean = false,
+    onTurnOnNotifications: () -> Unit = {},
 ) {
     LazyColumn(
         modifier = Modifier.fillMaxSize().background(Paper).statusBarsPadding(),
@@ -98,16 +106,10 @@ fun RemindersScreen(
                 Skeleton(Modifier.fillMaxWidth().height(72.dp), shape = Shapes.Tile)
             }
 
-            !state.hasAny -> item(key = "none") {
-                StatePanel(
-                    title = stringResource(Res.string.reminders_none_title),
-                    body = stringResource(Res.string.reminders_none_body),
-                    modifier = Modifier.padding(top = Dimens.Gap24),
-                    primaryLabel = stringResource(Res.string.reminders_add),
-                    onPrimary = onOpenSheet,
-                    primaryIcon = Icons.Rounded.Add,
-                ) { StateIcon(Icons.Rounded.NotificationsNone) }
-            }
+            !state.hasAny -> item(key = "none") { NoRemindersPanel(onOpenSheet) }
+        }
+        if (notificationsBlocked && state.hasAny) {
+            item(key = "notifications-off") { NotificationsOffCard(onTurnOnNotifications) }
         }
         if (state.isDayEmpty) {
             item(key = "empty") {
@@ -133,6 +135,25 @@ fun RemindersScreen(
             onDelete = onDelete,
             onDismiss = onCloseSheet,
         )
+    }
+}
+
+@Composable
+private fun NoRemindersPanel(onAdd: () -> Unit) {
+    StatePanel(
+        title = stringResource(Res.string.reminders_none_title),
+        body = stringResource(Res.string.reminders_none_body),
+        modifier = Modifier.padding(top = Dimens.Gap24),
+        primaryLabel = stringResource(Res.string.reminders_add),
+        onPrimary = onAdd,
+        primaryIcon = Icons.Rounded.Add,
+    ) { StateIcon(Icons.Rounded.NotificationsNone) }
+}
+
+@Composable
+private fun NotificationsOffCard(onTurnOn: () -> Unit) {
+    SoftCard(Modifier.fillMaxWidth(), contentPadding = Dimens.Gap12) {
+        NotificationsOffNote(onTurnOn)
     }
 }
 

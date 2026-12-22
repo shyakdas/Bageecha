@@ -7,10 +7,12 @@ import SwiftUI
 @main
 struct iOSApp: App {
     init() {
-        // Firebase first (when its plist is in the build), then the background sync task, then the
-        // shared app's dependency graph with the Swift Firebase, camera, speech and location bridges.
+        // Firebase first (when its plist is in the build), then the background sync task and the
+        // reminder notifications' delegate, then the shared app's dependency graph with the Swift
+        // Firebase, camera, speech and location bridges.
         FirebaseSetup.start()
         BackgroundSync.register()
+        ReminderNotifications.register()
         BageechaIos.shared.start(
             auth: FirebaseAuthBridge(),
             firestore: FirestoreBridgeImpl(),

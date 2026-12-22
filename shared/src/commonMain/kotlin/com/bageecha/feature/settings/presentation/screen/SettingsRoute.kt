@@ -4,6 +4,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.bageecha.feature.settings.presentation.SettingsViewModel
+import com.bageecha.ui.notifications.askIfNeeded
+import com.bageecha.ui.notifications.rememberNotificationPermission
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
@@ -13,6 +15,7 @@ fun SettingsRoute(
     viewModel: SettingsViewModel = koinViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val notifications = rememberNotificationPermission()
     SettingsScreen(
         state = state,
         actions = SettingsActions(
@@ -24,8 +27,16 @@ fun SettingsRoute(
             onOpenThemes = viewModel::onOpenThemes,
             onThemePicked = viewModel::onThemePicked,
             onCloseSheet = viewModel::onCloseSheet,
-            onNotifications = viewModel::onNotifications,
+            onNotifications = { on ->
+                viewModel.onNotifications(on)
+                // Switching reminders on is the moment to ask the phone to let them show.
+                if (on) notifications.askIfNeeded()
+            },
+            onTurnOnPhoneNotifications = {
+                if (notifications.canAskPhone) notifications.request() else notifications.openSettings()
+            },
             onShowTips = viewModel::onShowTipsAgain,
         ),
+        notificationsBlocked = !notifications.isGranted,
     )
 }

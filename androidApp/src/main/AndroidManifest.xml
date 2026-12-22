@@ -24,6 +24,12 @@
         </intent>
     </queries>
 
+    <!-- Care reminders: notifications (asked for at run time on Android 13+, when the first
+         reminder is saved or Notifications is switched on), and setting the alarms again after
+         the phone restarts. Alarms are inexact, so no exact-alarm permission is needed. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
     <!-- Firebase Analytics would add the advertising ID permission; Bageecha never reads it. -->
     <uses-permission
         android:name="com.google.android.gms.permission.AD_ID"
@@ -55,6 +61,25 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- A care reminder's alarm: shows the notification and sets the next one. Only this
+             app's own alarms reach it. -->
+        <receiver
+            android:name="com.bageecha.platform.reminders.ReminderAlarmReceiver"
+            android:exported="false" />
+
+        <!-- Sets the reminders again after a restart, an app update, or a change of time zone or
+             clock. The system sends these broadcasts, so the receiver needs no export. -->
+        <receiver
+            android:name="com.bageecha.platform.reminders.ReminderRescheduleReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.TIME_SET" />
+            </intent-filter>
+        </receiver>
     </application>
 
 </manifest>
