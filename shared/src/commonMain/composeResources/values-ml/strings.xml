@@ -68,6 +68,20 @@
     <string name="today_checked">നോക്കി</string>
     <string name="today_scan">ചെടി സ്കാൻ ചെയ്യൂ</string>
     <string name="today_profile">ക്രമീകരണം തുറക്കൂ</string>
+    <string name="weather_add_town">നിങ്ങളുടെ തോട്ടത്തിലെ കാലാവസ്ഥ കാണൂ · നിങ്ങളുടെ നഗരം ചേർക്കൂ</string>
+    <string name="weather_loading">കാലാവസ്ഥ നോക്കുന്നു…</string>
+    <string name="weather_line">%2$s-ൽ %1$d° · %3$s</string>
+    <string name="weather_tip_rain">മഴ പെയ്യാൻ സാധ്യതയുണ്ട്. പുറത്തുള്ള ചട്ടികൾക്ക് വെള്ളം ഒഴിക്കേണ്ട.</string>
+    <string name="weather_tip_hot">ഇന്ന് നല്ല ചൂടാണ്. രാവിലെ 10-ന് മുമ്പ് വെള്ളം ഒഴിക്കൂ.</string>
+    <string name="weather_tip_dry">വായു വരണ്ടതാണ്. ചെറിയ ചട്ടികളിലെ മണ്ണ് നോക്കൂ.</string>
+    <string name="weather_tip_mild">തോട്ടത്തിന് നല്ല ദിവസം.</string>
+    <string name="weather_sheet_title">നിങ്ങളുടെ നഗരം</string>
+    <string name="weather_sheet_body">ഈ നഗരത്തിലെ കാലാവസ്ഥ, വെള്ളമൊഴിക്കാനുള്ള നിർദ്ദേശത്തോടെ കാണിക്കും.</string>
+    <string name="weather_search_hint">പട്ടണം അല്ലെങ്കിൽ നഗരം</string>
+    <string name="weather_search">തിരയുക</string>
+    <string name="weather_search_failed">ഇപ്പോൾ തിരയാനായില്ല. ഇന്റർനെറ്റ് നോക്കി വീണ്ടും ശ്രമിക്കൂ.</string>
+    <string name="weather_nothing_found">ഈ പേരിൽ നഗരം കണ്ടില്ല. മറ്റൊരു സ്പെല്ലിംഗ് നോക്കൂ.</string>
+    <string name="weather_source">കാലാവസ്ഥ Open-Meteo-ൽ നിന്ന്.</string>
 
     <string name="scan_title_health">ആരോഗ്യ പരിശോധന</string>
     <string name="scan_title_identify">ഈ ചെടി ഏതാണ്?</string>

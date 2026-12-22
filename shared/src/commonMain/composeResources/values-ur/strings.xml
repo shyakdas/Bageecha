@@ -68,6 +68,20 @@
     <string name="today_checked">جانچ ہو گئی</string>
     <string name="today_scan">پودا اسکین کریں</string>
     <string name="today_profile">سیٹنگز کھولیں</string>
+    <string name="weather_add_town">اپنے باغیچے کا موسم دیکھیں · اپنا شہر شامل کریں</string>
+    <string name="weather_loading">موسم دیکھ رہے ہیں…</string>
+    <string name="weather_line">%2$s میں %1$d° · %3$s</string>
+    <string name="weather_tip_rain">بارش ہو سکتی ہے۔ باہر رکھے گملوں کو پانی دینا چھوڑ سکتے ہیں۔</string>
+    <string name="weather_tip_hot">آج گرمی ہے۔ صبح 10 بجے سے پہلے پانی دیں۔</string>
+    <string name="weather_tip_dry">ہوا خشک ہے۔ چھوٹے گملوں کی مٹی دیکھ لیں۔</string>
+    <string name="weather_tip_mild">باغیچے کے لیے اچھا دن ہے۔</string>
+    <string name="weather_sheet_title">آپ کا شہر</string>
+    <string name="weather_sheet_body">ہم اس شہر کا موسم، پانی دینے کے مشورے کے ساتھ دکھائیں گے۔</string>
+    <string name="weather_search_hint">شہر یا قصبہ</string>
+    <string name="weather_search">تلاش کریں</string>
+    <string name="weather_search_failed">ابھی تلاش نہیں ہو سکی۔ انٹرنیٹ دیکھ کر دوبارہ کوشش کریں۔</string>
+    <string name="weather_nothing_found">اس نام کا کوئی شہر نہیں ملا۔ دوسرے ہجے آزمائیں۔</string>
+    <string name="weather_source">موسم Open-Meteo سے۔</string>
 
     <string name="scan_title_health">صحت کی جانچ</string>
     <string name="scan_title_identify">اس پودے کا نام جانیں</string>

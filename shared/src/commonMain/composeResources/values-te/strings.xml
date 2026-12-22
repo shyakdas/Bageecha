@@ -68,6 +68,20 @@
     <string name="today_checked">చూశారు</string>
     <string name="today_scan">మొక్కను స్కాన్ చేయండి</string>
     <string name="today_profile">సెట్టింగ్‌లు తెరవండి</string>
+    <string name="weather_add_town">మీ తోట వాతావరణం చూడండి · మీ ఊరు చేర్చండి</string>
+    <string name="weather_loading">వాతావరణం చూస్తున్నాం…</string>
+    <string name="weather_line">%2$s లో %1$d° · %3$s</string>
+    <string name="weather_tip_rain">వర్షం పడే అవకాశం ఉంది. బయట ఉన్న కుండీలకు నీళ్లు పోయడం మానేయవచ్చు.</string>
+    <string name="weather_tip_hot">ఈరోజు ఎండ ఎక్కువ. ఉదయం 10 లోపే నీళ్లు పోయండి.</string>
+    <string name="weather_tip_dry">గాలి పొడిగా ఉంది. చిన్న కుండీల మట్టి చూడండి.</string>
+    <string name="weather_tip_mild">తోటకు మంచి రోజు.</string>
+    <string name="weather_sheet_title">మీ ఊరు</string>
+    <string name="weather_sheet_body">ఈ ఊరి వాతావరణం, నీళ్లు పోసే చిట్కాతో చూపిస్తాం.</string>
+    <string name="weather_search_hint">పట్టణం లేదా నగరం</string>
+    <string name="weather_search">వెతకండి</string>
+    <string name="weather_search_failed">ఇప్పుడు వెతకలేకపోయాం. ఇంటర్నెట్ చూసి మళ్లీ ప్రయత్నించండి.</string>
+    <string name="weather_nothing_found">ఈ పేరుతో ఊరు దొరకలేదు. వేరే స్పెల్లింగ్‌తో ప్రయత్నించండి.</string>
+    <string name="weather_source">వాతావరణం Open-Meteo నుంచి.</string>
 
     <string name="scan_title_health">ఆరోగ్యం చెక్</string>
     <string name="scan_title_identify">ఈ మొక్క పేరు తెలుసుకోండి</string>

@@ -74,6 +74,20 @@
     <string name="today_checked">Checked</string>
     <string name="today_scan">Scan a plant</string>
     <string name="today_profile">Open settings</string>
+    <string name="weather_add_town">See the weather for your garden · add your town</string>
+    <string name="weather_loading">Getting the weather…</string>
+    <string name="weather_line">%1$d° in %2$s · %3$s</string>
+    <string name="weather_tip_rain">Rain is likely. You can skip watering pots that stay outside.</string>
+    <string name="weather_tip_hot">Hot day. Water early, before 10 AM.</string>
+    <string name="weather_tip_dry">Dry air. Check the soil of small pots.</string>
+    <string name="weather_tip_mild">Good day for the garden.</string>
+    <string name="weather_sheet_title">Your town</string>
+    <string name="weather_sheet_body">We show the weather for this town, with a watering tip.</string>
+    <string name="weather_search_hint">Town or city</string>
+    <string name="weather_search">Search</string>
+    <string name="weather_search_failed">Couldn't search right now. Check your internet and try again.</string>
+    <string name="weather_nothing_found">No town found by that name. Try another spelling.</string>
+    <string name="weather_source">Weather from Open-Meteo.</string>
 
     <!-- Scan -->
     <string name="scan_title_health">Health check</string>

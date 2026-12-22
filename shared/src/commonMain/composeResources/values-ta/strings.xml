@@ -68,6 +68,20 @@
     <string name="today_checked">பார்த்தாச்சு</string>
     <string name="today_scan">செடியை ஸ்கேன் செய்</string>
     <string name="today_profile">அமைப்புகளைத் திற</string>
+    <string name="weather_add_town">உங்கள் தோட்டத்தின் வானிலையைப் பாருங்கள் · உங்கள் ஊரைச் சேருங்கள்</string>
+    <string name="weather_loading">வானிலையைப் பார்க்கிறோம்…</string>
+    <string name="weather_line">%2$s-இல் %1$d° · %3$s</string>
+    <string name="weather_tip_rain">மழை வர வாய்ப்பு உள்ளது. வெளியே உள்ள தொட்டிகளுக்குத் தண்ணீர் ஊற்ற வேண்டாம்.</string>
+    <string name="weather_tip_hot">இன்று வெயில் அதிகம். காலை 10 மணிக்கு முன் தண்ணீர் ஊற்றுங்கள்.</string>
+    <string name="weather_tip_dry">காற்று வறண்டுள்ளது. சின்னத் தொட்டிகளின் மண்ணைப் பாருங்கள்.</string>
+    <string name="weather_tip_mild">தோட்டத்துக்கு நல்ல நாள்.</string>
+    <string name="weather_sheet_title">உங்கள் ஊர்</string>
+    <string name="weather_sheet_body">இந்த ஊரின் வானிலையை, தண்ணீர் ஊற்றும் குறிப்புடன் காட்டுவோம்.</string>
+    <string name="weather_search_hint">ஊர் அல்லது நகரம்</string>
+    <string name="weather_search">தேடு</string>
+    <string name="weather_search_failed">இப்போது தேட முடியவில்லை. இணையத்தைப் பார்த்து மீண்டும் முயலுங்கள்.</string>
+    <string name="weather_nothing_found">இந்தப் பெயரில் ஊர் கிடைக்கவில்லை. வேறு எழுத்துக்கூட்டலில் முயலுங்கள்.</string>
+    <string name="weather_source">வானிலை Open-Meteo-இலிருந்து.</string>
 
     <string name="scan_title_health">ஆரோக்கிய சோதனை</string>
     <string name="scan_title_identify">இது என்ன செடி?</string>

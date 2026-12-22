@@ -21,6 +21,10 @@ import com.bageecha.feature.settings.domain.SettingsRepository
 import com.bageecha.feature.settings.presentation.SettingsViewModel
 import com.bageecha.feature.talk.presentation.TalkViewModel
 import com.bageecha.feature.today.presentation.TodayViewModel
+import com.bageecha.feature.weather.data.OpenMeteoWeatherRepository
+import com.bageecha.feature.weather.domain.WeatherRepository
+import com.bageecha.feature.weather.presentation.WeatherViewModel
+import io.ktor.client.HttpClient
 import org.koin.core.module.Module
 import org.koin.core.module.dsl.viewModel
 import org.koin.core.module.dsl.viewModelOf
@@ -37,6 +41,7 @@ val sharedDataModule = module {
     single<ReminderRepository> { FirestoreReminderRepository(get(), get()) }
     single<PlusRepository> { FirestorePlusRepository(get(), get()) }
     single<SettingsRepository> { StoredSettingsRepository(get()) }
+    single<WeatherRepository> { OpenMeteoWeatherRepository(HttpClient(), get()) }
 }
 
 val sharedUiModule = module {
@@ -56,6 +61,7 @@ val sharedUiModule = module {
     viewModel { AddPlantViewModel(get()) }
     viewModelOf(::SettingsViewModel)
     viewModelOf(::PlusViewModel)
+    viewModelOf(::WeatherViewModel)
 }
 
 /** Everything the app needs, given the platform's own module. */

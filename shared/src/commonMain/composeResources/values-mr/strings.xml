@@ -74,6 +74,20 @@
     <string name="today_checked">तपासले</string>
     <string name="today_scan">झाड स्कॅन करा</string>
     <string name="today_profile">सेटिंग्ज उघडा</string>
+    <string name="weather_add_town">तुमच्या बागेचं हवामान पाहा · तुमचं गाव जोडा</string>
+    <string name="weather_loading">हवामान पाहत आहोत…</string>
+    <string name="weather_line">%2$s मध्ये %1$d° · %3$s</string>
+    <string name="weather_tip_rain">पाऊस येण्याची शक्यता आहे. बाहेरच्या कुंड्यांना पाणी देणं टाळू शकता.</string>
+    <string name="weather_tip_hot">आज उकाडा आहे. सकाळी 10 च्या आधी पाणी द्या.</string>
+    <string name="weather_tip_dry">हवा कोरडी आहे. लहान कुंड्यांची माती तपासा.</string>
+    <string name="weather_tip_mild">बागेसाठी चांगला दिवस आहे.</string>
+    <string name="weather_sheet_title">तुमचं गाव</string>
+    <string name="weather_sheet_body">आम्ही या गावचं हवामान दाखवू, पाणी देण्याच्या सल्ल्यासह.</string>
+    <string name="weather_search_hint">शहर किंवा गाव</string>
+    <string name="weather_search">शोधा</string>
+    <string name="weather_search_failed">आत्ता शोधता आलं नाही. इंटरनेट तपासून पुन्हा प्रयत्न करा.</string>
+    <string name="weather_nothing_found">या नावाचं गाव सापडलं नाही. दुसरं स्पेलिंग वापरून पाहा.</string>
+    <string name="weather_source">हवामान Open-Meteo कडून.</string>
 
     <!-- Scan -->
     <string name="scan_title_health">तब्येत तपासणी</string>

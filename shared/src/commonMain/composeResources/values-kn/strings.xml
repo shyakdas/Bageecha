@@ -68,6 +68,20 @@
     <string name="today_checked">ನೋಡಿಯಾಯಿತು</string>
     <string name="today_scan">ಗಿಡವನ್ನು ಸ್ಕ್ಯಾನ್ ಮಾಡಿ</string>
     <string name="today_profile">ಸೆಟ್ಟಿಂಗ್ಸ್ ತೆರೆಯಿರಿ</string>
+    <string name="weather_add_town">ನಿಮ್ಮ ತೋಟದ ಹವಾಮಾನ ನೋಡಿ · ನಿಮ್ಮ ಊರು ಸೇರಿಸಿ</string>
+    <string name="weather_loading">ಹವಾಮಾನ ನೋಡುತ್ತಿದ್ದೇವೆ…</string>
+    <string name="weather_line">%2$s ನಲ್ಲಿ %1$d° · %3$s</string>
+    <string name="weather_tip_rain">ಮಳೆ ಬರುವ ಸಾಧ್ಯತೆ ಇದೆ. ಹೊರಗಿರುವ ಕುಂಡಗಳಿಗೆ ನೀರು ಹಾಕುವುದನ್ನು ಬಿಡಬಹುದು.</string>
+    <string name="weather_tip_hot">ಇಂದು ಬಿಸಿಲು ಹೆಚ್ಚು. ಬೆಳಿಗ್ಗೆ 10ರ ಒಳಗೆ ನೀರು ಹಾಕಿ.</string>
+    <string name="weather_tip_dry">ಗಾಳಿ ಒಣಗಿದೆ. ಸಣ್ಣ ಕುಂಡಗಳ ಮಣ್ಣು ನೋಡಿ.</string>
+    <string name="weather_tip_mild">ತೋಟಕ್ಕೆ ಒಳ್ಳೆಯ ದಿನ.</string>
+    <string name="weather_sheet_title">ನಿಮ್ಮ ಊರು</string>
+    <string name="weather_sheet_body">ಈ ಊರಿನ ಹವಾಮಾನವನ್ನು ನೀರು ಹಾಕುವ ಸಲಹೆಯೊಂದಿಗೆ ತೋರಿಸುತ್ತೇವೆ.</string>
+    <string name="weather_search_hint">ಊರು ಅಥವಾ ನಗರ</string>
+    <string name="weather_search">ಹುಡುಕಿ</string>
+    <string name="weather_search_failed">ಈಗ ಹುಡುಕಲು ಆಗಲಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ನೋಡಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="weather_nothing_found">ಈ ಹೆಸರಿನ ಊರು ಸಿಗಲಿಲ್ಲ. ಬೇರೆ ಸ್ಪೆಲ್ಲಿಂಗ್ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="weather_source">ಹವಾಮಾನ Open-Meteo ಇಂದ.</string>
 
     <string name="scan_title_health">ಆರೋಗ್ಯ ಚೆಕ್</string>
     <string name="scan_title_identify">ಈ ಗಿಡದ ಹೆಸರು ತಿಳಿಯಿರಿ</string>

@@ -79,6 +79,7 @@ import com.bageecha.ui.theme.InkSoft
 import com.bageecha.ui.theme.Leaf
 import com.bageecha.ui.theme.LeafWash
 import com.bageecha.ui.theme.Lime
+import com.bageecha.ui.theme.OnLime
 import com.bageecha.ui.theme.Paper
 import com.bageecha.ui.theme.Shapes
 import org.jetbrains.compose.resources.stringResource
@@ -95,6 +96,7 @@ fun TodayScreen(
     onAddPlant: () -> Unit = {},
     onRetry: () -> Unit = {},
     onSignOut: () -> Unit = {},
+    weather: @Composable (Modifier) -> Unit = {},
 ) {
     Box(Modifier.fillMaxSize().background(Paper)) {
         LazyColumn(
@@ -107,7 +109,7 @@ fun TodayScreen(
             ),
             verticalArrangement = Arrangement.spacedBy(Dimens.Gap14),
         ) {
-            item(key = "header") { TodayHeader(state, onOpenSettings, Modifier.riseIn(0)) }
+            item(key = "header") { HeaderAndWeather(state, onOpenSettings, weather) }
             if (state.isOffline) {
                 item(key = "offline") {
                     StatusBanner(stringResource(Res.string.state_offline), BannerTone.Offline, Modifier.animateItem())
@@ -158,6 +160,19 @@ fun TodayScreen(
     }
 }
 
+/** The date and greeting, with the weather line for the owner's town under them. */
+@Composable
+private fun HeaderAndWeather(
+    state: TodayUiState,
+    onOpenSettings: () -> Unit,
+    weather: @Composable (Modifier) -> Unit,
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(Dimens.Gap14)) {
+        TodayHeader(state, onOpenSettings, Modifier.riseIn(0))
+        weather(Modifier.riseIn(1))
+    }
+}
+
 @Composable
 private fun TodayHeader(
     state: TodayUiState,
@@ -188,7 +203,7 @@ private fun TodayHeader(
             modifier = Modifier.size(46.dp).semantics { contentDescription = profileLabel },
         ) {
             Box(contentAlignment = Alignment.Center) {
-                Text(text = state.ownerInitial, style = MaterialTheme.typography.titleMedium, color = Forest)
+                Text(text = state.ownerInitial, style = MaterialTheme.typography.titleMedium, color = OnLime)
             }
         }
     }

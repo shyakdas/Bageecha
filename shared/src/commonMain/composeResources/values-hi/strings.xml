@@ -74,6 +74,20 @@
     <string name="today_checked">जाँच की</string>
     <string name="today_scan">पौधा स्कैन करें</string>
     <string name="today_profile">सेटिंग्स खोलें</string>
+    <string name="weather_add_town">अपने बगीचे का मौसम देखें · अपना शहर जोड़ें</string>
+    <string name="weather_loading">मौसम देख रहे हैं…</string>
+    <string name="weather_line">%2$s में %1$d° · %3$s</string>
+    <string name="weather_tip_rain">बारिश हो सकती है। बाहर रखे गमलों में पानी देना छोड़ सकते हैं।</string>
+    <string name="weather_tip_hot">आज गर्मी है। सुबह 10 बजे से पहले पानी दें।</string>
+    <string name="weather_tip_dry">हवा सूखी है। छोटे गमलों की मिट्टी जाँच लें।</string>
+    <string name="weather_tip_mild">बगीचे के लिए अच्छा दिन है।</string>
+    <string name="weather_sheet_title">आपका शहर</string>
+    <string name="weather_sheet_body">हम इस शहर का मौसम दिखाएँगे, पानी देने की सलाह के साथ।</string>
+    <string name="weather_search_hint">शहर या कस्बा</string>
+    <string name="weather_search">खोजें</string>
+    <string name="weather_search_failed">अभी खोज नहीं पाए। इंटरनेट देखकर फिर कोशिश करें।</string>
+    <string name="weather_nothing_found">इस नाम का कोई शहर नहीं मिला। दूसरी स्पेलिंग आज़माएँ।</string>
+    <string name="weather_source">मौसम Open-Meteo से।</string>
 
     <!-- Scan -->
     <string name="scan_title_health">सेहत की जाँच</string>

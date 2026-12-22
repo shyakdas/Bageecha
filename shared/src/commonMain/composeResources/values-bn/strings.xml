@@ -74,6 +74,20 @@
     <string name="today_checked">দেখা হয়েছে</string>
     <string name="today_scan">গাছ স্ক্যান করুন</string>
     <string name="today_profile">সেটিংস খুলুন</string>
+    <string name="weather_add_town">আপনার বাগানের আবহাওয়া দেখুন · আপনার শহর যোগ করুন</string>
+    <string name="weather_loading">আবহাওয়া দেখা হচ্ছে…</string>
+    <string name="weather_line">%2$s-এ %1$d° · %3$s</string>
+    <string name="weather_tip_rain">বৃষ্টি হতে পারে। বাইরে রাখা টবে জল দেওয়া বাদ দিতে পারেন।</string>
+    <string name="weather_tip_hot">আজ গরম। সকাল 10টার আগে জল দিন।</string>
+    <string name="weather_tip_dry">বাতাস শুকনো। ছোট টবের মাটি দেখে নিন।</string>
+    <string name="weather_tip_mild">বাগানের জন্য ভালো দিন।</string>
+    <string name="weather_sheet_title">আপনার শহর</string>
+    <string name="weather_sheet_body">আমরা এই শহরের আবহাওয়া দেখাব, জল দেওয়ার পরামর্শসহ।</string>
+    <string name="weather_search_hint">শহর বা মফস্বল</string>
+    <string name="weather_search">খুঁজুন</string>
+    <string name="weather_search_failed">এখন খোঁজা গেল না। ইন্টারনেট দেখে আবার চেষ্টা করুন।</string>
+    <string name="weather_nothing_found">এই নামে কোনো শহর পাওয়া গেল না। অন্য বানানে চেষ্টা করুন।</string>
+    <string name="weather_source">আবহাওয়া Open-Meteo থেকে।</string>
 
     <!-- Scan -->
     <string name="scan_title_health">স্বাস্থ্য পরীক্ষা</string>

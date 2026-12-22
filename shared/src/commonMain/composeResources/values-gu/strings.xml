@@ -68,6 +68,20 @@
     <string name="today_checked">તપાસાઈ ગયું</string>
     <string name="today_scan">છોડ સ્કેન કરો</string>
     <string name="today_profile">સેટિંગ્સ ખોલો</string>
+    <string name="weather_add_town">તમારા બગીચાનું હવામાન જુઓ · તમારું શહેર ઉમેરો</string>
+    <string name="weather_loading">હવામાન જોઈ રહ્યા છીએ…</string>
+    <string name="weather_line">%2$s માં %1$d° · %3$s</string>
+    <string name="weather_tip_rain">વરસાદ પડી શકે છે. બહાર રાખેલા કુંડામાં પાણી આપવાનું છોડી શકો.</string>
+    <string name="weather_tip_hot">આજે ગરમી છે. સવારે 10 વાગ્યા પહેલાં પાણી આપો.</string>
+    <string name="weather_tip_dry">હવા સૂકી છે. નાના કુંડાની માટી તપાસો.</string>
+    <string name="weather_tip_mild">બગીચા માટે સારો દિવસ છે.</string>
+    <string name="weather_sheet_title">તમારું શહેર</string>
+    <string name="weather_sheet_body">અમે આ શહેરનું હવામાન, પાણી આપવાની ટિપ સાથે બતાવીશું.</string>
+    <string name="weather_search_hint">ગામ કે શહેર</string>
+    <string name="weather_search">શોધો</string>
+    <string name="weather_search_failed">હમણાં શોધી ન શક્યા. ઇન્ટરનેટ તપાસી ફરી પ્રયાસ કરો.</string>
+    <string name="weather_nothing_found">આ નામનું કોઈ શહેર મળ્યું નહીં. બીજી સ્પેલિંગ અજમાવો.</string>
+    <string name="weather_source">હવામાન Open-Meteo પરથી.</string>
 
     <string name="scan_title_health">તબિયત તપાસ</string>
     <string name="scan_title_identify">આ છોડનું નામ જાણો</string>

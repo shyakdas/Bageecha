@@ -74,6 +74,20 @@
     <string name="today_checked">ଦେଖାଗଲା</string>
     <string name="today_scan">ଗଛ ସ୍କାନ କରନ୍ତୁ</string>
     <string name="today_profile">ସେଟିଂସ ଖୋଲନ୍ତୁ</string>
+    <string name="weather_add_town">ଆପଣଙ୍କ ବଗିଚାର ପାଣିପାଗ ଦେଖନ୍ତୁ · ଆପଣଙ୍କ ସହର ଯୋଡ଼ନ୍ତୁ</string>
+    <string name="weather_loading">ପାଣିପାଗ ଦେଖୁଛୁ…</string>
+    <string name="weather_line">%2$sରେ %1$d° · %3$s</string>
+    <string name="weather_tip_rain">ବର୍ଷା ହୋଇପାରେ। ବାହାରେ ଥିବା ଟବରେ ପାଣି ଦେବା ଛାଡ଼ିପାରିବେ।</string>
+    <string name="weather_tip_hot">ଆଜି ଗରମ। ସକାଳ 10ଟା ପୂର୍ବରୁ ପାଣି ଦିଅନ୍ତୁ।</string>
+    <string name="weather_tip_dry">ପବନ ଶୁଖିଲା। ଛୋଟ ଟବର ମାଟି ଦେଖନ୍ତୁ।</string>
+    <string name="weather_tip_mild">ବଗିଚା ପାଇଁ ଭଲ ଦିନ।</string>
+    <string name="weather_sheet_title">ଆପଣଙ୍କ ସହର</string>
+    <string name="weather_sheet_body">ଆମେ ଏହି ସହରର ପାଣିପାଗ, ପାଣି ଦେବା ପରାମର୍ଶ ସହ ଦେଖାଇବୁ।</string>
+    <string name="weather_search_hint">ସହର ବା ଗାଁ</string>
+    <string name="weather_search">ଖୋଜନ୍ତୁ</string>
+    <string name="weather_search_failed">ଏବେ ଖୋଜି ହେଲା ନାହିଁ। ଇଣ୍ଟରନେଟ ଦେଖି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।</string>
+    <string name="weather_nothing_found">ଏହି ନାଁରେ କୌଣସି ସହର ମିଳିଲା ନାହିଁ। ଅନ୍ୟ ବନାନରେ ଚେଷ୍ଟା କରନ୍ତୁ।</string>
+    <string name="weather_source">ପାଣିପାଗ Open-Meteo ରୁ।</string>
 
     <!-- Scan -->
     <string name="scan_title_health">ସ୍ୱାସ୍ଥ୍ୟ ଯାଞ୍ଚ</string>
