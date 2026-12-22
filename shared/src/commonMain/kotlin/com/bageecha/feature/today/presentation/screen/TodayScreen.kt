@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
@@ -36,6 +37,8 @@ import com.bageecha.core.format.DateFormats
 import com.bageecha.feature.garden.domain.model.CareAction
 import com.bageecha.feature.garden.domain.model.CareTask
 import com.bageecha.feature.garden.domain.model.PlantKind
+import com.bageecha.feature.tips.domain.TipId
+import com.bageecha.feature.tips.presentation.coachTarget
 import com.bageecha.feature.today.presentation.ActionTab
 import com.bageecha.feature.today.presentation.Greeting
 import com.bageecha.feature.today.presentation.TodayUiState
@@ -128,7 +131,7 @@ fun TodayScreen(
                 }
 
                 else -> {
-                    item(key = "hero") { TodayHero(state, Modifier.riseIn(1)) }
+                    item(key = "hero") { TodayHero(state, Modifier.riseIn(1).coachTarget(TipId.TodayList)) }
                     item(key = "tabs") {
                         SegmentedTabs(
                             labels = state.tabs.map { tabLabel(it) },
@@ -137,15 +140,7 @@ fun TodayScreen(
                             modifier = Modifier.riseIn(2),
                         )
                     }
-                    items(state.tasks, key = { it.id }) { task ->
-                        CareTaskCard(
-                            task = task,
-                            onToggleDone = { onToggleDone(task) },
-                            onOpenPlant = { onOpenPlant(task.plantId) },
-                            showDrops = task.id == state.justCompletedTaskId,
-                            modifier = Modifier.animateItem(),
-                        )
-                    }
+                    taskCards(state, onToggleDone, onOpenPlant)
                     if (state.tasks.isEmpty()) item(key = "tab-empty") { EmptyTab(state) }
                 }
             }
@@ -155,7 +150,31 @@ fun TodayScreen(
             modifier = Modifier
                 .align(Alignment.BottomEnd)
                 .navigationBarsPadding()
-                .padding(end = 14.dp, bottom = Dimens.BottomBarClearance - 8.dp),
+                .padding(end = 14.dp, bottom = Dimens.BottomBarClearance - 8.dp)
+                .coachTarget(TipId.HealthCheck, onScan),
+        )
+    }
+}
+
+/** Today's jobs for the picked tab. The first open watering job is where the first-run tip points. */
+private fun LazyListScope.taskCards(
+    state: TodayUiState,
+    onToggleDone: (CareTask) -> Unit,
+    onOpenPlant: (String) -> Unit,
+) {
+    val tipTaskId = state.tasks.firstOrNull { it.action == CareAction.Water && !it.isDone }?.id
+    items(state.tasks, key = { it.id }) { task ->
+        val tipTarget = if (task.id == tipTaskId) {
+            Modifier.coachTarget(TipId.MarkWatered) { onToggleDone(task) }
+        } else {
+            Modifier
+        }
+        CareTaskCard(
+            task = task,
+            onToggleDone = { onToggleDone(task) },
+            onOpenPlant = { onOpenPlant(task.plantId) },
+            showDrops = task.id == state.justCompletedTaskId,
+            modifier = Modifier.animateItem().then(tipTarget),
         )
     }
 }
@@ -281,7 +300,10 @@ private fun FirstPlantCard(
                 color = InkSoft,
                 textAlign = TextAlign.Center,
             )
-            PrimaryButton(onClick = onAddPlant, modifier = Modifier.fillMaxWidth()) {
+            PrimaryButton(
+                onClick = onAddPlant,
+                modifier = Modifier.fillMaxWidth().coachTarget(TipId.AddPlant, onAddPlant),
+            ) {
                 Icon(Icons.Rounded.Add, contentDescription = null)
                 Text(stringResource(Res.string.today_first_button))
             }

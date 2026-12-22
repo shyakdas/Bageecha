@@ -37,6 +37,8 @@ Detekt: `config/detekt/detekt.yml` (MagicNumber on, LongMethod 60, LongParameter
 - Every AI answer shows `AiBadge` with where it ran. Animations go through `ui/motion` and respect
   `LocalReduceMotion`.
 - Navigation: `@Serializable` routes in `navigation/AppDestination.kt`; tabs switch with `openTab`.
+- First-run tips (`feature/tips`): a button a tip points at gets `.coachTarget(TipId.X, onClick)`;
+  `TipOverlay` at the app root draws the spotlight. Steps and when they count as done live in `TipGuide`.
 - The repo is **public**: no API keys, `google-services.json`, `GoogleService-Info.plist` or keystores.
 - Commits and PR titles: Conventional Commits with a lowercase subject (`feat(today): add x`); PR body of
   at least 20 characters. Branch prefixes `feat/ fix/ chore/ docs/ test/ refactor/`.

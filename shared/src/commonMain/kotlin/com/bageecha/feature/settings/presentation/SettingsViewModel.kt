@@ -11,6 +11,7 @@ import com.bageecha.feature.settings.domain.AppSettings
 import com.bageecha.feature.settings.domain.SettingsRepository
 import com.bageecha.feature.settings.domain.TextSize
 import com.bageecha.feature.settings.domain.ThemeMode
+import com.bageecha.feature.tips.domain.TipsRepository
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -38,6 +39,7 @@ class SettingsViewModel(
     private val auth: AuthRepository,
     garden: GardenRepository,
     plus: PlusRepository,
+    private val tips: TipsRepository,
 ) : ViewModel() {
     private val openSheet = MutableStateFlow<SettingsSheet?>(null)
     private val signedOutChannel = Channel<Unit>(Channel.BUFFERED)
@@ -87,6 +89,9 @@ class SettingsViewModel(
     }
 
     fun onNotifications(on: Boolean) = settings.setNotificationsOn(on)
+
+    /** Starts the first-run tips over; the first one shows straight away. */
+    fun onShowTipsAgain() = tips.reset()
 
     fun onSignOut() {
         viewModelScope.launch {

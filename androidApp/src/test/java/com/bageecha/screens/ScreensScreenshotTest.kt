@@ -1,5 +1,9 @@
 package com.bageecha.screens
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Rect
 import app.cash.paparazzi.DeviceConfig
 import app.cash.paparazzi.Paparazzi
 import com.bageecha.feature.addplant.presentation.AddPlantUiState
@@ -40,6 +44,10 @@ import com.bageecha.feature.settings.presentation.screen.SettingsScreen
 import com.bageecha.feature.talk.presentation.ChatMessage
 import com.bageecha.feature.talk.presentation.TalkUiState
 import com.bageecha.feature.talk.presentation.screen.TalkScreen
+import com.bageecha.feature.tips.domain.TipButton
+import com.bageecha.feature.tips.domain.TipId
+import com.bageecha.feature.tips.domain.TipStep
+import com.bageecha.feature.tips.presentation.components.CoachMark
 import com.bageecha.feature.today.presentation.ActionTab
 import com.bageecha.feature.today.presentation.Greeting
 import com.bageecha.feature.today.presentation.TodayUiState
@@ -139,6 +147,39 @@ class ScreensScreenshotTest {
             {},
             {},
         )
+    }
+
+    /** The first tip on a new garden: the add-plant button in the spotlight, the card under it. */
+    @Test
+    fun firstTip() = paparazzi.stillSnapshot {
+        Box(Modifier.fillMaxSize()) {
+            TodayScreen(
+                TodayUiState(
+                    now = LocalDateTime(day, LocalTime(18, 30)),
+                    greeting = Greeting.Evening,
+                    hasPlants = false,
+                    isLoading = false,
+                    ownerInitial = "A",
+                ),
+                {},
+                {},
+                {},
+                {},
+                {},
+            )
+            CoachMark(
+                step = TipStep.AddPlant,
+                target = TipId.AddPlant,
+                targetBounds = Rect(left = 110f, top = 1480f, right = 970f, bottom = 1634f),
+                button = TipButton.ShowMe,
+                stepNumber = 1,
+                stepCount = TipStep.entries.size,
+                isLastStep = false,
+                onPrimary = {},
+                onSkip = {},
+                onTargetTap = {},
+            )
+        }
     }
 
     @Test
