@@ -24,6 +24,21 @@ sends saved changes when the network is back (in the background too, after the a
 7. **iOS phone sign-in:** upload your APNs key under Project settings, Cloud Messaging, Apple app
    configuration. Without it, iOS falls back to a web check before sending the code.
 
+8. **AI plant check (Add plant camera):** AI Services, AI Logic, Get started, pick the **Gemini
+   Developer API** (no-cost tier). The app asks `gemini-3.8-flash`. The setup turns on App Check
+   enforcement for AI Logic:
+   - **Android release:** App Check, Apps, your Android app, register **Play Integrity** (it needs the
+     SHA-256 of the Play app signing key).
+   - **iOS release:** register **DeviceCheck** with a DeviceCheck key from your Apple developer account.
+   - **Debug builds:** each debug install prints a debug token on first start (Android Logcat: search
+     `DebugAppCheckProvider`; iOS: the Xcode console). Add it under App Check, Apps, your app, Manage
+     debug tokens. Keep these tokens private.
+   Until a build is registered, the photo check says it couldn't name the plant.
+
+## Weather
+
+Today's temperature comes from [Open-Meteo](https://open-meteo.com), which needs no account or key.
+
 ## Plus by hand
 
 To give someone Plus (or free access), create `plus/{their uid}` in Firestore with
