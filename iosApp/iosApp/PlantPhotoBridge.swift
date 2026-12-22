@@ -4,37 +4,19 @@ import Foundation
 import Shared
 import UIKit
 
-/// The camera, and Gemini through Firebase AI Logic (Gemini Developer API): it names the plant on
-/// Add plant, checks a plant's health from a photo, and answers the plant helper chat. Photos cross
-/// to Kotlin and back as base64 JPEGs.
-final class PlantPhotoBridgeImpl: NSObject, PlantPhotoBridge, UIImagePickerControllerDelegate,
-    UINavigationControllerDelegate {
+/// Bageecha's own camera (`PlantCameraViewController`), and Gemini through Firebase AI Logic (Gemini
+/// Developer API): it names the plant on Add plant, checks a plant's health from a photo, and
+/// answers the plant helper chat. Photos cross to Kotlin and back as base64 JPEGs.
+final class PlantPhotoBridgeImpl: NSObject, PlantPhotoBridge {
     private static let maxSide: CGFloat = 1024
     private static let quality: CGFloat = 0.85
-    private var onPhoto: ((String?) -> Void)?
 
-    func takePhoto(onDone: @escaping (String?) -> Void) {
+    func takePhoto(texts: CameraTexts, animate: Bool, onDone: @escaping (String?) -> Void) {
         guard let presenter = Self.topViewController() else { return onDone(nil) }
-        let picker = UIImagePickerController()
-        // The simulator has no camera; the photo library stands in there.
-        picker.sourceType = UIImagePickerController.isSourceTypeAvailable(.camera) ? .camera : .photoLibrary
-        picker.delegate = self
-        onPhoto = onDone
-        presenter.present(picker, animated: true)
-    }
-
-    func imagePickerController(
-        _ picker: UIImagePickerController,
-        didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey: Any]
-    ) {
-        let image = info[.originalImage] as? UIImage
-        picker.dismiss(animated: true)
-        finish(with: image.flatMap(Self.smallJpeg)?.base64EncodedString())
-    }
-
-    func imagePickerControllerDidCancel(_ picker: UIImagePickerController) {
-        picker.dismiss(animated: true)
-        finish(with: nil)
+        let camera = PlantCameraViewController(texts: texts, animate: animate) { image in
+            onDone(image.flatMap(Self.smallJpeg)?.base64EncodedString())
+        }
+        presenter.present(camera, animated: animate)
     }
 
     func identify(
@@ -90,12 +72,6 @@ final class PlantPhotoBridgeImpl: NSObject, PlantPhotoBridge, UIImagePickerContr
                 await MainActor.run { onDone(nil, "other") }
             }
         }
-    }
-
-    private func finish(with photo: String?) {
-        let callback = onPhoto
-        onPhoto = nil
-        callback?(photo)
     }
 
     /// Draws the photo upright at no more than `maxSide` a side, as a JPEG.

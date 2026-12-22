@@ -45,9 +45,31 @@ interface FirestoreBridge {
     fun makeId(): String
 }
 
+/** The words on Bageecha's own camera screen, in the app's language (the Swift side draws it). */
+@Suppress("LongParameterList")
+class CameraTexts(
+    val hint: String,
+    val failed: String,
+    val close: String,
+    val shutter: String,
+    val lightOn: String,
+    val lightOff: String,
+    val gallery: String,
+    val usePhoto: String,
+    val retake: String,
+    val accessTitle: String,
+    val accessSettings: String,
+    val openSettings: String,
+    val unavailable: String,
+)
+
 interface PlantPhotoBridge {
-    /** Opens the camera (the photo library where there is none); [onDone] gets a base64 JPEG, or null. */
-    fun takePhoto(onDone: (String?) -> Unit)
+    /**
+     * Shows Bageecha's own camera full screen (AVFoundation), with "Pick from gallery" too; [animate]
+     * is false when motion should be cut down. [onDone] gets the photo as a base64 JPEG, or null
+     * if the person closed the camera.
+     */
+    fun takePhoto(texts: CameraTexts, animate: Boolean, onDone: (String?) -> Unit)
 
     /**
      * Asks Gemini [model] about the photo through Firebase AI Logic, for a JSON answer (the plant's

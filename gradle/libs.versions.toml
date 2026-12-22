@@ -25,6 +25,7 @@ paparazzi = "2.0.0-alpha05.1"
 credentials = "1.5.0"
 googleId = "1.1.1"
 work = "2.10.0"
+camerax = "1.5.1"
 ktor = "3.6.3"
 
 [libraries]
@@ -72,6 +73,10 @@ firebase-appcheck-debug = { module = "com.google.firebase:firebase-appcheck-debu
 androidx-credentials = { module = "androidx.credentials:credentials", version.ref = "credentials" }
 androidx-credentials-play-services = { module = "androidx.credentials:credentials-play-services-auth", version.ref = "credentials" }
 androidx-work = { module = "androidx.work:work-runtime-ktx", version.ref = "work" }
+androidx-camera-core = { module = "androidx.camera:camera-core", version.ref = "camerax" }
+androidx-camera-camera2 = { module = "androidx.camera:camera-camera2", version.ref = "camerax" }
+androidx-camera-lifecycle = { module = "androidx.camera:camera-lifecycle", version.ref = "camerax" }
+androidx-camera-view = { module = "androidx.camera:camera-view", version.ref = "camerax" }
 googleid = { module = "com.google.android.libraries.identity.googleid:googleid", version.ref = "googleId" }
 
 ktor-client-core = { module = "io.ktor:ktor-client-core", version.ref = "ktor" }
