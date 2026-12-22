@@ -46,7 +46,6 @@ import com.bageecha.feature.today.presentation.components.CareTaskCard
 import com.bageecha.feature.today.presentation.components.ScanFab
 import com.bageecha.feature.today.presentation.components.TodayHero
 import com.bageecha.resources.Res
-import com.bageecha.resources.state_offline
 import com.bageecha.resources.today_first_body
 import com.bageecha.resources.today_first_button
 import com.bageecha.resources.today_first_title
@@ -65,14 +64,12 @@ import com.bageecha.resources.today_tab_check
 import com.bageecha.resources.today_tab_feed
 import com.bageecha.resources.today_tab_water
 import com.bageecha.ui.accessibility.asHeading
-import com.bageecha.ui.components.BannerTone
 import com.bageecha.ui.components.LoadFailedPanel
 import com.bageecha.ui.components.PlantArt
 import com.bageecha.ui.components.PrimaryButton
 import com.bageecha.ui.components.SegmentedTabs
 import com.bageecha.ui.components.Skeleton
 import com.bageecha.ui.components.SoftCard
-import com.bageecha.ui.components.StatusBanner
 import com.bageecha.ui.locale.LocalDateNames
 import com.bageecha.ui.motion.bob
 import com.bageecha.ui.motion.riseIn
@@ -101,6 +98,8 @@ fun TodayScreen(
     onRetry: () -> Unit = {},
     onSignOut: () -> Unit = {},
     weather: @Composable (Modifier) -> Unit = {},
+    notificationsOff: Boolean = false,
+    onTurnOnNotifications: () -> Unit = {},
 ) {
     Box(Modifier.fillMaxSize().background(Paper)) {
         LazyColumn(
@@ -114,11 +113,7 @@ fun TodayScreen(
             verticalArrangement = Arrangement.spacedBy(Dimens.Gap14),
         ) {
             item(key = "header") { HeaderAndWeather(state, onOpenSettings, weather) }
-            if (state.isOffline) {
-                item(key = "offline") {
-                    StatusBanner(stringResource(Res.string.state_offline), BannerTone.Offline, Modifier.animateItem())
-                }
-            }
+            notices(state.isOffline, notificationsOff, onTurnOnNotifications)
             when {
                 state.loadFailed -> item(key = "failed") {
                     LoadFailedPanel(onRetry, onSignOut, Modifier.padding(top = Dimens.Gap24))

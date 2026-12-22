@@ -86,7 +86,8 @@ Detekt: `config/detekt/detekt.yml` (MagicNumber on, LongMethod 60, LongParameter
 - Reminders notify through `ReminderNotifier` (started from the Koin graph), which hands every reminder that
   is on, with its text in the app language, to the platform `ReminderScheduler`: Android AlarmManager +
   receivers in `platform/reminders` (re-set after reboot, update and time zone change), iOS repeating
-  `UNCalendarNotificationTrigger`s. Next-time math is `ReminderTimes`; the permission is `ui/notifications`.
+  `UNCalendarNotificationTrigger`s. Next-time math is `ReminderTimes`; the permission is `ui/notifications`: Today asks once per app run
+  while notifications are off (`AskNotificationsOnToday`) and shows `NotificationsOffNote` until they're on.
 - Weather's place comes from the phone's rough location (`DeviceLocation`, bound per platform; iOS uses
   `iosApp/iosApp/CoreLocationBridge.swift`) or a town picked by name; `LocationAskRule` limits re-asks.
 

@@ -26,6 +26,7 @@ tags:
       - tapOn: "Mark watered"
       - assertVisible: "Undo"
 - tapOn: "Settings"
+- tapOn: "Open your profile"
 - scrollUntilVisible:
     element: "Send crash reports"
 - assertVisible: "Share usage data"

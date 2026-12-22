@@ -31,7 +31,6 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.bageecha.feature.settings.presentation.SettingsUiState
 import com.bageecha.feature.settings.presentation.components.LanguageSheet
-import com.bageecha.feature.settings.presentation.components.PrivacyCard
 import com.bageecha.feature.settings.presentation.components.ProfileCard
 import com.bageecha.feature.settings.presentation.components.TextSizeCard
 import com.bageecha.feature.settings.presentation.components.ThemeSheet
@@ -69,7 +68,7 @@ import com.bageecha.ui.theme.Paper
 import com.bageecha.ui.theme.Shapes
 import org.jetbrains.compose.resources.stringResource
 
-/** Profile, Plus, text size, language, theme, AI, notifications and privacy. Sign out lives in Profile. */
+/** Profile, Plus, text size, language, theme, AI and notifications. Privacy and Sign out live in Profile. */
 @Composable
 fun SettingsScreen(
     state: SettingsUiState,
@@ -102,7 +101,6 @@ fun SettingsScreen(
         PlusBanner(state.isPlus, actions.onOpenPlus, Modifier.riseIn(1))
         TextSizeCard(state.settings.textSize, actions.onTextSize, Modifier.riseIn(2))
         SettingsRows(state, actions, notificationsBlocked, Modifier.riseIn(3))
-        PrivacyCard(state.dataSharing, actions.onUsageData, actions.onCrashReports, Modifier.riseIn(4))
     }
     if (state.showLanguageSheet) {
         LanguageSheet(state.settings.language, actions.onLanguagePicked, actions.onCloseSheet)

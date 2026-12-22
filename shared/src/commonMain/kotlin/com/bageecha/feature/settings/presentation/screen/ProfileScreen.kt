@@ -17,6 +17,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
 import com.bageecha.feature.settings.presentation.SettingsUiState
+import com.bageecha.feature.settings.presentation.components.PrivacyCard
 import com.bageecha.feature.settings.presentation.components.ProfileCard
 import com.bageecha.resources.Res
 import com.bageecha.resources.profile_privacy
@@ -44,6 +45,8 @@ fun ProfileScreen(
     state: SettingsUiState,
     onBack: () -> Unit,
     onSignOut: () -> Unit,
+    onUsageData: (Boolean) -> Unit = {},
+    onCrashReports: (Boolean) -> Unit = {},
     appVersion: String = rememberAppVersion(),
 ) {
     val uriHandler = LocalUriHandler.current
@@ -79,10 +82,11 @@ fun ProfileScreen(
             RowDivider()
             SettingRow(stringResource(Res.string.profile_version), appVersion, InkSoft)
         }
+        PrivacyCard(state.dataSharing, onUsageData, onCrashReports, Modifier.riseIn(2))
         SecondaryButton(
             onClick = onSignOut,
             contentColor = Danger,
-            modifier = Modifier.fillMaxWidth().riseIn(2),
+            modifier = Modifier.fillMaxWidth().riseIn(3),
         ) {
             Text(stringResource(Res.string.settings_sign_out))
         }
