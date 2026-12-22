@@ -34,6 +34,8 @@ import com.bageecha.feature.garden.presentation.BedFilter
 import com.bageecha.feature.garden.presentation.GardenUiState
 import com.bageecha.feature.garden.presentation.components.BedCard
 import com.bageecha.feature.garden.presentation.components.GardenStatsRow
+import com.bageecha.feature.tips.domain.TipId
+import com.bageecha.feature.tips.presentation.coachTarget
 import com.bageecha.resources.Res
 import com.bageecha.resources.garden_add_plant
 import com.bageecha.resources.garden_clear_search
@@ -180,7 +182,10 @@ private fun LazyGridScope.titleRow(onAddPlant: () -> Unit) {
                 color = Forest,
                 modifier = Modifier.weight(1f),
             )
-            PrimaryButton(onClick = onAddPlant, modifier = Modifier.padding(start = Dimens.Gap8)) {
+            PrimaryButton(
+                onClick = onAddPlant,
+                modifier = Modifier.padding(start = Dimens.Gap8).coachTarget(TipId.AddPlant, onAddPlant),
+            ) {
                 Icon(Icons.Rounded.Add, contentDescription = null)
                 Text(stringResource(Res.string.garden_add_plant))
             }

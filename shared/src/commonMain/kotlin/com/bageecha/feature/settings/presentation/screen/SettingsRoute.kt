@@ -25,6 +25,7 @@ fun SettingsRoute(
             onThemePicked = viewModel::onThemePicked,
             onCloseSheet = viewModel::onCloseSheet,
             onNotifications = viewModel::onNotifications,
+            onShowTips = viewModel::onShowTipsAgain,
         ),
     )
 }

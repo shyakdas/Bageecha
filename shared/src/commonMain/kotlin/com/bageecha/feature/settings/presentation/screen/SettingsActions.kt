@@ -15,5 +15,6 @@ data class SettingsActions(
     val onThemePicked: (ThemeMode) -> Unit = {},
     val onCloseSheet: () -> Unit = {},
     val onNotifications: (Boolean) -> Unit = {},
+    val onShowTips: () -> Unit = {},
     val onSignOut: () -> Unit = {},
 )

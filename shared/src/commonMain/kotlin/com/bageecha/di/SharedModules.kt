@@ -20,6 +20,9 @@ import com.bageecha.feature.settings.data.StoredSettingsRepository
 import com.bageecha.feature.settings.domain.SettingsRepository
 import com.bageecha.feature.settings.presentation.SettingsViewModel
 import com.bageecha.feature.talk.presentation.TalkViewModel
+import com.bageecha.feature.tips.data.StoredTipsRepository
+import com.bageecha.feature.tips.domain.TipsRepository
+import com.bageecha.feature.tips.presentation.TipsViewModel
 import com.bageecha.feature.today.presentation.TodayViewModel
 import com.bageecha.feature.weather.data.OpenMeteoWeatherRepository
 import com.bageecha.feature.weather.domain.WeatherRepository
@@ -44,6 +47,7 @@ val sharedDataModule = module {
     single<ReminderRepository> { FirestoreReminderRepository(get(), get()) }
     single<PlusRepository> { FirestorePlusRepository(get(), get()) }
     single<SettingsRepository> { StoredSettingsRepository(get()) }
+    single<TipsRepository> { StoredTipsRepository(get()) }
     single<WeatherRepository> { OpenMeteoWeatherRepository(HttpClient(), get()) }
 }
 
@@ -64,6 +68,7 @@ val sharedUiModule = module {
     viewModelOf(::SettingsViewModel)
     viewModelOf(::PlusViewModel)
     viewModel { WeatherViewModel(get(), get(), get()) }
+    viewModel { TipsViewModel(get(), get(), get(), get()) }
 }
 
 /** Everything the app needs, given the platform's own module. */

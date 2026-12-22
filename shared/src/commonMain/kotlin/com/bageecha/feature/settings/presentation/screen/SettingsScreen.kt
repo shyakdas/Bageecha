@@ -43,6 +43,8 @@ import com.bageecha.resources.settings_notifications
 import com.bageecha.resources.settings_plus
 import com.bageecha.resources.settings_plus_free
 import com.bageecha.resources.settings_plus_on
+import com.bageecha.resources.settings_show_tips
+import com.bageecha.resources.settings_show_tips_value
 import com.bageecha.resources.settings_theme
 import com.bageecha.resources.settings_title
 import com.bageecha.ui.components.BageechaSwitch
@@ -174,6 +176,13 @@ private fun SettingsRows(
             )
             BageechaSwitch(checked = state.settings.notificationsOn, onCheckedChange = actions.onNotifications)
         }
+        RowDivider()
+        SettingRow(
+            stringResource(Res.string.settings_show_tips),
+            stringResource(Res.string.settings_show_tips_value),
+            Leaf,
+            actions.onShowTips,
+        )
     }
 }
 

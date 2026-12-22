@@ -24,11 +24,15 @@ import androidx.compose.ui.unit.Density
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavDestination
 import androidx.navigation.NavDestination.Companion.hasRoute
+import androidx.navigation.NavHostController
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.bageecha.core.data.SaveProblems
 import com.bageecha.feature.auth.domain.AuthRepository
 import com.bageecha.feature.settings.domain.SettingsRepository
+import com.bageecha.feature.tips.presentation.LocalTipHost
+import com.bageecha.feature.tips.presentation.TipHost
+import com.bageecha.feature.tips.presentation.screen.TipOverlayRoute
 import com.bageecha.navigation.AppDestination
 import com.bageecha.navigation.BageechaNavHost
 import com.bageecha.navigation.MainTab
@@ -88,6 +92,7 @@ private fun AppContent(
     // Chosen once: a signed-in owner opens straight on Today.
     val start = remember { if (auth.owner.value != null) AppDestination.Today else AppDestination.Welcome }
     var showSaveProblem by remember { mutableStateOf(false) }
+    val tipHost = remember { TipHost() }
 
     LaunchedEffect(owner) {
         val destination = navController.currentDestination
@@ -101,6 +106,25 @@ private fun AppContent(
         }
     }
 
+    CompositionLocalProvider(LocalTipHost provides tipHost) {
+        Box(Modifier.fillMaxSize()) {
+            AppLayers(navController, start, currentTab, showSaveProblem, saveProblems) { showSaveProblem = false }
+            // Over everything on the main tabs: first-run tips for a new gardener, once signed in.
+            if (owner != null && currentTab != null) TipOverlayRoute(tipHost)
+        }
+    }
+}
+
+/** The screens, the bottom bar on the main tabs, and the toast for a change the cloud refused. */
+@Composable
+private fun AppLayers(
+    navController: NavHostController,
+    start: AppDestination,
+    currentTab: MainTab?,
+    showSaveProblem: Boolean,
+    saveProblems: SaveProblems,
+    onHideSaveProblem: () -> Unit,
+) {
     Box(Modifier.fillMaxSize().background(Paper)) {
         BageechaNavHost(navController, start, Modifier.fillMaxSize())
         AnimatedVisibility(
@@ -126,7 +150,7 @@ private fun AppContent(
         ) {
             SaveProblemToast(
                 onRetry = {
-                    showSaveProblem = false
+                    onHideSaveProblem()
                     saveProblems.retry()
                 },
             )

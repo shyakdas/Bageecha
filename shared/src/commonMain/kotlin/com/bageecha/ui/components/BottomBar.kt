@@ -31,6 +31,8 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import com.bageecha.feature.tips.domain.TipId
+import com.bageecha.feature.tips.presentation.coachTarget
 import com.bageecha.navigation.MainTab
 import com.bageecha.ui.motion.gentleSpring
 import com.bageecha.ui.theme.Dimens
@@ -80,6 +82,7 @@ private fun RowScope.BottomBarItem(
             .height(48.dp)
             .background(background, Shapes.Tile)
             .selectable(selected = selected, role = Role.Tab, onClick = onClick)
+            .then(tab.tipId?.takeIf { !selected }?.let { Modifier.coachTarget(it, onClick) } ?: Modifier)
             .semantics { contentDescription = label },
         horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically,
@@ -105,3 +108,12 @@ private fun RowScope.BottomBarItem(
         }
     }
 }
+
+/** The first-run tip that can point at this tab, if any. */
+private val MainTab.tipId: TipId?
+    get() = when (this) {
+        MainTab.Today -> TipId.TabToday
+        MainTab.Garden -> TipId.TabGarden
+        MainTab.Reminders -> TipId.TabReminders
+        MainTab.Settings -> null
+    }
