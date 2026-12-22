@@ -4,8 +4,8 @@ import com.bageecha.feature.assistant.domain.ChatTurn
 import com.bageecha.feature.assistant.domain.HealthCheck
 import com.bageecha.feature.assistant.domain.HealthCheckPrompt
 import com.bageecha.feature.assistant.domain.PlantChat
-import com.bageecha.feature.assistant.domain.PlantChatPrompt
 import com.bageecha.feature.assistant.domain.PlantHealthChecker
+import com.bageecha.feature.identify.domain.GeminiModels
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.serialization.json.buildJsonArray
 import kotlinx.serialization.json.buildJsonObject
@@ -21,13 +21,16 @@ internal class IosPlantHealthChecker(
 ) : PlantHealthChecker {
     @OptIn(ExperimentalEncodingApi::class)
     override suspend fun check(photoJpeg: ByteArray, languageTag: String, plantName: String?): HealthCheck {
-        val answer = awaitAnswer { onDone ->
-            bridge.identify(
-                photoBase64 = Base64.encode(photoJpeg),
-                prompt = HealthCheckPrompt.text(languageTag, plantName),
-                model = HealthCheckPrompt.MODEL,
-                onDone = onDone,
-            )
+        val photo = Base64.encode(photoJpeg)
+        val answer = GeminiModels.ask { model ->
+            awaitAnswer { onDone ->
+                bridge.identify(
+                    photoBase64 = photo,
+                    prompt = HealthCheckPrompt.text(languageTag, plantName),
+                    model = model,
+                    onDone = onDone,
+                )
+            }
         }
         return HealthCheckPrompt.parse(answer)
     }
@@ -48,7 +51,9 @@ internal class IosPlantChat(
                 )
             }
         }.toString()
-        return awaitAnswer { onDone -> bridge.chat(instructions, turnsJson, PlantChatPrompt.MODEL, onDone) }
+        return GeminiModels.ask { model ->
+            awaitAnswer { onDone -> bridge.chat(instructions, turnsJson, model, onDone) }
+        }
     }
 }
 

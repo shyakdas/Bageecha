@@ -12,16 +12,13 @@ import com.google.firebase.ai.type.generationConfig
 
 /** Gemini through Firebase AI Logic (Gemini Developer API), with the Firebase Android SDK. */
 internal class FirebasePlantIdentifier : PlantIdentifier {
-    private val model by lazy {
-        Firebase.ai(backend = GenerativeBackend.googleAI()).generativeModel(
-            modelName = PlantIdPrompt.MODEL,
-            generationConfig = generationConfig { responseMimeType = "application/json" },
-        )
-    }
-
-    override suspend fun identify(photoJpeg: ByteArray, languageTag: String): PlantGuess =
-        loggingAiFailure("Plant name") {
-            val photo = checkNotNull(BitmapFactory.decodeByteArray(photoJpeg, 0, photoJpeg.size)) { "Unreadable photo" }
+    override suspend fun identify(photoJpeg: ByteArray, languageTag: String): PlantGuess {
+        val photo = checkNotNull(BitmapFactory.decodeByteArray(photoJpeg, 0, photoJpeg.size)) { "Unreadable photo" }
+        return askGemini("Plant name") { modelName ->
+            val model = Firebase.ai(backend = GenerativeBackend.googleAI()).generativeModel(
+                modelName = modelName,
+                generationConfig = generationConfig { responseMimeType = "application/json" },
+            )
             val answer = model.generateContent(
                 content {
                     image(photo)
@@ -30,4 +27,5 @@ internal class FirebasePlantIdentifier : PlantIdentifier {
             )
             PlantIdPrompt.parse(checkNotNull(answer.text) { "No answer" })
         }
+    }
 }

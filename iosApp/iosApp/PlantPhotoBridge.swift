@@ -39,7 +39,9 @@ final class PlantPhotoBridgeImpl: NSObject, PlantPhotoBridge {
                 let text = response.text
                 await MainActor.run { onDone(text, text == nil ? "empty" : nil) }
             } catch {
-                await MainActor.run { onDone(nil, "other") }
+                NSLog("Bageecha AI: %@", String(describing: error))
+                let problem = Self.problemCode(for: error)
+                await MainActor.run { onDone(nil, problem) }
             }
         }
     }
@@ -69,9 +71,19 @@ final class PlantPhotoBridgeImpl: NSObject, PlantPhotoBridge {
                 let answer = (text?.isEmpty ?? true) ? nil : text
                 await MainActor.run { onDone(answer, answer == nil ? "empty" : nil) }
             } catch {
-                await MainActor.run { onDone(nil, "other") }
+                NSLog("Bageecha AI: %@", String(describing: error))
+                let problem = Self.problemCode(for: error)
+                await MainActor.run { onDone(nil, problem) }
             }
         }
+    }
+
+    /// "busy" when Gemini is overloaded or out of free quota, so the shared code can try again or
+    /// switch to the lighter model; "other" for anything else.
+    private static func problemCode(for error: Error) -> String {
+        let text = String(describing: error).lowercased()
+        let busyWords = ["overloaded", "try again later", "unavailable", "503", "429", "quota"]
+        return busyWords.contains { text.contains($0) } ? "busy" : "other"
     }
 
     /// Draws the photo upright at no more than `maxSide` a side, as a JPEG.

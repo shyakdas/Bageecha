@@ -31,8 +31,8 @@ interface PlantIdentifier {
 
 /** The question sent with the photo, and how its JSON answer is read. Shared by Android and iOS. */
 object PlantIdPrompt {
-    /** Gemini Developer API model on Firebase's no-cost tier. */
-    const val MODEL = "gemini-3.8-flash"
+    /** Gemini Developer API model on Firebase's no-cost tier; [GeminiModels] falls back when busy. */
+    const val MODEL = GeminiModels.PRIMARY
 
     private const val MAX_DAYS = 30
     private const val MAX_FEED_DAYS = 60
