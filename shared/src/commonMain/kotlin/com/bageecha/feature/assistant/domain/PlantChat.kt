@@ -4,6 +4,8 @@ import com.bageecha.feature.garden.domain.model.Plant
 import com.bageecha.feature.garden.domain.model.PlantKind
 import com.bageecha.feature.garden.domain.model.Sunlight
 import com.bageecha.feature.identify.domain.PlantIdPrompt
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flow
 import kotlin.time.Instant
 
 /** One message of a plant helper chat: the owner's, or the AI's. */
@@ -16,9 +18,25 @@ data class ChatTurn(
 interface PlantChat {
     /**
      * Answers the last of [turns], the conversation so far, which ends with the owner's question.
-     * [instructions] describe the plant and the language to answer in.
+     * [instructions] describe the plant and the language to answer in. Emits the answer so far each
+     * time Gemini sends more of it, so it can show as it is written; fails if no answer comes.
      */
-    suspend fun reply(instructions: String, turns: List<ChatTurn>): String
+    fun replyStream(instructions: String, turns: List<ChatTurn>): Flow<String>
+}
+
+/**
+ * Joins the pieces of a streamed answer into the answer so far, emitted only once it has words in it
+ * and again with every piece that adds some. Fails with "No answer" when the stream ends without any.
+ */
+fun Flow<String?>.answerSoFar(): Flow<String> = flow {
+    val text = StringBuilder()
+    this@answerSoFar.collect { piece ->
+        if (!piece.isNullOrEmpty()) {
+            text.append(piece)
+            if (text.isNotBlank()) emit(text.toString())
+        }
+    }
+    check(text.isNotBlank()) { "No answer" }
 }
 
 /** What the plant helper is told about itself and the plant. Shared by Android and iOS. */

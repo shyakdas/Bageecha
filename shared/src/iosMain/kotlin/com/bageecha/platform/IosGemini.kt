@@ -5,7 +5,11 @@ import com.bageecha.feature.assistant.domain.HealthCheck
 import com.bageecha.feature.assistant.domain.HealthCheckPrompt
 import com.bageecha.feature.assistant.domain.PlantChat
 import com.bageecha.feature.assistant.domain.PlantHealthChecker
+import com.bageecha.feature.assistant.domain.answerSoFar
 import com.bageecha.feature.identify.domain.GeminiModels
+import kotlinx.coroutines.channels.awaitClose
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.serialization.json.buildJsonArray
 import kotlinx.serialization.json.buildJsonObject
@@ -28,6 +32,7 @@ internal class IosPlantHealthChecker(
                     photoBase64 = photo,
                     prompt = HealthCheckPrompt.text(languageTag, plantName),
                     model = model,
+                    lowThinking = GeminiModels.usesLowThinking(model),
                     onDone = onDone,
                 )
             }
@@ -36,11 +41,11 @@ internal class IosPlantHealthChecker(
     }
 }
 
-/** The plant helper chat: Gemini through Firebase AI Logic, asked by the Swift bridge. */
+/** The plant helper chat: Gemini through Firebase AI Logic, streamed by the Swift bridge. */
 internal class IosPlantChat(
     private val bridge: PlantPhotoBridge,
 ) : PlantChat {
-    override suspend fun reply(instructions: String, turns: List<ChatTurn>): String {
+    override fun replyStream(instructions: String, turns: List<ChatTurn>): Flow<String> {
         val turnsJson = buildJsonArray {
             turns.forEach { turn ->
                 add(
@@ -51,9 +56,21 @@ internal class IosPlantChat(
                 )
             }
         }.toString()
-        return GeminiModels.ask { model ->
-            awaitAnswer { onDone -> bridge.chat(instructions, turnsJson, model, onDone) }
-        }
+        return GeminiModels.stream { model -> chatPieces(instructions, turnsJson, model).answerSoFar() }
+    }
+
+    /** The pieces of one answer from [model], as the Swift bridge passes them on. */
+    private fun chatPieces(instructions: String, turnsJson: String, model: String): Flow<String> = callbackFlow {
+        bridge.chat(
+            instructions = instructions,
+            turnsJson = turnsJson,
+            model = model,
+            lowThinking = GeminiModels.usesLowThinking(model),
+            onChunk = { piece -> trySend(piece) },
+            onDone = { problem -> if (problem == null) close() else close(IllegalStateException(problem)) },
+        )
+        // The Swift task can't be stopped from here; pieces that come after this are dropped.
+        awaitClose()
     }
 }
 

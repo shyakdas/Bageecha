@@ -1,5 +1,7 @@
 package com.bageecha.feature.identify.domain
 
+import com.bageecha.feature.garden.domain.model.CareRanges
+import com.bageecha.feature.garden.domain.model.PlantCare
 import com.bageecha.feature.garden.domain.model.PlantKind
 import com.bageecha.feature.garden.domain.model.Sunlight
 import kotlinx.serialization.Serializable
@@ -19,6 +21,26 @@ data class PlantGuess(
     val feedEveryDays: Int?,
     val confidencePercent: Int,
 )
+
+/**
+ * [fallback] with what the AI said filled in, kept to the choices the Add plant form offers. Fields the
+ * AI left out keep their [fallback] values. Used by Add plant and by the background naming of plants
+ * saved before the AI had answered.
+ */
+fun PlantGuess.filledInto(fallback: PlantCare): PlantCare = fallback.copy(
+    name = name.trim().take(CareRanges.MAX_NAME_LENGTH).ifEmpty { fallback.name },
+    kind = kind ?: fallback.kind,
+    sunlight = sunlight?.takeIf { it in CareRanges.SunlightOptions } ?: fallback.sunlight,
+    waterEveryDays = waterEveryDays?.coerceIn(CareRanges.MIN_DAYS, CareRanges.MAX_DAYS) ?: fallback.waterEveryDays,
+    feedEveryDays = feedEveryDays?.let(::feedStepFor) ?: fallback.feedEveryDays,
+)
+
+/** Rounds to the form's weeks; anything fed, however often, shows as at least a week. */
+private fun feedStepFor(days: Int): Int {
+    if (days == 0) return 0
+    val step = CareRanges.FEED_STEP_DAYS
+    return ((days + step / 2) / step * step).coerceIn(step, CareRanges.MAX_FEED_DAYS)
+}
 
 /**
  * Names a plant from one photo. Gemini through Firebase AI Logic answers; the photo is sent for

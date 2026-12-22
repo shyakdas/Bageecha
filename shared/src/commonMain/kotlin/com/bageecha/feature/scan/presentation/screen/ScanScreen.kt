@@ -24,7 +24,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.PhotoCamera
 import androidx.compose.material.icons.rounded.Refresh
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -51,15 +50,17 @@ import com.bageecha.resources.scan_again
 import com.bageecha.resources.scan_failed
 import com.bageecha.resources.scan_intro_body
 import com.bageecha.resources.scan_intro_title
-import com.bageecha.resources.scan_looking
 import com.bageecha.resources.scan_title_health
 import com.bageecha.resources.scan_which_plant
 import com.bageecha.resources.state_try_again
+import com.bageecha.ui.components.AiWaitingPhoto
+import com.bageecha.ui.components.AiWaitingText
 import com.bageecha.ui.components.BackButton
 import com.bageecha.ui.components.ChoiceChip
 import com.bageecha.ui.components.PlantPicture
 import com.bageecha.ui.components.PrimaryButton
 import com.bageecha.ui.components.SoftCard
+import com.bageecha.ui.components.rememberAiWaitStage
 import com.bageecha.ui.motion.riseIn
 import com.bageecha.ui.theme.CareInk
 import com.bageecha.ui.theme.Dimens
@@ -132,8 +133,8 @@ private fun CheckCard(
             HealthCheckState.Idle -> Intro(onTakePhoto)
 
             is HealthCheckState.Looking -> {
-                Photo(check.photo)
-                Looking()
+                AiWaitingPhoto(check.photo, Modifier.fillMaxWidth().aspectRatio(4f / 3f))
+                AiWaitingText(rememberAiWaitStage(check.photo))
             }
 
             is HealthCheckState.Done -> {
@@ -233,22 +234,6 @@ private fun Photo(photo: ByteArray) {
         if (image != null) {
             Image(image, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
         }
-    }
-}
-
-@Composable
-private fun Looking() {
-    Row(
-        Modifier.semantics { liveRegion = LiveRegionMode.Polite },
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(Dimens.Gap8),
-    ) {
-        CircularProgressIndicator(color = Leaf, strokeWidth = 2.dp, modifier = Modifier.size(18.dp))
-        Text(
-            stringResource(Res.string.scan_looking),
-            style = MaterialTheme.typography.bodyMedium,
-            color = InkSoft,
-        )
     }
 }
 

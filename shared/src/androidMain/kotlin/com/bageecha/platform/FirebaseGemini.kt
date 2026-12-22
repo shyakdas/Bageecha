@@ -6,22 +6,17 @@ import com.bageecha.feature.assistant.domain.HealthCheck
 import com.bageecha.feature.assistant.domain.HealthCheckPrompt
 import com.bageecha.feature.assistant.domain.PlantChat
 import com.bageecha.feature.assistant.domain.PlantHealthChecker
-import com.google.firebase.Firebase
-import com.google.firebase.ai.ai
-import com.google.firebase.ai.type.GenerativeBackend
+import com.bageecha.feature.assistant.domain.answerSoFar
 import com.google.firebase.ai.type.content
-import com.google.firebase.ai.type.generationConfig
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
 
 /** The photo health check: Gemini through Firebase AI Logic (Gemini Developer API). */
 internal class FirebasePlantHealthChecker : PlantHealthChecker {
     override suspend fun check(photoJpeg: ByteArray, languageTag: String, plantName: String?): HealthCheck {
         val photo = checkNotNull(BitmapFactory.decodeByteArray(photoJpeg, 0, photoJpeg.size)) { "Unreadable photo" }
         return askGemini("Health check") { modelName ->
-            val model = Firebase.ai(backend = GenerativeBackend.googleAI()).generativeModel(
-                modelName = modelName,
-                generationConfig = generationConfig { responseMimeType = "application/json" },
-            )
-            val answer = model.generateContent(
+            val answer = geminiModel(modelName, json = true).generateContent(
                 content {
                     image(photo)
                     text(HealthCheckPrompt.text(languageTag, plantName))
@@ -32,20 +27,18 @@ internal class FirebasePlantHealthChecker : PlantHealthChecker {
     }
 }
 
-/** The plant helper chat: Gemini through Firebase AI Logic, with the conversation so far. */
+/** The plant helper chat: Gemini through Firebase AI Logic, with the conversation so far, streamed. */
 internal class FirebasePlantChat : PlantChat {
-    override suspend fun reply(instructions: String, turns: List<ChatTurn>): String =
-        askGemini("Plant chat") { modelName ->
-            val model = Firebase.ai(backend = GenerativeBackend.googleAI()).generativeModel(
-                modelName = modelName,
-                systemInstruction = content { text(instructions) },
-            )
+    override fun replyStream(instructions: String, turns: List<ChatTurn>): Flow<String> =
+        streamGemini("Plant chat") { modelName ->
             val history = turns.map { turn ->
                 content(role = if (turn.fromOwner) "user" else "model") { text(turn.text) }
             }
             require(history.isNotEmpty()) { "Nothing to answer" }
+            val model = geminiModel(modelName, instructions = instructions)
+
             @Suppress("SpreadOperator") // The SDK takes the turns as varargs; a chat is a few turns long.
-            val answer = model.generateContent(history.first(), *history.drop(1).toTypedArray())
-            checkNotNull(answer.text?.trim()?.takeIf { it.isNotEmpty() }) { "No answer" }
+            val pieces = model.generateContentStream(history.first(), *history.drop(1).toTypedArray())
+            pieces.map { it.text }.answerSoFar()
         }
 }

@@ -10,6 +10,7 @@ import com.bageecha.testing.FakeHealthChecker
 import com.bageecha.testing.RecordingAnalyticsTracker
 import com.bageecha.testing.RecordingCrashReporter
 import com.bageecha.testing.RecordingPerformanceMonitor
+import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -42,10 +43,24 @@ class MeasuredAiTest {
     fun aFailedAnswerIsReportedAndStillThrown() = runTest {
         val chat = MeasuredPlantChat(FakeChat { error("Gemini is busy") }, telemetry)
 
-        assertFailsWith<IllegalStateException> { chat.reply("instructions", emptyList()) }
+        assertFailsWith<IllegalStateException> { chat.replyStream("instructions", emptyList()).toList() }
 
         assertEquals("failed", performance.traces.single().attributes[TraceKey.RESULT])
         assertEquals(1, crashes.nonFatals.size)
         assertEquals(mapOf("result" to "failed"), analytics.events.single().params)
+    }
+
+    @Test
+    fun aStreamedAnswerIsTimedOnceItEnds() = runTest {
+        val chat = MeasuredPlantChat(FakeChat(), telemetry)
+
+        val pieces = chat.replyStream("instructions", emptyList()).toList()
+
+        assertEquals("Water it in the morning.", pieces.last())
+        val trace = performance.traces.single()
+        assertEquals(TraceName.PLANT_CHAT, trace.name)
+        assertTrue(trace.started && trace.stopped)
+        assertEquals("ok", trace.attributes[TraceKey.RESULT])
+        assertEquals(mapOf("result" to "answered"), analytics.events.single().params)
     }
 }

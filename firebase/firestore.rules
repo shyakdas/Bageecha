@@ -15,6 +15,8 @@ service cloud.firestore {
     match /users/{uid}/beds/{bedId} {
       allow read, write: if isOwner(uid);
     }
+    // A plant's fields aren't checked here; `naming` ("pending", "care" or "failed") marks a plant
+    // saved before the AI had named it from its photo, that the app is naming in the background.
     match /users/{uid}/plants/{plantId} {
       allow read, write: if isOwner(uid);
     }

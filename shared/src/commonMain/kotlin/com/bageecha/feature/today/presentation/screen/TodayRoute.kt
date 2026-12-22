@@ -5,6 +5,7 @@ import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.bageecha.feature.today.presentation.TodayViewModel
 import com.bageecha.feature.weather.presentation.WeatherCard
+import com.bageecha.ui.notifications.AskNotificationsOnce
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
@@ -16,6 +17,7 @@ fun TodayRoute(
     viewModel: TodayViewModel = koinViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    AskNotificationsOnce()
     TodayScreen(
         state = state,
         onActionSelected = viewModel::onActionSelected,

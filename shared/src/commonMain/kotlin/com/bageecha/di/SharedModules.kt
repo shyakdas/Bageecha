@@ -17,11 +17,14 @@ import com.bageecha.feature.auth.presentation.VerifyCodeViewModel
 import com.bageecha.feature.bed.presentation.BedViewModel
 import com.bageecha.feature.garden.data.FirestoreBedEditor
 import com.bageecha.feature.garden.data.FirestoreGardenRepository
+import com.bageecha.feature.garden.data.FirestorePlantEditor
 import com.bageecha.feature.garden.data.FirestorePlantPhotoRepository
 import com.bageecha.feature.garden.domain.BedEditor
 import com.bageecha.feature.garden.domain.GardenRepository
+import com.bageecha.feature.garden.domain.PlantEditor
 import com.bageecha.feature.garden.domain.PlantPhotoRepository
 import com.bageecha.feature.garden.presentation.GardenViewModel
+import com.bageecha.feature.identify.data.PlantNamingQueue
 import com.bageecha.feature.onboarding.presentation.WelcomeViewModel
 import com.bageecha.feature.plant.presentation.PlantDetailViewModel
 import com.bageecha.feature.plus.data.FirestorePlusRepository
@@ -74,12 +77,15 @@ import org.koin.dsl.module
  * [com.bageecha.feature.appupdate.domain.SoftUpdateController] and
  * [com.bageecha.feature.review.domain.ReviewPrompter].
  *
- * [ReminderNotifier] starts with the app and keeps the phone's reminder notifications up to date.
+ * [ReminderNotifier] starts with the app and keeps the phone's reminder notifications up to date;
+ * [PlantNamingQueue] starts with it too and names, in the background, plants saved before the AI
+ * had named them.
  */
 val sharedDataModule = module {
     single<GardenRepository> { FirestoreGardenRepository(get(), get()) }
     single<BedEditor> { FirestoreBedEditor(get(), get()) }
     single<PlantPhotoRepository> { FirestorePlantPhotoRepository(get(), get()) }
+    single<PlantEditor> { FirestorePlantEditor(get(), get()) }
     single<ReminderRepository> { FirestoreReminderRepository(get(), get()) }
     single<PlusRepository> { FirestorePlusRepository(get(), get()) }
     single<SettingsRepository> { StoredSettingsRepository(get()) }
@@ -89,6 +95,11 @@ val sharedDataModule = module {
     single(createdAtStart = true) {
         ReminderNotifier(get(), get(), get(), get(), get()).also { notifier ->
             notifier.start(CoroutineScope(SupervisorJob() + Dispatchers.Default))
+        }
+    }
+    single(createdAtStart = true) {
+        PlantNamingQueue(get(), get(), getOrNull(), get(), get()).also { queue ->
+            queue.start(CoroutineScope(SupervisorJob() + Dispatchers.Default))
         }
     }
 
@@ -111,14 +122,16 @@ val sharedUiModule = module {
     viewModel { (phoneNumber: String) -> VerifyCodeViewModel(phoneNumber, get(), get()) }
     viewModel { TodayViewModel(get(), get(), get(), analytics = get(), reviewMoments = get()) }
     viewModel { ScanViewModel(get(), get(), get(), get(), get()) }
-    viewModel { (plantId: String) -> PlantDetailViewModel(plantId, get(), get(), get(), analytics = get()) }
+    viewModel { (plantId: String) ->
+        PlantDetailViewModel(plantId, get(), get(), get(), analytics = get(), editor = get())
+    }
     viewModel { (bedId: String) -> BedViewModel(bedId, get(), get(), get()) }
     viewModel { (plantId: String, questions: List<String>) ->
         TalkViewModel(plantId, get(), get(), get(), questions, analytics = get())
     }
     viewModel { RemindersViewModel(get(), get(), analytics = get()) }
     viewModelOf(::GardenViewModel)
-    viewModel { AddPlantViewModel(get(), getOrNull(), get(), get(), get(), analytics = get()) }
+    viewModel { AddPlantViewModel(get(), getOrNull(), get(), get(), get(), analytics = get(), naming = get()) }
     viewModelOf(::SettingsViewModel)
     viewModelOf(::PlusViewModel)
     viewModel { WeatherViewModel(get(), get(), get(), analytics = get()) }

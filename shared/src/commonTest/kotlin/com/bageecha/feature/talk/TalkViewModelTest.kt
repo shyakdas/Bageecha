@@ -35,7 +35,7 @@ class TalkViewModelTest : MainDispatcherTest() {
     }
 
     @Test
-    fun askingShowsTheAnswerWordByWord() = runTest {
+    fun askingShowsTheAnswerAsItStreams() = runTest {
         val vm = talk()
         advanceUntilIdle()
         vm.onAsk("When should I water it?")
@@ -109,6 +109,32 @@ class TalkViewModelTest : MainDispatcherTest() {
         assertTrue(messages.none { it.failed })
         assertEquals("Prune it.", messages.last().text)
         assertEquals(listOf(ChatTurn(true, "Should I prune?")), chat.requests.last().second)
+    }
+
+    @Test
+    fun anAnswerThatBreaksOffKeepsItsWordsAndCanBeTriedAgain() = runTest {
+        val chat = FakeChat()
+        chat.breakOffAfterFirstPiece = true
+        val vm = talk(chat)
+        advanceUntilIdle()
+        vm.onAsk("When should I water it?")
+        advanceUntilIdle()
+
+        val messages = vm.uiState.value.messages
+        assertEquals(3, messages.size)
+        assertEquals("Water it in", messages[1].text)
+        assertTrue(messages[1].cutShort)
+        assertTrue(messages[2].failed)
+        assertFalse(vm.uiState.value.isTyping)
+
+        chat.breakOffAfterFirstPiece = false
+        vm.onRetry()
+        advanceUntilIdle()
+        val retried = vm.uiState.value.messages
+        assertEquals(2, retried.size)
+        assertEquals("Water it in the morning.", retried.last().text)
+        assertTrue(retried.none { it.failed || it.cutShort })
+        assertEquals(listOf(ChatTurn(true, "When should I water it?")), chat.requests.last().second)
     }
 
     @Test

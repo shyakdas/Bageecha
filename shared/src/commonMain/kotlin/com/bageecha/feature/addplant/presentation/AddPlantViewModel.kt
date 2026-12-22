@@ -8,17 +8,23 @@ import com.bageecha.core.analytics.NoOpAnalyticsTracker
 import com.bageecha.feature.garden.domain.GardenRepository
 import com.bageecha.feature.garden.domain.NewPlant
 import com.bageecha.feature.garden.domain.PlantPhotoRepository
+import com.bageecha.feature.garden.domain.model.CareRanges
+import com.bageecha.feature.garden.domain.model.PlantCare
 import com.bageecha.feature.garden.domain.model.PlantKind
 import com.bageecha.feature.garden.domain.model.PlantPhoto
 import com.bageecha.feature.garden.domain.model.Sunlight
+import com.bageecha.feature.identify.data.PlantNamingQueue
 import com.bageecha.feature.identify.domain.PlantGuess
 import com.bageecha.feature.identify.domain.PlantIdentifier
+import com.bageecha.feature.identify.domain.filledInto
 import com.bageecha.feature.settings.domain.SettingsRepository
 import com.bageecha.ui.photo.PhotoShrinker
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
@@ -40,6 +46,8 @@ data class AddPlantUiState(
     /** Whether this build can name a plant from a photo. */
     val canIdentify: Boolean = false,
     val photo: PhotoCheck = PhotoCheck.None,
+    /** Saving while the AI still looks names the plant in the background, so Save needn't wait for it. */
+    val canNameLater: Boolean = false,
 )
 
 /** Where the photo check stands: no photo yet, the AI looking, its answer, or a problem. */
@@ -68,6 +76,7 @@ private data class Form(
     val photo: PhotoCheck = PhotoCheck.None,
 )
 
+@Suppress("LongParameterList") // Defaults keep the tests short; Koin passes every dependency.
 class AddPlantViewModel(
     private val garden: GardenRepository,
     private val identifier: PlantIdentifier? = null,
@@ -77,9 +86,14 @@ class AddPlantViewModel(
     /** Keeps that small copy as the new plant's photo, once the plant is saved. */
     private val photos: PlantPhotoRepository? = null,
     private val analytics: AnalyticsTracker = NoOpAnalyticsTracker,
+    /** Names a plant saved before the AI answered, in the background. */
+    private val naming: PlantNamingQueue? = null,
 ) : ViewModel() {
     private val form = MutableStateFlow(Form())
     private val bedNames = garden.observeBeds().map { beds -> beds.map { it.name } }
+
+    /** The AI looking at the latest photo; a new photo, or a save that names the plant later, stops it. */
+    private var guessJob: Job? = null
 
     val uiState: StateFlow<AddPlantUiState> = combine(form, bedNames) { f, beds ->
         AddPlantUiState(
@@ -96,6 +110,7 @@ class AddPlantViewModel(
             saveFailed = f.saveFailed,
             canIdentify = identifier != null,
             photo = f.photo,
+            canNameLater = naming != null,
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS), AddPlantUiState())
 
@@ -125,7 +140,8 @@ class AddPlantViewModel(
         if (photo == null) return
         form.update { it.copy(photo = PhotoCheck.Looking(photo)) }
         val language = settings?.settings?.value?.language?.tag ?: "en"
-        viewModelScope.launch {
+        guessJob?.cancel()
+        guessJob = viewModelScope.launch {
             val result = runCatching { ai.identify(photo, language) }
             val guess = result.getOrNull()
             form.update { current ->
@@ -141,28 +157,29 @@ class AddPlantViewModel(
     /**
      * Saves the plant, with a small copy of the photo taken for the photo check (unless it showed no
      * plant). Blank fields fall back to [defaultName] and [defaultBed].
+     *
+     * The owner needn't wait for the AI: saved while it still looks (or with no name, with a photo),
+     * the plant is saved at once, named from [placeholder] with its number (such as "New plant %1$d")
+     * unless they typed a name, and [PlantNamingQueue] names it and fills its care in the background.
      */
-    fun onSave(defaultName: String, defaultBed: String) {
+    fun onSave(defaultName: String, defaultBed: String, placeholder: String = defaultName) {
         // Read the form itself, so a save right after typing never misses the last change.
         val current = form.value
         if (current.isSaving || current.savedName != null) return
-        val name = current.name.trim().ifEmpty { defaultName }
+        val typedName = current.name.trim()
         val bed = (current.bedName ?: uiState.value.bedName).trim().ifEmpty { defaultBed }
+        val later = naming?.let { current.photoToNameLater() }
+        if (later != null) guessJob?.cancel()
         form.update { it.copy(isSaving = true, saveFailed = false) }
         viewModelScope.launch {
             val result = runCatching {
-                garden.addPlant(
-                    NewPlant(
-                        name = name,
-                        kind = current.kind,
-                        bedName = bed,
-                        sunlight = current.sunlight,
-                        waterEveryDays = current.waterEveryDays,
-                        feedEveryDays = current.feedEveryDays.takeIf { it > 0 },
-                    ),
-                )
+                val name = typedName.ifEmpty { if (later != null) garden.nextPlaceholder(placeholder) else defaultName }
+                val plant = garden.addPlant(current.toNewPlant(name, bed))
+                // The photo goes on before the plant waits for a name, so the queue always finds one.
+                photos?.keepPhoto(plant.id, current.photo, shrinker)
+                if (later != null) naming?.nameLaterKeepingPlant(plant.id, later, keepName = typedName.isNotEmpty())
+                name
             }
-            result.getOrNull()?.let { plant -> photos?.keepPhoto(plant.id, current.photo, shrinker) }
             analytics.logEvent(
                 if (result.isSuccess) {
                     AnalyticsEvent.PlantAdded(
@@ -175,41 +192,75 @@ class AddPlantViewModel(
                 },
             )
             form.update {
-                it.copy(
-                    isSaving = false,
-                    savedName = name.takeIf { result.isSuccess },
-                    saveFailed = result.isFailure,
-                )
+                it.copy(isSaving = false, savedName = result.getOrNull(), saveFailed = result.isFailure)
             }
+            // Not saved after all: the AI goes back to looking at the photo it was stopped on.
+            val stopped = current.photo
+            if (result.isFailure && later != null && stopped is PhotoCheck.Looking) onPhotoTaken(stopped.photo)
         }
     }
 
     companion object {
-        val SunlightOptions = listOf(Sunlight.FullSun, Sunlight.HalfShade, Sunlight.Shade)
-        const val DEFAULT_WATER_DAYS = 2
-        const val DEFAULT_FEED_DAYS = 14
-        const val MIN_DAYS = 1
-        const val MAX_DAYS = 14
-        const val FEED_STEP_DAYS = 7
-        const val MAX_FEED_DAYS = 56
-        const val MAX_NAME_LENGTH = 40
+        val SunlightOptions = CareRanges.SunlightOptions
+        const val DEFAULT_WATER_DAYS = CareRanges.DEFAULT_WATER_DAYS
+        const val DEFAULT_FEED_DAYS = CareRanges.DEFAULT_FEED_DAYS
+        const val MIN_DAYS = CareRanges.MIN_DAYS
+        const val MAX_DAYS = CareRanges.MAX_DAYS
+        const val FEED_STEP_DAYS = CareRanges.FEED_STEP_DAYS
+        const val MAX_FEED_DAYS = CareRanges.MAX_FEED_DAYS
+        const val MAX_NAME_LENGTH = CareRanges.MAX_NAME_LENGTH
         private const val STOP_TIMEOUT_MILLIS = 5_000L
     }
 }
 
-private fun Form.filledFrom(guess: PlantGuess): Form = copy(
-    name = guess.name.take(AddPlantViewModel.MAX_NAME_LENGTH),
-    kind = guess.kind ?: kind,
-    sunlight = guess.sunlight?.takeIf { it in AddPlantViewModel.SunlightOptions } ?: sunlight,
-    waterEveryDays = guess.waterEveryDays?.coerceIn(AddPlantViewModel.MIN_DAYS, AddPlantViewModel.MAX_DAYS)
-        ?: waterEveryDays,
-    feedEveryDays = guess.feedEveryDays?.let(::feedStepFor) ?: feedEveryDays,
+private fun Form.toNewPlant(name: String, bed: String) = NewPlant(
+    name = name,
+    kind = kind,
+    bedName = bed,
+    sunlight = sunlight,
+    waterEveryDays = waterEveryDays,
+    feedEveryDays = feedEveryDays.takeIf { it > 0 },
 )
+
+/**
+ * The photo to name the plant from in the background, when saving shouldn't wait for the AI: it is
+ * still looking, it failed (offline, say), or the owner cleared the name it gave. None without a photo
+ * of a plant.
+ */
+private fun Form.photoToNameLater(): ByteArray? = when (val check = photo) {
+    is PhotoCheck.Looking -> check.photo
+    is PhotoCheck.Failed -> check.photo
+    is PhotoCheck.Named -> check.photo.takeIf { name.isBlank() }
+    is PhotoCheck.NotAPlant, PhotoCheck.None -> null
+}
+
+/** [template] (such as "New plant %1$d") with the number the new plant will have in the garden. */
+private suspend fun GardenRepository.nextPlaceholder(template: String): String {
+    val number = observePlants().first().size + 1
+    return template.replace(NUMBER_PLACEHOLDER, number.toString())
+}
+
+private const val NUMBER_PLACEHOLDER = "%1\$d"
+
+/** Hands the plant to the queue; the plant stays saved even when this fails, and the owner can name it. */
+private suspend fun PlantNamingQueue.nameLaterKeepingPlant(plantId: String, photo: ByteArray, keepName: Boolean) {
+    runCatching { nameLater(plantId, photo, keepName) }
+}
+
+private fun Form.filledFrom(guess: PlantGuess): Form {
+    val care = guess.filledInto(PlantCare(name, kind, sunlight, waterEveryDays, feedEveryDays))
+    return copy(
+        name = care.name,
+        kind = care.kind,
+        sunlight = care.sunlight,
+        waterEveryDays = care.waterEveryDays,
+        feedEveryDays = care.feedEveryDays,
+    )
+}
 
 /** Keeps a small copy of the photo as the new plant's photo. The plant stays saved even when this fails. */
 private suspend fun PlantPhotoRepository.keepPhoto(plantId: String, check: PhotoCheck, shrinker: PhotoShrinker?) {
-    val photo = shrinker?.plantPhotoFrom(check) ?: return
-    runCatching { setPhoto(plantId, photo) }
+    runCatching { shrinker?.plantPhotoFrom(check)?.let { setPhoto(plantId, it) } }
 }
 
 /** The small copy of the photo the owner took, kept with the plant; none when it showed no plant. */
@@ -221,11 +272,4 @@ private suspend fun PhotoShrinker.plantPhotoFrom(check: PhotoCheck): PlantPhoto?
         is PhotoCheck.NotAPlant, PhotoCheck.None -> null
     } ?: return null
     return thumbnail(photo)?.let { PlantPhoto.of(it) }
-}
-
-/** Rounds to the stepper's weeks; anything fed, however often, shows as at least a week. */
-private fun feedStepFor(days: Int): Int {
-    if (days == 0) return 0
-    val step = AddPlantViewModel.FEED_STEP_DAYS
-    return ((days + step / 2) / step * step).coerceIn(step, AddPlantViewModel.MAX_FEED_DAYS)
 }

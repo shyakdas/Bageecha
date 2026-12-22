@@ -55,7 +55,7 @@ Detekt: `config/detekt/detekt.yml` (MagicNumber on, LongMethod 60, LongParameter
 - Photos come from Bageecha's own camera, never the phone's camera app: `ui/photo/rememberTakePhoto`
   opens it (Android: CameraX in a full-screen dialog drawing the shared `CameraScreen`; iOS:
   `iosApp/iosApp/PlantCameraViewController.swift` with AVFoundation). Both offer "Pick from gallery"
-  and shrink the photo to a 1024px JPEG (`PhotoSize`).
+  and shrink the photo to a 768px JPEG (`PhotoSize`; one Gemini image tile).
 - A plant's own photo (`PlantPhoto`) is a ~320px JPEG kept base64 in its own document,
   `users/{uid}/plantPhotos/{plantId}` (`jpeg`, `updatedAt`), never in the plant's document, so the garden
   flow (every plant, on every change) stays small; no Firebase Storage on the Spark plan. `PhotoShrinker`
@@ -71,8 +71,18 @@ Detekt: `config/detekt/detekt.yml` (MagicNumber on, LongMethod 60, LongParameter
   `commonTest/testing`; screenshot fixtures stay in `androidApp/src/test`.
 - AI is Gemini through Firebase AI Logic: `PlantIdentifier` (Add plant), `PlantHealthChecker` (Scan) and
   `PlantChat` (Talk), with prompts in commonMain (`PlantIdPrompt`, `HealthCheckPrompt`, `PlantChatPrompt`)
-  and the app language passed in. Tests use `FakeHealthChecker` / `FakeChat`. The mic uses the phone's
-  speech to text (`ui/speech`: RecognizerIntent on Android, the Speech framework on iOS).
+  and the app language passed in. `GeminiModels` retries a busy model, then the lite one; the main model
+  thinks at LOW (`usesLowThinking`). `PlantChat.replyStream` streams the answer so far; photo checks wait
+  with `ui/components/AiWaiting`. Each call's time goes to the "Bageecha AI" log (Logcat / NSLog). Tests use
+  `FakeHealthChecker` / `FakeChat`. The mic uses the phone's speech to text (`ui/speech`: RecognizerIntent
+  on Android, the Speech framework on iOS).
+- Add plant never waits for the AI ("save now, name later"): Save tapped while Gemini still looks (or with no
+  name, with a photo) cancels the guess, saves at once as "New plant N" (`add_placeholder_name`) or the typed
+  name, with the photo and `naming = "pending"` (`"care"` when the owner typed a name: only kind and care
+  get filled), and hands the 768px photo to `PlantNamingQueue.nameLater` (`feature/identify/data`, started
+  from Koin), which names waiting plants with `PlantIdentifier` two at a time, paced, offline-aware, and
+  sets `naming = "failed"` when it can't. `PlantEditor` does the writes and the plant page's Rename (which
+  also ends the waiting); garden and bed pages show `NamingBanner`.
 - Reminders notify through `ReminderNotifier` (started from the Koin graph), which hands every reminder that
   is on, with its text in the app language, to the platform `ReminderScheduler`: Android AlarmManager +
   receivers in `platform/reminders` (re-set after reboot, update and time zone change), iOS repeating

@@ -13,7 +13,6 @@ import com.bageecha.feature.garden.domain.model.Plant
 import com.bageecha.feature.garden.domain.model.PlantKind
 import com.bageecha.feature.settings.domain.SettingsRepository
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -25,7 +24,7 @@ import kotlinx.coroutines.launch
 
 /**
  * A chat bubble. AI bubbles always carry the AI badge on screen; a [failed] bubble says the helper
- * couldn't answer and offers to try again.
+ * couldn't answer and offers to try again. A [cutShort] answer stopped partway; trying again replaces it.
  */
 data class ChatMessage(
     val id: Int,
@@ -33,6 +32,7 @@ data class ChatMessage(
     val text: String,
     val reminderSet: String? = null,
     val failed: Boolean = false,
+    val cutShort: Boolean = false,
 )
 
 data class TalkUiState(
@@ -57,7 +57,6 @@ class TalkViewModel(
     garden: GardenRepository,
     private val settings: SettingsRepository,
     quickQuestions: List<String> = emptyList(),
-    private val wordMillis: Long = WORD_MILLIS,
     private val analytics: AnalyticsTracker = NoOpAnalyticsTracker,
 ) : ViewModel() {
     private val state = MutableStateFlow(
@@ -101,10 +100,10 @@ class TalkViewModel(
         return true
     }
 
-    /** Asks the last question again after the helper couldn't answer it. */
+    /** Asks the last question again after the helper couldn't answer it, or stopped partway. */
     fun onRetry() {
         if (answering?.isActive == true) return
-        state.update { current -> current.copy(messages = current.messages.filterNot { it.failed }) }
+        state.update { current -> current.copy(messages = current.messages.filterNot { it.failed || it.cutShort }) }
         if (state.value.messages.lastOrNull()?.fromOwner == true) answer()
     }
 
@@ -129,28 +128,41 @@ class TalkViewModel(
         val instructions = PlantChatPrompt.instructions(plant, state.value.languageTag)
         state.update { it.copy(isTyping = true) }
         answering = viewModelScope.launch {
-            val reply = runCatching { chat.reply(instructions, turns) }.getOrNull()?.trim()
+            // The typing dots show until the first words arrive; then the answer grows as Gemini writes it.
+            var shown: ChatMessage? = null
+            val finished = runCatching {
+                chat.replyStream(instructions, turns).collect { soFar ->
+                    val text = soFar.trimStart()
+                    val next = shown?.copy(text = text) ?: bubble(fromOwner = false, text = text)
+                    val isNew = shown == null
+                    shown = next
+                    state.update { current ->
+                        current.copy(
+                            isTyping = false,
+                            messages = if (isNew) {
+                                current.messages + next
+                            } else {
+                                current.messages.map { if (it.id == next.id) next else it }
+                            },
+                        )
+                    }
+                }
+            }.isSuccess
             ensureActive()
-            if (reply.isNullOrEmpty()) {
-                val failed = bubble(fromOwner = false, failed = true)
-                state.update { it.copy(isTyping = false, messages = it.messages + failed) }
-            } else {
-                reveal(reply)
-            }
+            finish(shown, finished)
         }
     }
 
-    /** Words appear one by one, the way a streamed answer would. */
-    private suspend fun reveal(answer: String) {
-        val shown = bubble(fromOwner = false)
-        state.update { it.copy(isTyping = false, messages = it.messages + shown) }
-        val words = answer.split(" ")
-        for (count in 1..words.size) {
-            delay(wordMillis)
-            val text = words.take(count).joinToString(" ")
-            state.update { current ->
-                current.copy(messages = current.messages.map { if (it.id == shown.id) it.copy(text = text) else it })
-            }
+    /**
+     * Tidies the answer once the stream ends. With no words, or when it broke off partway, a failed
+     * bubble offers to try again; a broken-off answer stays, marked so trying again replaces it.
+     */
+    private fun finish(shown: ChatMessage?, finished: Boolean) {
+        val answer = shown?.let { it.copy(text = it.text.trim(), cutShort = !finished) }
+        val failed = if (finished && answer != null) null else bubble(fromOwner = false, failed = true)
+        state.update { current ->
+            val messages = current.messages.map { if (answer != null && it.id == answer.id) answer else it }
+            current.copy(isTyping = false, messages = messages + listOfNotNull(failed))
         }
     }
 
@@ -158,7 +170,6 @@ class TalkViewModel(
         ChatMessage(id = nextId++, fromOwner = fromOwner, text = text, failed = failed)
 
     private companion object {
-        const val WORD_MILLIS = 55L
         const val MAX_QUESTION_LENGTH = 500
     }
 }

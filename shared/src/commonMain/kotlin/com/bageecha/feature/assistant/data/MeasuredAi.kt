@@ -14,6 +14,9 @@ import com.bageecha.feature.assistant.domain.PlantHealthChecker
 import com.bageecha.feature.identify.domain.PlantGuess
 import com.bageecha.feature.identify.domain.PlantIdentifier
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.emitAll
+import kotlinx.coroutines.flow.flow
 
 /**
  * The telemetry every Gemini call shares: a Performance Monitoring trace around the call, an
@@ -106,16 +109,16 @@ class MeasuredPlantHealthChecker(
     }
 }
 
-/** [PlantChat] with a trace, an event and crash reporting around [delegate]. */
+/** [PlantChat] with a trace, an event and crash reporting around [delegate]'s whole streamed answer. */
 class MeasuredPlantChat(
     private val delegate: PlantChat,
     private val telemetry: AiTelemetry,
 ) : PlantChat {
     @Suppress("TooGenericExceptionCaught")
-    override suspend fun reply(instructions: String, turns: List<ChatTurn>): String {
-        val answer = try {
+    override fun replyStream(instructions: String, turns: List<ChatTurn>): Flow<String> = flow {
+        try {
             telemetry.measure(TraceName.PLANT_CHAT, mapOf(TraceKey.TURNS to turns.size.toLong())) {
-                delegate.reply(instructions, turns)
+                emitAll(delegate.replyStream(instructions, turns))
             }
         } catch (exception: CancellationException) {
             throw exception
@@ -124,6 +127,5 @@ class MeasuredPlantChat(
             throw exception
         }
         telemetry.log(AnalyticsEvent.PlantChatAnswered(result = "answered"))
-        return answer
     }
 }
