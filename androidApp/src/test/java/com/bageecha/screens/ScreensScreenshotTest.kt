@@ -186,6 +186,7 @@ class ScreensScreenshotTest {
             ),
             onDaySelected = {},
             onToggle = {},
+            onEdit = {},
             onOpenSheet = {},
             onCloseSheet = {},
             onDraftChanged = {},
@@ -195,7 +196,7 @@ class ScreensScreenshotTest {
 
     @Test
     fun remindersEmpty() = paparazzi.stillSnapshot {
-        RemindersScreen(RemindersUiState(days = week, isLoading = false), {}, {}, {}, {}, {}, {})
+        RemindersScreen(RemindersUiState(days = week, isLoading = false), {}, {}, {}, {}, {}, {}, {})
     }
 
     @Test

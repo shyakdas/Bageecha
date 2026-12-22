@@ -98,6 +98,11 @@
     <string name="plant_ai_note">AI غلط بھی ہو سکتا ہے۔ اگر مسئلہ تیزی سے پھیل رہا ہو تو پودا قریبی نرسری میں دکھائیں۔</string>
     <string name="plant_talk">اس پر بات کریں</string>
     <string name="plant_history">دیکھ بھال کا ریکارڈ</string>
+    <string name="plant_delete">پودا ہٹائیں</string>
+    <string name="plant_delete_title">%1$s کو ہٹا دیں؟</string>
+    <string name="plant_delete_body">اس کی دیکھ بھال کا سارا ریکارڈ بھی ہٹ جائے گا۔ یہ واپس نہیں ہو سکتا۔</string>
+    <string name="plant_delete_confirm">ہٹائیں</string>
+    <string name="plant_delete_keep">رہنے دیں</string>
     <string name="sun_full">پوری دھوپ</string>
     <string name="sun_half">آدھی چھاؤں</string>
     <string name="sun_shade">چھاؤں</string>
@@ -124,6 +129,10 @@
     <string name="reminders_where">کہاں</string>
     <string name="reminders_when">کب</string>
     <string name="reminders_save">ریمائنڈر محفوظ کریں</string>
+    <string name="reminders_edit">ریمائنڈر بدلیں</string>
+    <string name="reminders_save_changes">تبدیلیاں محفوظ کریں</string>
+    <string name="reminders_delete">ریمائنڈر ہٹائیں</string>
+    <string name="reminders_days">کن دنوں</string>
     <string name="reminder_water">پانی</string>
     <string name="reminder_feed">کھاد</string>
     <string name="reminder_mist">چھڑکاؤ</string>

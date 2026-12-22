@@ -9,6 +9,7 @@ import com.bageecha.testing.keepCollecting
 import com.bageecha.testing.seedSmallGarden
 import com.bageecha.testing.testGarden
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
@@ -66,5 +67,32 @@ class PlantDetailViewModelTest : MainDispatcherTest() {
         advanceUntilIdle()
         assertTrue(vm.uiState.value.loadFailed)
         assertFalse(vm.uiState.value.isMissing)
+    }
+
+    @Test
+    fun deletingAPlantAsksFirstThenRemovesItAndItsHistory() = runTest {
+        val money = garden.observeTodayTasks().first().first { it.plantId == "money" }
+        garden.markDone(money)
+        val vm = PlantDetailViewModel("money", garden)
+        keepCollecting(vm.uiState)
+        val deleted = mutableListOf<Unit>()
+        backgroundScope.launch { vm.deleted.collect { deleted += it } }
+        advanceUntilIdle()
+
+        vm.onAskDelete()
+        advanceUntilIdle()
+        assertTrue(vm.uiState.value.askDelete)
+        vm.onCancelDelete()
+        advanceUntilIdle()
+        assertFalse(vm.uiState.value.askDelete)
+        assertNotNull(garden.observePlant("money").first())
+
+        vm.onAskDelete()
+        vm.onConfirmDelete()
+        advanceUntilIdle()
+        assertEquals(1, deleted.size)
+        assertNull(garden.observePlant("money").first())
+        assertFalse(vm.uiState.value.isMissing)
+        assertTrue(store.paths().none { it.contains("/plants/money") })
     }
 }

@@ -139,6 +139,14 @@ class FirestoreGardenRepository(
         store.delete(OwnerPaths.event(uid, task.plantId, eventId(task, doneAt.localDate(timeZone).toString())))
     }
 
+    override suspend fun deletePlant(plantId: String) {
+        val uid = auth.uid ?: return
+        // Firestore doesn't delete a document's subcollection with it, so the history goes first.
+        val events = store.observeCollection(OwnerPaths.events(uid, plantId)).first()
+        events.forEach { store.delete(OwnerPaths.event(uid, plantId, it.id)) }
+        store.delete(OwnerPaths.plant(uid, plantId))
+    }
+
     override suspend fun addPlant(newPlant: NewPlant): Plant {
         val uid = checkNotNull(auth.uid) { "Sign in before adding plants" }
         val now = clock.now().toEpochMilliseconds()

@@ -98,6 +98,11 @@
     <string name="plant_ai_note">AI తప్పు చెప్పవచ్చు. సమస్య వేగంగా పాకుతుంటే, మొక్కను దగ్గర్లోని నర్సరీలో చూపించండి.</string>
     <string name="plant_talk">దీని గురించి మాట్లాడండి</string>
     <string name="plant_history">చేసిన పనులు</string>
+    <string name="plant_delete">మొక్కను తొలగించండి</string>
+    <string name="plant_delete_title">%1$s ను తొలగించాలా?</string>
+    <string name="plant_delete_body">దాని సంరక్షణ రికార్డు కూడా పోతుంది. దీన్ని వెనక్కి తీసుకోలేరు.</string>
+    <string name="plant_delete_confirm">తొలగించు</string>
+    <string name="plant_delete_keep">ఉంచండి</string>
     <string name="sun_full">పూర్తి ఎండ</string>
     <string name="sun_half">సగం నీడ</string>
     <string name="sun_shade">నీడ</string>
@@ -124,6 +129,10 @@
     <string name="reminders_where">ఎక్కడ</string>
     <string name="reminders_when">ఎప్పుడు</string>
     <string name="reminders_save">రిమైండర్ సేవ్ చేయండి</string>
+    <string name="reminders_edit">రిమైండర్ మార్చండి</string>
+    <string name="reminders_save_changes">మార్పులు సేవ్ చేయండి</string>
+    <string name="reminders_delete">రిమైండర్ తొలగించండి</string>
+    <string name="reminders_days">ఏ రోజుల్లో</string>
     <string name="reminder_water">నీళ్ళు</string>
     <string name="reminder_feed">ఎరువు</string>
     <string name="reminder_mist">నీళ్ళు చల్లు</string>

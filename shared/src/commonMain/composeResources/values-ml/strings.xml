@@ -98,6 +98,11 @@
     <string name="plant_ai_note">AI-ക്ക് തെറ്റ് പറ്റാം. വേഗം പടരുന്ന പ്രശ്നമാണെങ്കിൽ, അടുത്തുള്ള നഴ്സറിയിൽ ചെടി കാണിക്കൂ.</string>
     <string name="plant_talk">ഇതിനെക്കുറിച്ച് സംസാരിക്കൂ</string>
     <string name="plant_history">പരിചരണ ചരിത്രം</string>
+    <string name="plant_delete">ചെടി നീക്കുക</string>
+    <string name="plant_delete_title">%1$s നീക്കണോ?</string>
+    <string name="plant_delete_body">ഇതിന്റെ പരിചരണ രേഖകളും പോകും. ഇത് തിരിച്ചെടുക്കാൻ കഴിയില്ല.</string>
+    <string name="plant_delete_confirm">നീക്കുക</string>
+    <string name="plant_delete_keep">നിലനിർത്തുക</string>
     <string name="sun_full">മുഴുവൻ വെയിൽ</string>
     <string name="sun_half">പാതി തണൽ</string>
     <string name="sun_shade">തണൽ</string>
@@ -124,6 +129,10 @@
     <string name="reminders_where">എവിടെ</string>
     <string name="reminders_when">എപ്പോൾ</string>
     <string name="reminders_save">റിമൈൻഡർ സേവ് ചെയ്യൂ</string>
+    <string name="reminders_edit">റിമൈൻഡർ മാറ്റുക</string>
+    <string name="reminders_save_changes">മാറ്റങ്ങൾ സേവ് ചെയ്യുക</string>
+    <string name="reminders_delete">റിമൈൻഡർ നീക്കുക</string>
+    <string name="reminders_days">ഏതൊക്കെ ദിവസം</string>
     <string name="reminder_water">വെള്ളം</string>
     <string name="reminder_feed">വളം</string>
     <string name="reminder_mist">വെള്ളം തളിക്കൽ</string>

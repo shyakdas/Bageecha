@@ -17,6 +17,7 @@ import kotlinx.datetime.DayOfWeek
 import kotlinx.datetime.LocalTime
 import kotlinx.datetime.isoDayNumber
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject
 import kotlin.time.Clock
@@ -79,5 +80,28 @@ class FirestoreReminderRepository(
         )
         store.merge(OwnerPaths.reminder(uid, id), document.toFields())
         return document.toReminder(id)
+    }
+
+    override suspend fun update(
+        reminderId: String,
+        type: ReminderType,
+        bedName: String?,
+        time: LocalTime,
+        days: Set<DayOfWeek>,
+    ) {
+        val uid = auth.uid ?: return
+        val fields = buildJsonObject {
+            put("type", JsonPrimitive(type.name))
+            put("bedName", JsonPrimitive(bedName?.trim()?.ifEmpty { null }))
+            put("hour", JsonPrimitive(time.hour))
+            put("minute", JsonPrimitive(time.minute))
+            put("days", JsonArray(days.map { it.isoDayNumber }.sorted().map { JsonPrimitive(it) }))
+        }
+        store.merge(OwnerPaths.reminder(uid, reminderId), fields)
+    }
+
+    override suspend fun delete(reminderId: String) {
+        val uid = auth.uid ?: return
+        store.delete(OwnerPaths.reminder(uid, reminderId))
     }
 }

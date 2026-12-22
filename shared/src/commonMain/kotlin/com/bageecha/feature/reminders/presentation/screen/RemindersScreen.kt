@@ -67,10 +67,12 @@ fun RemindersScreen(
     state: RemindersUiState,
     onDaySelected: (Int) -> Unit,
     onToggle: (Reminder) -> Unit,
+    onEdit: (Reminder) -> Unit,
     onOpenSheet: () -> Unit,
     onCloseSheet: () -> Unit,
     onDraftChanged: (NewReminderDraft) -> Unit,
     onSave: () -> Unit,
+    onDelete: () -> Unit = {},
     onRetry: () -> Unit = {},
 ) {
     LazyColumn(
@@ -117,7 +119,12 @@ fun RemindersScreen(
             }
         }
         items(state.reminders, key = { it.id }) { reminder ->
-            ReminderRow(reminder, onToggle = { onToggle(reminder) }, modifier = Modifier.animateItem())
+            ReminderRow(
+                reminder,
+                onToggle = { onToggle(reminder) },
+                onEdit = { onEdit(reminder) },
+                modifier = Modifier.animateItem(),
+            )
         }
     }
     if (state.showSheet) {
@@ -126,6 +133,7 @@ fun RemindersScreen(
             bedNames = state.bedNames,
             onDraftChanged = onDraftChanged,
             onSave = onSave,
+            onDelete = onDelete,
             onDismiss = onCloseSheet,
         )
     }

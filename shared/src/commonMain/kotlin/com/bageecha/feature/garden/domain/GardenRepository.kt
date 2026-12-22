@@ -29,6 +29,9 @@ interface GardenRepository {
 
     /** Saves a new plant, creating its bed when no bed has that name yet. */
     suspend fun addPlant(newPlant: NewPlant): Plant
+
+    /** Removes the plant and its care history. Its bed stays, even when it is left empty. */
+    suspend fun deletePlant(plantId: String)
 }
 
 /** What the Add a plant form collects. */

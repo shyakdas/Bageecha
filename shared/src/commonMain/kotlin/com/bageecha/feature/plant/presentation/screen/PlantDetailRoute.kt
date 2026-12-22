@@ -1,6 +1,7 @@
 package com.bageecha.feature.plant.presentation.screen
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.bageecha.feature.plant.presentation.PlantDetailViewModel
@@ -15,11 +16,15 @@ fun PlantDetailRoute(
     viewModel: PlantDetailViewModel = koinViewModel { parametersOf(plantId) },
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    LaunchedEffect(viewModel) { viewModel.deleted.collect { onBack() } }
     PlantDetailScreen(
         state = state,
         onBack = onBack,
         onTalk = { onTalk(plantId) },
         onToggleStep = viewModel::onToggleStep,
         onRetry = viewModel::onRetry,
+        onAskDelete = viewModel::onAskDelete,
+        onCancelDelete = viewModel::onCancelDelete,
+        onConfirmDelete = viewModel::onConfirmDelete,
     )
 }

@@ -13,10 +13,12 @@ fun RemindersRoute(viewModel: RemindersViewModel = koinViewModel()) {
         state = state,
         onDaySelected = viewModel::onDaySelected,
         onToggle = viewModel::onToggle,
+        onEdit = viewModel::onEdit,
         onOpenSheet = viewModel::onOpenSheet,
         onCloseSheet = viewModel::onCloseSheet,
         onDraftChanged = viewModel::onDraftChanged,
         onSave = viewModel::onSave,
+        onDelete = viewModel::onDelete,
         onRetry = viewModel::onRetry,
     )
 }

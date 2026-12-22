@@ -98,6 +98,11 @@
     <string name="plant_ai_note">AI தவறாகச் சொல்லலாம். வேகமாகப் பரவும் பிரச்சனை என்றால், அருகிலுள்ள நர்சரியில் செடியைக் காட்டுங்கள்.</string>
     <string name="plant_talk">இதைப் பற்றிப் பேசுங்கள்</string>
     <string name="plant_history">பராமரிப்பு வரலாறு</string>
+    <string name="plant_delete">செடியை நீக்கு</string>
+    <string name="plant_delete_title">%1$s-ஐ நீக்கவா?</string>
+    <string name="plant_delete_body">அதன் பராமரிப்பு பதிவுகளும் நீங்கிவிடும். இதைத் திரும்பப் பெற முடியாது.</string>
+    <string name="plant_delete_confirm">நீக்கு</string>
+    <string name="plant_delete_keep">வைத்திரு</string>
     <string name="sun_full">முழு வெயில்</string>
     <string name="sun_half">பாதி நிழல்</string>
     <string name="sun_shade">நிழல்</string>
@@ -124,6 +129,10 @@
     <string name="reminders_where">எங்கே</string>
     <string name="reminders_when">எப்போது</string>
     <string name="reminders_save">நினைவூட்டலைச் சேமி</string>
+    <string name="reminders_edit">நினைவூட்டலை மாற்று</string>
+    <string name="reminders_save_changes">மாற்றங்களைச் சேமி</string>
+    <string name="reminders_delete">நினைவூட்டலை நீக்கு</string>
+    <string name="reminders_days">எந்த நாட்கள்</string>
     <string name="reminder_water">தண்ணீர்</string>
     <string name="reminder_feed">உரம்</string>
     <string name="reminder_mist">நீர் தெளி</string>

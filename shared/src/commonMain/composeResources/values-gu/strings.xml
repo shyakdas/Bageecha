@@ -98,6 +98,11 @@
     <string name="plant_ai_note">AI ભૂલ કરી શકે છે. તકલીફ ઝડપથી ફેલાતી હોય તો છોડને નજીકની નર્સરીમાં બતાવો.</string>
     <string name="plant_talk">એના વિશે વાત કરો</string>
     <string name="plant_history">સંભાળનો ઇતિહાસ</string>
+    <string name="plant_delete">છોડ કાઢી નાખો</string>
+    <string name="plant_delete_title">%1$s કાઢી નાખવો છે?</string>
+    <string name="plant_delete_body">તેની સંભાળનો બધો રેકોર્ડ પણ જશે. આ પાછું નહીં આવે.</string>
+    <string name="plant_delete_confirm">કાઢી નાખો</string>
+    <string name="plant_delete_keep">રહેવા દો</string>
     <string name="sun_full">પૂરો તડકો</string>
     <string name="sun_half">અડધો છાંયો</string>
     <string name="sun_shade">છાંયો</string>
@@ -124,6 +129,10 @@
     <string name="reminders_where">ક્યાં</string>
     <string name="reminders_when">ક્યારે</string>
     <string name="reminders_save">રિમાઇન્ડર સાચવો</string>
+    <string name="reminders_edit">રિમાઇન્ડર બદલો</string>
+    <string name="reminders_save_changes">ફેરફાર સેવ કરો</string>
+    <string name="reminders_delete">રિમાઇન્ડર કાઢી નાખો</string>
+    <string name="reminders_days">કયા દિવસે</string>
     <string name="reminder_water">પાણી</string>
     <string name="reminder_feed">ખાતર</string>
     <string name="reminder_mist">છંટકાવ</string>

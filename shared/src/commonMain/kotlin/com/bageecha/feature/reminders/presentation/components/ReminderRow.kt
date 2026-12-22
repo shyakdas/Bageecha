@@ -4,6 +4,7 @@ package com.bageecha.feature.reminders.presentation.components
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -19,6 +20,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.bageecha.core.format.DateFormats
 import com.bageecha.feature.reminders.domain.Reminder
@@ -42,6 +45,7 @@ import org.jetbrains.compose.resources.stringResource
 fun ReminderRow(
     reminder: Reminder,
     onToggle: () -> Unit,
+    onEdit: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val fade by animateFloatAsState(if (reminder.isOn) 1f else 0.55f, label = "reminderFade")
@@ -57,7 +61,11 @@ fun ReminderRow(
             color = Forest,
             modifier = Modifier.width(64.dp),
         )
-        SoftCard(Modifier.weight(1f), shape = Shapes.Tile, contentPadding = 12.dp) {
+        SoftCard(
+            Modifier.weight(1f).clip(Shapes.Tile).clickable(role = Role.Button, onClick = onEdit),
+            shape = Shapes.Tile,
+            contentPadding = 12.dp,
+        ) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(Dimens.Gap12),
