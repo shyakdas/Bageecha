@@ -77,6 +77,7 @@ class PlantIdentifyTest : MainDispatcherTest() {
         }
         val vm = AddPlantViewModel(garden, identifier, settings)
         keepCollecting(vm.uiState)
+        advanceUntilIdle()
         assertTrue(vm.uiState.value.canIdentify)
 
         vm.onPhotoTaken(photo)

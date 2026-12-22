@@ -104,6 +104,7 @@ class RemindersViewModelTest : MainDispatcherTest() {
         advanceUntilIdle()
 
         vm.onEdit(vm.uiState.value.reminders.single())
+        advanceUntilIdle()
         val draft = vm.uiState.value.draft
         assertTrue(vm.uiState.value.showSheet)
         assertTrue(draft.isEditing)

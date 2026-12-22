@@ -1,7 +1,10 @@
 package com.bageecha.feature.weather
 
 import com.bageecha.feature.weather.data.OpenMeteoWeatherRepository
+import com.bageecha.feature.weather.domain.Weather
+import com.bageecha.feature.weather.domain.WeatherPlace
 import com.bageecha.feature.weather.domain.WeatherReading
+import com.bageecha.feature.weather.domain.WeatherRepository
 import com.bageecha.feature.weather.domain.WeatherTip
 import com.bageecha.feature.weather.domain.WeatherTips
 import com.bageecha.feature.weather.presentation.WeatherViewModel
@@ -14,8 +17,11 @@ import io.ktor.client.engine.mock.respond
 import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpStatusCode
 import io.ktor.http.headersOf
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
@@ -70,9 +76,23 @@ class WeatherTest : MainDispatcherTest() {
         assertEquals(31, offline.observeWeather().filterNotNull().first().temperatureCelsius)
     }
 
+    /** Answers at once on the test dispatcher; Ktor's mock engine runs on real threads. */
+    private class FakeWeather : WeatherRepository {
+        override val place = MutableStateFlow<WeatherPlace?>(null)
+
+        override fun observeWeather(): Flow<Weather?> = flowOf(null)
+
+        override suspend fun searchPlaces(query: String): List<WeatherPlace> =
+            listOf(WeatherPlace("Kolkata", "West Bengal, India", 22.5, 88.3))
+
+        override fun setPlace(place: WeatherPlace) {
+            this.place.value = place
+        }
+    }
+
     @Test
     fun theSheetSearchesAndPicksATown() = runTest {
-        val vm = WeatherViewModel(repository)
+        val vm = WeatherViewModel(FakeWeather())
         keepCollecting(vm.uiState)
         advanceUntilIdle()
         assertFalse(vm.uiState.value.hasPlace)
