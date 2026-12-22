@@ -103,6 +103,13 @@ internal data class EventDocument(
     )
 }
 
+/** `users/{uid}/plantPhotos/{plantId}`: the plant's small JPEG, base64, and when it was set (epoch ms). */
+@Serializable
+internal data class PlantPhotoDocument(
+    val jpeg: String = "",
+    val updatedAt: Long = 0,
+)
+
 internal val CareAction.eventType: CareEventType
     get() = when (this) {
         CareAction.Water -> CareEventType.Water

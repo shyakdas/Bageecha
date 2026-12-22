@@ -5,7 +5,9 @@ package com.bageecha.ui.components
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
@@ -31,7 +33,7 @@ import com.bageecha.ui.theme.ForestFill
 import com.bageecha.ui.theme.Outline
 import com.bageecha.ui.theme.Shapes
 
-/** A pill that can be picked from a row of options (language, bed, sunlight...). */
+/** A pill that can be picked from a row of options (language, bed, sunlight...), with an optional [leading] picture. */
 @Composable
 fun ChoiceChip(
     text: String,
@@ -39,6 +41,7 @@ fun ChoiceChip(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     accessibilityLabel: String? = null,
+    leading: (@Composable () -> Unit)? = null,
 ) {
     val interaction = remember { MutableInteractionSource() }
     val background by animateColorAsState(if (selected) ForestFill else Card, label = "chipBackground")
@@ -59,11 +62,22 @@ fun ChoiceChip(
         border = if (selected) null else BorderStroke(1.dp, Outline),
         interactionSource = interaction,
     ) {
-        Box(
-            contentAlignment = Alignment.Center,
-            modifier = Modifier.padding(horizontal = Dimens.Gap16, vertical = 10.dp),
-        ) {
-            Text(text = text, style = MaterialTheme.typography.labelMedium, color = content)
+        if (leading == null) {
+            Box(
+                contentAlignment = Alignment.Center,
+                modifier = Modifier.padding(horizontal = Dimens.Gap16, vertical = 10.dp),
+            ) {
+                Text(text = text, style = MaterialTheme.typography.labelMedium, color = content)
+            }
+        } else {
+            Row(
+                modifier = Modifier.padding(start = 6.dp, end = Dimens.Gap16, top = 6.dp, bottom = 6.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(Dimens.Gap8),
+            ) {
+                leading()
+                Text(text = text, style = MaterialTheme.typography.labelMedium, color = content)
+            }
         }
     }
 }

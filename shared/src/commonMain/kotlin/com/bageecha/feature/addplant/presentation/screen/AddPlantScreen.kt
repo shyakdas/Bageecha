@@ -183,7 +183,7 @@ private fun CareSteppers(
     }
 }
 
-/** The plant drawings to pick from; the picked one shows on Today and in the garden. */
+/** The plant drawings to pick from; the picked one shows on Today and in the garden until the plant has a photo. */
 @Composable
 private fun KindPicker(
     selected: PlantKind,

@@ -13,6 +13,10 @@ import platform.UserNotifications.UNAuthorizationOptionAlert
 import platform.UserNotifications.UNAuthorizationOptionBadge
 import platform.UserNotifications.UNAuthorizationOptionSound
 import platform.UserNotifications.UNAuthorizationStatus
+import platform.UserNotifications.UNAuthorizationStatusAuthorized
+import platform.UserNotifications.UNAuthorizationStatusEphemeral
+import platform.UserNotifications.UNAuthorizationStatusNotDetermined
+import platform.UserNotifications.UNAuthorizationStatusProvisional
 import platform.UserNotifications.UNUserNotificationCenter
 import platform.darwin.dispatch_async
 import platform.darwin.dispatch_get_main_queue
@@ -34,7 +38,7 @@ private class IosNotificationPermission : NotificationPermission {
     private var status by mutableStateOf<UNAuthorizationStatus?>(null)
 
     override val isGranted: Boolean get() = status.let { it == null || it in Allowed }
-    override val canAskPhone: Boolean get() = status == UNAuthorizationStatus.UNAuthorizationStatusNotDetermined
+    override val canAskPhone: Boolean get() = status == UNAuthorizationStatusNotDetermined
 
     fun refresh() {
         UNUserNotificationCenter.currentNotificationCenter().getNotificationSettingsWithCompletionHandler { settings ->
@@ -56,10 +60,10 @@ private class IosNotificationPermission : NotificationPermission {
     }
 
     private companion object {
-        val Allowed = setOf(
-            UNAuthorizationStatus.UNAuthorizationStatusAuthorized,
-            UNAuthorizationStatus.UNAuthorizationStatusProvisional,
-            UNAuthorizationStatus.UNAuthorizationStatusEphemeral,
+        val Allowed: Set<UNAuthorizationStatus> = setOf(
+            UNAuthorizationStatusAuthorized,
+            UNAuthorizationStatusProvisional,
+            UNAuthorizationStatusEphemeral,
         )
     }
 }

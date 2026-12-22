@@ -31,8 +31,12 @@ class FirestoreBedEditor(
     }
 }
 
-/** Deletes a plant and its care history. Firestore doesn't delete a subcollection with its document. */
+/**
+ * Deletes a plant with its care history and its photo. Firestore doesn't delete a subcollection with
+ * its document, and the photo lives in a document of its own.
+ */
 internal suspend fun DocumentStore.deletePlantWithHistory(uid: String, plantId: String) {
     observeCollection(OwnerPaths.events(uid, plantId)).first().forEach { delete(OwnerPaths.event(uid, plantId, it.id)) }
+    delete(OwnerPaths.plantPhoto(uid, plantId))
     delete(OwnerPaths.plant(uid, plantId))
 }

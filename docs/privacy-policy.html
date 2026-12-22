@@ -29,17 +29,18 @@
 <p>You sign in with your phone number or your Google account through Firebase Authentication, a Google service. Bageecha keeps your name, your phone number or email address, and how you signed in, so that your garden opens on any phone where you sign in.</p>
 
 <h2>Your garden</h2>
-<p>Your plants, beds, reminders, care history and app settings are stored in Cloud Firestore, a Google database, under your account. A copy stays on your phone so the app works offline. Only you can read or change your garden.</p>
+<p>Your plants and their small photos, beds, reminders, care history and app settings are stored in Cloud Firestore, a Google database, under your account. A copy stays on your phone so the app works offline. Only you can read or change your garden.</p>
 
 <h2>Photos and the plant helper</h2>
-<p>When you take a photo to name a plant or check its health, or ask the plant helper a question, the photo or the question and the details of that plant are sent to Google's Gemini model through Firebase AI Logic, and the answer comes back to the app. Bageecha does not save your photos. On Google's free tier, Google may use what is sent to improve its products, as described in the <a href="https://ai.google.dev/gemini-api/terms">Gemini API terms</a>. Please do not photograph people or private documents.</p>
+<p>When you take a photo to name a plant or check its health, or ask the plant helper a question, the photo or the question and the details of that plant are sent to Google's Gemini model through Firebase AI Logic, and the answer comes back to the app. Photos are sent to Gemini only for naming a plant and for health checks. On Google's free tier, Google may use what is sent to improve its products, as described in the <a href="https://ai.google.dev/gemini-api/terms">Gemini API terms</a>. Please do not photograph people or private documents.</p>
+<p>So you can tell your plants apart, a small copy of a plant photo you take (about 320 pixels across) is kept with that plant in your account, in Cloud Firestore, so it shows on your other phones too. This happens when you add a plant with a photo, when you add or change a plant's photo on its page, and when you check the health of a plant you picked that has no photo yet. Only you can see it. It is removed when you remove the photo, delete the plant or delete your account. The full-size photo is not kept.</p>
 
 <h2>Location and weather</h2>
 <p>If you allow it, Bageecha reads your approximate location (never your exact location) to show the weather for your garden. The rounded position is sent to <a href="https://open-meteo.com/">Open-Meteo</a>, a free weather service, and the town name is kept on your phone. If you say no, you can pick a town by name instead, and only that town is sent. You can turn location off at any time in your phone's settings.</p>
 
 <h2>Permissions</h2>
 <ul>
-  <li><strong>Camera:</strong> to take a photo of a plant in the app's own camera, only when you tap the camera button. You can also pick a photo from your gallery instead; a picked photo is sent the same way and is not saved. Picking a photo needs no gallery permission: you choose the one photo to share.</li>
+  <li><strong>Camera:</strong> to take a photo of a plant in the app's own camera, only when you tap the camera button. You can also pick a photo from your gallery instead; a picked photo is used the same way, and only its small copy is kept with the plant. Picking a photo needs no gallery permission: you choose the one photo to share.</li>
   <li><strong>Approximate location:</strong> for the weather, only if you allow it.</li>
   <li><strong>Microphone and speech recognition:</strong> to ask the plant helper by voice, only after you tap the microphone button. The phone's own speech service (Google's on Android, Apple's on iPhone) turns what you say into text, which is then sent as your question.</li>
   <li><strong>Notifications:</strong> for your watering and care reminders, asked for when you save your first reminder or switch Notifications on. The reminders are set on your phone itself, with their times and text; no notification server is used. On Android, Bageecha also starts when the phone restarts, only to set your reminders again.</li>
@@ -50,7 +51,7 @@
 <p>Bageecha uses Firebase Crashlytics and Google Analytics for Firebase to learn when the app crashes and which screens are used, so problems can be fixed. These reports do not include your plants, photos or questions. Bageecha does not use the advertising ID. Firebase App Check confirms that requests come from the real app.</p>
 
 <h2>Keeping and deleting data</h2>
-<p>Your garden is kept while your account exists. You can delete a plant or a reminder in the app at any time, and its history goes with it. To delete your account and everything in it, <a href="https://github.com/shyakdas/Bageecha/issues/new">open an issue on GitHub</a> asking for deletion, without posting personal details there, and it will be handled within 30 days.</p>
+<p>Your garden is kept while your account exists. You can delete a plant or a reminder in the app at any time, and its history and photo go with it. You can also remove a plant's photo on its page. To delete your account and everything in it, <a href="https://github.com/shyakdas/Bageecha/issues/new">open an issue on GitHub</a> asking for deletion, without posting personal details there, and it will be handled within 30 days.</p>
 
 <h2>Children</h2>
 <p>Bageecha is not made for children under 13 and does not knowingly collect their information.</p>

@@ -4,11 +4,14 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.bageecha.feature.garden.domain.GardenRepository
 import com.bageecha.feature.garden.domain.NewPlant
+import com.bageecha.feature.garden.domain.PlantPhotoRepository
 import com.bageecha.feature.garden.domain.model.PlantKind
+import com.bageecha.feature.garden.domain.model.PlantPhoto
 import com.bageecha.feature.garden.domain.model.Sunlight
 import com.bageecha.feature.identify.domain.PlantGuess
 import com.bageecha.feature.identify.domain.PlantIdentifier
 import com.bageecha.feature.settings.domain.SettingsRepository
+import com.bageecha.ui.photo.PhotoShrinker
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -66,6 +69,10 @@ class AddPlantViewModel(
     private val garden: GardenRepository,
     private val identifier: PlantIdentifier? = null,
     private val settings: SettingsRepository? = null,
+    /** Makes the small copy of the photo that is kept with the new plant. */
+    private val shrinker: PhotoShrinker? = null,
+    /** Keeps that small copy as the new plant's photo, once the plant is saved. */
+    private val photos: PlantPhotoRepository? = null,
 ) : ViewModel() {
     private val form = MutableStateFlow(Form())
     private val bedNames = garden.observeBeds().map { beds -> beds.map { it.name } }
@@ -127,7 +134,10 @@ class AddPlantViewModel(
         }
     }
 
-    /** Saves the plant. Blank fields fall back to [defaultName] and [defaultBed]. */
+    /**
+     * Saves the plant, with a small copy of the photo taken for the photo check (unless it showed no
+     * plant). Blank fields fall back to [defaultName] and [defaultBed].
+     */
     fun onSave(defaultName: String, defaultBed: String) {
         // Read the form itself, so a save right after typing never misses the last change.
         val current = form.value
@@ -148,6 +158,7 @@ class AddPlantViewModel(
                     ),
                 )
             }
+            result.getOrNull()?.let { plant -> photos?.keepPhoto(plant.id, current.photo, shrinker) }
             form.update {
                 it.copy(
                     isSaving = false,
@@ -179,6 +190,23 @@ private fun Form.filledFrom(guess: PlantGuess): Form = copy(
         ?: waterEveryDays,
     feedEveryDays = guess.feedEveryDays?.let(::feedStepFor) ?: feedEveryDays,
 )
+
+/** Keeps a small copy of the photo as the new plant's photo. The plant stays saved even when this fails. */
+private suspend fun PlantPhotoRepository.keepPhoto(plantId: String, check: PhotoCheck, shrinker: PhotoShrinker?) {
+    val photo = shrinker?.plantPhotoFrom(check) ?: return
+    runCatching { setPhoto(plantId, photo) }
+}
+
+/** The small copy of the photo the owner took, kept with the plant; none when it showed no plant. */
+private suspend fun PhotoShrinker.plantPhotoFrom(check: PhotoCheck): PlantPhoto? {
+    val photo = when (check) {
+        is PhotoCheck.Looking -> check.photo
+        is PhotoCheck.Named -> check.photo
+        is PhotoCheck.Failed -> check.photo
+        is PhotoCheck.NotAPlant, PhotoCheck.None -> null
+    } ?: return null
+    return thumbnail(photo)?.let { PlantPhoto.of(it) }
+}
 
 /** Rounds to the stepper's weeks; anything fed, however often, shows as at least a week. */
 private fun feedStepFor(days: Int): Int {

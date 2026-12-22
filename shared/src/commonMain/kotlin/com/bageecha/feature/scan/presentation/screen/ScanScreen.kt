@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.PhotoCamera
@@ -56,6 +57,7 @@ import com.bageecha.resources.scan_which_plant
 import com.bageecha.resources.state_try_again
 import com.bageecha.ui.components.BackButton
 import com.bageecha.ui.components.ChoiceChip
+import com.bageecha.ui.components.PlantPicture
 import com.bageecha.ui.components.PrimaryButton
 import com.bageecha.ui.components.SoftCard
 import com.bageecha.ui.motion.riseIn
@@ -203,7 +205,19 @@ private fun PlantPicker(
             horizontalArrangement = Arrangement.spacedBy(Dimens.Gap8),
         ) {
             items(plants, key = { it.id }) { plant ->
-                ChoiceChip(text = plant.name, selected = plant.id == selectedId, onClick = { onPick(plant.id) })
+                ChoiceChip(
+                    text = plant.name,
+                    selected = plant.id == selectedId,
+                    onClick = { onPick(plant.id) },
+                ) {
+                    PlantPicture(
+                        kind = plant.kind,
+                        plantId = plant.id,
+                        artSize = 26.dp,
+                        modifier = Modifier.size(30.dp),
+                        shape = CircleShape,
+                    )
+                }
             }
         }
     }

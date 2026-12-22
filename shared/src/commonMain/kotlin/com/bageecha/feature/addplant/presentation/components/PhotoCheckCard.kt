@@ -53,8 +53,8 @@ import org.jetbrains.compose.resources.decodeToImageBitmap
 import org.jetbrains.compose.resources.stringResource
 
 /**
- * Take a photo and the cloud AI names the plant and fills in the form below. The photo is only sent
- * for that answer; it isn't saved.
+ * Take a photo and the cloud AI names the plant and fills in the form below. The photo is sent for
+ * that answer, and a small copy of it is kept with the new plant as its photo.
  */
 @Composable
 fun PhotoCheckCard(
