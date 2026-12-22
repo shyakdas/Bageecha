@@ -131,6 +131,13 @@
     <string name="plant_delete_body">त्याच्या काळजीची सगळी नोंदही जाईल. हे परत आणता येणार नाही.</string>
     <string name="plant_delete_confirm">काढा</string>
     <string name="plant_delete_keep">राहू द्या</string>
+    <string name="plant_rename">नाव बदला</string>
+    <string name="plant_rename_title">झाडाचे नाव बदला</string>
+    <string name="plant_rename_label">झाडाचे नाव</string>
+    <string name="plant_naming">नाव ठेवत आहोत…</string>
+    <string name="plant_tap_to_name">नाव देण्यासाठी दाबा</string>
+    <string name="plant_naming_note">AI फोटो पाहून या झाडाचे नाव ठेवत आहे.</string>
+    <string name="plant_naming_failed_note">AI ला या झाडाचे नाव सांगता आले नाही. नाव बदला दाबून स्वतः नाव द्या.</string>
     <string name="sun_full">पूर्ण ऊन</string>
     <string name="sun_half">अर्धी सावली</string>
     <string name="sun_shade">सावली</string>
@@ -390,6 +397,7 @@
     <string name="add_photo_result">हे %1$s वाटतं</string>
     <string name="add_photo_filled">खाली भरलं आहे. काही चुकलं असेल तर बदला.</string>
     <string name="add_photo_retake">पुन्हा काढा</string>
+    <string name="add_photo_save_now">तुम्ही आत्ताच सेव्ह करू शकता. AI नंतर आपोआप नाव भरेल.</string>
     <string name="add_photo_not_plant">या फोटोत रोप दिसलं नाही. पानांच्या जवळून पुन्हा काढा.</string>
     <string name="add_photo_failed">आत्ता रोप ओळखता आलं नाही. इंटरनेट तपासा, किंवा स्वतः भरा.</string>
     <string name="camera_hint">रोप फ्रेमच्या आत ठेवा</string>
@@ -410,6 +418,11 @@
     <string name="add_feed_every">किती दिवसांनी खत</string>
     <string name="add_feed_off">बंद</string>
     <string name="add_save_failed">झाड जोडता आले नाही. माहिती तपासा आणि पुन्हा प्रयत्न करा.</string>
+    <string name="add_placeholder_name">नवीन झाड %1$d</string>
+    <string name="naming_progress_one">1 झाडाचे नाव ठेवत आहोत…</string>
+    <string name="naming_progress">%1$d झाडांची नावे ठेवत आहोत…</string>
+    <string name="naming_failed_one">1 झाडाला नाव हवे आहे. ते उघडा आणि नाव बदला दाबा.</string>
+    <string name="naming_failed">%1$d झाडांना नाव हवे आहे. प्रत्येक उघडा आणि नाव बदला दाबा.</string>
     <string name="kind_money">मनी प्लांट</string>
     <string name="kind_hibiscus">जास्वंद</string>
     <string name="kind_tulsi">तुळस</string>

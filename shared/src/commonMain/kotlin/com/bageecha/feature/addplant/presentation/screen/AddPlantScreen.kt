@@ -118,7 +118,14 @@ fun AddPlantScreen(
                     color = Forest,
                 )
             }
-            if (state.canIdentify) PhotoCheckCard(state.photo, actions.onPhotoTaken, Modifier.riseIn(0))
+            if (state.canIdentify) {
+                PhotoCheckCard(
+                    check = state.photo,
+                    onPhotoTaken = actions.onPhotoTaken,
+                    modifier = Modifier.riseIn(0),
+                    canNameLater = state.canNameLater,
+                )
+            }
             KindPicker(state.kind, actions.onKindPicked, Modifier.riseIn(0))
             TextInput(
                 label = stringResource(Res.string.add_name),

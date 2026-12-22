@@ -76,6 +76,13 @@ Detekt: `config/detekt/detekt.yml` (MagicNumber on, LongMethod 60, LongParameter
   with `ui/components/AiWaiting`. Each call's time goes to the "Bageecha AI" log (Logcat / NSLog). Tests use
   `FakeHealthChecker` / `FakeChat`. The mic uses the phone's speech to text (`ui/speech`: RecognizerIntent
   on Android, the Speech framework on iOS).
+- Add plant never waits for the AI ("save now, name later"): Save tapped while Gemini still looks (or with no
+  name, with a photo) cancels the guess, saves at once as "New plant N" (`add_placeholder_name`) or the typed
+  name, with the photo and `naming = "pending"` (`"care"` when the owner typed a name: only kind and care
+  get filled), and hands the 768px photo to `PlantNamingQueue.nameLater` (`feature/identify/data`, started
+  from Koin), which names waiting plants with `PlantIdentifier` two at a time, paced, offline-aware, and
+  sets `naming = "failed"` when it can't. `PlantEditor` does the writes and the plant page's Rename (which
+  also ends the waiting); garden and bed pages show `NamingBanner`.
 - Reminders notify through `ReminderNotifier` (started from the Koin graph), which hands every reminder that
   is on, with its text in the app language, to the platform `ReminderScheduler`: Android AlarmManager +
   receivers in `platform/reminders` (re-set after reboot, update and time zone change), iOS repeating

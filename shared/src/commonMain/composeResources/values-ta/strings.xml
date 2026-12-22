@@ -123,6 +123,13 @@
     <string name="plant_delete_body">அதன் பராமரிப்பு பதிவுகளும் நீங்கிவிடும். இதைத் திரும்பப் பெற முடியாது.</string>
     <string name="plant_delete_confirm">நீக்கு</string>
     <string name="plant_delete_keep">வைத்திரு</string>
+    <string name="plant_rename">பெயர் மாற்று</string>
+    <string name="plant_rename_title">செடியின் பெயரை மாற்று</string>
+    <string name="plant_rename_label">செடியின் பெயர்</string>
+    <string name="plant_naming">பெயர் வைக்கிறோம்…</string>
+    <string name="plant_tap_to_name">பெயர் வைக்கத் தட்டுங்கள்</string>
+    <string name="plant_naming_note">AI புகைப்படத்தைப் பார்த்து இந்தச் செடிக்குப் பெயர் வைக்கிறது.</string>
+    <string name="plant_naming_failed_note">AI-யால் இந்தச் செடியின் பெயரைச் சொல்ல முடியவில்லை. பெயர் மாற்று என்பதைத் தட்டி நீங்களே பெயர் வையுங்கள்.</string>
     <string name="sun_full">முழு வெயில்</string>
     <string name="sun_half">பாதி நிழல்</string>
     <string name="sun_shade">நிழல்</string>
@@ -375,6 +382,7 @@
     <string name="add_photo_result">இது %1$s போலத் தெரிகிறது</string>
     <string name="add_photo_filled">கீழே நிரப்பியுள்ளோம். தவறு இருந்தால் மாற்றுங்கள்.</string>
     <string name="add_photo_retake">மீண்டும் எடு</string>
+    <string name="add_photo_save_now">நீங்கள் இப்போதே சேமிக்கலாம். AI பிறகு தானாகவே பெயரை நிரப்பும்.</string>
     <string name="add_photo_not_plant">இந்தப் புகைப்படத்தில் செடி இல்லை. இலைகளுக்கு அருகில் மீண்டும் எடுங்கள்.</string>
     <string name="add_photo_failed">இப்போது செடியை அறிய முடியவில்லை. இணையத்தைப் பாருங்கள், அல்லது நீங்களே நிரப்புங்கள்.</string>
     <string name="camera_hint">செடியை சட்டத்துக்குள் வையுங்கள்</string>
@@ -395,6 +403,11 @@
     <string name="add_feed_every">உரம் போடும் இடைவெளி</string>
     <string name="add_feed_off">வேண்டாம்</string>
     <string name="add_save_failed">செடியைச் சேர்க்க முடியவில்லை. விவரங்களைச் சரிபார்த்து மீண்டும் முயலுங்கள்.</string>
+    <string name="add_placeholder_name">புதிய செடி %1$d</string>
+    <string name="naming_progress_one">1 செடிக்குப் பெயர் வைக்கிறோம்…</string>
+    <string name="naming_progress">%1$d செடிகளுக்குப் பெயர் வைக்கிறோம்…</string>
+    <string name="naming_failed_one">1 செடிக்குப் பெயர் தேவை. அதைத் திறந்து பெயர் மாற்று என்பதைத் தட்டுங்கள்.</string>
+    <string name="naming_failed">%1$d செடிகளுக்குப் பெயர் தேவை. ஒவ்வொன்றையும் திறந்து பெயர் மாற்று என்பதைத் தட்டுங்கள்.</string>
     <string name="kind_money">மணி பிளான்ட்</string>
     <string name="kind_hibiscus">செம்பருத்தி</string>
     <string name="kind_tulsi">துளசி</string>

@@ -5,6 +5,12 @@ import kotlin.time.Instant
 /** How much sun a plant gets where it stands. */
 enum class Sunlight { FullSun, HalfShade, Shade, Morning }
 
+/**
+ * Whether the AI still has to name a plant saved on Add plant before it had named it from its photo:
+ * not at all ([None]), waiting its turn ([Pending]), or the AI couldn't name it ([Failed]), so the owner does.
+ */
+enum class NamingState { None, Pending, Failed }
+
 /** One plant (or a group cared for together, such as a herb tray) in the owner's garden. */
 data class Plant(
     val id: String,
@@ -27,6 +33,8 @@ data class Plant(
     val sticker: String? = null,
     val diagnosis: Diagnosis? = null,
     val history: List<CareEvent> = emptyList(),
+    /** While not [NamingState.None], [name] is only a placeholder such as "New plant 3". */
+    val namingState: NamingState = NamingState.None,
 )
 
 /** What a health check found, with the steps that fix it. */

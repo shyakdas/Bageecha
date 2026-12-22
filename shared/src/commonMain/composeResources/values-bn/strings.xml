@@ -131,6 +131,13 @@
     <string name="plant_delete_body">এর যত্নের সব রেকর্ডও মুছে যাবে। এটা আর ফেরানো যাবে না।</string>
     <string name="plant_delete_confirm">মুছুন</string>
     <string name="plant_delete_keep">থাক</string>
+    <string name="plant_rename">নাম বদলান</string>
+    <string name="plant_rename_title">গাছের নাম বদলান</string>
+    <string name="plant_rename_label">গাছের নাম</string>
+    <string name="plant_naming">নাম দেওয়া হচ্ছে…</string>
+    <string name="plant_tap_to_name">নাম দিতে চাপুন</string>
+    <string name="plant_naming_note">AI ছবি দেখে এই গাছের নাম দিচ্ছে।</string>
+    <string name="plant_naming_failed_note">AI এই গাছের নাম বলতে পারেনি। নাম বদলান চেপে নিজেই নাম দিন।</string>
     <string name="sun_full">পুরো রোদ</string>
     <string name="sun_half">আধা ছায়া</string>
     <string name="sun_shade">ছায়া</string>
@@ -390,6 +397,7 @@
     <string name="add_photo_result">এটা %1$s মনে হচ্ছে</string>
     <string name="add_photo_filled">নিচে ভরে দেওয়া হয়েছে। ভুল কিছু থাকলে বদলে দিন।</string>
     <string name="add_photo_retake">আবার তুলুন</string>
+    <string name="add_photo_save_now">আপনি এখনই সেভ করতে পারেন। AI পরে নিজে থেকেই নাম ভরে দেবে।</string>
     <string name="add_photo_not_plant">এই ছবিতে গাছ নেই। পাতার কাছ থেকে আবার তুলুন।</string>
     <string name="add_photo_failed">এখন গাছটা চেনা গেল না। ইন্টারনেট দেখুন, বা নিজেই ভরে দিন।</string>
     <string name="camera_hint">গাছটিকে ফ্রেমের ভেতরে রাখুন</string>
@@ -410,6 +418,11 @@
     <string name="add_feed_every">কত দিন পর পর সার</string>
     <string name="add_feed_off">বন্ধ</string>
     <string name="add_save_failed">গাছটা যোগ করা গেল না। তথ্যগুলো দেখে আবার চেষ্টা করুন।</string>
+    <string name="add_placeholder_name">নতুন গাছ %1$d</string>
+    <string name="naming_progress_one">1টা গাছের নাম দেওয়া হচ্ছে…</string>
+    <string name="naming_progress">%1$d-টা গাছের নাম দেওয়া হচ্ছে…</string>
+    <string name="naming_failed_one">1টা গাছের নাম দরকার। সেটা খুলে নাম বদলান চাপুন।</string>
+    <string name="naming_failed">%1$d-টা গাছের নাম দরকার। প্রতিটা খুলে নাম বদলান চাপুন।</string>
     <string name="kind_money">মানি প্ল্যান্ট</string>
     <string name="kind_hibiscus">জবা</string>
     <string name="kind_tulsi">তুলসী</string>

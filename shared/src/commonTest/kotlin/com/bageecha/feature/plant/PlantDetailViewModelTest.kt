@@ -1,7 +1,9 @@
 package com.bageecha.feature.plant
 
+import com.bageecha.feature.garden.data.FirestorePlantEditor
 import com.bageecha.feature.garden.data.FirestorePlantPhotoRepository
 import com.bageecha.feature.garden.domain.model.CareEventType
+import com.bageecha.feature.garden.domain.model.NamingState
 import com.bageecha.feature.garden.domain.model.PlantPhoto
 import com.bageecha.feature.plant.presentation.PlantDetailViewModel
 import com.bageecha.testing.InMemoryDocumentStore
@@ -27,6 +29,33 @@ class PlantDetailViewModelTest : MainDispatcherTest() {
     private val auth = TestAuthRepository()
     private val garden = testGarden(store, auth)
     private val photos = FirestorePlantPhotoRepository(store, auth)
+
+    @Test
+    fun renamingByHandEndsTheWaitForTheAi() = runTest {
+        val editor = FirestorePlantEditor(store, auth)
+        editor.markWaitingForName("money")
+        val vm = PlantDetailViewModel("money", garden, editor = editor)
+        keepCollecting(vm.uiState)
+        advanceUntilIdle()
+        assertTrue(vm.uiState.value.canRename)
+        assertEquals(NamingState.Pending, vm.uiState.value.plant?.namingState)
+
+        vm.onAskRename()
+        advanceUntilIdle()
+        assertEquals("Money plant", vm.uiState.value.renameDraft)
+        vm.onRenameDraft("  ")
+        vm.onSaveRename()
+        advanceUntilIdle()
+        assertEquals("  ", vm.uiState.value.renameDraft)
+
+        vm.onRenameDraft("Pothos by the door")
+        vm.onSaveRename()
+        advanceUntilIdle()
+
+        assertNull(vm.uiState.value.renameDraft)
+        assertEquals("Pothos by the door", vm.uiState.value.plant?.name)
+        assertEquals(NamingState.None, vm.uiState.value.plant?.namingState)
+    }
 
     @Test
     fun aNewPhotoIsSavedSmallAndCanBeRemoved() = runTest {

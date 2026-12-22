@@ -123,6 +123,13 @@
     <string name="plant_delete_body">దాని సంరక్షణ రికార్డు కూడా పోతుంది. దీన్ని వెనక్కి తీసుకోలేరు.</string>
     <string name="plant_delete_confirm">తొలగించు</string>
     <string name="plant_delete_keep">ఉంచండి</string>
+    <string name="plant_rename">పేరు మార్చండి</string>
+    <string name="plant_rename_title">మొక్క పేరు మార్చండి</string>
+    <string name="plant_rename_label">మొక్క పేరు</string>
+    <string name="plant_naming">పేరు పెడుతున్నాం…</string>
+    <string name="plant_tap_to_name">పేరు పెట్టడానికి నొక్కండి</string>
+    <string name="plant_naming_note">AI ఫోటో చూసి ఈ మొక్కకు పేరు పెడుతోంది.</string>
+    <string name="plant_naming_failed_note">AI ఈ మొక్క పేరు చెప్పలేకపోయింది. పేరు మార్చండి నొక్కి మీరే పేరు పెట్టండి.</string>
     <string name="sun_full">పూర్తి ఎండ</string>
     <string name="sun_half">సగం నీడ</string>
     <string name="sun_shade">నీడ</string>
@@ -375,6 +382,7 @@
     <string name="add_photo_result">ఇది %1$s లా ఉంది</string>
     <string name="add_photo_filled">కింద నింపాం. ఏదైనా తప్పుంటే మార్చండి.</string>
     <string name="add_photo_retake">మళ్లీ తీయండి</string>
+    <string name="add_photo_save_now">మీరు ఇప్పుడే సేవ్ చేయవచ్చు. AI తర్వాత తనంతట తానే పేరు నింపుతుంది.</string>
     <string name="add_photo_not_plant">ఈ ఫోటోలో మొక్క లేదు. ఆకులకు దగ్గరగా మళ్లీ తీయండి.</string>
     <string name="add_photo_failed">ఇప్పుడు మొక్కను గుర్తించలేకపోయాం. ఇంటర్నెట్ చూడండి, లేదా మీరే నింపండి.</string>
     <string name="camera_hint">మొక్కను ఫ్రేమ్ లోపల ఉంచండి</string>
@@ -395,6 +403,11 @@
     <string name="add_feed_every">ఎన్ని రోజులకోసారి ఎరువు</string>
     <string name="add_feed_off">ఆఫ్</string>
     <string name="add_save_failed">మొక్కను చేర్చలేకపోయాం. వివరాలు చూసి మళ్ళీ ప్రయత్నించండి.</string>
+    <string name="add_placeholder_name">కొత్త మొక్క %1$d</string>
+    <string name="naming_progress_one">1 మొక్కకు పేరు పెడుతున్నాం…</string>
+    <string name="naming_progress">%1$d మొక్కలకు పేర్లు పెడుతున్నాం…</string>
+    <string name="naming_failed_one">1 మొక్కకు పేరు కావాలి. దాన్ని తెరిచి పేరు మార్చండి నొక్కండి.</string>
+    <string name="naming_failed">%1$d మొక్కలకు పేర్లు కావాలి. ఒక్కొక్కటి తెరిచి పేరు మార్చండి నొక్కండి.</string>
     <string name="kind_money">మనీ ప్లాంట్</string>
     <string name="kind_hibiscus">మందార</string>
     <string name="kind_tulsi">తులసి</string>

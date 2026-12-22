@@ -50,6 +50,7 @@ import com.bageecha.resources.garden_none_need_care
 import com.bageecha.resources.garden_search
 import com.bageecha.resources.garden_title
 import com.bageecha.ui.components.LoadFailedPanel
+import com.bageecha.ui.components.NamingBanner
 import com.bageecha.ui.components.PlantArt
 import com.bageecha.ui.components.PrimaryButton
 import com.bageecha.ui.components.SegmentedTabs
@@ -171,6 +172,9 @@ private fun LazyGridScope.gardenHeader(
     onAddPlant: () -> Unit,
 ) {
     titleRow(onAddPlant)
+    if (state.naming.waiting > 0 || state.naming.failed > 0) {
+        fullWidth("naming") { NamingBanner(state.naming.waiting, state.naming.failed) }
+    }
     gardenControls(state, onQueryChanged, onFilterSelected)
 }
 
