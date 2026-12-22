@@ -80,6 +80,12 @@
     <string name="weather_search_failed">ఇప్పుడు వెతకలేకపోయాం. ఇంటర్నెట్ చూసి మళ్లీ ప్రయత్నించండి.</string>
     <string name="weather_nothing_found">ఈ పేరుతో ఊరు దొరకలేదు. వేరే స్పెల్లింగ్‌తో ప్రయత్నించండి.</string>
     <string name="weather_source">వాతావరణం Open-Meteo నుంచి.</string>
+    <string name="weather_your_area">మీ ప్రాంతం</string>
+    <string name="weather_location_title">మీ తోట వాతావరణం చూడాలా?</string>
+    <string name="weather_location_body">మీ తోట వాతావరణం, నీళ్లు పోసే సూచనలు చూపించడానికి Bageecha మీ సుమారు లొకేషన్‌ను ఉపయోగిస్తుంది.</string>
+    <string name="weather_location_settings">Bageecha కోసం లొకేషన్ ఆఫ్‌లో ఉంది. సెట్టింగ్‌లు తెరవడానికి అనుమతించు నొక్కి, దాన్ని ఆన్ చేయండి.</string>
+    <string name="weather_location_allow">అనుమతించు</string>
+    <string name="weather_location_not_now">ఇప్పుడు కాదు</string>
 
     <string name="scan_title_health">ఆరోగ్యం చెక్</string>
     <string name="scan_intro_title">మీ మొక్క ఆరోగ్యం చూడండి</string>

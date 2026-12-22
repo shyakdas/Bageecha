@@ -5,11 +5,14 @@ import kotlinx.coroutines.flow.StateFlow
 
 /** A town picked for the weather, as the geocoder names it. */
 data class WeatherPlace(
+    /** The town's name; blank when the phone's location couldn't be named (the app then says "Your area"). */
     val name: String,
     /** State or country, to tell two towns of the same name apart. */
     val region: String?,
     val latitude: Double,
     val longitude: Double,
+    /** True when it came from the phone's location rather than a town picked by name. */
+    val fromDevice: Boolean = false,
 )
 
 /** What today's weather means for the garden. */

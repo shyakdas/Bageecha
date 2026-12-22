@@ -86,6 +86,12 @@
     <string name="weather_search_failed">এখন খোঁজা গেল না। ইন্টারনেট দেখে আবার চেষ্টা করুন।</string>
     <string name="weather_nothing_found">এই নামে কোনো শহর পাওয়া গেল না। অন্য বানানে চেষ্টা করুন।</string>
     <string name="weather_source">আবহাওয়া Open-Meteo থেকে।</string>
+    <string name="weather_your_area">আপনার এলাকা</string>
+    <string name="weather_location_title">আপনার বাগানের আবহাওয়া দেখবেন?</string>
+    <string name="weather_location_body">আপনার বাগানের আবহাওয়া আর জল দেওয়ার পরামর্শ দেখাতে Bageecha আপনার আনুমানিক লোকেশন ব্যবহার করে।</string>
+    <string name="weather_location_settings">Bageecha-র জন্য লোকেশন বন্ধ আছে। সেটিংস খুলতে অনুমতি দিন চাপুন, তারপর এটি চালু করুন।</string>
+    <string name="weather_location_allow">অনুমতি দিন</string>
+    <string name="weather_location_not_now">এখন নয়</string>
 
     <!-- Scan -->
     <string name="scan_title_health">স্বাস্থ্য পরীক্ষা</string>
