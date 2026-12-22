@@ -22,13 +22,15 @@ import com.bageecha.testing.testGarden
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.TestScope
-import kotlinx.coroutines.test.advanceUntilIdle
+import kotlinx.coroutines.test.advanceTimeBy
+import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
+import kotlin.time.Duration.Companion.minutes
 
 class PlantNamingQueueTest {
     private val store = InMemoryDocumentStore()
@@ -75,6 +77,12 @@ class PlantNamingQueueTest {
 
     private suspend fun plant(id: String): Plant = checkNotNull(garden.observePlant(id).first())
 
+    /** Runs the background naming queue too: advanceUntilIdle stops once only background work is left. */
+    private fun TestScope.settle() {
+        advanceTimeBy(10.minutes)
+        runCurrent()
+    }
+
     private fun TestScope.start(identifier: PlantIdentifier): PlantNamingQueue =
         PlantNamingQueue(editor, photos, identifier, settings, network).also { it.start(backgroundScope) }
 
@@ -88,7 +96,7 @@ class PlantNamingQueueTest {
         val identifier = ScriptedIdentifier { photo -> guess(names.getValue(photo.first().toInt())) }
 
         start(identifier)
-        advanceUntilIdle()
+        settle()
 
         assertEquals(listOf<Byte>(1, 2, 10), identifier.asked.map { it.first() })
         assertEquals("hi", identifier.language)
@@ -110,7 +118,7 @@ class PlantNamingQueueTest {
         }
 
         start(identifier)
-        advanceUntilIdle()
+        settle()
 
         assertEquals(NamingState.Failed, plant(notAPlant).namingState)
         assertEquals(NamingState.Failed, plant(broken).namingState)
@@ -128,7 +136,7 @@ class PlantNamingQueueTest {
         }
 
         start(identifier)
-        advanceUntilIdle()
+        settle()
 
         assertEquals(2, identifier.asked.size)
         assertEquals("Mogra", plant(id).name)
@@ -143,7 +151,7 @@ class PlantNamingQueueTest {
             guess("Mogra")
         }
         start(identifier)
-        advanceUntilIdle()
+        settle()
         // Changed on another phone, say, without ending the wait.
         store.merge(
             OwnerPaths.plant(TestAuthRepository.Asha.uid, id),
@@ -151,7 +159,7 @@ class PlantNamingQueueTest {
         )
 
         answer.complete(Unit)
-        advanceUntilIdle()
+        settle()
 
         val kept = plant(id)
         assertEquals("Our tulsi", kept.name)
@@ -168,7 +176,7 @@ class PlantNamingQueueTest {
         val identifier = ScriptedIdentifier { guess("Jasmine") }
 
         start(identifier)
-        advanceUntilIdle()
+        settle()
 
         val named = plant(id)
         assertEquals(1, identifier.asked.size)
@@ -189,7 +197,7 @@ class PlantNamingQueueTest {
         }
 
         start(identifier)
-        advanceUntilIdle()
+        settle()
 
         val named = plant(plant.id)
         assertEquals("Tulsi", named.name)
@@ -204,7 +212,7 @@ class PlantNamingQueueTest {
         val id = addWaiting("Our mogra", byteArrayOf(1), keepName = true)
 
         start(ScriptedIdentifier { guess("", isPlant = false) })
-        advanceUntilIdle()
+        settle()
 
         val kept = plant(id)
         assertEquals("Our mogra", kept.name)
@@ -220,13 +228,13 @@ class PlantNamingQueueTest {
         val waiting = addWaiting("New plant 2", byteArrayOf(2))
         val identifier = ScriptedIdentifier { guess("Mogra") }
         start(identifier)
-        advanceUntilIdle()
+        settle()
         assertTrue(identifier.asked.isEmpty())
         assertEquals(NamingState.Pending, plant(waiting).namingState)
 
         editor.rename(renamed, "Our tulsi")
         network.isOnline.value = true
-        advanceUntilIdle()
+        settle()
 
         assertEquals(listOf<Byte>(2), identifier.asked.map { it.first() })
         assertEquals("Our tulsi", plant(renamed).name)
@@ -245,7 +253,7 @@ class PlantNamingQueueTest {
         assertEquals(NamingState.Pending, plant(id).namingState)
 
         queue.start(backgroundScope)
-        advanceUntilIdle()
+        settle()
 
         assertEquals(listOf(listOf<Byte>(1, 2, 3, 4)), identifier.asked.map { it.toList() })
         assertEquals("Mogra", plant(id).name)

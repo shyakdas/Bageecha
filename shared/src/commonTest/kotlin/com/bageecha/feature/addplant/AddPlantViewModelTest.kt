@@ -23,7 +23,10 @@ import com.bageecha.testing.seedSmallGarden
 import com.bageecha.testing.testGarden
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.test.TestScope
+import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.advanceUntilIdle
+import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import kotlin.coroutines.cancellation.CancellationException
 import kotlin.test.Test
@@ -33,6 +36,7 @@ import kotlin.test.assertFalse
 import kotlin.test.assertIs
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
+import kotlin.time.Duration.Companion.minutes
 
 class AddPlantViewModelTest : MainDispatcherTest() {
     private val store = InMemoryDocumentStore()
@@ -65,6 +69,12 @@ class AddPlantViewModelTest : MainDispatcherTest() {
                 throw e
             }
         }
+    }
+
+    /** Runs the background naming queue too: advanceUntilIdle stops once only background work is left. */
+    private fun TestScope.settle() {
+        advanceTimeBy(10.minutes)
+        runCurrent()
     }
 
     private fun queue(identifier: PlantIdentifier) =
@@ -223,7 +233,7 @@ class AddPlantViewModelTest : MainDispatcherTest() {
         advanceUntilIdle()
 
         naming.start(backgroundScope)
-        advanceUntilIdle()
+        settle()
 
         // The photo as taken, not the small copy kept with the plant.
         assertContentEquals(photo, namer.asked.single())
@@ -274,7 +284,7 @@ class AddPlantViewModelTest : MainDispatcherTest() {
         assertEquals(NamingState.None, garden.observePlants().first().single().namingState)
 
         naming.start(backgroundScope)
-        advanceUntilIdle()
+        settle()
 
         val named = garden.observePlants().first().single()
         assertEquals("Our mogra", named.name)

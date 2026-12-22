@@ -107,17 +107,7 @@ fun AddPlantScreen(
                 .padding(Dimens.ScreenPadding),
             verticalArrangement = Arrangement.spacedBy(Dimens.Gap16),
         ) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(Dimens.Gap14),
-            ) {
-                BackButton(onClick = actions.onBack)
-                Text(
-                    stringResource(Res.string.add_title),
-                    style = MaterialTheme.typography.headlineMedium,
-                    color = Forest,
-                )
-            }
+            AddPlantHeader(actions.onBack)
             if (state.canIdentify) {
                 PhotoCheckCard(
                     check = state.photo,
@@ -153,6 +143,22 @@ fun AddPlantScreen(
             CareSteppers(state, actions)
             SaveArea(state, actions, Modifier.padding(top = Dimens.Gap8))
         }
+    }
+}
+
+/** The back button and the screen's title. */
+@Composable
+private fun AddPlantHeader(onBack: () -> Unit) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(Dimens.Gap14),
+    ) {
+        BackButton(onClick = onBack)
+        Text(
+            stringResource(Res.string.add_title),
+            style = MaterialTheme.typography.headlineMedium,
+            color = Forest,
+        )
     }
 }
 
