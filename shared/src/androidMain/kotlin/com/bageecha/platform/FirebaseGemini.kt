@@ -36,6 +36,7 @@ internal class FirebasePlantChat : PlantChat {
             }
             require(history.isNotEmpty()) { "Nothing to answer" }
             val model = geminiModel(modelName, instructions = instructions)
+
             @Suppress("SpreadOperator") // The SDK takes the turns as varargs; a chat is a few turns long.
             val pieces = model.generateContentStream(history.first(), *history.drop(1).toTypedArray())
             pieces.map { it.text }.answerSoFar()
