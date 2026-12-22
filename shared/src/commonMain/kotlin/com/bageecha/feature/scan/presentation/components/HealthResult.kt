@@ -25,6 +25,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.bageecha.feature.assistant.domain.HealthCheck
 import com.bageecha.resources.Res
@@ -87,12 +88,13 @@ fun HealthResult(
         ConfidenceBar(check.confidencePercent)
         if (check.steps.isNotEmpty()) Steps(check.steps)
         if (onSeeWhatToDo != null && onAsk != null) {
-            Row(horizontalArrangement = Arrangement.spacedBy(Dimens.Gap12)) {
-                PrimaryButton(onClick = onSeeWhatToDo, modifier = Modifier.weight(1f)) {
-                    Text(stringResource(Res.string.scan_see_what_to_do), maxLines = 1)
+            // One above the other, full width, so each label fits in every language and text size.
+            Column(verticalArrangement = Arrangement.spacedBy(Dimens.Gap12)) {
+                PrimaryButton(onClick = onSeeWhatToDo, modifier = Modifier.fillMaxWidth()) {
+                    Text(stringResource(Res.string.scan_see_what_to_do), textAlign = TextAlign.Center)
                 }
-                SecondaryButton(onClick = onAsk, modifier = Modifier.weight(1f)) {
-                    Text(stringResource(Res.string.scan_ask), maxLines = 1)
+                SecondaryButton(onClick = onAsk, modifier = Modifier.fillMaxWidth()) {
+                    Text(stringResource(Res.string.scan_ask), textAlign = TextAlign.Center)
                 }
             }
         }
