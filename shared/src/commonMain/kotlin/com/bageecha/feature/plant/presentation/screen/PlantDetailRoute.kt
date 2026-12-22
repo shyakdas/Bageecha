@@ -5,6 +5,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.bageecha.feature.plant.presentation.PlantDetailViewModel
+import com.bageecha.ui.photo.rememberTakePhoto
 import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.parameter.parametersOf
 
@@ -17,6 +18,7 @@ fun PlantDetailRoute(
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     LaunchedEffect(viewModel) { viewModel.deleted.collect { onBack() } }
+    val takePhoto = rememberTakePhoto(viewModel::onPhotoTaken)
     PlantDetailScreen(
         state = state,
         onBack = onBack,
@@ -26,5 +28,7 @@ fun PlantDetailRoute(
         onAskDelete = viewModel::onAskDelete,
         onCancelDelete = viewModel::onCancelDelete,
         onConfirmDelete = viewModel::onConfirmDelete,
+        onTakePhoto = takePhoto,
+        onRemovePhoto = viewModel::onRemovePhoto,
     )
 }

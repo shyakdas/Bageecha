@@ -9,6 +9,8 @@ data class Bed(
     val needCare: Int,
     /** The average of the plants' last health checks, or null when none has been checked. */
     val healthPercent: Int?,
+    /** The plant whose photo (when it has one) shows on the bed's card: its first plant by name. */
+    val coverPlantId: String? = null,
 )
 
 /** Totals shown at the top of My garden. */

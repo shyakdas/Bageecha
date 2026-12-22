@@ -60,6 +60,8 @@ import com.bageecha.ui.components.SaveProblemToast
 import com.bageecha.ui.locale.ProvideAppLanguage
 import com.bageecha.ui.motion.LocalReduceMotion
 import com.bageecha.ui.motion.systemReduceMotion
+import com.bageecha.ui.photo.LocalPlantPhotos
+import com.bageecha.ui.photo.PlantPhotos
 import com.bageecha.ui.theme.BageechaTheme
 import com.bageecha.ui.theme.Dimens
 import com.bageecha.ui.theme.Paper
@@ -71,16 +73,18 @@ import org.koin.compose.viewmodel.koinViewModel
 
 /**
  * The shared app root for Android and iOS: the chosen app language, theme, the in-app text size on
- * top of the phone's own, reduced motion, the navigation graph, the floating bottom bar on the four
- * main tabs, and the app-wide states (opening, signed out elsewhere, a change the cloud refused).
- * Remote Config can block a build that is too old ("Update Bageecha"), offer a newer one, or show an
- * announcement; every screen view goes to Analytics and, as a breadcrumb, to Crashlytics.
+ * top of the phone's own, reduced motion, plant photos for lists and cards, the navigation graph,
+ * the floating bottom bar on the four main tabs, and the app-wide states (opening, signed out
+ * elsewhere, a change the cloud refused). Remote Config can block a build that is too old ("Update
+ * Bageecha"), offer a newer one, or show an announcement; every screen view goes to Analytics and,
+ * as a breadcrumb, to Crashlytics.
  */
 @Composable
 fun BageechaApp(
     settingsRepository: SettingsRepository = koinInject(),
     auth: AuthRepository = koinInject(),
     saveProblems: SaveProblems = koinInject(),
+    plantPhotos: PlantPhotos = koinInject(),
     analytics: AnalyticsTracker = koinInject(),
 ) {
     val settings by settingsRepository.settings.collectAsStateWithLifecycle()
@@ -89,6 +93,7 @@ fun BageechaApp(
     CompositionLocalProvider(
         LocalDensity provides Density(density.density, density.fontScale * settings.textSize.scale),
         LocalReduceMotion provides systemReduceMotion(),
+        LocalPlantPhotos provides plantPhotos,
         LocalAnalyticsTracker provides analytics,
     ) {
         ProvideAppLanguage(settings.language) {

@@ -17,8 +17,10 @@ import com.bageecha.feature.auth.presentation.VerifyCodeViewModel
 import com.bageecha.feature.bed.presentation.BedViewModel
 import com.bageecha.feature.garden.data.FirestoreBedEditor
 import com.bageecha.feature.garden.data.FirestoreGardenRepository
+import com.bageecha.feature.garden.data.FirestorePlantPhotoRepository
 import com.bageecha.feature.garden.domain.BedEditor
 import com.bageecha.feature.garden.domain.GardenRepository
+import com.bageecha.feature.garden.domain.PlantPhotoRepository
 import com.bageecha.feature.garden.presentation.GardenViewModel
 import com.bageecha.feature.onboarding.presentation.WelcomeViewModel
 import com.bageecha.feature.plant.presentation.PlantDetailViewModel
@@ -47,6 +49,7 @@ import com.bageecha.feature.today.presentation.TodayViewModel
 import com.bageecha.feature.weather.data.OpenMeteoWeatherRepository
 import com.bageecha.feature.weather.domain.WeatherRepository
 import com.bageecha.feature.weather.presentation.WeatherViewModel
+import com.bageecha.ui.photo.PlantPhotos
 import io.ktor.client.HttpClient
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -63,7 +66,8 @@ import org.koin.dsl.module
  * [com.bageecha.core.data.SaveProblems] and the Gemini pieces (Firebase AI Logic):
  * [com.bageecha.feature.identify.domain.PlantIdentifier],
  * [com.bageecha.feature.assistant.domain.PlantHealthChecker] and [com.bageecha.feature.assistant.domain.PlantChat],
- * [com.bageecha.feature.weather.domain.DeviceLocation] and [com.bageecha.feature.reminders.domain.ReminderScheduler];
+ * [com.bageecha.feature.weather.domain.DeviceLocation], [com.bageecha.ui.photo.PhotoShrinker] and
+ * [com.bageecha.feature.reminders.domain.ReminderScheduler];
  * and Firebase telemetry: [com.bageecha.core.analytics.AnalyticsTracker], [com.bageecha.core.crash.CrashReporter],
  * [com.bageecha.core.performance.PerformanceMonitor], [com.bageecha.core.config.FeatureFlags],
  * [com.bageecha.feature.appupdate.domain.InstalledAppInfo],
@@ -75,6 +79,7 @@ import org.koin.dsl.module
 val sharedDataModule = module {
     single<GardenRepository> { FirestoreGardenRepository(get(), get()) }
     single<BedEditor> { FirestoreBedEditor(get(), get()) }
+    single<PlantPhotoRepository> { FirestorePlantPhotoRepository(get(), get()) }
     single<ReminderRepository> { FirestoreReminderRepository(get(), get()) }
     single<PlusRepository> { FirestorePlusRepository(get(), get()) }
     single<SettingsRepository> { StoredSettingsRepository(get()) }
@@ -100,19 +105,20 @@ val sharedDataModule = module {
 }
 
 val sharedUiModule = module {
+    single { PlantPhotos(get()) }
     viewModelOf(::WelcomeViewModel)
     viewModelOf(::SignInViewModel)
     viewModel { (phoneNumber: String) -> VerifyCodeViewModel(phoneNumber, get(), get()) }
     viewModel { TodayViewModel(get(), get(), get(), analytics = get(), reviewMoments = get()) }
-    viewModel { ScanViewModel(get(), get(), get()) }
-    viewModel { (plantId: String) -> PlantDetailViewModel(plantId, get(), get()) }
+    viewModel { ScanViewModel(get(), get(), get(), get(), get()) }
+    viewModel { (plantId: String) -> PlantDetailViewModel(plantId, get(), get(), get(), analytics = get()) }
     viewModel { (bedId: String) -> BedViewModel(bedId, get(), get(), get()) }
     viewModel { (plantId: String, questions: List<String>) ->
         TalkViewModel(plantId, get(), get(), get(), questions, analytics = get())
     }
     viewModel { RemindersViewModel(get(), get(), analytics = get()) }
     viewModelOf(::GardenViewModel)
-    viewModel { AddPlantViewModel(get(), getOrNull(), get(), get()) }
+    viewModel { AddPlantViewModel(get(), getOrNull(), get(), get(), get(), analytics = get()) }
     viewModelOf(::SettingsViewModel)
     viewModelOf(::PlusViewModel)
     viewModel { WeatherViewModel(get(), get(), get(), analytics = get()) }

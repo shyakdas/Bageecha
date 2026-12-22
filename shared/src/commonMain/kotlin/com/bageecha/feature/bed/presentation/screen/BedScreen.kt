@@ -5,7 +5,6 @@ package com.bageecha.feature.bed.presentation.screen
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -45,11 +44,11 @@ import com.bageecha.resources.plant_water_every
 import com.bageecha.ui.components.BackButton
 import com.bageecha.ui.components.LoadFailedPanel
 import com.bageecha.ui.components.PlantArt
+import com.bageecha.ui.components.PlantPicture
 import com.bageecha.ui.components.Skeleton
 import com.bageecha.ui.components.SoftCard
 import com.bageecha.ui.components.StateIcon
 import com.bageecha.ui.components.StatePanel
-import com.bageecha.ui.components.tone
 import com.bageecha.ui.theme.Dimens
 import com.bageecha.ui.theme.Forest
 import com.bageecha.ui.theme.Ink
@@ -142,9 +141,7 @@ private fun PlantRow(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(Dimens.Gap14),
         ) {
-            Box(Modifier.size(64.dp).background(plant.kind.tone, Shapes.Tile), contentAlignment = Alignment.Center) {
-                PlantArt(plant.kind, size = 56.dp)
-            }
+            PlantPicture(plant.kind, plant.id, artSize = 56.dp, modifier = Modifier.size(64.dp))
             Column(Modifier.weight(1f)) {
                 Text(plant.name, style = MaterialTheme.typography.titleMedium, color = Ink)
                 val water = if (plant.waterEveryDays == 1) {

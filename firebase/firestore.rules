@@ -5,14 +5,39 @@ rules_version = '2';
 // document is read-only for its owner and is written by hand or by a server.
 service cloud.firestore {
   match /databases/{database}/documents {
-    // users/{uid}/beds, users/{uid}/plants (and each plant's events), users/{uid}/reminders
-    match /users/{uid}/{document=**} {
-      allow read, write: if request.auth != null && request.auth.uid == uid;
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    // users/{uid}/beds, users/{uid}/plants (and each plant's events), users/{uid}/reminders.
+    // Each collection is named, not matched with users/{uid}/{document=**}: rules that match the
+    // same document are OR-ed, so a catch-all would let any photo past the cap below.
+    match /users/{uid}/beds/{bedId} {
+      allow read, write: if isOwner(uid);
+    }
+    match /users/{uid}/plants/{plantId} {
+      allow read, write: if isOwner(uid);
+    }
+    match /users/{uid}/plants/{plantId}/events/{eventId} {
+      allow read, write: if isOwner(uid);
+    }
+    match /users/{uid}/reminders/{reminderId} {
+      allow read, write: if isOwner(uid);
+    }
+
+    // users/{uid}/plantPhotos/{plantId}: a plant's own small JPEG (about 320 px), base64 in `jpeg`
+    // (usually under 60 KB), and `updatedAt`. It sits apart from the plant so the garden's lists stay
+    // light; the cap keeps each document far below Firestore's 1 MiB limit.
+    match /users/{uid}/plantPhotos/{plantId} {
+      allow read, delete: if isOwner(uid);
+      allow create, update: if isOwner(uid)
+        && request.resource.data.jpeg is string
+        && request.resource.data.jpeg.size() <= 200000;
     }
 
     // plus/{uid}: plusUntil, checkLimit, voiceMinutesLimit, checksUsed, trialChecksUsed
     match /plus/{uid} {
-      allow read: if request.auth != null && request.auth.uid == uid;
+      allow read: if isOwner(uid);
       allow write: if false;
     }
   }

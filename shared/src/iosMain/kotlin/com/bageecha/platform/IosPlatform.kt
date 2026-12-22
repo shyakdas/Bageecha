@@ -13,6 +13,8 @@ import com.bageecha.feature.auth.domain.AuthRepository
 import com.bageecha.feature.identify.domain.PlantIdentifier
 import com.bageecha.feature.reminders.domain.ReminderScheduler
 import com.bageecha.feature.weather.domain.DeviceLocation
+import com.bageecha.ui.photo.IosPhotoShrinker
+import com.bageecha.ui.photo.PhotoShrinker
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -49,6 +51,7 @@ fun iosPlatformModule(
     single { speech }
     single { location }
     single<DeviceLocation> { IosDeviceLocation(location) }
+    single<PhotoShrinker> { IosPhotoShrinker() }
     single<ReminderScheduler> { IosReminderScheduler() }
 }
 

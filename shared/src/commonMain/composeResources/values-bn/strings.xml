@@ -96,7 +96,7 @@
     <!-- Scan -->
     <string name="scan_title_health">স্বাস্থ্য পরীক্ষা</string>
     <string name="scan_intro_title">আপনার গাছের স্বাস্থ্য দেখুন</string>
-    <string name="scan_intro_body">পাতার একটা পরিষ্কার ছবি তুলুন। Gemini পোকা, রোগ আর জলের সমস্যা দেখে বলে দেয় কী করতে হবে। ছবিটা রাখা হয় না।</string>
+    <string name="scan_intro_body">পাতার একটা পরিষ্কার ছবি তুলুন। Gemini পোকা, রোগ আর জলের সমস্যা দেখে বলে দেয় কী করতে হবে। বেছে নেওয়া গাছের এখনও কোনো ছবি না থাকলে, এটাই তার ছবি হয়ে যায়।</string>
     <string name="scan_which_plant">এটা আপনার কোন গাছ? (ইচ্ছে হলে)</string>
     <string name="scan_looking">আপনার গাছটা দেখা হচ্ছে…</string>
     <string name="scan_failed">এখন গাছটা দেখা গেল না। ইন্টারনেট দেখে আবার চেষ্টা করুন।</string>
@@ -120,6 +120,10 @@
     <string name="plant_ai_note">AI ভুলও করতে পারে। সমস্যা তাড়াতাড়ি ছড়ালে কাছের নার্সারিতে গাছটা দেখান।</string>
     <string name="plant_talk">এ নিয়ে কথা বলুন</string>
     <string name="plant_history">যত্নের ইতিহাস</string>
+    <string name="plant_photo_add">ছবি যোগ করুন</string>
+    <string name="plant_photo_change">ছবি বদলান</string>
+    <string name="plant_photo_remove">ছবি সরান</string>
+    <string name="plant_photo_of">%1$s-এর ছবি</string>
     <string name="plant_delete">গাছ মুছুন</string>
     <string name="plant_delete_title">%1$s মুছে দেবেন?</string>
     <string name="plant_delete_body">এর যত্নের সব রেকর্ডও মুছে যাবে। এটা আর ফেরানো যাবে না।</string>
@@ -379,7 +383,7 @@
     <string name="notifications_turn_on">চালু করুন</string>
     <string name="add_picture">গাছের ধরন</string>
     <string name="add_photo_title">ছবি থেকে গাছ চিনুন</string>
-    <string name="add_photo_body">ছবি তুলুন, AI নাম আর যত্নের তথ্য ভরে দেবে। ছবিটা রাখা হয় না।</string>
+    <string name="add_photo_body">ছবি তুলুন, AI নাম আর যত্নের তথ্য ভরে দেবে। ছবিটা গাছের সঙ্গে রাখা হয়, যাতে আপনি গাছটা চিনতে পারেন।</string>
     <string name="add_photo_take">ছবি তুলুন</string>
     <string name="add_photo_looking">আপনার গাছ দেখা হচ্ছে…</string>
     <string name="add_photo_result">এটা %1$s মনে হচ্ছে</string>

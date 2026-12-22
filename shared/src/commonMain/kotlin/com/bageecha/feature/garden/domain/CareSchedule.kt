@@ -41,6 +41,7 @@ object CareSchedule {
             plantCount = plants.size,
             needCare = plants.count { it.id in openPlantIds },
             healthPercent = if (checked.isEmpty()) null else checked.sum() / checked.size,
+            coverPlantId = plants.minByOrNull { it.name.lowercase() }?.id,
         )
     }
 

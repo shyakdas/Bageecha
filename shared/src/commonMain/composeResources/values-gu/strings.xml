@@ -89,7 +89,7 @@
 
     <string name="scan_title_health">તબિયત તપાસ</string>
     <string name="scan_intro_title">તમારા છોડની તબિયત તપાસો</string>
-    <string name="scan_intro_body">પાંદડાંનો સ્પષ્ટ ફોટો લો. Gemini જીવાત, રોગ અને પાણીની તકલીફ જોઈને શું કરવું તે કહે છે. ફોટો સાચવાતો નથી.</string>
+    <string name="scan_intro_body">પાંદડાંનો સ્પષ્ટ ફોટો લો. Gemini જીવાત, રોગ અને પાણીની તકલીફ જોઈને શું કરવું તે કહે છે. પસંદ કરેલા છોડનો હજુ ફોટો ન હોય, તો આ જ તેનો ફોટો બની જાય છે.</string>
     <string name="scan_which_plant">આ તમારો કયો છોડ છે? (ઇચ્છો તો)</string>
     <string name="scan_looking">તમારો છોડ તપાસી રહ્યા છીએ…</string>
     <string name="scan_failed">હમણાં છોડ તપાસી ન શક્યા. ઇન્ટરનેટ જુઓ અને ફરી પ્રયાસ કરો.</string>
@@ -112,6 +112,10 @@
     <string name="plant_ai_note">AI ભૂલ કરી શકે છે. તકલીફ ઝડપથી ફેલાતી હોય તો છોડને નજીકની નર્સરીમાં બતાવો.</string>
     <string name="plant_talk">એના વિશે વાત કરો</string>
     <string name="plant_history">સંભાળનો ઇતિહાસ</string>
+    <string name="plant_photo_add">ફોટો ઉમેરો</string>
+    <string name="plant_photo_change">ફોટો બદલો</string>
+    <string name="plant_photo_remove">ફોટો કાઢી નાખો</string>
+    <string name="plant_photo_of">%1$s નો ફોટો</string>
     <string name="plant_delete">છોડ કાઢી નાખો</string>
     <string name="plant_delete_title">%1$s કાઢી નાખવો છે?</string>
     <string name="plant_delete_body">તેની સંભાળનો બધો રેકોર્ડ પણ જશે. આ પાછું નહીં આવે.</string>
@@ -364,7 +368,7 @@
     <string name="notifications_turn_on">ચાલુ કરો</string>
     <string name="add_picture">છોડનો પ્રકાર</string>
     <string name="add_photo_title">ફોટો પરથી છોડ ઓળખો</string>
-    <string name="add_photo_body">ફોટો લો, AI નામ અને સંભાળ ભરી દેશે. ફોટો સેવ થતો નથી.</string>
+    <string name="add_photo_body">ફોટો લો, AI નામ અને સંભાળ ભરી દેશે. ફોટો છોડ સાથે સાચવાય છે, જેથી તમે તેને ઓળખી શકો.</string>
     <string name="add_photo_take">ફોટો લો</string>
     <string name="add_photo_looking">તમારો છોડ જોઈ રહ્યા છીએ…</string>
     <string name="add_photo_result">આ %1$s લાગે છે</string>

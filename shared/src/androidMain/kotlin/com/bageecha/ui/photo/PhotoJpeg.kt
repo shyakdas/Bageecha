@@ -12,19 +12,30 @@ import androidx.core.graphics.decodeBitmap
 import androidx.core.graphics.scale
 import java.io.ByteArrayOutputStream
 
-/** Turns a camera shot or a gallery photo into the small upright JPEG the AI gets (see [PhotoSize]). */
+/**
+ * Turns a camera shot or a gallery photo into the small upright JPEG the AI gets (see [PhotoSize]),
+ * and that JPEG into the plant's own, smaller photo.
+ */
 internal object PhotoJpeg {
     private const val FULL_TURN = 360
 
     /** A JPEG straight from the camera, turned upright by [rotationDegrees]. */
-    fun fromCamera(jpeg: ByteArray, rotationDegrees: Int): ByteArray? {
+    fun fromCamera(jpeg: ByteArray, rotationDegrees: Int): ByteArray? =
+        decodeBytes(jpeg, PhotoSize.MAX_SIDE)?.let { encode(it, rotationDegrees) }
+
+    /** The small copy kept as the plant's photo (see [PhotoSize.THUMBNAIL_SIDE]), from an upright JPEG. */
+    fun thumbnail(jpeg: ByteArray): ByteArray? = decodeBytes(jpeg, PhotoSize.THUMBNAIL_SIDE)?.let {
+        encode(it, 0, PhotoSize.THUMBNAIL_SIDE, PhotoSize.THUMBNAIL_QUALITY)
+    }
+
+    /** Decodes [jpeg] no bigger than needed for a longest side of [maxSide]. */
+    private fun decodeBytes(jpeg: ByteArray, maxSide: Int): Bitmap? {
         val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
         BitmapFactory.decodeByteArray(jpeg, 0, jpeg.size, bounds)
         val options = BitmapFactory.Options().apply {
-            inSampleSize = PhotoSize.sampleSize(bounds.outWidth, bounds.outHeight)
+            inSampleSize = PhotoSize.sampleSize(bounds.outWidth, bounds.outHeight, maxSide)
         }
-        val bitmap = BitmapFactory.decodeByteArray(jpeg, 0, jpeg.size, options) ?: return null
-        return encode(bitmap, rotationDegrees)
+        return BitmapFactory.decodeByteArray(jpeg, 0, jpeg.size, options)
     }
 
     /** A photo picked from the gallery. Android 9 and later also stand it upright from its EXIF data. */
@@ -54,8 +65,13 @@ internal object PhotoJpeg {
         return resolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, options) }
     }
 
-    private fun encode(decoded: Bitmap, rotationDegrees: Int): ByteArray {
-        val size = PhotoSize.fit(decoded.width, decoded.height)
+    private fun encode(
+        decoded: Bitmap,
+        rotationDegrees: Int,
+        maxSide: Int = PhotoSize.MAX_SIDE,
+        quality: Int = PhotoSize.JPEG_QUALITY,
+    ): ByteArray {
+        val size = PhotoSize.fit(decoded.width, decoded.height, maxSide)
         val scaled = if (size.width == decoded.width && size.height == decoded.height) {
             decoded
         } else {
@@ -63,7 +79,7 @@ internal object PhotoJpeg {
         }
         val upright = if (rotationDegrees % FULL_TURN == 0) scaled else rotate(scaled, rotationDegrees)
         return ByteArrayOutputStream().use { out ->
-            upright.compress(Bitmap.CompressFormat.JPEG, PhotoSize.JPEG_QUALITY, out)
+            upright.compress(Bitmap.CompressFormat.JPEG, quality, out)
             upright.recycle()
             out.toByteArray()
         }

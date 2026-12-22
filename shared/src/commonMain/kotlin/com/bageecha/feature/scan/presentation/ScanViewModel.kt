@@ -5,8 +5,11 @@ import androidx.lifecycle.viewModelScope
 import com.bageecha.feature.assistant.domain.HealthCheck
 import com.bageecha.feature.assistant.domain.PlantHealthChecker
 import com.bageecha.feature.garden.domain.GardenRepository
+import com.bageecha.feature.garden.domain.PlantPhotoRepository
 import com.bageecha.feature.garden.domain.model.PlantKind
+import com.bageecha.feature.garden.domain.model.PlantPhoto
 import com.bageecha.feature.settings.domain.SettingsRepository
+import com.bageecha.ui.photo.PhotoShrinker
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -14,6 +17,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
@@ -51,11 +55,16 @@ private data class ScanForm(
     val selectedPlantId: String? = null,
 )
 
-/** The photo health check: the owner takes a photo and Gemini says what is wrong and what to do. */
+/**
+ * The photo health check: the owner takes a photo and Gemini says what is wrong and what to do. When
+ * the owner picked a plant that has no photo yet, a small copy of this one becomes its photo.
+ */
 class ScanViewModel(
     private val checker: PlantHealthChecker,
     garden: GardenRepository,
     private val settings: SettingsRepository,
+    private val photos: PlantPhotoRepository? = null,
+    private val shrinker: PhotoShrinker? = null,
 ) : ViewModel() {
     private val form = MutableStateFlow(ScanForm())
     private val plants = garden.observePlants()
@@ -91,9 +100,9 @@ class ScanViewModel(
         running?.cancel()
         form.update { it.copy(check = HealthCheckState.Looking(photo)) }
         val language = settings.settings.value.language.tag
-        val plantName = uiState.value.plants.firstOrNull { it.id == form.value.selectedPlantId }?.name
+        val plant = uiState.value.plants.firstOrNull { it.id == form.value.selectedPlantId }
         running = viewModelScope.launch {
-            val check = runCatching { checker.check(photo, language, plantName) }.getOrNull()
+            val check = runCatching { checker.check(photo, language, plant?.name) }.getOrNull()
             // A newer photo cancelled this check: leave its state alone.
             ensureActive()
             form.update {
@@ -104,6 +113,19 @@ class ScanViewModel(
                         else -> HealthCheckState.Done(photo, check)
                     },
                 )
+            }
+            if (check?.isPlant == true && plant != null) keepAsPlantPhoto(plant.id, photo)
+        }
+    }
+
+    /** Keeps a small copy of [photo] as the plant's photo, only if it still has none. */
+    private suspend fun keepAsPlantPhoto(plantId: String, photo: ByteArray) {
+        val repository = photos ?: return
+        val shrink = shrinker ?: return
+        runCatching {
+            // Look first, so a plant that already has a photo costs no shrinking.
+            if (repository.observePhoto(plantId).first() == null) {
+                shrink.thumbnail(photo)?.let { repository.setPhotoIfMissing(plantId, PlantPhoto.of(it)) }
             }
         }
     }
