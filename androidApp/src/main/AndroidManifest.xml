@@ -24,7 +24,7 @@
         </intent>
     </queries>
 
-    <!-- Care reminders: notifications (asked for at run time on Android 13+, when the first
+    <!-- Care reminders and push messages: notifications (asked for at run time on Android 13+, when the first
          reminder is saved or Notifications is switched on), and setting the alarms again after
          the phone restarts. Alarms are inexact, so no exact-alarm permission is needed. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
@@ -45,13 +45,37 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.Bageecha.Starting">
+        <!-- Analytics without the advertising ID or ad personalisation. -->
+        <meta-data
+            android:name="google_analytics_adid_collection_enabled"
+            android:value="false" />
+        <meta-data
+            android:name="google_analytics_default_allow_ad_personalization_signals"
+            android:value="false" />
         <!-- Off only in builds with the placeholder Firebase config (fresh clones, forks, CI emulator). -->
         <meta-data
             android:name="firebase_analytics_collection_deactivated"
             android:value="${firebaseAnalyticsDeactivated}" />
         <meta-data
+            android:name="firebase_performance_collection_deactivated"
+            android:value="${firebasePerformanceDeactivated}" />
+        <meta-data
             android:name="firebase_crashlytics_collection_enabled"
             android:value="${firebaseCrashlyticsEnabled}" />
+        <!-- Push messages: no token is requested in builds with the placeholder Firebase config. -->
+        <meta-data
+            android:name="firebase_messaging_auto_init_enabled"
+            android:value="${firebaseMessagingAutoInitEnabled}" />
+        <!-- Messages Firebase shows while the app is in the background use this channel, icon and colour. -->
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_channel_id"
+            android:value="updates_news" />
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_icon"
+            android:resource="@drawable/ic_notification_sprout" />
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_color"
+            android:resource="@color/push_accent" />
         <activity
             android:name=".MainActivity"
             android:exported="true"
@@ -80,6 +104,14 @@
                 <action android:name="android.intent.action.TIME_SET" />
             </intent-filter>
         </receiver>
+
+        <service
+            android:name=".feature.pushmessages.BageechaMessagingService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
     </application>
 
 </manifest>

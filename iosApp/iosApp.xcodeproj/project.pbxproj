@@ -15,6 +15,9 @@
 		7A1C00482F00000000000001 /* GoogleSignIn in Frameworks */ = {isa = PBXBuildFile; productRef = 7A1C00562F00000000000001 /* GoogleSignIn */; };
 		7A1C00442F00000000000001 /* FirebaseAILogic in Frameworks */ = {isa = PBXBuildFile; productRef = 7A1C00572F00000000000001 /* FirebaseAILogic */; };
 		7A1C00452F00000000000001 /* FirebaseAppCheck in Frameworks */ = {isa = PBXBuildFile; productRef = 7A1C00582F00000000000001 /* FirebaseAppCheck */; };
+		7A1C004A2F00000000000001 /* FirebaseRemoteConfig in Frameworks */ = {isa = PBXBuildFile; productRef = 7A1C00592F00000000000001 /* FirebaseRemoteConfig */; };
+		7A1C004B2F00000000000001 /* FirebasePerformance in Frameworks */ = {isa = PBXBuildFile; productRef = 7A1C005A2F00000000000001 /* FirebasePerformance */; };
+		7A1C004C2F00000000000001 /* FirebaseMessaging in Frameworks */ = {isa = PBXBuildFile; productRef = 7A1C005B2F00000000000001 /* FirebaseMessaging */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -56,6 +59,9 @@
 				7A1C00482F00000000000001 /* GoogleSignIn in Frameworks */,
 				7A1C00442F00000000000001 /* FirebaseAILogic in Frameworks */,
 				7A1C00452F00000000000001 /* FirebaseAppCheck in Frameworks */,
+				7A1C004A2F00000000000001 /* FirebaseRemoteConfig in Frameworks */,
+				7A1C004B2F00000000000001 /* FirebasePerformance in Frameworks */,
+				7A1C004C2F00000000000001 /* FirebaseMessaging in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -118,6 +124,9 @@
 				7A1C00562F00000000000001 /* GoogleSignIn */,
 				7A1C00572F00000000000001 /* FirebaseAILogic */,
 				7A1C00582F00000000000001 /* FirebaseAppCheck */,
+				7A1C00592F00000000000001 /* FirebaseRemoteConfig */,
+				7A1C005A2F00000000000001 /* FirebasePerformance */,
+				7A1C005B2F00000000000001 /* FirebaseMessaging */,
 			);
 			productName = iosApp;
 			productReference = 7A1C00012F00000000000001 /* Bageecha.app */;
@@ -460,6 +469,21 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 7A1C00402F00000000000001 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
 			productName = FirebaseAppCheck;
+		};
+		7A1C00592F00000000000001 /* FirebaseRemoteConfig */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 7A1C00402F00000000000001 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseRemoteConfig;
+		};
+		7A1C005A2F00000000000001 /* FirebasePerformance */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 7A1C00402F00000000000001 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebasePerformance;
+		};
+		7A1C005B2F00000000000001 /* FirebaseMessaging */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 7A1C00402F00000000000001 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseMessaging;
 		};
 /* End XCSwiftPackageProductDependency section */
 

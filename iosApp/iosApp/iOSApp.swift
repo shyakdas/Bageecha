@@ -8,9 +8,9 @@ import SwiftUI
 struct iOSApp: App {
     init() {
         // Firebase first (when its plist is in the build), then the background sync task and the
-        // reminder notifications' delegate, then the shared app's dependency graph with the Swift
-        // Firebase, camera, speech and location bridges.
-        FirebaseSetup.start()
+        // notifications' delegate, then the shared app's dependency graph with the Swift Firebase,
+        // camera, speech and location bridges and Firebase telemetry (nil without the plist).
+        let telemetry = FirebaseSetup.start()
         BackgroundSync.register()
         ReminderNotifications.register()
         BageechaIos.shared.start(
@@ -18,7 +18,8 @@ struct iOSApp: App {
             firestore: FirestoreBridgeImpl(),
             photos: PlantPhotoBridgeImpl(),
             speech: SpeechBridgeImpl(),
-            location: CoreLocationBridge()
+            location: CoreLocationBridge(),
+            telemetry: telemetry
         )
     }
 

@@ -1,0 +1,8 @@
+appId: io.github.shyakdas.bageecha
+---
+# A clean install: no account, no saved settings.
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "Get started"
+    timeout: 20000

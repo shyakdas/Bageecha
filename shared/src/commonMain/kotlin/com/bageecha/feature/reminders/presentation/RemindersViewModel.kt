@@ -2,6 +2,9 @@ package com.bageecha.feature.reminders.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.bageecha.core.analytics.AnalyticsEvent
+import com.bageecha.core.analytics.AnalyticsTracker
+import com.bageecha.core.analytics.NoOpAnalyticsTracker
 import com.bageecha.core.presentation.Load
 import com.bageecha.core.presentation.Retry
 import com.bageecha.core.presentation.valueOrNull
@@ -73,6 +76,7 @@ class RemindersViewModel(
     garden: GardenRepository,
     clock: Clock = Clock.System,
     timeZone: TimeZone = TimeZone.currentSystemDefault(),
+    private val analytics: AnalyticsTracker = NoOpAnalyticsTracker,
 ) : ViewModel() {
     private val today = clock.now().toLocalDateTime(timeZone).date
     private val week = (0 until DAYS_IN_WEEK).map { today.plus(DatePeriod(days = it)) }
@@ -104,10 +108,14 @@ class RemindersViewModel(
     fun onDaySelected(index: Int) = local.update { it.copy(selectedDay = index.coerceIn(0, DAYS_IN_WEEK - 1)) }
 
     fun onToggle(reminder: Reminder) {
+        analytics.logEvent(AnalyticsEvent.ReminderToggled(enabled = !reminder.isOn))
         viewModelScope.launch { repository.setOn(reminder.id, !reminder.isOn) }
     }
 
-    fun onOpenSheet() = local.update { it.copy(showSheet = true, draft = NewReminderDraft()) }
+    fun onOpenSheet() {
+        analytics.logEvent(AnalyticsEvent.SheetOpened(AnalyticsEvent.Sheet.Reminder))
+        local.update { it.copy(showSheet = true, draft = NewReminderDraft()) }
+    }
 
     fun onCloseSheet() = local.update { it.copy(showSheet = false) }
 
@@ -130,6 +138,13 @@ class RemindersViewModel(
     fun onSave() {
         val draft = local.value.draft
         if (!draft.canSave) return
+        analytics.logEvent(
+            AnalyticsEvent.ReminderSaved(
+                type = draft.type.name.lowercase(),
+                isNew = draft.editingId == null,
+                days = draft.days.size,
+            ),
+        )
         local.update { it.copy(showSheet = false) }
         viewModelScope.launch {
             runCatching {
@@ -145,6 +160,7 @@ class RemindersViewModel(
 
     fun onDelete() {
         val id = local.value.draft.editingId ?: return
+        analytics.logEvent(AnalyticsEvent.ReminderDeleted)
         local.update { it.copy(showSheet = false) }
         viewModelScope.launch { runCatching { repository.delete(id) } }
     }

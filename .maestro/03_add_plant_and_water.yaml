@@ -1,0 +1,31 @@
+appId: io.github.shyakdas.bageecha
+name: A gardener signs in, adds a plant, waters it and checks Settings
+tags:
+  - signed-in
+---
+- runFlow: subflows/sign_in_with_test_number.yaml
+- tapOn: "Garden"
+- tapOn: "Add plant"
+- extendedWaitUntil:
+    visible: "Add a plant"
+    timeout: 10000
+- tapOn: "Plant name"
+- inputText: "Maestro tulsi"
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Save plant"
+- tapOn: "Save plant"
+- extendedWaitUntil:
+    visible: "Maestro tulsi added.*"
+    timeout: 20000
+- tapOn: "Today"
+- runFlow:
+    when:
+      visible: "Mark watered"
+    commands:
+      - tapOn: "Mark watered"
+      - assertVisible: "Undo"
+- tapOn: "Settings"
+- scrollUntilVisible:
+    element: "Send crash reports"
+- assertVisible: "Share usage data"

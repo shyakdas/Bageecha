@@ -2,6 +2,9 @@ package com.bageecha.feature.addplant.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.bageecha.core.analytics.AnalyticsEvent
+import com.bageecha.core.analytics.AnalyticsTracker
+import com.bageecha.core.analytics.NoOpAnalyticsTracker
 import com.bageecha.feature.garden.domain.GardenRepository
 import com.bageecha.feature.garden.domain.NewPlant
 import com.bageecha.feature.garden.domain.PlantPhotoRepository
@@ -73,6 +76,7 @@ class AddPlantViewModel(
     private val shrinker: PhotoShrinker? = null,
     /** Keeps that small copy as the new plant's photo, once the plant is saved. */
     private val photos: PlantPhotoRepository? = null,
+    private val analytics: AnalyticsTracker = NoOpAnalyticsTracker,
 ) : ViewModel() {
     private val form = MutableStateFlow(Form())
     private val bedNames = garden.observeBeds().map { beds -> beds.map { it.name } }
@@ -159,6 +163,17 @@ class AddPlantViewModel(
                 )
             }
             result.getOrNull()?.let { plant -> photos?.keepPhoto(plant.id, current.photo, shrinker) }
+            analytics.logEvent(
+                if (result.isSuccess) {
+                    AnalyticsEvent.PlantAdded(
+                        kind = current.kind.name.lowercase(),
+                        aiFilled = current.photo is PhotoCheck.Named,
+                        feedSchedule = current.feedEveryDays > 0,
+                    )
+                } else {
+                    AnalyticsEvent.PlantAddFailed
+                },
+            )
             form.update {
                 it.copy(
                     isSaving = false,

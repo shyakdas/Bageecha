@@ -2,6 +2,9 @@ package com.bageecha.feature.weather.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.bageecha.core.analytics.AnalyticsEvent
+import com.bageecha.core.analytics.AnalyticsTracker
+import com.bageecha.core.analytics.NoOpAnalyticsTracker
 import com.bageecha.core.data.KeyValueStore
 import com.bageecha.feature.weather.data.LocationMemory
 import com.bageecha.feature.weather.domain.DeviceLocation
@@ -60,6 +63,7 @@ class WeatherViewModel(
     store: KeyValueStore,
     private val clock: Clock = Clock.System,
     private val timeZone: TimeZone = TimeZone.currentSystemDefault(),
+    private val analytics: AnalyticsTracker = NoOpAnalyticsTracker,
 ) : ViewModel() {
     private val memory = LocationMemory(store)
     private val local = MutableStateFlow(LocalState())
@@ -97,7 +101,10 @@ class WeatherViewModel(
     /** The owner answered the location note (Allow goes on to the phone's own prompt or Settings). */
     fun onLocationAskAnswered() = local.update { it.copy(askLocation = false) }
 
-    fun onOpenSheet() = local.update { it.copy(sheetOpen = true, search = TownSearch()) }
+    fun onOpenSheet() {
+        analytics.logEvent(AnalyticsEvent.SheetOpened(AnalyticsEvent.Sheet.Town))
+        local.update { it.copy(sheetOpen = true, search = TownSearch()) }
+    }
 
     fun onCloseSheet() = local.update { it.copy(sheetOpen = false) }
 
@@ -125,6 +132,7 @@ class WeatherViewModel(
     }
 
     fun onPlacePicked(place: WeatherPlace) {
+        analytics.logEvent(AnalyticsEvent.WeatherTownPicked)
         repository.setPlace(place)
         local.update { it.copy(sheetOpen = false, search = TownSearch()) }
     }

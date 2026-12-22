@@ -1,0 +1,47 @@
+appId: io.github.shyakdas.bageecha
+---
+# Signs in with a Firebase test phone number (Authentication > Sign-in method > Phone > Phone
+# numbers for testing). No text message is sent; the code is the one set in the console.
+- runFlow: launch_fresh.yaml
+- scrollUntilVisible:
+    element: "Get started"
+- tapOn: "Get started"
+- extendedWaitUntil:
+    visible: "Sign in to your garden"
+    timeout: 10000
+- tapOn: "10-digit mobile number"
+- inputText: ${TEST_PHONE}
+- tapOn: "Send code"
+- extendedWaitUntil:
+    visible: "Enter the code"
+    timeout: 30000
+# The code goes in with Bageecha's own keypad, which sits below the six code boxes.
+- tapOn:
+    text: ${TEST_CODE.charAt(0)}
+    below: "Digit 6"
+- tapOn:
+    text: ${TEST_CODE.charAt(1)}
+    below: "Digit 6"
+- tapOn:
+    text: ${TEST_CODE.charAt(2)}
+    below: "Digit 6"
+- tapOn:
+    text: ${TEST_CODE.charAt(3)}
+    below: "Digit 6"
+- tapOn:
+    text: ${TEST_CODE.charAt(4)}
+    below: "Digit 6"
+- tapOn:
+    text: ${TEST_CODE.charAt(5)}
+    below: "Digit 6"
+- tapOn:
+    text: "Verify.*"
+    optional: true
+- extendedWaitUntil:
+    visible: "Today"
+    timeout: 30000
+- runFlow:
+    when:
+      visible: "Skip tips"
+    commands:
+      - tapOn: "Skip tips"

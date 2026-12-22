@@ -35,6 +35,10 @@ sends saved changes when the network is back (in the background too, after the a
      debug tokens. Keep these tokens private.
    Until a build is registered, the photo check says it couldn't name the plant.
 
+9. **App quality features (Analytics, Crashlytics, Performance, Remote Config, push, in-app updates,
+   review, announcements, A/B tests, App Distribution, Test Lab, end-to-end tests):** see
+   [docs/firebase-features.md](../docs/firebase-features.md) for each feature's console steps.
+
 ## Weather
 
 Today's temperature comes from [Open-Meteo](https://open-meteo.com), which needs no account or key.

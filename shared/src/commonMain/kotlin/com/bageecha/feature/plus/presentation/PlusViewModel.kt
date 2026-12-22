@@ -2,6 +2,9 @@ package com.bageecha.feature.plus.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.bageecha.core.analytics.AnalyticsEvent
+import com.bageecha.core.analytics.AnalyticsTracker
+import com.bageecha.core.analytics.NoOpAnalyticsTracker
 import com.bageecha.feature.plus.domain.BillingPeriod
 import com.bageecha.feature.plus.domain.PlusRepository
 import com.bageecha.feature.plus.domain.PlusStatus
@@ -18,6 +21,7 @@ data class PlusUiState(
 
 class PlusViewModel(
     plus: PlusRepository,
+    private val analytics: AnalyticsTracker = NoOpAnalyticsTracker,
 ) : ViewModel() {
     private val period = MutableStateFlow(BillingPeriod.Yearly)
 
@@ -26,6 +30,7 @@ class PlusViewModel(
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS), PlusUiState())
 
     fun onPeriodSelected(selected: BillingPeriod) {
+        if (period.value != selected) analytics.logEvent(AnalyticsEvent.PlusPeriodSelected(selected.name.lowercase()))
         period.value = selected
     }
 

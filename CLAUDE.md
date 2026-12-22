@@ -79,3 +79,15 @@ Detekt: `config/detekt/detekt.yml` (MagicNumber on, LongMethod 60, LongParameter
   `UNCalendarNotificationTrigger`s. Next-time math is `ReminderTimes`; the permission is `ui/notifications`.
 - Weather's place comes from the phone's rough location (`DeviceLocation`, bound per platform; iOS uses
   `iosApp/iosApp/CoreLocationBridge.swift`) or a town picked by name; `LocationAskRule` limits re-asks.
+
+## Firebase app quality features
+
+- Analytics, Crashlytics, Performance, Remote Config, force/soft update, in-app review, announcement
+  banner, push (topic `updates`), A/B tests and privacy switches: one list with files and console steps
+  in `docs/firebase-features.md`. Same design and names as Picmorrow's.
+- Log through `AnalyticsTracker` (injected, `NoOpAnalyticsTracker` default in ViewModels); add new events
+  to `core/analytics/AnalyticsEvent.kt` and the table in the doc. Never put plant names, notes, photos,
+  chat text or phone numbers in an event, trace or crash log.
+- Platform telemetry: Android `androidApp/.../di/AppModule.kt` (no-ops when `BuildConfig.FIREBASE_CONFIGURED`
+  is false), iOS `FirebaseSetup.swift` passes `IosFirebaseTelemetry` (or nil) to `BageechaIos.start`.
+- E2E: `.maestro/` flows, `.github/workflows/maestro.yml`; `firebase-qa.yml` for App Distribution and Test Lab.

@@ -1,0 +1,17 @@
+appId: io.github.shyakdas.bageecha
+name: Welcome shows the app and leads to sign-in
+tags:
+  - signed-out
+---
+- runFlow: subflows/launch_fresh.yaml
+- assertVisible: "Your garden, one list a day"
+- assertVisible: "Choose your language"
+# Language picks change the whole app; pick Hindi, check, then go back to English.
+- tapOn: "हिन्दी"
+- tapOn: "English"
+- scrollUntilVisible:
+    element: "Get started"
+- tapOn: "Get started"
+- extendedWaitUntil:
+    visible: "Sign in to your garden"
+    timeout: 10000

@@ -2,6 +2,12 @@ package com.bageecha.feature.settings.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.bageecha.core.analytics.AnalyticsEvent
+import com.bageecha.core.analytics.AnalyticsTracker
+import com.bageecha.core.analytics.NoOpAnalyticsTracker
+import com.bageecha.core.privacy.DataSharing
+import com.bageecha.core.privacy.DataSharingRepository
+import com.bageecha.core.privacy.InMemoryDataSharingRepository
 import com.bageecha.feature.auth.domain.AuthRepository
 import com.bageecha.feature.auth.domain.Owner
 import com.bageecha.feature.garden.domain.GardenRepository
@@ -26,6 +32,7 @@ data class SettingsUiState(
     val owner: Owner? = null,
     val plantCount: Int = 0,
     val settings: AppSettings = AppSettings(),
+    val dataSharing: DataSharing = DataSharing(),
     val isPlus: Boolean = false,
     val showLanguageSheet: Boolean = false,
     val showThemeSheet: Boolean = false,
@@ -34,12 +41,15 @@ data class SettingsUiState(
 /** The bottom sheet open over Settings, if any. */
 enum class SettingsSheet { Language, Theme }
 
+@Suppress("LongParameterList", "TooManyFunctions") // Defaults keep the tests short; Koin passes every dependency.
 class SettingsViewModel(
     private val settings: SettingsRepository,
     private val auth: AuthRepository,
     garden: GardenRepository,
     plus: PlusRepository,
     private val tips: TipsRepository,
+    private val dataSharing: DataSharingRepository = InMemoryDataSharingRepository(),
+    private val analytics: AnalyticsTracker = NoOpAnalyticsTracker,
 ) : ViewModel() {
     private val openSheet = MutableStateFlow<SettingsSheet?>(null)
     private val signedOutChannel = Channel<Unit>(Channel.BUFFERED)
@@ -50,36 +60,46 @@ class SettingsViewModel(
     val uiState: StateFlow<SettingsUiState> = combine(
         auth.owner,
         garden.observeStats(),
-        settings.settings,
+        combine(settings.settings, dataSharing.sharing) { current, sharing -> current to sharing },
         plus.status,
         openSheet,
-    ) { owner, stats, current, plusStatus, sheet ->
+    ) { owner, stats, (current, sharing), plusStatus, sheet ->
         SettingsUiState(
             owner = owner,
             plantCount = stats.plants,
             settings = current,
+            dataSharing = sharing,
             isPlus = plusStatus.isSubscribed,
             showLanguageSheet = sheet == SettingsSheet.Language,
             showThemeSheet = sheet == SettingsSheet.Theme,
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS), SettingsUiState())
 
-    fun onTextSize(textSize: TextSize) = settings.setTextSize(textSize)
+    fun onTextSize(textSize: TextSize) {
+        if (settings.settings.value.textSize != textSize) {
+            analytics.logEvent(AnalyticsEvent.TextSizeChanged(textSize.name.lowercase()))
+        }
+        settings.setTextSize(textSize)
+    }
 
     fun onOpenLanguages() {
+        analytics.logEvent(AnalyticsEvent.SheetOpened(AnalyticsEvent.Sheet.Language))
         openSheet.value = SettingsSheet.Language
     }
 
     fun onLanguagePicked(language: AppLanguage) {
+        analytics.logEvent(AnalyticsEvent.LanguageChanged(language.tag))
         settings.setLanguage(language)
         openSheet.value = null
     }
 
     fun onOpenThemes() {
+        analytics.logEvent(AnalyticsEvent.SheetOpened(AnalyticsEvent.Sheet.Theme))
         openSheet.value = SettingsSheet.Theme
     }
 
     fun onThemePicked(mode: ThemeMode) {
+        analytics.logEvent(AnalyticsEvent.ThemeChanged(mode.name.lowercase()))
         settings.setThemeMode(mode)
         openSheet.value = null
     }
@@ -88,12 +108,25 @@ class SettingsViewModel(
         openSheet.value = null
     }
 
-    fun onNotifications(on: Boolean) = settings.setNotificationsOn(on)
+    fun onNotifications(on: Boolean) {
+        analytics.logEvent(AnalyticsEvent.NotificationsToggled(on))
+        settings.setNotificationsOn(on)
+    }
+
+    /** Usage data (Analytics, Performance Monitoring). Not logged, so switching it off sends nothing. */
+    fun onUsageData(enabled: Boolean) = dataSharing.setUsageData(enabled)
+
+    /** Crash reports (Crashlytics). Not logged, like the usage data switch. */
+    fun onCrashReports(enabled: Boolean) = dataSharing.setCrashReports(enabled)
 
     /** Starts the first-run tips over; the first one shows straight away. */
-    fun onShowTipsAgain() = tips.reset()
+    fun onShowTipsAgain() {
+        analytics.logEvent(AnalyticsEvent.TipsRestarted)
+        tips.reset()
+    }
 
     fun onSignOut() {
+        analytics.logEvent(AnalyticsEvent.SignedOut)
         viewModelScope.launch {
             auth.signOut()
             signedOutChannel.send(Unit)

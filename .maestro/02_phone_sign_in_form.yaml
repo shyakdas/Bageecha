@@ -1,0 +1,20 @@
+appId: io.github.shyakdas.bageecha
+name: The phone sign-in form keeps a 10-digit number
+tags:
+  - signed-out
+---
+- runFlow: subflows/launch_fresh.yaml
+- scrollUntilVisible:
+    element: "Get started"
+- tapOn: "Get started"
+- extendedWaitUntil:
+    visible: "Sign in to your garden"
+    timeout: 10000
+- assertVisible: "IN +91"
+- tapOn: "10-digit mobile number"
+# The field keeps digits only, and at most ten of them.
+- inputText: "98765 43210 99"
+- assertVisible: "9876543210"
+- hideKeyboard
+- assertVisible: "Send code"
+- assertVisible: "Google"

@@ -1,0 +1,119 @@
+# Copyright (c) 2026 shyakdas
+
+# Builds the debug APK from main, sends it to testers through Firebase App Distribution, and lets
+# Firebase Test Lab's Robo crawler explore it on a virtual device. Needs two secrets; without them
+# the job builds the APK and skips the rest:
+#   FIREBASE_CONFIG              base64 of androidApp/google-services.json (already used by other jobs)
+#   FIREBASE_SERVICE_ACCOUNT     JSON key of a bageecha-756a2 service account with the roles
+#                                Firebase App Distribution Admin and Firebase Test Lab Admin
+# Optional repository variables:
+#   FIREBASE_TESTER_GROUPS       App Distribution group aliases, comma-separated (e.g. "family")
+#   TEST_LAB_DEVICE              gcloud --device value (default: model=MediumPhone.arm,version=34)
+
+name: Firebase - App Distribution & Test Lab
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: firebase-qa
+  cancel-in-progress: true
+
+jobs:
+  distribute-and-robo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    env:
+      FIREBASE_CONFIG: ${{ secrets.FIREBASE_CONFIG }}
+      APK_PATH: androidApp/build/outputs/apk/debug/androidApp-debug.apk
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Cache Gradle
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('**/*.gradle*', '**/*.toml') }}
+
+      - name: Check Firebase secrets
+        id: firebase
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          if [ -n "$FIREBASE_CONFIG" ] && [ -n "$FIREBASE_SERVICE_ACCOUNT" ]; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "available=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::FIREBASE_CONFIG or FIREBASE_SERVICE_ACCOUNT is not set. Building the APK only; App Distribution and Test Lab are skipped."
+          fi
+
+      - name: Build debug APK
+        run: |
+          chmod +x ./gradlew
+          ./gradlew :androidApp:assembleDebug
+
+      - name: Read Firebase app and project ids
+        if: steps.firebase.outputs.available == 'true'
+        id: ids
+        run: |
+          CONFIG=androidApp/google-services.json
+          APP_ID=$(jq -r '.client[] | select(.client_info.android_client_info.package_name == "io.github.shyakdas.bageecha") | .client_info.mobilesdk_app_id' "$CONFIG")
+          PROJECT_ID=$(jq -r '.project_info.project_id' "$CONFIG")
+          if [ -z "$APP_ID" ] || [ "$APP_ID" = "null" ]; then
+            echo "::error::io.github.shyakdas.bageecha is not in FIREBASE_CONFIG."
+            exit 1
+          fi
+          echo "app_id=$APP_ID" >> "$GITHUB_OUTPUT"
+          echo "project_id=$PROJECT_ID" >> "$GITHUB_OUTPUT"
+
+      - name: Authenticate to Google Cloud
+        if: steps.firebase.outputs.available == 'true'
+        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0
+        with:
+          credentials_json: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+
+      - name: Set up gcloud
+        if: steps.firebase.outputs.available == 'true'
+        uses: google-github-actions/setup-gcloud@aa5489c8933f4cc7a4f7d45035b3b1440c9c10db # v3.0.1
+
+      - name: Send to testers (App Distribution)
+        if: steps.firebase.outputs.available == 'true'
+        env:
+          APP_ID: ${{ steps.ids.outputs.app_id }}
+          TESTER_GROUPS: ${{ vars.FIREBASE_TESTER_GROUPS }}
+          COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
+        run: |
+          NOTES="$(printf '%s\n\n%s' "Build ${GITHUB_SHA::7} from main" "${COMMIT_MESSAGE:-Manual run}" | head -c 4000)"
+          ARGS=(appdistribution:distribute "$APK_PATH" --app "$APP_ID" --release-notes "$NOTES")
+          if [ -n "$TESTER_GROUPS" ]; then
+            ARGS+=(--groups "$TESTER_GROUPS")
+          fi
+          npx --yes firebase-tools@latest "${ARGS[@]}"
+
+      - name: Robo test (Test Lab)
+        if: steps.firebase.outputs.available == 'true'
+        env:
+          PROJECT_ID: ${{ steps.ids.outputs.project_id }}
+          DEVICE: ${{ vars.TEST_LAB_DEVICE || 'model=MediumPhone.arm,version=34,locale=en,orientation=portrait' }}
+        run: |
+          gcloud firebase test android run \
+            --project "$PROJECT_ID" \
+            --type robo \
+            --app "$APK_PATH" \
+            --device "$DEVICE" \
+            --timeout 5m \
+            --results-history-name bageecha-debug-robo

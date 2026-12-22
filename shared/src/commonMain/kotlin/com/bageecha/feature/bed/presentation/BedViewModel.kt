@@ -2,6 +2,9 @@ package com.bageecha.feature.bed.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.bageecha.core.analytics.AnalyticsEvent
+import com.bageecha.core.analytics.AnalyticsTracker
+import com.bageecha.core.analytics.NoOpAnalyticsTracker
 import com.bageecha.core.presentation.Load
 import com.bageecha.core.presentation.Retry
 import com.bageecha.core.presentation.valueOrNull
@@ -45,6 +48,7 @@ class BedViewModel(
     private val bedId: String,
     garden: GardenRepository,
     private val editor: BedEditor,
+    private val analytics: AnalyticsTracker = NoOpAnalyticsTracker,
 ) : ViewModel() {
     private val retry = Retry()
     private val edit = MutableStateFlow(BedEdit())
@@ -76,6 +80,7 @@ class BedViewModel(
         val name = edit.value.nameDraft.trim()
         if (name.isEmpty()) return
         edit.update { it.copy(dialog = null) }
+        analytics.logEvent(AnalyticsEvent.BedRenamed)
         viewModelScope.launch { editor.rename(bedId, name) }
     }
 
@@ -88,6 +93,7 @@ class BedViewModel(
         edit.update { it.copy(dialog = null, isDeleting = true) }
         viewModelScope.launch {
             editor.delete(bedId)
+            analytics.logEvent(AnalyticsEvent.BedDeleted)
             deletedChannel.send(Unit)
         }
     }
