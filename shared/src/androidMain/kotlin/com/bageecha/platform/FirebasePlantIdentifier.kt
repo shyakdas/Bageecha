@@ -19,14 +19,15 @@ internal class FirebasePlantIdentifier : PlantIdentifier {
         )
     }
 
-    override suspend fun identify(photoJpeg: ByteArray, languageTag: String): PlantGuess {
-        val photo = checkNotNull(BitmapFactory.decodeByteArray(photoJpeg, 0, photoJpeg.size)) { "Unreadable photo" }
-        val answer = model.generateContent(
-            content {
-                image(photo)
-                text(PlantIdPrompt.text(languageTag))
-            },
-        )
-        return PlantIdPrompt.parse(checkNotNull(answer.text) { "No answer" })
-    }
+    override suspend fun identify(photoJpeg: ByteArray, languageTag: String): PlantGuess =
+        loggingAiFailure("Plant name") {
+            val photo = checkNotNull(BitmapFactory.decodeByteArray(photoJpeg, 0, photoJpeg.size)) { "Unreadable photo" }
+            val answer = model.generateContent(
+                content {
+                    image(photo)
+                    text(PlantIdPrompt.text(languageTag))
+                },
+            )
+            PlantIdPrompt.parse(checkNotNull(answer.text) { "No answer" })
+        }
 }

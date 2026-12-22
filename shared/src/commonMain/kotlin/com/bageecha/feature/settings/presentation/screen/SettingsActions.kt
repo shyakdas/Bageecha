@@ -6,6 +6,7 @@ import com.bageecha.feature.settings.domain.ThemeMode
 
 /** Everything Settings can do, grouped so the screen takes one argument for it. */
 data class SettingsActions(
+    val onOpenProfile: () -> Unit = {},
     val onOpenPlus: () -> Unit = {},
     val onTextSize: (TextSize) -> Unit = {},
     val onOpenLanguages: () -> Unit = {},
@@ -14,5 +15,6 @@ data class SettingsActions(
     val onThemePicked: (ThemeMode) -> Unit = {},
     val onCloseSheet: () -> Unit = {},
     val onNotifications: (Boolean) -> Unit = {},
+    val onShowTips: () -> Unit = {},
     val onSignOut: () -> Unit = {},
 )

@@ -17,6 +17,9 @@ interface GardenRepository {
 
     fun observeStats(): Flow<GardenStats>
 
+    /** Every plant, sorted by name. */
+    fun observePlants(): Flow<List<Plant>>
+
     fun observePlant(plantId: String): Flow<Plant?>
 
     fun observeBed(bedId: String): Flow<BedWithPlants?>

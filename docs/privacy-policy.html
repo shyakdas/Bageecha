@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="How Bageecha, the plant care app, handles your information.">
+<title>Bageecha Privacy Policy</title>
+<style>
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.6; color: #1d2b22; background: #f6f8f2; margin: 0; }
+  main { max-width: 720px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { color: #1f4d33; font-size: 1.9rem; margin-bottom: 4px; }
+  h2 { color: #1f4d33; font-size: 1.2rem; margin-top: 32px; }
+  a { color: #2f7a4a; }
+  @media (prefers-color-scheme: dark) {
+    body { color: #e3ece5; background: #111a14; }
+    h1, h2 { color: #b9e3c4; }
+    a { color: #8fd4a3; }
+  }
+</style>
+</head>
+<body>
+<main>
+<h1>Bageecha Privacy Policy</h1>
+<p><strong>Effective date:</strong> 22 December 2026</p>
+
+<p>Bageecha helps you look after the plants in your garden. To do that it keeps your garden in your own account, and it sends a photo, a question or your rough location to an online service only when you use the feature that needs it. Bageecha does not sell your information and shows no ads.</p>
+
+<h2>Your account</h2>
+<p>You sign in with your phone number or your Google account through Firebase Authentication, a Google service. Bageecha keeps your name, your phone number or email address, and how you signed in, so that your garden opens on any phone where you sign in.</p>
+
+<h2>Your garden</h2>
+<p>Your plants, beds, reminders, care history and app settings are stored in Cloud Firestore, a Google database, under your account. A copy stays on your phone so the app works offline. Only you can read or change your garden.</p>
+
+<h2>Photos and the plant helper</h2>
+<p>When you take a photo to name a plant or check its health, or ask the plant helper a question, the photo or the question and the details of that plant are sent to Google's Gemini model through Firebase AI Logic, and the answer comes back to the app. Bageecha does not save your photos. On Google's free tier, Google may use what is sent to improve its products, as described in the <a href="https://ai.google.dev/gemini-api/terms">Gemini API terms</a>. Please do not photograph people or private documents.</p>
+
+<h2>Location and weather</h2>
+<p>If you allow it, Bageecha reads your approximate location (never your exact location) to show the weather for your garden. The rounded position is sent to <a href="https://open-meteo.com/">Open-Meteo</a>, a free weather service, and the town name is kept on your phone. If you say no, you can pick a town by name instead, and only that town is sent. You can turn location off at any time in your phone's settings.</p>
+
+<h2>Permissions</h2>
+<ul>
+  <li><strong>Camera:</strong> to take a photo of a plant in the app's own camera, only when you tap the camera button. You can also pick a photo from your gallery instead; a picked photo is sent the same way and is not saved. Picking a photo needs no gallery permission: you choose the one photo to share.</li>
+  <li><strong>Approximate location:</strong> for the weather, only if you allow it.</li>
+  <li><strong>Microphone and speech recognition:</strong> to ask the plant helper by voice, only after you tap the microphone button. The phone's own speech service (Google's on Android, Apple's on iPhone) turns what you say into text, which is then sent as your question.</li>
+  <li><strong>Notifications:</strong> for your watering and care reminders.</li>
+  <li><strong>Internet:</strong> to keep your garden in step across your phones.</li>
+</ul>
+
+<h2>App quality</h2>
+<p>Bageecha uses Firebase Crashlytics and Google Analytics for Firebase to learn when the app crashes and which screens are used, so problems can be fixed. These reports do not include your plants, photos or questions. Bageecha does not use the advertising ID. Firebase App Check confirms that requests come from the real app.</p>
+
+<h2>Keeping and deleting data</h2>
+<p>Your garden is kept while your account exists. You can delete a plant or a reminder in the app at any time, and its history goes with it. To delete your account and everything in it, <a href="https://github.com/shyakdas/Bageecha/issues/new">open an issue on GitHub</a> asking for deletion, without posting personal details there, and it will be handled within 30 days.</p>
+
+<h2>Children</h2>
+<p>Bageecha is not made for children under 13 and does not knowingly collect their information.</p>
+
+<h2>Changes to this policy</h2>
+<p>If this policy changes, the new version will be posted on this page with a new effective date.</p>
+
+<h2>Contact</h2>
+<p>For questions about this policy, <a href="https://github.com/shyakdas/Bageecha/issues/new">open an issue on GitHub</a>.</p>
+</main>
+</body>
+</html>

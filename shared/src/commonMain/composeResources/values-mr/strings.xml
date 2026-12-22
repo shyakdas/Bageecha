@@ -6,12 +6,10 @@
 
     <!-- AI badges: every AI answer says it is AI and where it ran. -->
     <string name="ai_on_phone">AI · याच फोनवर</string>
-    <string name="ai_check_on_phone">AI तपासणी · याच फोनवर</string>
-    <string name="ai_result_on_phone">AI निकाल · याच फोनवर</string>
-    <string name="ai_answer_on_phone">AI उत्तर · याच फोनवर</string>
     <string name="ai_short">AI</string>
     <string name="ai_phone">फोन AI</string>
     <string name="ai_cloud">क्लाउड AI</string>
+    <string name="ai_gemini_cloud">AI · Gemini, क्लाउडवर</string>
 
     <!-- Bottom navigation -->
     <string name="nav_today">आज</string>
@@ -88,25 +86,27 @@
     <string name="weather_search_failed">आत्ता शोधता आलं नाही. इंटरनेट तपासून पुन्हा प्रयत्न करा.</string>
     <string name="weather_nothing_found">या नावाचं गाव सापडलं नाही. दुसरं स्पेलिंग वापरून पाहा.</string>
     <string name="weather_source">हवामान Open-Meteo कडून.</string>
+    <string name="weather_your_area">तुमचा परिसर</string>
+    <string name="weather_location_title">तुमच्या बागेचं हवामान पाहायचं?</string>
+    <string name="weather_location_body">तुमच्या बागेचं हवामान आणि पाणी देण्याच्या टिप्स दाखवण्यासाठी Bageecha तुमचं अंदाजे लोकेशन वापरतं.</string>
+    <string name="weather_location_settings">Bageecha साठी लोकेशन बंद आहे. सेटिंग्ज उघडण्यासाठी परवानगी द्या दाबा आणि ते सुरू करा.</string>
+    <string name="weather_location_allow">परवानगी द्या</string>
+    <string name="weather_location_not_now">आत्ता नको</string>
 
     <!-- Scan -->
     <string name="scan_title_health">तब्येत तपासणी</string>
-    <string name="scan_title_identify">हे कोणते झाड आहे</string>
-    <string name="scan_title_sticker">झाडाचा स्टिकर</string>
-    <string name="scan_checking">तपासत आहे… %1$d%</string>
-    <string name="scan_done">झाले</string>
-    <string name="scan_mode_health">तब्येत</string>
-    <string name="scan_mode_identify">ओळखा</string>
-    <string name="scan_mode_sticker">स्टिकर</string>
-    <string name="scan_flash">फ्लॅश</string>
+    <string name="scan_intro_title">तुमच्या झाडाचे आरोग्य तपासा</string>
+    <string name="scan_intro_body">पानांचा स्पष्ट फोटो घ्या. Gemini कीड, रोग आणि पाण्याच्या अडचणी पाहून काय करायचे ते सांगतो. फोटो सेव्ह होत नाही.</string>
+    <string name="scan_which_plant">हे तुमचे कोणते झाड आहे? (हवे असल्यास)</string>
+    <string name="scan_looking">तुमचे झाड तपासत आहोत…</string>
+    <string name="scan_failed">आत्ता झाड तपासता आले नाही. इंटरनेट पाहा आणि पुन्हा प्रयत्न करा.</string>
+    <string name="scan_what_to_do">काय करावे</string>
     <string name="scan_again">पुन्हा तपासा</string>
     <string name="scan_needs_care">काळजी हवी</string>
     <string name="scan_looks_fine">ठीक दिसते</string>
     <string name="scan_sure">%1$d% खात्री</string>
-    <string name="scan_second_opinion">तुमच्या फोनवर तपासले. दुसरे मत हवे? Plus वापरून पाहा</string>
     <string name="scan_see_what_to_do">काय करायचे ते पाहा</string>
     <string name="scan_ask">याबद्दल विचारा</string>
-    <string name="scan_camera_preview">कॅमेरा प्रिव्ह्यू</string>
 
     <!-- Plant detail -->
     <string name="plant_sticker">स्टिकर %1$s</string>
@@ -141,6 +141,7 @@
     <string name="talk_start">बोलायला सुरुवात करा</string>
     <string name="talk_send">पाठवा</string>
     <string name="talk_typing">लिहित आहे</string>
+    <string name="talk_failed">आत्ता उत्तर देता आले नाही. इंटरनेट पाहा आणि पुन्हा प्रयत्न करा.</string>
 
     <!-- Reminders -->
     <string name="reminders_title">रिमाइंडर</string>
@@ -174,6 +175,7 @@
     <string name="garden_plants_count">%1$d झाडे</string>
     <string name="garden_need_care_count">%1$d ना काळजी हवी</string>
     <string name="garden_health">तब्येत %1$d%</string>
+    <string name="garden_beds_hint">बेड म्हणजे रोपांचा एक गट, जसे बाल्कनीतील कुंड्या किंवा पुढच्या बागेतील वाफा. बेडवर टॅप करून त्यातील रोपे पाहा, नाव बदला किंवा तो काढा.</string>
 
     <!-- Add a plant -->
     <string name="add_title">झाड जोडा</string>
@@ -208,9 +210,15 @@
     <string name="settings_text_note">फोनचा फॉन्ट साइज वाढवला की अक्षरेही मोठी होतात.</string>
     <string name="settings_language">भाषा</string>
     <string name="settings_ai_helper">AI मदतनीस</string>
-    <string name="settings_ai_helper_value">याच फोनवर, लवकरच येत आहे</string>
+    <string name="settings_ai_helper_value">Gemini, ऑनलाइन</string>
     <string name="settings_notifications">नोटिफिकेशन</string>
+    <string name="settings_show_tips">टिप्स पुन्हा दाखवा</string>
+    <string name="settings_show_tips_value">सुरू करा</string>
     <string name="settings_sign_out">साइन आउट</string>
+    <string name="profile_title">प्रोफाइल</string>
+    <string name="profile_open">तुमची प्रोफाइल उघडा</string>
+    <string name="profile_privacy">प्रायव्हसी पॉलिसी</string>
+    <string name="profile_version">ॲप आवृत्ती</string>
     <string name="settings_language_title">ॲपची भाषा</string>
     <string name="settings_language_body">ॲप, काळजीच्या टिपा आणि आवाजातल्या गप्पा याच भाषेत असतील.</string>
     <string name="settings_theme">थीम</string>
@@ -263,13 +271,30 @@
     <string name="state_try_again">पुन्हा प्रयत्न करा</string>
     <string name="state_retry">पुन्हा करा</string>
     <string name="state_save_failed">हा बदल सेव्ह झाला नाही. कदाचित तुमचे अकाउंट साइन आउट झाले असेल.</string>
-    <string name="state_ai_soon_title">लवकरच येत आहे</string>
-    <string name="state_ai_soon_body">हे तुमच्या फोनवर चालते आणि त्यासाठी झाडांचे मॉडेल लागते, जे पुढच्या अपडेटमध्ये येईल. तोपर्यंत तुम्ही “आज” मधून झाडे तपासली असे नोंदवू शकता.</string>
     <string name="today_empty_title">तुमची बाग रिकामी आहे</string>
     <string name="today_empty_body">तुमचे पहिले झाड जोडा. ज्या दिवशी त्याला पाणी हवे असेल, त्या दिवशी ते इथे दिसेल.</string>
     <string name="today_first_title">एका झाडापासून सुरुवात करा</string>
     <string name="today_first_body">त्याला नाव द्या, वाफा निवडा आणि किती दिवसांनी पाणी हवे ते सांगा. बाकी गोष्टी कधीही जोडता येतील.</string>
     <string name="today_first_button">तुमचे पहिले झाड जोडा</string>
+    <string name="tips_step">पायरी %1$d / %2$d</string>
+    <string name="tips_show_me">दाखवा</string>
+    <string name="tips_got_it">ठीक आहे</string>
+    <string name="tips_next">पुढे</string>
+    <string name="tips_skip">टिप्स वगळा</string>
+    <string name="tips_not_now">आत्ता नको</string>
+    <string name="tips_add_plant_title">तुमचे पहिले झाड जोडा</string>
+    <string name="tips_add_plant_body">झाड जोडण्यासाठी हिरव्या वर्तुळातले बटण दाबा. फक्त त्याचे नाव द्या.</string>
+    <string name="tips_add_plant_tab_body">झाडे बाग मध्ये जोडली जातात. तिथे जाण्यासाठी हिरवे वर्तुळ दाबा.</string>
+    <string name="tips_reminder_title">पाण्याचा रिमाइंडर लावा</string>
+    <string name="tips_reminder_body">वेळ निवडण्यासाठी इथे दाबा. पाणी कधी द्यायचे याची आम्ही आठवण करून देऊ.</string>
+    <string name="tips_reminder_tab_body">पाणी कधी द्यायचे ते रिमाइंडर सांगतात. एक लावण्यासाठी इथे दाबा.</string>
+    <string name="tips_today_title">पाणी द्या आणि खूण करा</string>
+    <string name="tips_today_water_body">या झाडाला पाणी दिल्यावर पाणी दिले हे बटण दाबा.</string>
+    <string name="tips_today_list_body">ही आजची यादी आहे. कोणत्या झाडांना पाणी हवे ते रोज इथे दिसते.</string>
+    <string name="tips_today_tab_body">कोणत्या झाडांना पाणी हवे ते आज मध्ये दिसते. पाहण्यासाठी इथे दाबा.</string>
+    <string name="tips_health_title">आजारी झाड तपासा</string>
+    <string name="tips_health_body">पाने पिवळी किंवा डागाळलेली आहेत? गोल बटण दाबून झाडाचा फोटो घ्या.</string>
+    <string name="tips_health_tab_body">आजारी झाड आज मधल्या गोल बटणाने तपासता येते. आधी इथे दाबा.</string>
     <string name="today_none_water">आज कोणत्याही झाडाला पाणी द्यायचे नाही</string>
     <string name="today_none_check">आज कोणतेही झाड तपासायचे नाही</string>
     <string name="today_none_feed">आज कोणत्याही झाडाला खत द्यायचे नाही</string>
@@ -294,6 +319,15 @@
     <string name="bed_empty_body">एक झाड जोडा आणि त्यासाठी हा वाफा निवडा.</string>
     <string name="bed_missing_title">वाफा सापडला नाही</string>
     <string name="bed_missing_body">कदाचित तो दुसऱ्या फोनवरून काढला गेला असेल.</string>
+    <string name="bed_rename">बेडचे नाव बदला</string>
+    <string name="bed_rename_label">बेडचे नाव</string>
+    <string name="bed_rename_save">सेव्ह करा</string>
+    <string name="bed_cancel">रद्द करा</string>
+    <string name="bed_delete">बेड काढा</string>
+    <string name="bed_delete_title">%1$s काढायचा?</string>
+    <string name="bed_delete_body_plants">यातील %1$d रोपे आणि त्यांचा काळजीचा इतिहासही काढला जाईल. हे परत आणता येणार नाही.</string>
+    <string name="bed_delete_body_empty">या बेडमध्ये एकही रोप नाही, त्यामुळे दुसरे काहीही काढले जाणार नाही.</string>
+    <string name="bed_delete_confirm">काढा</string>
     <string name="plant_missing_title">झाड सापडले नाही</string>
     <string name="plant_missing_body">कदाचित ते दुसऱ्या फोनवरून काढले गेले असेल.</string>
     <string name="plant_not_watered">अजून पाणी दिले नाही</string>
@@ -321,6 +355,19 @@
     <string name="add_photo_retake">पुन्हा काढा</string>
     <string name="add_photo_not_plant">या फोटोत रोप दिसलं नाही. पानांच्या जवळून पुन्हा काढा.</string>
     <string name="add_photo_failed">आत्ता रोप ओळखता आलं नाही. इंटरनेट तपासा, किंवा स्वतः भरा.</string>
+    <string name="camera_hint">रोप फ्रेमच्या आत ठेवा</string>
+    <string name="camera_close">कॅमेरा बंद करा</string>
+    <string name="camera_light_on">लाइट चालू करा</string>
+    <string name="camera_light_off">लाइट बंद करा</string>
+    <string name="camera_gallery">गॅलरीतून निवडा</string>
+    <string name="camera_use">हा फोटो वापरा</string>
+    <string name="camera_failed">फोटो काढता आला नाही. कृपया पुन्हा प्रयत्न करा.</string>
+    <string name="camera_access_title">कॅमेऱ्याला परवानगी द्या</string>
+    <string name="camera_access_body">रोपाचा फोटो काढण्यासाठी Bageecha ला कॅमेरा हवा आहे. तुम्ही गॅलरीतूनही फोटो निवडू शकता.</string>
+    <string name="camera_access_settings">Bageecha साठी कॅमेरा बंद आहे. सेटिंग्ज उघडून तो सुरू करा, किंवा गॅलरीतून फोटो निवडा.</string>
+    <string name="camera_allow">कॅमेरा सुरू करा</string>
+    <string name="camera_open_settings">सेटिंग्ज उघडा</string>
+    <string name="camera_unavailable">आत्ता कॅमेरा वापरता येत नाही. तुम्ही गॅलरीतून फोटो निवडू शकता.</string>
     <string name="add_bed_hint">वाफा, जसे गच्चीवरच्या कुंड्या</string>
     <string name="add_default_bed">माझी बाग</string>
     <string name="add_feed_every">किती दिवसांनी खत</string>

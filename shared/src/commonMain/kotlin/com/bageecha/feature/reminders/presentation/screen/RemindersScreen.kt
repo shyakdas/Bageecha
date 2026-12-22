@@ -37,6 +37,8 @@ import com.bageecha.feature.reminders.presentation.RemindersUiState
 import com.bageecha.feature.reminders.presentation.components.DayStrip
 import com.bageecha.feature.reminders.presentation.components.NewReminderSheet
 import com.bageecha.feature.reminders.presentation.components.ReminderRow
+import com.bageecha.feature.tips.domain.TipId
+import com.bageecha.feature.tips.presentation.coachTarget
 import com.bageecha.resources.Res
 import com.bageecha.resources.reminders_add
 import com.bageecha.resources.reminders_empty
@@ -161,7 +163,11 @@ private fun RemindersHeader(
             onClick = onAdd,
             shape = Shapes.Small,
             color = Lime,
-            modifier = Modifier.size(48.dp).softShadow(Shapes.Small, 6.dp).semantics { contentDescription = addLabel },
+            modifier = Modifier
+                .size(48.dp)
+                .softShadow(Shapes.Small, 6.dp)
+                .semantics { contentDescription = addLabel }
+                .coachTarget(TipId.AddReminder, onAdd),
         ) {
             Box(contentAlignment = Alignment.Center) {
                 Icon(Icons.Rounded.Add, contentDescription = null, tint = OnLime)

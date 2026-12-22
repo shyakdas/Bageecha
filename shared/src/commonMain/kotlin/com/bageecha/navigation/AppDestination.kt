@@ -42,4 +42,7 @@ sealed interface AppDestination {
 
     @Serializable
     data object Plus : AppDestination
+
+    @Serializable
+    data object Profile : AppDestination
 }

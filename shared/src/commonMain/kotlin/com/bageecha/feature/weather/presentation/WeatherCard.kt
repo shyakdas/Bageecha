@@ -29,6 +29,7 @@ import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -56,7 +57,9 @@ import com.bageecha.resources.weather_tip_dry
 import com.bageecha.resources.weather_tip_hot
 import com.bageecha.resources.weather_tip_mild
 import com.bageecha.resources.weather_tip_rain
+import com.bageecha.resources.weather_your_area
 import com.bageecha.ui.components.PrimaryButton
+import com.bageecha.ui.location.rememberLocationPermission
 import com.bageecha.ui.theme.Card
 import com.bageecha.ui.theme.CareInk
 import com.bageecha.ui.theme.CareWash
@@ -73,14 +76,30 @@ import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
-/** Today's weather line for the owner's town, or an offer to add the town. Tapping it changes the town. */
+/**
+ * Today's weather line for the phone's rough location or the owner's town, or an offer to add the
+ * town. Tapping it changes the town. With no town and no location permission, it asks for location
+ * (a short note first, then the phone's own prompt or Settings).
+ */
 @Composable
 fun WeatherCard(
     modifier: Modifier = Modifier,
     viewModel: WeatherViewModel = koinViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val permission = rememberLocationPermission()
+    LaunchedEffect(permission.isGranted) { viewModel.onLocationAccess(permission.isGranted) }
     WeatherChip(state, onClick = viewModel::onOpenSheet, modifier = modifier)
+    if (state.askLocation) {
+        LocationAskDialog(
+            phoneCanAsk = permission.canAskPhone,
+            onAllow = {
+                viewModel.onLocationAskAnswered()
+                if (permission.canAskPhone) permission.request() else permission.openSettings()
+            },
+            onNotNow = viewModel::onLocationAskAnswered,
+        )
+    }
     if (state.showSheet) {
         TownSheet(
             search = state.search,
@@ -101,7 +120,7 @@ fun WeatherChip(
     val weather = state.weather
     val (icon, text) = when {
         weather != null -> weather.tip.icon to weatherLine(weather)
-        state.hasPlace -> Icons.Rounded.Thermostat to stringResource(Res.string.weather_loading)
+        state.hasPlace || state.isLocating -> Icons.Rounded.Thermostat to stringResource(Res.string.weather_loading)
         else -> Icons.Rounded.LocationOn to stringResource(Res.string.weather_add_town)
     }
     Row(
@@ -121,7 +140,9 @@ fun WeatherChip(
 @Composable
 private fun weatherLine(weather: Weather): String {
     val tip = stringResource(weather.tip.text)
-    return stringResource(Res.string.weather_line, weather.temperatureCelsius, weather.place.name, tip)
+    // A place from the phone's location that couldn't be named.
+    val place = weather.place.name.ifBlank { stringResource(Res.string.weather_your_area) }
+    return stringResource(Res.string.weather_line, weather.temperatureCelsius, place, tip)
 }
 
 private val WeatherTip.text: StringResource

@@ -6,6 +6,8 @@ import com.bageecha.feature.settings.domain.AppLanguage
 import com.bageecha.feature.settings.domain.TextSize
 import com.bageecha.feature.settings.domain.ThemeMode
 import com.bageecha.feature.settings.presentation.SettingsViewModel
+import com.bageecha.feature.tips.data.StoredTipsRepository
+import com.bageecha.feature.tips.domain.TipStep
 import com.bageecha.testing.FixedClock
 import com.bageecha.testing.InMemoryDocumentStore
 import com.bageecha.testing.MainDispatcherTest
@@ -28,12 +30,14 @@ class SettingsViewModelTest : MainDispatcherTest() {
     private val auth = TestAuthRepository()
     private val phone = MemoryKeyValueStore()
     private val settings = StoredSettingsRepository(phone)
+    private val tips = StoredTipsRepository(phone)
 
     private fun viewModel() = SettingsViewModel(
         settings,
         auth,
         testGarden(store, auth),
         FirestorePlusRepository(store, auth, FixedClock),
+        tips,
     )
 
     @Test
@@ -96,5 +100,18 @@ class SettingsViewModelTest : MainDispatcherTest() {
         advanceUntilIdle()
         assertFalse(vm.uiState.value.showThemeSheet)
         assertEquals(ThemeMode.Dark, vm.uiState.value.settings.themeMode)
+    }
+
+    @Test
+    fun showTipsAgainStartsTheGuideOver() = runTest {
+        tips.markDone(TipStep.AddPlant)
+        tips.finish()
+        val vm = viewModel()
+        vm.onShowTipsAgain()
+
+        val reopened = StoredTipsRepository(phone).progress.value
+        assertTrue(reopened.started)
+        assertFalse(reopened.finished)
+        assertTrue(reopened.done.isEmpty())
     }
 }

@@ -1,10 +1,15 @@
 package com.bageecha.screens
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Rect
 import app.cash.paparazzi.DeviceConfig
 import app.cash.paparazzi.Paparazzi
 import com.bageecha.feature.addplant.presentation.AddPlantUiState
 import com.bageecha.feature.addplant.presentation.screen.AddPlantActions
 import com.bageecha.feature.addplant.presentation.screen.AddPlantScreen
+import com.bageecha.feature.assistant.domain.HealthCheck
 import com.bageecha.feature.auth.domain.Owner
 import com.bageecha.feature.auth.domain.SignInMethod
 import com.bageecha.feature.auth.domain.SignInProblem
@@ -28,14 +33,21 @@ import com.bageecha.feature.plus.presentation.PlusUiState
 import com.bageecha.feature.plus.presentation.screen.PlusScreen
 import com.bageecha.feature.reminders.presentation.RemindersUiState
 import com.bageecha.feature.reminders.presentation.screen.RemindersScreen
+import com.bageecha.feature.scan.presentation.HealthCheckState
+import com.bageecha.feature.scan.presentation.PlantChoice
 import com.bageecha.feature.scan.presentation.ScanUiState
 import com.bageecha.feature.scan.presentation.screen.ScanScreen
 import com.bageecha.feature.settings.presentation.SettingsUiState
+import com.bageecha.feature.settings.presentation.screen.ProfileScreen
 import com.bageecha.feature.settings.presentation.screen.SettingsActions
 import com.bageecha.feature.settings.presentation.screen.SettingsScreen
 import com.bageecha.feature.talk.presentation.ChatMessage
 import com.bageecha.feature.talk.presentation.TalkUiState
 import com.bageecha.feature.talk.presentation.screen.TalkScreen
+import com.bageecha.feature.tips.domain.TipButton
+import com.bageecha.feature.tips.domain.TipId
+import com.bageecha.feature.tips.domain.TipStep
+import com.bageecha.feature.tips.presentation.components.CoachMark
 import com.bageecha.feature.today.presentation.ActionTab
 import com.bageecha.feature.today.presentation.Greeting
 import com.bageecha.feature.today.presentation.TodayUiState
@@ -57,6 +69,11 @@ class ScreensScreenshotTest {
 
     private val day = LocalDate(2026, 12, 21)
     private val week = (0 until 7).map { day.plus(DatePeriod(days = it)) }
+    private val scanPlants = listOf(
+        PlantChoice("rose", "Desi rose", PlantKind.Rose),
+        PlantChoice("tulsi", "Tulsi", PlantKind.Tulsi),
+        PlantChoice("money", "Money plant", PlantKind.Money),
+    )
 
     @Test
     fun opening() = paparazzi.stillSnapshot { OpeningScreen() }
@@ -132,14 +149,83 @@ class ScreensScreenshotTest {
         )
     }
 
+    /** The first tip on a new garden: the add-plant button in the spotlight, the card under it. */
+    @Test
+    fun firstTip() = paparazzi.stillSnapshot {
+        Box(Modifier.fillMaxSize()) {
+            TodayScreen(
+                TodayUiState(
+                    now = LocalDateTime(day, LocalTime(18, 30)),
+                    greeting = Greeting.Evening,
+                    hasPlants = false,
+                    isLoading = false,
+                    ownerInitial = "A",
+                ),
+                {},
+                {},
+                {},
+                {},
+                {},
+            )
+            CoachMark(
+                step = TipStep.AddPlant,
+                target = TipId.AddPlant,
+                targetBounds = Rect(left = 110f, top = 1480f, right = 970f, bottom = 1634f),
+                button = TipButton.ShowMe,
+                stepNumber = 1,
+                stepCount = TipStep.entries.size,
+                isLastStep = false,
+                onPrimary = {},
+                onSkip = {},
+                onTargetTap = {},
+            )
+        }
+    }
+
     @Test
     fun todayFailed() = paparazzi.stillSnapshot {
         TodayScreen(TodayUiState(isLoading = false, loadFailed = true), {}, {}, {}, {}, {})
     }
 
     @Test
-    fun scanComingSoon() = paparazzi.stillSnapshot {
-        ScanScreen(ScanUiState(isAvailable = false), {}, {}, {}, {}, {}, {}, {})
+    fun scan() = paparazzi.stillSnapshot {
+        ScanScreen(ScanUiState(plants = scanPlants), {}, {}, {}, {}, {}, {})
+    }
+
+    @Test
+    fun scanResult() = paparazzi.stillSnapshot {
+        ScanScreen(
+            state = ScanUiState(
+                check = HealthCheckState.Done(
+                    photo = byteArrayOf(),
+                    check = HealthCheck(
+                        isPlant = true,
+                        plantName = "Rose",
+                        title = "Black spot",
+                        needsCare = true,
+                        confidencePercent = 86,
+                        steps = listOf(
+                            "Pick off the spotted leaves and throw them away.",
+                            "Water the soil in the morning, not the leaves.",
+                            "Spray neem oil once a week for three weeks.",
+                        ),
+                    ),
+                ),
+                plants = scanPlants,
+                selectedPlantId = "rose",
+            ),
+            onClose = {},
+            onTakePhoto = {},
+            onRetry = {},
+            onPlantPicked = {},
+            onSeeWhatToDo = {},
+            onAsk = {},
+        )
+    }
+
+    @Test
+    fun scanFailed() = paparazzi.stillSnapshot {
+        ScanScreen(ScanUiState(check = HealthCheckState.Failed(byteArrayOf())), {}, {}, {}, {}, {}, {})
     }
 
     @Test
@@ -166,10 +252,17 @@ class ScreensScreenshotTest {
                 messages = listOf(
                     ChatMessage(0, fromOwner = true, text = "Why are there black spots on the leaves?"),
                     ChatMessage(1, fromOwner = false, text = "It looks like black spot. Take off the spotted leaves."),
+                    ChatMessage(2, fromOwner = true, text = "Should I spray something?"),
+                    ChatMessage(3, fromOwner = false, text = "", failed = true),
                 ),
+                draft = "How often should I feed it?",
             ),
+            canTalk = true,
             onBack = {},
             onAsk = {},
+            onDraftChanged = {},
+            onSend = {},
+            onRetry = {},
             onMicTapped = {},
         )
     }
@@ -262,6 +355,16 @@ class ScreensScreenshotTest {
         SettingsScreen(
             state = SettingsUiState(owner = Owner("owner-1", "Asha", SignInMethod.Google), plantCount = 57),
             actions = SettingsActions(),
+        )
+    }
+
+    @Test
+    fun profile() = paparazzi.stillSnapshot {
+        ProfileScreen(
+            state = SettingsUiState(owner = Owner("owner-1", "Asha", SignInMethod.Google), plantCount = 57),
+            onBack = {},
+            onSignOut = {},
+            appVersion = "1.0.0 (1)",
         )
     }
 

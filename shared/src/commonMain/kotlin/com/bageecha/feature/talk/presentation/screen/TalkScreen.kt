@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -37,7 +38,6 @@ import com.bageecha.resources.talk_helper
 import com.bageecha.resources.talk_languages
 import com.bageecha.resources.talk_today
 import com.bageecha.ui.components.AiBadge
-import com.bageecha.ui.components.AiComingSoon
 import com.bageecha.ui.components.BackButton
 import com.bageecha.ui.components.ChoiceChip
 import com.bageecha.ui.components.PlantArt
@@ -52,12 +52,19 @@ import com.bageecha.ui.theme.Paper
 import com.bageecha.ui.theme.Shapes
 import org.jetbrains.compose.resources.stringResource
 
-/** Talk to the plant helper by voice, or tap a ready question. */
+/**
+ * Ask the plant helper about one plant: type, tap a ready question or, where [canTalk], speak.
+ * Gemini answers in the app's language.
+ */
 @Composable
 fun TalkScreen(
     state: TalkUiState,
+    canTalk: Boolean,
     onBack: () -> Unit,
     onAsk: (String) -> Unit,
+    onDraftChanged: (String) -> Unit,
+    onSend: () -> Unit,
+    onRetry: () -> Unit,
     onMicTapped: () -> Unit,
 ) {
     val listState = rememberLazyListState()
@@ -65,12 +72,8 @@ fun TalkScreen(
         val last = listState.layoutInfo.totalItemsCount - 1
         if (last >= 0) listState.animateScrollToItem(last)
     }
-    Column(Modifier.fillMaxSize().background(Paper).statusBarsPadding().navigationBarsPadding()) {
+    Column(Modifier.fillMaxSize().background(Paper).statusBarsPadding().navigationBarsPadding().imePadding()) {
         TalkHeader(state, onBack)
-        if (!state.isAvailable) {
-            AiComingSoon(onBack, Modifier.weight(1f).padding(Dimens.ScreenPadding))
-            return@Column
-        }
         LazyColumn(
             state = listState,
             modifier = Modifier.weight(1f).fillMaxWidth(),
@@ -87,10 +90,10 @@ fun TalkScreen(
                     )
                 }
             }
-            items(state.messages, key = { it.id }) { message -> ChatBubble(message, Modifier.animateItem()) }
+            items(state.messages, key = { it.id }) { message -> ChatBubble(message, onRetry, Modifier.animateItem()) }
             if (state.isTyping) item(key = "typing") { TypingDots() }
         }
-        TalkFooter(state, onAsk, onMicTapped)
+        TalkFooter(state, canTalk, onAsk, onDraftChanged, onSend, onMicTapped)
     }
 }
 
@@ -125,7 +128,10 @@ private fun TalkHeader(
 @Composable
 private fun TalkFooter(
     state: TalkUiState,
+    canTalk: Boolean,
     onAsk: (String) -> Unit,
+    onDraftChanged: (String) -> Unit,
+    onSend: () -> Unit,
     onMicTapped: () -> Unit,
 ) {
     Column(
@@ -147,8 +153,12 @@ private fun TalkFooter(
             modifier = Modifier.padding(horizontal = Dimens.Gap16),
         )
         TalkInputBar(
+            draft = state.draft,
             isListening = state.isListening,
             heard = state.heard,
+            canTalk = canTalk,
+            onDraftChanged = onDraftChanged,
+            onSend = onSend,
             onMicTapped = onMicTapped,
             modifier = Modifier.padding(horizontal = Dimens.Gap16),
         )

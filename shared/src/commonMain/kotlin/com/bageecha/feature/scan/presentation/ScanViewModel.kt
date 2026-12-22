@@ -2,57 +2,113 @@ package com.bageecha.feature.scan.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.bageecha.feature.assistant.domain.CareAssistant
-import com.bageecha.feature.assistant.domain.ScanMode
-import com.bageecha.feature.assistant.domain.ScanResult
+import com.bageecha.feature.assistant.domain.HealthCheck
+import com.bageecha.feature.assistant.domain.PlantHealthChecker
+import com.bageecha.feature.garden.domain.GardenRepository
+import com.bageecha.feature.garden.domain.model.PlantKind
+import com.bageecha.feature.settings.domain.SettingsRepository
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-data class ScanUiState(
-    val mode: ScanMode = ScanMode.Health,
-    val progress: Int = 0,
-    val result: ScanResult? = null,
-    val flashOn: Boolean = false,
-    /** False until the on-phone plant model ships; the screen then says it is coming soon. */
-    val isAvailable: Boolean = true,
-) {
-    val isChecking: Boolean get() = result == null
+/** One of the owner's plants, offered as a pick for the photo. */
+data class PlantChoice(
+    val id: String,
+    val name: String,
+    val kind: PlantKind,
+)
+
+/** Where the health check stands: no photo yet, the AI looking, its answer, or a problem. */
+sealed interface HealthCheckState {
+    data object Idle : HealthCheckState
+
+    class Looking(val photo: ByteArray) : HealthCheckState
+
+    class Done(val photo: ByteArray, val check: HealthCheck) : HealthCheckState
+
+    class NotAPlant(val photo: ByteArray) : HealthCheckState
+
+    class Failed(val photo: ByteArray) : HealthCheckState
 }
 
-/** Runs the on-phone check, once a [CareAssistant] is available. */
+data class ScanUiState(
+    val check: HealthCheckState = HealthCheckState.Idle,
+    val plants: List<PlantChoice> = emptyList(),
+    /** The plant the photo shows, when the owner picked one. */
+    val selectedPlantId: String? = null,
+)
+
+private data class ScanForm(
+    val check: HealthCheckState = HealthCheckState.Idle,
+    val selectedPlantId: String? = null,
+)
+
+/** The photo health check: the owner takes a photo and Gemini says what is wrong and what to do. */
 class ScanViewModel(
-    private val assistant: CareAssistant?,
+    private val checker: PlantHealthChecker,
+    garden: GardenRepository,
+    private val settings: SettingsRepository,
 ) : ViewModel() {
-    private val state = MutableStateFlow(ScanUiState(isAvailable = assistant != null))
-    val uiState: StateFlow<ScanUiState> = state.asStateFlow()
-    private var check: Job? = null
+    private val form = MutableStateFlow(ScanForm())
+    private val plants = garden.observePlants()
+        .map { list -> list.map { PlantChoice(it.id, it.name, it.kind) } }
+        .catch { emit(emptyList()) }
+    private var running: Job? = null
 
-    init {
-        runCheck()
+    val uiState: StateFlow<ScanUiState> = combine(form, plants) { f, choices ->
+        ScanUiState(
+            check = f.check,
+            plants = choices,
+            selectedPlantId = f.selectedPlantId?.takeIf { id -> choices.any { it.id == id } },
+        )
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS), ScanUiState())
+
+    /** Picks the plant the photo shows; picking it again clears the pick. */
+    fun onPlantPicked(plantId: String) = form.update {
+        it.copy(selectedPlantId = plantId.takeIf { id -> id != it.selectedPlantId })
     }
 
-    fun onModeSelected(mode: ScanMode) {
-        if (mode == state.value.mode) return
-        state.update { it.copy(mode = mode) }
-        runCheck()
+    /** A photo from the camera, or null if the person backed out. */
+    fun onPhotoTaken(photo: ByteArray?) {
+        if (photo != null) runCheck(photo)
     }
 
-    fun onCheckAgain() = runCheck()
+    /** Sends the same photo again after a failure. */
+    fun onRetry() {
+        val failed = form.value.check as? HealthCheckState.Failed ?: return
+        runCheck(failed.photo)
+    }
 
-    fun onToggleFlash() = state.update { it.copy(flashOn = !it.flashOn) }
-
-    private fun runCheck() {
-        val assistant = assistant ?: return
-        check?.cancel()
-        val mode = state.value.mode
-        state.update { it.copy(progress = 0, result = null) }
-        check = viewModelScope.launch {
-            assistant.scan(mode).collect { percent -> state.update { it.copy(progress = percent) } }
-            state.update { it.copy(result = assistant.result(mode)) }
+    private fun runCheck(photo: ByteArray) {
+        running?.cancel()
+        form.update { it.copy(check = HealthCheckState.Looking(photo)) }
+        val language = settings.settings.value.language.tag
+        val plantName = uiState.value.plants.firstOrNull { it.id == form.value.selectedPlantId }?.name
+        running = viewModelScope.launch {
+            val check = runCatching { checker.check(photo, language, plantName) }.getOrNull()
+            // A newer photo cancelled this check: leave its state alone.
+            ensureActive()
+            form.update {
+                it.copy(
+                    check = when {
+                        check == null -> HealthCheckState.Failed(photo)
+                        !check.isPlant -> HealthCheckState.NotAPlant(photo)
+                        else -> HealthCheckState.Done(photo, check)
+                    },
+                )
+            }
         }
+    }
+
+    private companion object {
+        const val STOP_TIMEOUT_MILLIS = 5_000L
     }
 }

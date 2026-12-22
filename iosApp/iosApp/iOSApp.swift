@@ -8,13 +8,15 @@ import SwiftUI
 struct iOSApp: App {
     init() {
         // Firebase first (when its plist is in the build), then the background sync task, then the
-        // shared app's dependency graph with the Swift Firebase and camera bridges.
+        // shared app's dependency graph with the Swift Firebase, camera, speech and location bridges.
         FirebaseSetup.start()
         BackgroundSync.register()
         BageechaIos.shared.start(
             auth: FirebaseAuthBridge(),
             firestore: FirestoreBridgeImpl(),
-            photos: PlantPhotoBridgeImpl()
+            photos: PlantPhotoBridgeImpl(),
+            speech: SpeechBridgeImpl(),
+            location: CoreLocationBridge()
         )
     }
 

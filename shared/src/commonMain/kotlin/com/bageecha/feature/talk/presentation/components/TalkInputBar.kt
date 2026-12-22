@@ -20,6 +20,9 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.Send
 import androidx.compose.material.icons.rounded.Mic
@@ -32,9 +35,13 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
 import com.bageecha.resources.Res
 import com.bageecha.resources.talk_ask_hint
@@ -46,6 +53,7 @@ import com.bageecha.ui.theme.Card
 import com.bageecha.ui.theme.Dimens
 import com.bageecha.ui.theme.Forest
 import com.bageecha.ui.theme.ForestFill
+import com.bageecha.ui.theme.Ink
 import com.bageecha.ui.theme.InkMuted
 import com.bageecha.ui.theme.Leaf
 import com.bageecha.ui.theme.Lime
@@ -53,11 +61,18 @@ import com.bageecha.ui.theme.OnLime
 import com.bageecha.ui.theme.Outline
 import org.jetbrains.compose.resources.stringResource
 
-/** Voice first: tap the mic, speak in any of the 11 languages, tap again to send. */
+/**
+ * Type a question in any of the 11 languages, or, where the phone can turn speech into text, tap
+ * the mic and speak. While listening, the button sends what was heard.
+ */
 @Composable
 fun TalkInputBar(
+    draft: String,
     isListening: Boolean,
     heard: String,
+    canTalk: Boolean,
+    onDraftChanged: (String) -> Unit,
+    onSend: () -> Unit,
     onMicTapped: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -79,25 +94,75 @@ fun TalkInputBar(
                 )
                 Waveform(Modifier.padding(top = 6.dp))
             } else {
-                Text(
-                    stringResource(Res.string.talk_ask_hint),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = InkMuted,
-                )
+                QuestionField(draft, onDraftChanged, onSend)
             }
         }
-        MicButton(isListening, onMicTapped)
+        when {
+            isListening -> RoundButton(
+                icon = Icons.AutoMirrored.Rounded.Send,
+                label = stringResource(Res.string.talk_send),
+                highlighted = true,
+                onClick = onMicTapped,
+            )
+
+            canTalk && draft.isBlank() -> RoundButton(
+                icon = Icons.Rounded.Mic,
+                label = stringResource(Res.string.talk_start),
+                highlighted = false,
+                onClick = onMicTapped,
+            )
+
+            else -> RoundButton(
+                icon = Icons.AutoMirrored.Rounded.Send,
+                label = stringResource(Res.string.talk_send),
+                highlighted = false,
+                enabled = draft.isNotBlank(),
+                onClick = onSend,
+            )
+        }
     }
 }
 
 @Composable
-private fun MicButton(
-    isListening: Boolean,
-    onClick: () -> Unit,
+private fun QuestionField(
+    draft: String,
+    onDraftChanged: (String) -> Unit,
+    onSend: () -> Unit,
 ) {
-    val label = stringResource(if (isListening) Res.string.talk_send else Res.string.talk_start)
+    val hint = stringResource(Res.string.talk_ask_hint)
+    BasicTextField(
+        value = draft,
+        onValueChange = onDraftChanged,
+        modifier = Modifier.fillMaxWidth(),
+        textStyle = MaterialTheme.typography.bodyMedium.copy(color = Ink),
+        cursorBrush = SolidColor(Leaf),
+        maxLines = 4,
+        keyboardOptions = KeyboardOptions(
+            capitalization = KeyboardCapitalization.Sentences,
+            imeAction = ImeAction.Send,
+        ),
+        keyboardActions = KeyboardActions(onSend = { onSend() }),
+        decorationBox = { field ->
+            Box {
+                if (draft.isEmpty()) {
+                    Text(hint, style = MaterialTheme.typography.bodyMedium, color = InkMuted)
+                }
+                field()
+            }
+        },
+    )
+}
+
+@Composable
+private fun RoundButton(
+    icon: ImageVector,
+    label: String,
+    highlighted: Boolean,
+    onClick: () -> Unit,
+    enabled: Boolean = true,
+) {
     Box(Modifier.size(60.dp), contentAlignment = Alignment.Center) {
-        if (isListening && motionEnabled()) {
+        if (highlighted && motionEnabled()) {
             val pulse by rememberInfiniteTransition(label = "mic").animateFloat(
                 initialValue = 0f,
                 targetValue = 1f,
@@ -118,16 +183,13 @@ private fun MicButton(
         }
         Surface(
             onClick = onClick,
+            enabled = enabled,
             shape = CircleShape,
-            color = if (isListening) Lime else ForestFill,
+            color = if (highlighted) Lime else ForestFill.copy(alpha = if (enabled) 1f else 0.4f),
             modifier = Modifier.size(56.dp).semantics { contentDescription = label },
         ) {
             Box(contentAlignment = Alignment.Center) {
-                Icon(
-                    if (isListening) Icons.AutoMirrored.Rounded.Send else Icons.Rounded.Mic,
-                    contentDescription = null,
-                    tint = if (isListening) OnLime else Color.White,
-                )
+                Icon(icon, contentDescription = null, tint = if (highlighted) OnLime else Color.White)
             }
         }
     }
@@ -141,14 +203,15 @@ private fun Waveform(modifier: Modifier = Modifier) {
         animationSpec = infiniteRepeatable(tween(700), RepeatMode.Reverse),
         label = "waveTime",
     )
+    val level = if (motionEnabled()) time else 0.5f
     Row(
         modifier.height(18.dp),
         horizontalArrangement = Arrangement.spacedBy(3.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         repeat(BARS) { index ->
-            val level = ((index * 37 % 10) / 10f) * time + 0.2f
-            Box(Modifier.width(3.dp).height((18 * level.coerceIn(0.2f, 1f)).dp).background(Leaf, CircleShape))
+            val height = ((index * 37 % 10) / 10f) * level + 0.2f
+            Box(Modifier.width(3.dp).height((18 * height.coerceIn(0.2f, 1f)).dp).background(Leaf, CircleShape))
         }
     }
 }

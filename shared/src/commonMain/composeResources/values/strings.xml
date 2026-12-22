@@ -6,12 +6,10 @@
 
     <!-- AI badges: every AI answer says it is AI and where it ran. -->
     <string name="ai_on_phone">AI · on this phone</string>
-    <string name="ai_check_on_phone">AI check · on this phone</string>
-    <string name="ai_result_on_phone">AI result · on this phone</string>
-    <string name="ai_answer_on_phone">AI answer · on this phone</string>
     <string name="ai_short">AI</string>
     <string name="ai_phone">Phone AI</string>
     <string name="ai_cloud">Cloud AI</string>
+    <string name="ai_gemini_cloud">AI · Gemini in the cloud</string>
 
     <!-- Bottom navigation -->
     <string name="nav_today">Today</string>
@@ -88,25 +86,27 @@
     <string name="weather_search_failed">Couldn't search right now. Check your internet and try again.</string>
     <string name="weather_nothing_found">No town found by that name. Try another spelling.</string>
     <string name="weather_source">Weather from Open-Meteo.</string>
+    <string name="weather_your_area">Your area</string>
+    <string name="weather_location_title">See your garden's weather?</string>
+    <string name="weather_location_body">Bageecha uses your rough location to show the weather and watering tips for your garden.</string>
+    <string name="weather_location_settings">Location is off for Bageecha. Tap Allow to open Settings and turn it on.</string>
+    <string name="weather_location_allow">Allow</string>
+    <string name="weather_location_not_now">Not now</string>
 
     <!-- Scan -->
     <string name="scan_title_health">Health check</string>
-    <string name="scan_title_identify">Name this plant</string>
-    <string name="scan_title_sticker">Plant sticker</string>
-    <string name="scan_checking">Checking… %1$d%</string>
-    <string name="scan_done">Done</string>
-    <string name="scan_mode_health">Health</string>
-    <string name="scan_mode_identify">Identify</string>
-    <string name="scan_mode_sticker">Sticker</string>
-    <string name="scan_flash">Flash</string>
+    <string name="scan_intro_title">Check your plant's health</string>
+    <string name="scan_intro_body">Take a clear photo of the leaves. Gemini looks for pests, disease and watering problems and tells you what to do. The photo isn't saved.</string>
+    <string name="scan_which_plant">Which of your plants is it? (optional)</string>
+    <string name="scan_looking">Checking your plant…</string>
+    <string name="scan_failed">Couldn't check the plant just now. Check your internet and try again.</string>
+    <string name="scan_what_to_do">What to do</string>
     <string name="scan_again">Check again</string>
     <string name="scan_needs_care">Needs care</string>
     <string name="scan_looks_fine">Looks fine</string>
     <string name="scan_sure">%1$d% sure</string>
-    <string name="scan_second_opinion">Checked on your phone. Want a second opinion? Try Plus</string>
     <string name="scan_see_what_to_do">See what to do</string>
     <string name="scan_ask">Ask about it</string>
-    <string name="scan_camera_preview">Camera preview</string>
 
     <!-- Plant detail -->
     <string name="plant_sticker">Sticker %1$s</string>
@@ -141,6 +141,7 @@
     <string name="talk_start">Start talking</string>
     <string name="talk_send">Send</string>
     <string name="talk_typing">Typing</string>
+    <string name="talk_failed">Couldn't answer just now. Check your internet and try again.</string>
 
     <!-- Reminders -->
     <string name="reminders_title">Reminders</string>
@@ -174,6 +175,7 @@
     <string name="garden_plants_count">%1$d plants</string>
     <string name="garden_need_care_count">%1$d need care</string>
     <string name="garden_health">Health %1$d%</string>
+    <string name="garden_beds_hint">A bed is a group of plants, like your balcony pots or a front-garden patch. Tap a bed to see its plants, rename it or delete it.</string>
 
     <!-- Add a plant -->
     <string name="add_title">Add a plant</string>
@@ -208,9 +210,15 @@
     <string name="settings_text_note">Text also grows with your phone's font size.</string>
     <string name="settings_language">Language</string>
     <string name="settings_ai_helper">AI helper</string>
-    <string name="settings_ai_helper_value">On this phone, coming soon</string>
+    <string name="settings_ai_helper_value">Gemini, online</string>
     <string name="settings_notifications">Notifications</string>
+    <string name="settings_show_tips">Show tips again</string>
+    <string name="settings_show_tips_value">Start</string>
     <string name="settings_sign_out">Sign out</string>
+    <string name="profile_title">Profile</string>
+    <string name="profile_open">Open your profile</string>
+    <string name="profile_privacy">Privacy policy</string>
+    <string name="profile_version">App version</string>
     <string name="settings_language_title">App language</string>
     <string name="settings_language_body">The app, care tips and voice chat use this language.</string>
     <string name="settings_theme">Theme</string>
@@ -263,13 +271,30 @@
     <string name="state_try_again">Try again</string>
     <string name="state_retry">Retry</string>
     <string name="state_save_failed">Couldn’t save that change. Your account may have signed out.</string>
-    <string name="state_ai_soon_title">Coming soon</string>
-    <string name="state_ai_soon_body">This runs on your phone and needs the plant model, which arrives in a coming update. You can still mark plants as checked from Today.</string>
     <string name="today_empty_title">Your garden is empty</string>
     <string name="today_empty_body">Add your first plant and it shows up here on the days it needs water.</string>
     <string name="today_first_title">Start with one plant</string>
     <string name="today_first_body">Give it a name, a bed and how often it needs water. You can add the rest any time.</string>
     <string name="today_first_button">Add your first plant</string>
+    <string name="tips_step">Step %1$d of %2$d</string>
+    <string name="tips_show_me">Show me</string>
+    <string name="tips_got_it">Got it</string>
+    <string name="tips_next">Next</string>
+    <string name="tips_skip">Skip tips</string>
+    <string name="tips_not_now">Not now</string>
+    <string name="tips_add_plant_title">Add your first plant</string>
+    <string name="tips_add_plant_body">Tap the button in the green ring to add a plant. A name is all it needs.</string>
+    <string name="tips_add_plant_tab_body">Plants are added in Garden. Tap the green ring to go there.</string>
+    <string name="tips_reminder_title">Set a watering reminder</string>
+    <string name="tips_reminder_body">Tap here to pick a time. We will remind you when to water.</string>
+    <string name="tips_reminder_tab_body">Reminders tell you when to water. Tap here to set one.</string>
+    <string name="tips_today_title">Water and tick it off</string>
+    <string name="tips_today_water_body">After you water this plant, tap Mark watered.</string>
+    <string name="tips_today_list_body">This is today's list. Each day it shows which plants need water.</string>
+    <string name="tips_today_tab_body">Today shows which plants need water. Tap here to see it.</string>
+    <string name="tips_health_title">Check a sick plant</string>
+    <string name="tips_health_body">Leaves yellow or spotted? Tap the round button and take a photo of the plant.</string>
+    <string name="tips_health_tab_body">Sick plants are checked with the round button on Today. Tap here first.</string>
     <string name="today_none_water">No plants to water today</string>
     <string name="today_none_check">No plants to check today</string>
     <string name="today_none_feed">No plants to feed today</string>
@@ -294,6 +319,15 @@
     <string name="bed_empty_body">Add a plant and pick this bed for it.</string>
     <string name="bed_missing_title">Bed not found</string>
     <string name="bed_missing_body">It may have been removed on another phone.</string>
+    <string name="bed_rename">Rename bed</string>
+    <string name="bed_rename_label">Bed name</string>
+    <string name="bed_rename_save">Save</string>
+    <string name="bed_cancel">Cancel</string>
+    <string name="bed_delete">Delete bed</string>
+    <string name="bed_delete_title">Delete %1$s?</string>
+    <string name="bed_delete_body_plants">Its %1$d plants and their care history will be deleted too. This cannot be undone.</string>
+    <string name="bed_delete_body_empty">This bed has no plants, so nothing else is removed.</string>
+    <string name="bed_delete_confirm">Delete</string>
     <string name="plant_missing_title">Plant not found</string>
     <string name="plant_missing_body">It may have been removed on another phone.</string>
     <string name="plant_not_watered">not watered yet</string>
@@ -321,6 +355,19 @@
     <string name="add_photo_retake">Retake</string>
     <string name="add_photo_not_plant">No plant in this photo. Try again, close to the leaves.</string>
     <string name="add_photo_failed">Couldn't name the plant just now. Check your internet, or fill it in yourself.</string>
+    <string name="camera_hint">Fit the plant inside the frame</string>
+    <string name="camera_close">Close camera</string>
+    <string name="camera_light_on">Turn on the light</string>
+    <string name="camera_light_off">Turn off the light</string>
+    <string name="camera_gallery">Pick from gallery</string>
+    <string name="camera_use">Use photo</string>
+    <string name="camera_failed">Couldn't take the photo. Please try again.</string>
+    <string name="camera_access_title">Allow the camera</string>
+    <string name="camera_access_body">Bageecha needs the camera to take a photo of your plant. You can also pick a photo from your gallery.</string>
+    <string name="camera_access_settings">The camera is off for Bageecha. Open settings and turn it on, or pick a photo from your gallery.</string>
+    <string name="camera_allow">Allow camera</string>
+    <string name="camera_open_settings">Open settings</string>
+    <string name="camera_unavailable">The camera can't be used right now. You can pick a photo from your gallery.</string>
     <string name="add_bed_hint">Bed, like Terrace pots</string>
     <string name="add_default_bed">My garden</string>
     <string name="add_feed_every">Feed every</string>
