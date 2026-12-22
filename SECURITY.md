@@ -14,7 +14,9 @@ Only the latest version on the `main` branch is supported.
 If you discover a security issue:
 
 1. Do not open a public issue
-2. Contact the maintainer directly
+2. Report it privately through GitHub's
+   [Report a vulnerability](https://github.com/shyakdas/bageecha/security/advisories/new) form
+   (Security tab, then Advisories)
 3. Provide a description, reproduction steps, and potential impact
 
 You will receive an acknowledgment within 72 hours.
