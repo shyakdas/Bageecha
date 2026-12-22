@@ -1,5 +1,6 @@
 package com.bageecha.platform
 
+import com.bageecha.feature.identify.domain.GeminiModels
 import com.bageecha.feature.identify.domain.PlantGuess
 import com.bageecha.feature.identify.domain.PlantIdPrompt
 import com.bageecha.feature.identify.domain.PlantIdentifier
@@ -15,16 +16,17 @@ internal class IosPlantIdentifier(
 ) : PlantIdentifier {
     @OptIn(ExperimentalEncodingApi::class)
     override suspend fun identify(photoJpeg: ByteArray, languageTag: String): PlantGuess {
-        val answer = suspendCancellableCoroutine { continuation ->
-            bridge.identify(
-                photoBase64 = Base64.encode(photoJpeg),
-                prompt = PlantIdPrompt.text(languageTag),
-                model = PlantIdPrompt.MODEL,
-            ) { text, problem ->
-                if (text != null) {
-                    continuation.resume(text)
-                } else {
-                    continuation.resumeWithException(IllegalStateException(problem ?: "other"))
+        val photo = Base64.encode(photoJpeg)
+        val answer = GeminiModels.ask { model ->
+            suspendCancellableCoroutine { continuation ->
+                val prompt = PlantIdPrompt.text(languageTag)
+                bridge.identify(photoBase64 = photo, prompt = prompt, model = model) { text, problem ->
+                    if (!continuation.isActive) return@identify
+                    if (text != null) {
+                        continuation.resume(text)
+                    } else {
+                        continuation.resumeWithException(IllegalStateException(problem ?: "other"))
+                    }
                 }
             }
         }

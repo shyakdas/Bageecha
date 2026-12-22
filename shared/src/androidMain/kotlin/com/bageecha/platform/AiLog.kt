@@ -1,6 +1,7 @@
 package com.bageecha.platform
 
 import android.util.Log
+import com.bageecha.feature.identify.domain.GeminiModels
 import kotlin.coroutines.cancellation.CancellationException
 
 /**
@@ -18,3 +19,7 @@ internal suspend fun <T> loggingAiFailure(what: String, block: suspend () -> T):
 }
 
 private const val AI_LOG_TAG = "Bageecha AI"
+
+/** Asks Gemini through [GeminiModels] (a retry, then the lighter model when busy) and logs a final failure. */
+internal suspend fun <T> askGemini(what: String, ask: suspend (model: String) -> T): T =
+    loggingAiFailure(what) { GeminiModels.ask(ask = ask) }
