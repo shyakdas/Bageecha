@@ -5,6 +5,7 @@ import com.bageecha.core.data.KeyValueStore
 import com.bageecha.core.data.NetworkMonitor
 import com.bageecha.core.data.SaveProblems
 import com.bageecha.feature.auth.domain.AuthRepository
+import com.bageecha.feature.identify.domain.PlantIdentifier
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -20,13 +21,19 @@ import platform.Network.nw_path_status_satisfied
 import platform.darwin.dispatch_get_main_queue
 
 /** iOS's pieces for the shared app, around the Swift Firebase bridges. */
-fun iosPlatformModule(auth: AuthBridge, firestore: FirestoreBridge): Module = module {
+fun iosPlatformModule(
+    auth: AuthBridge,
+    firestore: FirestoreBridge,
+    photos: PlantPhotoBridge,
+): Module = module {
     single { IosDocumentStore(firestore) }
     single<DocumentStore> { get<IosDocumentStore>() }
     single<SaveProblems> { get<IosDocumentStore>() }
     single<AuthRepository> { IosAuthRepository(auth) }
     single<KeyValueStore> { UserDefaultsStore() }
     single<NetworkMonitor> { IosNetworkMonitor() }
+    single { photos }
+    single<PlantIdentifier> { IosPlantIdentifier(photos) }
 }
 
 /** App settings in UserDefaults. */

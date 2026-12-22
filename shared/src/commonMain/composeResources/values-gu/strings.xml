@@ -297,6 +297,15 @@
     <string name="reminders_every_day">રોજ</string>
     <string name="reminder_row_title">%1$s · %2$s</string>
     <string name="add_picture">છોડનો પ્રકાર</string>
+    <string name="add_photo_title">ફોટો પરથી છોડ ઓળખો</string>
+    <string name="add_photo_body">ફોટો લો, AI નામ અને સંભાળ ભરી દેશે. ફોટો સેવ થતો નથી.</string>
+    <string name="add_photo_take">ફોટો લો</string>
+    <string name="add_photo_looking">તમારો છોડ જોઈ રહ્યા છીએ…</string>
+    <string name="add_photo_result">આ %1$s લાગે છે</string>
+    <string name="add_photo_filled">નીચે ભરી દીધું છે. કંઈ ખોટું લાગે તો બદલો.</string>
+    <string name="add_photo_retake">ફરી લો</string>
+    <string name="add_photo_not_plant">આ ફોટામાં છોડ નથી. પાંદડાંની નજીકથી ફરી લો.</string>
+    <string name="add_photo_failed">હમણાં છોડ ઓળખી ન શક્યા. ઇન્ટરનેટ તપાસો, અથવા જાતે ભરો.</string>
     <string name="add_bed_hint">ક્યારો, જેમ કે અગાસીનાં કૂંડાં</string>
     <string name="add_default_bed">મારો બગીચો</string>
     <string name="add_feed_every">ખાતર દર</string>

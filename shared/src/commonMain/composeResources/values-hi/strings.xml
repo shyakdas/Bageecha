@@ -312,6 +312,15 @@
     <string name="reminders_every_day">रोज़</string>
     <string name="reminder_row_title">%1$s · %2$s</string>
     <string name="add_picture">पौधे की किस्म</string>
+    <string name="add_photo_title">फ़ोटो से पौधा पहचानें</string>
+    <string name="add_photo_body">फ़ोटो लें, AI नाम और देखभाल भर देगा। फ़ोटो सेव नहीं होती।</string>
+    <string name="add_photo_take">फ़ोटो लें</string>
+    <string name="add_photo_looking">आपका पौधा देख रहे हैं…</string>
+    <string name="add_photo_result">यह %1$s लगता है</string>
+    <string name="add_photo_filled">नीचे भर दिया है। जो गलत लगे, बदल दें।</string>
+    <string name="add_photo_retake">फिर से लें</string>
+    <string name="add_photo_not_plant">इस फ़ोटो में पौधा नहीं दिखा। पत्तों के पास से फिर लें।</string>
+    <string name="add_photo_failed">अभी पौधा पहचान नहीं पाए। इंटरनेट देखें, या खुद भर दें।</string>
     <string name="add_bed_hint">क्यारी, जैसे छत के गमले</string>
     <string name="add_default_bed">मेरा बगीचा</string>
     <string name="add_feed_every">कितने दिन में खाद</string>

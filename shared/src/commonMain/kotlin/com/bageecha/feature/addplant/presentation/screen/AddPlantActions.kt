@@ -16,4 +16,5 @@ data class AddPlantActions(
     val onMoreFeedDays: () -> Unit = {},
     val onSave: () -> Unit = {},
     val onSeeGarden: () -> Unit = {},
+    val onPhotoTaken: (ByteArray?) -> Unit = {},
 )

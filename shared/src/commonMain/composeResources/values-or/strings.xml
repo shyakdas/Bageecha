@@ -312,6 +312,15 @@
     <string name="reminders_every_day">ପ୍ରତିଦିନ</string>
     <string name="reminder_row_title">%1$s · %2$s</string>
     <string name="add_picture">ଗଛର ପ୍ରକାର</string>
+    <string name="add_photo_title">ଫଟୋରୁ ଗଛ ଚିହ୍ନନ୍ତୁ</string>
+    <string name="add_photo_body">ଫଟୋ ନିଅନ୍ତୁ, AI ନାଁ ଆଉ ଯତ୍ନ ଭରିଦେବ। ଫଟୋ ସେଭ ହୁଏ ନାହିଁ।</string>
+    <string name="add_photo_take">ଫଟୋ ନିଅନ୍ତୁ</string>
+    <string name="add_photo_looking">ଆପଣଙ୍କ ଗଛ ଦେଖୁଛୁ…</string>
+    <string name="add_photo_result">ଏହା %1$s ପରି ଲାଗୁଛି</string>
+    <string name="add_photo_filled">ତଳେ ଭରିଦିଆଯାଇଛି। କିଛି ଭୁଲ ଥିଲେ ବଦଳାନ୍ତୁ।</string>
+    <string name="add_photo_retake">ପୁଣି ନିଅନ୍ତୁ</string>
+    <string name="add_photo_not_plant">ଏହି ଫଟୋରେ ଗଛ ନାହିଁ। ପତ୍ର ପାଖରୁ ପୁଣି ନିଅନ୍ତୁ।</string>
+    <string name="add_photo_failed">ଏବେ ଗଛ ଚିହ୍ନି ହେଲା ନାହିଁ। ଇଣ୍ଟରନେଟ ଦେଖନ୍ତୁ, ବା ନିଜେ ଭରନ୍ତୁ।</string>
     <string name="add_bed_hint">ବେଡ, ଯେମିତି ଛାତ ଟବ</string>
     <string name="add_default_bed">ମୋ ବଗିଚା</string>
     <string name="add_feed_every">କେତେ ଦିନରେ ଥରେ ଖତ</string>

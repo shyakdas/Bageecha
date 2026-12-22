@@ -44,3 +44,14 @@ interface FirestoreBridge {
     // Not newId: Objective-C treats names starting with "new" as owning, so Kotlin renames them.
     fun makeId(): String
 }
+
+interface PlantPhotoBridge {
+    /** Opens the camera (the photo library where there is none); [onDone] gets a base64 JPEG, or null. */
+    fun takePhoto(onDone: (String?) -> Unit)
+
+    /**
+     * Asks Gemini [model] about the photo through Firebase AI Logic; [onDone] gets the answer text,
+     * or null and an error code.
+     */
+    fun identify(photoBase64: String, prompt: String, model: String, onDone: (String?, String?) -> Unit)
+}

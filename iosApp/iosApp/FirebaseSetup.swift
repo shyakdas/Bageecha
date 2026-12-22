@@ -1,4 +1,5 @@
 import FirebaseAnalytics
+import FirebaseAppCheck
 import FirebaseCore
 import FirebaseCrashlytics
 import Foundation
@@ -10,6 +11,14 @@ import Foundation
 enum FirebaseSetup {
     static func start() {
         guard Bundle.main.path(forResource: "GoogleService-Info", ofType: "plist") != nil else { return }
+        // App Check proves AI requests come from this app. Debug builds print a debug token to the
+        // Xcode console for the Firebase console's App Check > Manage debug tokens; release builds
+        // use Apple's DeviceCheck.
+        #if DEBUG
+        AppCheck.setAppCheckProviderFactory(AppCheckDebugProviderFactory())
+        #else
+        AppCheck.setAppCheckProviderFactory(DeviceCheckProviderFactory())
+        #endif
         FirebaseApp.configure()
         Analytics.setAnalyticsCollectionEnabled(true)
         Crashlytics.crashlytics().setCrashlyticsCollectionEnabled(true)

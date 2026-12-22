@@ -297,6 +297,15 @@
     <string name="reminders_every_day">روزانہ</string>
     <string name="reminder_row_title">%1$s · %2$s</string>
     <string name="add_picture">پودے کی قسم</string>
+    <string name="add_photo_title">تصویر سے پودا پہچانیں</string>
+    <string name="add_photo_body">تصویر لیں، AI نام اور دیکھ بھال بھر دے گا۔ تصویر محفوظ نہیں ہوتی۔</string>
+    <string name="add_photo_take">تصویر لیں</string>
+    <string name="add_photo_looking">آپ کا پودا دیکھ رہے ہیں…</string>
+    <string name="add_photo_result">یہ %1$s لگتا ہے</string>
+    <string name="add_photo_filled">نیچے بھر دیا ہے۔ جو غلط لگے، بدل دیں۔</string>
+    <string name="add_photo_retake">دوبارہ لیں</string>
+    <string name="add_photo_not_plant">اس تصویر میں پودا نہیں ہے۔ پتوں کے قریب سے دوبارہ لیں۔</string>
+    <string name="add_photo_failed">ابھی پودا پہچان نہیں سکے۔ انٹرنیٹ دیکھیں، یا خود بھر دیں۔</string>
     <string name="add_bed_hint">کیاری، جیسے چھت کے گملے</string>
     <string name="add_default_bed">میرا باغیچہ</string>
     <string name="add_feed_every">کھاد ہر</string>

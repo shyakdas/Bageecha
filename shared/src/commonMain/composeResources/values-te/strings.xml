@@ -297,6 +297,15 @@
     <string name="reminders_every_day">ప్రతిరోజూ</string>
     <string name="reminder_row_title">%1$s · %2$s</string>
     <string name="add_picture">మొక్క రకం</string>
+    <string name="add_photo_title">ఫోటోతో మొక్కను గుర్తించండి</string>
+    <string name="add_photo_body">ఫోటో తీయండి, AI పేరు, సంరక్షణ నింపుతుంది. ఫోటో దాచబడదు.</string>
+    <string name="add_photo_take">ఫోటో తీయండి</string>
+    <string name="add_photo_looking">మీ మొక్కను చూస్తున్నాం…</string>
+    <string name="add_photo_result">ఇది %1$s లా ఉంది</string>
+    <string name="add_photo_filled">కింద నింపాం. ఏదైనా తప్పుంటే మార్చండి.</string>
+    <string name="add_photo_retake">మళ్లీ తీయండి</string>
+    <string name="add_photo_not_plant">ఈ ఫోటోలో మొక్క లేదు. ఆకులకు దగ్గరగా మళ్లీ తీయండి.</string>
+    <string name="add_photo_failed">ఇప్పుడు మొక్కను గుర్తించలేకపోయాం. ఇంటర్నెట్ చూడండి, లేదా మీరే నింపండి.</string>
     <string name="add_bed_hint">మడి, ఉదా. టెర్రస్ కుండీలు</string>
     <string name="add_default_bed">నా తోట</string>
     <string name="add_feed_every">ఎన్ని రోజులకోసారి ఎరువు</string>

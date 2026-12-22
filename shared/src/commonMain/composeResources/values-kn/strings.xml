@@ -297,6 +297,15 @@
     <string name="reminders_every_day">ಪ್ರತಿದಿನ</string>
     <string name="reminder_row_title">%1$s · %2$s</string>
     <string name="add_picture">ಗಿಡದ ಬಗೆ</string>
+    <string name="add_photo_title">ಫೋಟೋದಿಂದ ಗಿಡ ಗುರುತಿಸಿ</string>
+    <string name="add_photo_body">ಫೋಟೋ ತೆಗೆಯಿರಿ, AI ಹೆಸರು ಮತ್ತು ಆರೈಕೆ ತುಂಬುತ್ತದೆ. ಫೋಟೋ ಉಳಿಸುವುದಿಲ್ಲ.</string>
+    <string name="add_photo_take">ಫೋಟೋ ತೆಗೆಯಿರಿ</string>
+    <string name="add_photo_looking">ನಿಮ್ಮ ಗಿಡ ನೋಡುತ್ತಿದ್ದೇವೆ…</string>
+    <string name="add_photo_result">ಇದು %1$s ತರಹ ಕಾಣುತ್ತದೆ</string>
+    <string name="add_photo_filled">ಕೆಳಗೆ ತುಂಬಿದ್ದೇವೆ. ಏನಾದರೂ ತಪ್ಪಿದ್ದರೆ ಬದಲಿಸಿ.</string>
+    <string name="add_photo_retake">ಮತ್ತೆ ತೆಗೆಯಿರಿ</string>
+    <string name="add_photo_not_plant">ಈ ಫೋಟೋದಲ್ಲಿ ಗಿಡ ಇಲ್ಲ. ಎಲೆಗಳ ಹತ್ತಿರದಿಂದ ಮತ್ತೆ ತೆಗೆಯಿರಿ.</string>
+    <string name="add_photo_failed">ಈಗ ಗಿಡ ಗುರುತಿಸಲು ಆಗಲಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ನೋಡಿ, ಅಥವಾ ನೀವೇ ತುಂಬಿ.</string>
     <string name="add_bed_hint">ಮಡಿ, ಉದಾ. ಟೆರೇಸ್ ಕುಂಡಗಳು</string>
     <string name="add_default_bed">ನನ್ನ ತೋಟ</string>
     <string name="add_feed_every">ಎಷ್ಟು ದಿನಕ್ಕೊಮ್ಮೆ ಗೊಬ್ಬರ</string>

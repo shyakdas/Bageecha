@@ -297,6 +297,15 @@
     <string name="reminders_every_day">தினமும்</string>
     <string name="reminder_row_title">%1$s · %2$s</string>
     <string name="add_picture">செடி வகை</string>
+    <string name="add_photo_title">புகைப்படத்தில் செடியை அறியுங்கள்</string>
+    <string name="add_photo_body">புகைப்படம் எடுங்கள், AI பெயரையும் பராமரிப்பையும் நிரப்பும். புகைப்படம் சேமிக்கப்படாது.</string>
+    <string name="add_photo_take">புகைப்படம் எடு</string>
+    <string name="add_photo_looking">உங்கள் செடியைப் பார்க்கிறோம்…</string>
+    <string name="add_photo_result">இது %1$s போலத் தெரிகிறது</string>
+    <string name="add_photo_filled">கீழே நிரப்பியுள்ளோம். தவறு இருந்தால் மாற்றுங்கள்.</string>
+    <string name="add_photo_retake">மீண்டும் எடு</string>
+    <string name="add_photo_not_plant">இந்தப் புகைப்படத்தில் செடி இல்லை. இலைகளுக்கு அருகில் மீண்டும் எடுங்கள்.</string>
+    <string name="add_photo_failed">இப்போது செடியை அறிய முடியவில்லை. இணையத்தைப் பாருங்கள், அல்லது நீங்களே நிரப்புங்கள்.</string>
     <string name="add_bed_hint">பாத்தி, உதா. மாடித் தொட்டிகள்</string>
     <string name="add_default_bed">என் தோட்டம்</string>
     <string name="add_feed_every">உரம் போடும் இடைவெளி</string>

@@ -170,6 +170,10 @@ dependencies {
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.analytics)
     implementation(libs.firebase.crashlytics)
+    // App Check proves AI requests come from this app: Play Integrity for release, the debug
+    // provider (a token registered in the Firebase console) for debug builds.
+    implementation(libs.firebase.appcheck.playintegrity)
+    debugImplementation(libs.firebase.appcheck.debug)
     testImplementation(libs.junit)
     testImplementation(kotlin("test"))
     testImplementation(libs.paparazzi)

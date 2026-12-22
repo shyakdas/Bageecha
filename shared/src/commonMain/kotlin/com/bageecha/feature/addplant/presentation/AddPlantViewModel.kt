@@ -6,6 +6,9 @@ import com.bageecha.feature.garden.domain.GardenRepository
 import com.bageecha.feature.garden.domain.NewPlant
 import com.bageecha.feature.garden.domain.model.PlantKind
 import com.bageecha.feature.garden.domain.model.Sunlight
+import com.bageecha.feature.identify.domain.PlantGuess
+import com.bageecha.feature.identify.domain.PlantIdentifier
+import com.bageecha.feature.settings.domain.SettingsRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -28,7 +31,23 @@ data class AddPlantUiState(
     val isSaving: Boolean = false,
     val savedName: String? = null,
     val saveFailed: Boolean = false,
+    /** Whether this build can name a plant from a photo. */
+    val canIdentify: Boolean = false,
+    val photo: PhotoCheck = PhotoCheck.None,
 )
+
+/** Where the photo check stands: no photo yet, the AI looking, its answer, or a problem. */
+sealed interface PhotoCheck {
+    data object None : PhotoCheck
+
+    class Looking(val photo: ByteArray) : PhotoCheck
+
+    class Named(val photo: ByteArray, val guess: PlantGuess) : PhotoCheck
+
+    class NotAPlant(val photo: ByteArray) : PhotoCheck
+
+    class Failed(val photo: ByteArray) : PhotoCheck
+}
 
 private data class Form(
     val kind: PlantKind = PlantKind.Money,
@@ -40,10 +59,13 @@ private data class Form(
     val isSaving: Boolean = false,
     val savedName: String? = null,
     val saveFailed: Boolean = false,
+    val photo: PhotoCheck = PhotoCheck.None,
 )
 
 class AddPlantViewModel(
     private val garden: GardenRepository,
+    private val identifier: PlantIdentifier? = null,
+    private val settings: SettingsRepository? = null,
 ) : ViewModel() {
     private val form = MutableStateFlow(Form())
     private val bedNames = garden.observeBeds().map { beds -> beds.map { it.name } }
@@ -61,6 +83,8 @@ class AddPlantViewModel(
             isSaving = f.isSaving,
             savedName = f.savedName,
             saveFailed = f.saveFailed,
+            canIdentify = identifier != null,
+            photo = f.photo,
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS), AddPlantUiState())
 
@@ -82,6 +106,40 @@ class AddPlantViewModel(
 
     fun onMoreFeedDays() = form.update {
         it.copy(feedEveryDays = (it.feedEveryDays + FEED_STEP_DAYS).coerceAtMost(MAX_FEED_DAYS))
+    }
+
+    /** A photo from the camera (null if the person backed out): the AI names the plant and fills the form. */
+    fun onPhotoTaken(photo: ByteArray?) {
+        val ai = identifier ?: return
+        if (photo == null) return
+        form.update { it.copy(photo = PhotoCheck.Looking(photo)) }
+        val language = settings?.settings?.value?.language?.tag ?: "en"
+        viewModelScope.launch {
+            val result = runCatching { ai.identify(photo, language) }
+            val guess = result.getOrNull()
+            form.update { current ->
+                when {
+                    guess == null -> current.copy(photo = PhotoCheck.Failed(photo))
+                    !guess.isPlant -> current.copy(photo = PhotoCheck.NotAPlant(photo))
+                    else -> current.filledFrom(guess).copy(photo = PhotoCheck.Named(photo, guess))
+                }
+            }
+        }
+    }
+
+    private fun Form.filledFrom(guess: PlantGuess): Form = copy(
+        name = guess.name.take(MAX_NAME_LENGTH),
+        kind = guess.kind ?: kind,
+        sunlight = guess.sunlight?.takeIf { it in SunlightOptions } ?: sunlight,
+        waterEveryDays = guess.waterEveryDays?.coerceIn(MIN_DAYS, MAX_DAYS) ?: waterEveryDays,
+        feedEveryDays = guess.feedEveryDays?.let(::feedStepFor) ?: feedEveryDays,
+    )
+
+    /** Rounds to the stepper's weeks; anything fed, however often, shows as at least a week. */
+    private fun feedStepFor(days: Int): Int = if (days == 0) {
+        0
+    } else {
+        ((days + FEED_STEP_DAYS / 2) / FEED_STEP_DAYS * FEED_STEP_DAYS).coerceIn(FEED_STEP_DAYS, MAX_FEED_DAYS)
     }
 
     /** Saves the plant. Blank fields fall back to [defaultName] and [defaultBed]. */

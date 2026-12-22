@@ -58,7 +58,7 @@ val sharedUiModule = module {
     }
     viewModel { RemindersViewModel(get(), get()) }
     viewModelOf(::GardenViewModel)
-    viewModel { AddPlantViewModel(get()) }
+    viewModel { AddPlantViewModel(get(), getOrNull(), get()) }
     viewModelOf(::SettingsViewModel)
     viewModelOf(::PlusViewModel)
     viewModelOf(::WeatherViewModel)

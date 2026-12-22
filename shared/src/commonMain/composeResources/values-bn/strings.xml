@@ -312,6 +312,15 @@
     <string name="reminders_every_day">রোজ</string>
     <string name="reminder_row_title">%1$s · %2$s</string>
     <string name="add_picture">গাছের ধরন</string>
+    <string name="add_photo_title">ছবি থেকে গাছ চিনুন</string>
+    <string name="add_photo_body">ছবি তুলুন, AI নাম আর যত্নের তথ্য ভরে দেবে। ছবিটা রাখা হয় না।</string>
+    <string name="add_photo_take">ছবি তুলুন</string>
+    <string name="add_photo_looking">আপনার গাছ দেখা হচ্ছে…</string>
+    <string name="add_photo_result">এটা %1$s মনে হচ্ছে</string>
+    <string name="add_photo_filled">নিচে ভরে দেওয়া হয়েছে। ভুল কিছু থাকলে বদলে দিন।</string>
+    <string name="add_photo_retake">আবার তুলুন</string>
+    <string name="add_photo_not_plant">এই ছবিতে গাছ নেই। পাতার কাছ থেকে আবার তুলুন।</string>
+    <string name="add_photo_failed">এখন গাছটা চেনা গেল না। ইন্টারনেট দেখুন, বা নিজেই ভরে দিন।</string>
     <string name="add_bed_hint">বেড, যেমন ছাদের টব</string>
     <string name="add_default_bed">আমার বাগান</string>
     <string name="add_feed_every">কত দিন পর পর সার</string>

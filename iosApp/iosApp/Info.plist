@@ -38,6 +38,8 @@
 	<array>
 		<string>io.github.shyakdas.bageecha.sync</string>
 	</array>
+	<key>NSCameraUsageDescription</key>
+	<string>Take a photo of a plant so Bageecha can tell you what it is.</string>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>processing</string>

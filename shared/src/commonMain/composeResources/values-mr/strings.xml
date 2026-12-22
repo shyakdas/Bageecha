@@ -312,6 +312,15 @@
     <string name="reminders_every_day">रोज</string>
     <string name="reminder_row_title">%1$s · %2$s</string>
     <string name="add_picture">झाडाचा प्रकार</string>
+    <string name="add_photo_title">फोटोवरून रोप ओळखा</string>
+    <string name="add_photo_body">फोटो काढा, AI नाव आणि काळजीची माहिती भरेल. फोटो जतन होत नाही.</string>
+    <string name="add_photo_take">फोटो काढा</string>
+    <string name="add_photo_looking">तुमचं रोप पाहत आहोत…</string>
+    <string name="add_photo_result">हे %1$s वाटतं</string>
+    <string name="add_photo_filled">खाली भरलं आहे. काही चुकलं असेल तर बदला.</string>
+    <string name="add_photo_retake">पुन्हा काढा</string>
+    <string name="add_photo_not_plant">या फोटोत रोप दिसलं नाही. पानांच्या जवळून पुन्हा काढा.</string>
+    <string name="add_photo_failed">आत्ता रोप ओळखता आलं नाही. इंटरनेट तपासा, किंवा स्वतः भरा.</string>
     <string name="add_bed_hint">वाफा, जसे गच्चीवरच्या कुंड्या</string>
     <string name="add_default_bed">माझी बाग</string>
     <string name="add_feed_every">किती दिवसांनी खत</string>

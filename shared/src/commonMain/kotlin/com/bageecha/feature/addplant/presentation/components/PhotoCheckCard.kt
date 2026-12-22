@@ -1,0 +1,180 @@
+@file:Suppress("MagicNumber")
+
+package com.bageecha.feature.addplant.presentation.components
+
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.PhotoCamera
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.unit.dp
+import com.bageecha.feature.addplant.presentation.PhotoCheck
+import com.bageecha.resources.Res
+import com.bageecha.resources.add_photo_body
+import com.bageecha.resources.add_photo_failed
+import com.bageecha.resources.add_photo_filled
+import com.bageecha.resources.add_photo_looking
+import com.bageecha.resources.add_photo_not_plant
+import com.bageecha.resources.add_photo_result
+import com.bageecha.resources.add_photo_retake
+import com.bageecha.resources.add_photo_take
+import com.bageecha.resources.add_photo_title
+import com.bageecha.resources.ai_cloud
+import com.bageecha.resources.scan_sure
+import com.bageecha.ui.components.AiBadge
+import com.bageecha.ui.components.PrimaryButton
+import com.bageecha.ui.components.SoftCard
+import com.bageecha.ui.photo.rememberTakePhoto
+import com.bageecha.ui.theme.CareInk
+import com.bageecha.ui.theme.Dimens
+import com.bageecha.ui.theme.Forest
+import com.bageecha.ui.theme.InkSoft
+import com.bageecha.ui.theme.Leaf
+import com.bageecha.ui.theme.LeafWash
+import com.bageecha.ui.theme.Shapes
+import org.jetbrains.compose.resources.decodeToImageBitmap
+import org.jetbrains.compose.resources.stringResource
+
+/**
+ * Take a photo and the cloud AI names the plant and fills in the form below. The photo is only sent
+ * for that answer; it isn't saved.
+ */
+@Composable
+fun PhotoCheckCard(
+    check: PhotoCheck,
+    onPhotoTaken: (ByteArray?) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val takePhoto = rememberTakePhoto(onPhotoTaken)
+    SoftCard(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Dimens.Gap10)) {
+        when (check) {
+            PhotoCheck.None -> TakePhotoPrompt(takePhoto)
+            is PhotoCheck.Looking -> PhotoRow(check.photo) { Looking() }
+            is PhotoCheck.Named -> PhotoRow(check.photo) { NamedPlant(check, takePhoto) }
+            is PhotoCheck.NotAPlant -> PhotoRow(check.photo) {
+                Problem(stringResource(Res.string.add_photo_not_plant), takePhoto)
+            }
+            is PhotoCheck.Failed -> PhotoRow(check.photo) {
+                Problem(stringResource(Res.string.add_photo_failed), takePhoto)
+            }
+        }
+    }
+}
+
+@Composable
+private fun TakePhotoPrompt(takePhoto: () -> Unit) {
+    Text(
+        stringResource(Res.string.add_photo_title),
+        style = MaterialTheme.typography.titleMedium,
+        color = Forest,
+    )
+    Text(
+        stringResource(Res.string.add_photo_body),
+        style = MaterialTheme.typography.bodySmall,
+        color = InkSoft,
+    )
+    PrimaryButton(onClick = takePhoto, modifier = Modifier.fillMaxWidth()) {
+        Icon(Icons.Rounded.PhotoCamera, contentDescription = null, modifier = Modifier.size(Dimens.Icon))
+        Text(stringResource(Res.string.add_photo_take))
+    }
+}
+
+@Composable
+private fun Looking() {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        CircularProgressIndicator(color = Leaf, strokeWidth = 2.dp, modifier = Modifier.size(18.dp))
+        Text(
+            stringResource(Res.string.add_photo_looking),
+            style = MaterialTheme.typography.bodyMedium,
+            color = InkSoft,
+        )
+    }
+}
+
+@Composable
+private fun NamedPlant(
+    check: PhotoCheck.Named,
+    takePhoto: () -> Unit,
+) {
+    AiBadge(stringResource(Res.string.ai_cloud))
+    Text(
+        stringResource(Res.string.add_photo_result, check.guess.name),
+        style = MaterialTheme.typography.titleMedium,
+        color = Forest,
+    )
+    val detail = listOfNotNull(
+        check.guess.scientificName,
+        stringResource(Res.string.scan_sure, check.guess.confidencePercent),
+    ).joinToString(" · ")
+    Text(detail, style = MaterialTheme.typography.bodySmall, color = InkSoft)
+    Text(
+        stringResource(Res.string.add_photo_filled),
+        style = MaterialTheme.typography.bodySmall,
+        color = Leaf,
+    )
+    RetakeButton(takePhoto)
+}
+
+@Composable
+private fun Problem(
+    text: String,
+    takePhoto: () -> Unit,
+) {
+    Text(text, style = MaterialTheme.typography.bodyMedium, color = CareInk)
+    RetakeButton(takePhoto)
+}
+
+/** The photo on the left, what the AI made of it on the right. */
+@Composable
+private fun PhotoRow(
+    photo: ByteArray,
+    content: @Composable () -> Unit,
+) {
+    Row(horizontalArrangement = Arrangement.spacedBy(Dimens.Gap12)) {
+        val image = remember(photo) { runCatching { photo.decodeToImageBitmap() }.getOrNull() }
+        Box(Modifier.size(84.dp).clip(Shapes.Tile).background(LeafWash), contentAlignment = Alignment.Center) {
+            if (image != null) {
+                Image(
+                    image,
+                    contentDescription = null,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.size(84.dp),
+                )
+            }
+        }
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) { content() }
+    }
+}
+
+@Composable
+private fun RetakeButton(onClick: () -> Unit) {
+    TextButton(onClick = onClick) {
+        Icon(
+            Icons.Rounded.PhotoCamera,
+            contentDescription = null,
+            tint = Leaf,
+            modifier = Modifier.size(Dimens.IconSmall),
+        )
+        Text(stringResource(Res.string.add_photo_retake), color = Leaf, modifier = Modifier.padding(start = 6.dp))
+    }
+}

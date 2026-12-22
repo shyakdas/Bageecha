@@ -297,6 +297,15 @@
     <string name="reminders_every_day">ദിവസവും</string>
     <string name="reminder_row_title">%1$s · %2$s</string>
     <string name="add_picture">ചെടിയുടെ തരം</string>
+    <string name="add_photo_title">ഫോട്ടോയിൽ നിന്ന് ചെടി തിരിച്ചറിയൂ</string>
+    <string name="add_photo_body">ഫോട്ടോ എടുക്കൂ, AI പേരും പരിചരണവും പൂരിപ്പിക്കും. ഫോട്ടോ സൂക്ഷിക്കില്ല.</string>
+    <string name="add_photo_take">ഫോട്ടോ എടുക്കുക</string>
+    <string name="add_photo_looking">നിങ്ങളുടെ ചെടി നോക്കുന്നു…</string>
+    <string name="add_photo_result">ഇത് %1$s ആണെന്ന് തോന്നുന്നു</string>
+    <string name="add_photo_filled">താഴെ പൂരിപ്പിച്ചിട്ടുണ്ട്. തെറ്റുണ്ടെങ്കിൽ മാറ്റൂ.</string>
+    <string name="add_photo_retake">വീണ്ടും എടുക്കുക</string>
+    <string name="add_photo_not_plant">ഈ ഫോട്ടോയിൽ ചെടിയില്ല. ഇലകളോട് അടുത്ത് വീണ്ടും എടുക്കൂ.</string>
+    <string name="add_photo_failed">ഇപ്പോൾ ചെടി തിരിച്ചറിയാനായില്ല. ഇന്റർനെറ്റ് നോക്കൂ, അല്ലെങ്കിൽ സ്വയം പൂരിപ്പിക്കൂ.</string>
     <string name="add_bed_hint">തടം, ഉദാ. ടെറസിലെ ചട്ടികൾ</string>
     <string name="add_default_bed">എന്റെ തോട്ടം</string>
     <string name="add_feed_every">വളമിടേണ്ടത്</string>

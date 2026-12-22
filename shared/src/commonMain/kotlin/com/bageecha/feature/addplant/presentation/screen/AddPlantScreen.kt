@@ -45,6 +45,7 @@ import androidx.compose.ui.unit.dp
 import com.bageecha.feature.addplant.presentation.AddPlantUiState
 import com.bageecha.feature.addplant.presentation.AddPlantViewModel
 import com.bageecha.feature.addplant.presentation.components.ConfettiBurst
+import com.bageecha.feature.addplant.presentation.components.PhotoCheckCard
 import com.bageecha.feature.garden.domain.model.PlantKind
 import com.bageecha.feature.plant.presentation.components.label
 import com.bageecha.resources.Res
@@ -89,7 +90,7 @@ import com.bageecha.ui.theme.Paper
 import com.bageecha.ui.theme.Shapes
 import org.jetbrains.compose.resources.stringResource
 
-/** Add a plant: its picture, name and bed, then sunlight, watering and feeding. */
+/** Add a plant: a photo the AI names it from, or its picture, name and bed; then sunlight, watering and feeding. */
 @Composable
 fun AddPlantScreen(
     state: AddPlantUiState,
@@ -117,6 +118,7 @@ fun AddPlantScreen(
                     color = Forest,
                 )
             }
+            if (state.canIdentify) PhotoCheckCard(state.photo, actions.onPhotoTaken, Modifier.riseIn(0))
             KindPicker(state.kind, actions.onKindPicked, Modifier.riseIn(0))
             TextInput(
                 label = stringResource(Res.string.add_name),

@@ -312,6 +312,15 @@
     <string name="reminders_every_day">Every day</string>
     <string name="reminder_row_title">%1$s · %2$s</string>
     <string name="add_picture">Plant type</string>
+    <string name="add_photo_title">Name it from a photo</string>
+    <string name="add_photo_body">Take a photo and AI fills in the name and care for you. The photo isn't saved.</string>
+    <string name="add_photo_take">Take photo</string>
+    <string name="add_photo_looking">Looking at your plant…</string>
+    <string name="add_photo_result">Looks like %1$s</string>
+    <string name="add_photo_filled">Filled in below. Change anything that's off.</string>
+    <string name="add_photo_retake">Retake</string>
+    <string name="add_photo_not_plant">No plant in this photo. Try again, close to the leaves.</string>
+    <string name="add_photo_failed">Couldn't name the plant just now. Check your internet, or fill it in yourself.</string>
     <string name="add_bed_hint">Bed, like Terrace pots</string>
     <string name="add_default_bed">My garden</string>
     <string name="add_feed_every">Feed every</string>
