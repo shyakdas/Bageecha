@@ -50,6 +50,10 @@ Detekt: `config/detekt/detekt.yml` (MagicNumber on, LongMethod 60, LongParameter
   and `iosPlatformModule(auth, firestore, photos, speech)`, which wraps the Swift bridges in
   `iosApp/iosApp/FirebaseBridges.swift` (Firebase iOS SDK by SwiftPM, `BackgroundSync` with BGTaskScheduler),
   `PlantPhotoBridge.swift` (camera, Gemini) and `SpeechBridge.swift` (Apple's Speech framework).
+- Photos come from Bageecha's own camera, never the phone's camera app: `ui/photo/rememberTakePhoto`
+  opens it (Android: CameraX in a full-screen dialog drawing the shared `CameraScreen`; iOS:
+  `iosApp/iosApp/PlantCameraViewController.swift` with AVFoundation). Both offer "Pick from gallery"
+  and shrink the photo to a 1024px JPEG (`PhotoSize`).
 - Screens show loading skeletons, empty panels and `LoadFailedPanel` from `ui/components/States.kt`;
   ViewModels load through `core/presentation/Load` + `Retry`.
 - No fake data in the app. Tests use `InMemoryDocumentStore` and `TestAuthRepository` from

@@ -9,12 +9,16 @@
     <!-- Rough (network) location for the weather on Today; asked for at run time, never precise. -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
 
-    <!-- Lets Android 11+ find the camera app for plant photos, and the speech recognizer for the
-         plant helper's microphone button. The recognizer asks for the microphone itself. -->
+    <!-- Bageecha's own camera for plant photos (Add plant, the health check), asked for at run
+         time when the camera opens. Phones without a camera can still pick a photo from the gallery. -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="false" />
+
+    <!-- Lets Android 11+ find the speech recognizer for the plant helper's microphone button. The
+         recognizer asks for the microphone itself. -->
     <queries>
-        <intent>
-            <action android:name="android.media.action.IMAGE_CAPTURE" />
-        </intent>
         <intent>
             <action android:name="android.speech.action.RECOGNIZE_SPEECH" />
         </intent>
@@ -42,16 +46,6 @@
         <meta-data
             android:name="firebase_crashlytics_collection_enabled"
             android:value="${firebaseCrashlyticsEnabled}" />
-        <!-- Lets the camera app save the Add plant photo into this app's cache. -->
-        <provider
-            android:name="androidx.core.content.FileProvider"
-            android:authorities="${applicationId}.photos"
-            android:exported="false"
-            android:grantUriPermissions="true">
-            <meta-data
-                android:name="android.support.FILE_PROVIDER_PATHS"
-                android:resource="@xml/photo_paths" />
-        </provider>
         <activity
             android:name=".MainActivity"
             android:exported="true"

@@ -3,9 +3,9 @@ package com.bageecha.ui.photo
 import androidx.compose.runtime.Composable
 
 /**
- * Remembers a way to open the phone's camera. Calling the returned function opens it; [onPhoto]
- * then gets the photo as a JPEG no larger than about 1,000 pixels a side, or null if the person
- * backed out or the phone has no camera app.
+ * Remembers a way to open Bageecha's own camera (full screen, with "Pick from gallery"; never the
+ * phone's camera app). Calling the returned function opens it; [onPhoto] then gets the photo as a
+ * JPEG no larger than [PhotoSize.MAX_SIDE] pixels a side, or null if the person closed the camera.
  */
 @Composable
 expect fun rememberTakePhoto(onPhoto: (ByteArray?) -> Unit): () -> Unit
