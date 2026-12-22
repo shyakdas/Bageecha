@@ -18,7 +18,7 @@ never call a Firebase project that doesn't exist.
 | Announcement banner | `feature/announcement` | same | same |
 | Push messages (FCM) | `feature/pushmessages` (topic, screens a tap may open) | `BageechaMessagingService`, channel "Updates and news" | `PushMessaging.swift` |
 | A/B tests | `core/experiments` | Remote Config | Remote Config |
-| Privacy switches | `core/privacy`, Settings > Privacy | | |
+| Privacy switches | `core/privacy`, Settings > Profile > Privacy | | |
 | End-to-end tests | `.maestro/` | `.github/workflows/maestro.yml` | |
 | App Distribution + Test Lab | | `.github/workflows/firebase-qa.yml` | |
 

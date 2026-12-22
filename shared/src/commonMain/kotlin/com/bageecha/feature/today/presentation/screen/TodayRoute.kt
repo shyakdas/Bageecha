@@ -5,7 +5,9 @@ import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.bageecha.feature.today.presentation.TodayViewModel
 import com.bageecha.feature.weather.presentation.WeatherCard
-import com.bageecha.ui.notifications.AskNotificationsOnce
+import com.bageecha.ui.notifications.AskNotificationsOnToday
+import com.bageecha.ui.notifications.rememberNotificationPermission
+import com.bageecha.ui.notifications.turnOn
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
@@ -17,7 +19,8 @@ fun TodayRoute(
     viewModel: TodayViewModel = koinViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
-    AskNotificationsOnce()
+    val notifications = rememberNotificationPermission()
+    AskNotificationsOnToday(notifications)
     TodayScreen(
         state = state,
         onActionSelected = viewModel::onActionSelected,
@@ -29,5 +32,7 @@ fun TodayRoute(
         onRetry = viewModel::onRetry,
         onSignOut = viewModel::onSignOut,
         weather = { modifier -> WeatherCard(modifier) },
+        notificationsOff = !notifications.isGranted,
+        onTurnOnNotifications = notifications::turnOn,
     )
 }

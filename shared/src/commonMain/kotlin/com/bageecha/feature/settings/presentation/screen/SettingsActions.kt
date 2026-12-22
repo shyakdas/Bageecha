@@ -18,7 +18,5 @@ data class SettingsActions(
     /** Asks the phone again, or opens its notification settings, when it keeps them off. */
     val onTurnOnPhoneNotifications: () -> Unit = {},
     val onShowTips: () -> Unit = {},
-    val onUsageData: (Boolean) -> Unit = {},
-    val onCrashReports: (Boolean) -> Unit = {},
     val onSignOut: () -> Unit = {},
 )

@@ -131,6 +131,11 @@ class ScreensScreenshotTest {
     }
 
     @Test
+    fun todayNotificationsOff() = paparazzi.stillSnapshot {
+        TodayScreen(todayState(isOffline = false), {}, {}, {}, {}, {}, notificationsOff = true)
+    }
+
+    @Test
     fun todayLoading() = paparazzi.stillSnapshot {
         TodayScreen(TodayUiState(isLoading = true), {}, {}, {}, {}, {})
     }

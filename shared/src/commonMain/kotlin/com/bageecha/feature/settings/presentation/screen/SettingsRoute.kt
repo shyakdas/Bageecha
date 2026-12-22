@@ -36,8 +36,6 @@ fun SettingsRoute(
                 if (notifications.canAskPhone) notifications.request() else notifications.openSettings()
             },
             onShowTips = viewModel::onShowTipsAgain,
-            onUsageData = viewModel::onUsageData,
-            onCrashReports = viewModel::onCrashReports,
         ),
         notificationsBlocked = !notifications.isGranted,
     )
