@@ -8,6 +8,7 @@ import com.bageecha.feature.assistant.domain.PlantChat
 import com.bageecha.feature.assistant.domain.PlantHealthChecker
 import com.bageecha.feature.auth.domain.AuthRepository
 import com.bageecha.feature.identify.domain.PlantIdentifier
+import com.bageecha.feature.reminders.domain.ReminderScheduler
 import com.bageecha.feature.weather.domain.DeviceLocation
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -44,6 +45,7 @@ fun iosPlatformModule(
     single { speech }
     single { location }
     single<DeviceLocation> { IosDeviceLocation(location) }
+    single<ReminderScheduler> { IosReminderScheduler() }
 }
 
 /** App settings in UserDefaults. */

@@ -15,6 +15,8 @@ data class SettingsActions(
     val onThemePicked: (ThemeMode) -> Unit = {},
     val onCloseSheet: () -> Unit = {},
     val onNotifications: (Boolean) -> Unit = {},
+    /** Asks the phone again, or opens its notification settings, when it keeps them off. */
+    val onTurnOnPhoneNotifications: () -> Unit = {},
     val onShowTips: () -> Unit = {},
     val onSignOut: () -> Unit = {},
 )

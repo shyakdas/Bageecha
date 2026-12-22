@@ -8,13 +8,18 @@ import com.bageecha.feature.assistant.domain.PlantChat
 import com.bageecha.feature.assistant.domain.PlantHealthChecker
 import com.bageecha.feature.auth.domain.AuthRepository
 import com.bageecha.feature.identify.domain.PlantIdentifier
+import com.bageecha.feature.reminders.domain.ReminderScheduler
 import com.bageecha.feature.weather.domain.DeviceLocation
+import com.bageecha.platform.reminders.AndroidReminderScheduler
 import org.koin.android.ext.koin.androidApplication
 import org.koin.android.ext.koin.androidContext
 import org.koin.core.module.Module
 import org.koin.dsl.module
 
-/** Android's Firebase (Auth, Firestore, AI Logic), settings, network and location pieces for the shared app. */
+/**
+ * Android's Firebase (Auth, Firestore, AI Logic), settings, network, location and reminder
+ * notification pieces for the shared app.
+ */
 val androidPlatformModule: Module = module {
     single(createdAtStart = true) { ActivityTracker(androidApplication()) }
     single { FirestoreDocumentStore(androidContext()) }
@@ -27,4 +32,5 @@ val androidPlatformModule: Module = module {
     single<PlantHealthChecker> { FirebasePlantHealthChecker() }
     single<PlantChat> { FirebasePlantChat() }
     single<DeviceLocation> { AndroidDeviceLocation(androidContext()) }
+    single<ReminderScheduler> { AndroidReminderScheduler(androidContext()) }
 }

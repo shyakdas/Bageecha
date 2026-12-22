@@ -13,7 +13,7 @@ actual object LocalAppLocale {
         val base = LocalConfiguration.current
         val locale = remember(languageTag) { Locale.forLanguageTag(languageTag) }
         // Compose resources and date or number formatting read the default locale.
-        Locale.setDefault(locale)
+        useResourceLanguage(languageTag)
         val configuration = remember(base, locale) {
             Configuration(base).apply {
                 setLocale(locale)
@@ -22,4 +22,8 @@ actual object LocalAppLocale {
         }
         return LocalConfiguration provides configuration
     }
+}
+
+actual fun useResourceLanguage(languageTag: String) {
+    Locale.setDefault(Locale.forLanguageTag(languageTag))
 }
