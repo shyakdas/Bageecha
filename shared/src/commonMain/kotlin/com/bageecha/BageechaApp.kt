@@ -36,6 +36,7 @@ import com.bageecha.feature.tips.presentation.screen.TipOverlayRoute
 import com.bageecha.navigation.AppDestination
 import com.bageecha.navigation.BageechaNavHost
 import com.bageecha.navigation.MainTab
+import com.bageecha.navigation.TabRequests
 import com.bageecha.navigation.openTab
 import com.bageecha.navigation.signOut
 import com.bageecha.ui.components.BottomBar
@@ -102,6 +103,15 @@ private fun AppContent(
     LaunchedEffect(owner) {
         val destination = navController.currentDestination
         if (owner == null && destination != null && !destination.isSignInStep()) navController.signOut()
+    }
+    // A tapped reminder notification opens the Reminders tab once someone is signed in.
+    val requestedTab by TabRequests.requested.collectAsStateWithLifecycle()
+    LaunchedEffect(owner, requestedTab) {
+        val tab = requestedTab
+        if (owner != null && tab != null) {
+            navController.openTab(tab)
+            TabRequests.handled()
+        }
     }
     LaunchedEffect(saveProblems) {
         saveProblems.failures.collect {

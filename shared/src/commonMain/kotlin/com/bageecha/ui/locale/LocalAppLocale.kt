@@ -30,6 +30,12 @@ expect object LocalAppLocale {
     infix fun provides(languageTag: String): ProvidedValue<*>
 }
 
+/**
+ * Makes strings looked up away from the screens (`getString`, as for notification text) use
+ * [languageTag]. The screens' own [LocalAppLocale] does the same while they show.
+ */
+expect fun useResourceLanguage(languageTag: String)
+
 /** Day, month and AM/PM words in the app language, for [com.bageecha.core.format.DateFormats]. */
 val LocalDateNames = staticCompositionLocalOf { DateNames.English }
 

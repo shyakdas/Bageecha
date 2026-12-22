@@ -73,5 +73,9 @@ Detekt: `config/detekt/detekt.yml` (MagicNumber on, LongMethod 60, LongParameter
   `PlantChat` (Talk), with prompts in commonMain (`PlantIdPrompt`, `HealthCheckPrompt`, `PlantChatPrompt`)
   and the app language passed in. Tests use `FakeHealthChecker` / `FakeChat`. The mic uses the phone's
   speech to text (`ui/speech`: RecognizerIntent on Android, the Speech framework on iOS).
+- Reminders notify through `ReminderNotifier` (started from the Koin graph), which hands every reminder that
+  is on, with its text in the app language, to the platform `ReminderScheduler`: Android AlarmManager +
+  receivers in `platform/reminders` (re-set after reboot, update and time zone change), iOS repeating
+  `UNCalendarNotificationTrigger`s. Next-time math is `ReminderTimes`; the permission is `ui/notifications`.
 - Weather's place comes from the phone's rough location (`DeviceLocation`, bound per platform; iOS uses
   `iosApp/iosApp/CoreLocationBridge.swift`) or a town picked by name; `LocationAskRule` limits re-asks.

@@ -49,7 +49,7 @@ internal data class ReminderDocument(
     }
 }
 
-/** The owner's reminders in Firestore. Phone notifications for them are not scheduled yet. */
+/** The owner's reminders in Firestore. [ReminderNotifier] turns them into phone notifications. */
 class FirestoreReminderRepository(
     private val store: DocumentStore,
     private val auth: AuthRepository,

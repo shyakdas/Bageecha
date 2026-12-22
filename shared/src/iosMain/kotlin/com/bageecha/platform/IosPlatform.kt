@@ -8,6 +8,7 @@ import com.bageecha.feature.assistant.domain.PlantChat
 import com.bageecha.feature.assistant.domain.PlantHealthChecker
 import com.bageecha.feature.auth.domain.AuthRepository
 import com.bageecha.feature.identify.domain.PlantIdentifier
+import com.bageecha.feature.reminders.domain.ReminderScheduler
 import com.bageecha.feature.weather.domain.DeviceLocation
 import com.bageecha.ui.photo.IosPhotoShrinker
 import com.bageecha.ui.photo.PhotoShrinker
@@ -47,6 +48,7 @@ fun iosPlatformModule(
     single { location }
     single<DeviceLocation> { IosDeviceLocation(location) }
     single<PhotoShrinker> { IosPhotoShrinker() }
+    single<ReminderScheduler> { IosReminderScheduler() }
 }
 
 /** App settings in UserDefaults. */
