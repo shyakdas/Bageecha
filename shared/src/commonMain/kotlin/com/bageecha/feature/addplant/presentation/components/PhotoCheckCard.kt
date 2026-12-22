@@ -66,11 +66,15 @@ fun PhotoCheckCard(
     SoftCard(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Dimens.Gap10)) {
         when (check) {
             PhotoCheck.None -> TakePhotoPrompt(takePhoto)
+
             is PhotoCheck.Looking -> PhotoRow(check.photo) { Looking() }
+
             is PhotoCheck.Named -> PhotoRow(check.photo) { NamedPlant(check, takePhoto) }
+
             is PhotoCheck.NotAPlant -> PhotoRow(check.photo) {
                 Problem(stringResource(Res.string.add_photo_not_plant), takePhoto)
             }
+
             is PhotoCheck.Failed -> PhotoRow(check.photo) {
                 Problem(stringResource(Res.string.add_photo_failed), takePhoto)
             }

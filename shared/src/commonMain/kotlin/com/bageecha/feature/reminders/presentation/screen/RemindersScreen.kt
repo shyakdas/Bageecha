@@ -119,12 +119,7 @@ fun RemindersScreen(
             }
         }
         items(state.reminders, key = { it.id }) { reminder ->
-            ReminderRow(
-                reminder,
-                onToggle = { onToggle(reminder) },
-                onEdit = { onEdit(reminder) },
-                modifier = Modifier.animateItem(),
-            )
+            ReminderRow(reminder, { onToggle(reminder) }, { onEdit(reminder) }, Modifier.animateItem())
         }
     }
     if (state.showSheet) {
