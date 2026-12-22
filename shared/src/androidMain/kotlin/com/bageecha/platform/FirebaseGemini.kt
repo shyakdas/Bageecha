@@ -22,21 +22,22 @@ internal class FirebasePlantHealthChecker : PlantHealthChecker {
         )
     }
 
-    override suspend fun check(photoJpeg: ByteArray, languageTag: String, plantName: String?): HealthCheck {
-        val photo = checkNotNull(BitmapFactory.decodeByteArray(photoJpeg, 0, photoJpeg.size)) { "Unreadable photo" }
-        val answer = model.generateContent(
-            content {
-                image(photo)
-                text(HealthCheckPrompt.text(languageTag, plantName))
-            },
-        )
-        return HealthCheckPrompt.parse(checkNotNull(answer.text) { "No answer" })
-    }
+    override suspend fun check(photoJpeg: ByteArray, languageTag: String, plantName: String?): HealthCheck =
+        loggingAiFailure("Health check") {
+            val photo = checkNotNull(BitmapFactory.decodeByteArray(photoJpeg, 0, photoJpeg.size)) { "Unreadable photo" }
+            val answer = model.generateContent(
+                content {
+                    image(photo)
+                    text(HealthCheckPrompt.text(languageTag, plantName))
+                },
+            )
+            HealthCheckPrompt.parse(checkNotNull(answer.text) { "No answer" })
+        }
 }
 
 /** The plant helper chat: Gemini through Firebase AI Logic, with the conversation so far. */
 internal class FirebasePlantChat : PlantChat {
-    override suspend fun reply(instructions: String, turns: List<ChatTurn>): String {
+    override suspend fun reply(instructions: String, turns: List<ChatTurn>): String = loggingAiFailure("Plant chat") {
         val model = Firebase.ai(backend = GenerativeBackend.googleAI()).generativeModel(
             modelName = PlantChatPrompt.MODEL,
             systemInstruction = content { text(instructions) },
@@ -45,6 +46,6 @@ internal class FirebasePlantChat : PlantChat {
             content(role = if (turn.fromOwner) "user" else "model") { text(turn.text) }
         }
         val answer = model.generateContent(*history.toTypedArray())
-        return checkNotNull(answer.text?.trim()?.takeIf { it.isNotEmpty() }) { "No answer" }
+        checkNotNull(answer.text?.trim()?.takeIf { it.isNotEmpty() }) { "No answer" }
     }
 }
