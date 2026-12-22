@@ -2,8 +2,12 @@ package com.bageecha.screens
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Density
 import app.cash.paparazzi.DeviceConfig
 import app.cash.paparazzi.Paparazzi
 import com.bageecha.feature.addplant.presentation.AddPlantUiState
@@ -193,7 +197,17 @@ class ScreensScreenshotTest {
     }
 
     @Test
-    fun scanResult() = paparazzi.stillSnapshot {
+    fun scanResult() = paparazzi.stillSnapshot { ScanResult() }
+
+    /** The largest text size: both buttons under the result keep their whole label (issue #23). */
+    @Test
+    fun scanResultLargestText() = paparazzi.stillSnapshot {
+        val density = LocalDensity.current
+        CompositionLocalProvider(LocalDensity provides Density(density.density, fontScale = 2f)) { ScanResult() }
+    }
+
+    @Composable
+    private fun ScanResult() {
         ScanScreen(
             state = ScanUiState(
                 check = HealthCheckState.Done(
