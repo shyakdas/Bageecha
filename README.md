@@ -2,14 +2,40 @@
 
 Bageecha (बग़ीचा, "garden") helps home gardeners look after a lot of plants: one list a day of what to
 water, check and feed, a health check from one photo, and reminders that follow each plant. It speaks
-11 Indian languages and the free AI runs on the phone.
+11 Indian languages, and every AI answer says where it ran.
 
 It is a **Kotlin Multiplatform** app for **Android and iOS** with a shared **Compose Multiplatform** UI.
 
 > **Status: real data, early build.** Sign-in (Google and phone) and the garden (beds, plants, care
 > history, reminders) run on Firebase, and work offline: changes are saved on the phone and sync when
-> the network is back, even after the app is closed. Reminder notifications, plant photos, the
-> on-phone AI and Play billing are next; their screens say so for now.
+> the network is back, even after the app is closed. Plant photos come from Bageecha's own camera, and
+> the photo health check, plant naming and the plant helper run on Gemini. Reminder notifications,
+> the on-phone AI and Play billing are next; their screens say so for now.
+
+## Google Play
+
+<p align="center">
+  <img src="docs/store/feature-graphic.png" alt="Bageecha: your garden, one list a day" width="720">
+</p>
+
+### Promo video
+
+[![Watch the Bageecha promo video](docs/store/promo-video-thumbnail.jpg)](docs/store/promo-video.mp4)
+
+A 30-second tour of Bageecha: [watch the video](docs/store/promo-video.mp4).
+
+### Store screenshots
+
+| | | | |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/store/01-one-list-a-day.png" alt="Your garden, one list a day" width="200"> | <img src="docs/store/02-health-check.png" alt="A health check from one photo" width="200"> | <img src="docs/store/03-ask-the-plant-helper.png" alt="Ask the plant helper in 11 Indian languages" width="200"> | <img src="docs/store/04-add-with-a-photo.png" alt="Add a plant with a photo" width="200"> |
+| Your garden, one list a day | A health check from one photo | Ask the plant helper in 11 Indian languages | Add a plant with a photo |
+| <img src="docs/store/05-every-plant.png" alt="Every bed, every plant" width="200"> | <img src="docs/store/06-reminders.png" alt="Reminders that follow each plant" width="200"> | <img src="docs/store/07-easy-to-read.png" alt="Big text, light or dark" width="200"> | <img src="docs/store/08-your-language.png" alt="Start in your language" width="200"> |
+| Every bed, every plant | Reminders that follow each plant | Big text, light or dark | Start in your language |
+
+The store art in [`docs/store`](docs/store) is built from the app's own screens, rendered by Paparazzi
+at full size, alongside the Play Store [app icon](docs/store/app-icon.png). The photos in the Scan and
+Add a plant screens are painted samples, not real photos.
 
 ## Screens
 
