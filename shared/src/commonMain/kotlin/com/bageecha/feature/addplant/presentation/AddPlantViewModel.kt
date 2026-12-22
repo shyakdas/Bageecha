@@ -127,21 +127,6 @@ class AddPlantViewModel(
         }
     }
 
-    private fun Form.filledFrom(guess: PlantGuess): Form = copy(
-        name = guess.name.take(MAX_NAME_LENGTH),
-        kind = guess.kind ?: kind,
-        sunlight = guess.sunlight?.takeIf { it in SunlightOptions } ?: sunlight,
-        waterEveryDays = guess.waterEveryDays?.coerceIn(MIN_DAYS, MAX_DAYS) ?: waterEveryDays,
-        feedEveryDays = guess.feedEveryDays?.let(::feedStepFor) ?: feedEveryDays,
-    )
-
-    /** Rounds to the stepper's weeks; anything fed, however often, shows as at least a week. */
-    private fun feedStepFor(days: Int): Int = if (days == 0) {
-        0
-    } else {
-        ((days + FEED_STEP_DAYS / 2) / FEED_STEP_DAYS * FEED_STEP_DAYS).coerceIn(FEED_STEP_DAYS, MAX_FEED_DAYS)
-    }
-
     /** Saves the plant. Blank fields fall back to [defaultName] and [defaultBed]. */
     fun onSave(defaultName: String, defaultBed: String) {
         // Read the form itself, so a save right after typing never misses the last change.
@@ -181,7 +166,23 @@ class AddPlantViewModel(
         const val MAX_DAYS = 14
         const val FEED_STEP_DAYS = 7
         const val MAX_FEED_DAYS = 56
-        private const val MAX_NAME_LENGTH = 40
+        const val MAX_NAME_LENGTH = 40
         private const val STOP_TIMEOUT_MILLIS = 5_000L
     }
+}
+
+private fun Form.filledFrom(guess: PlantGuess): Form = copy(
+    name = guess.name.take(AddPlantViewModel.MAX_NAME_LENGTH),
+    kind = guess.kind ?: kind,
+    sunlight = guess.sunlight?.takeIf { it in AddPlantViewModel.SunlightOptions } ?: sunlight,
+    waterEveryDays = guess.waterEveryDays?.coerceIn(AddPlantViewModel.MIN_DAYS, AddPlantViewModel.MAX_DAYS)
+        ?: waterEveryDays,
+    feedEveryDays = guess.feedEveryDays?.let(::feedStepFor) ?: feedEveryDays,
+)
+
+/** Rounds to the stepper's weeks; anything fed, however often, shows as at least a week. */
+private fun feedStepFor(days: Int): Int {
+    if (days == 0) return 0
+    val step = AddPlantViewModel.FEED_STEP_DAYS
+    return ((days + step / 2) / step * step).coerceIn(step, AddPlantViewModel.MAX_FEED_DAYS)
 }
