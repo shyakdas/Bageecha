@@ -164,6 +164,7 @@
     <string name="garden_plants_count">%1$d ಗಿಡಗಳು</string>
     <string name="garden_need_care_count">%1$d ಕ್ಕೆ ಆರೈಕೆ ಬೇಕು</string>
     <string name="garden_health">ಆರೋಗ್ಯ %1$d%</string>
+    <string name="garden_beds_hint">ಬೆಡ್ ಎಂದರೆ ಗಿಡಗಳ ಒಂದು ಗುಂಪು, ಬಾಲ್ಕನಿಯ ಕುಂಡಗಳು ಅಥವಾ ಮುಂಭಾಗದ ತೋಟದ ಮಡಿಯಂತೆ. ಬೆಡ್ ಮೇಲೆ ಟ್ಯಾಪ್ ಮಾಡಿ ಅದರ ಗಿಡಗಳನ್ನು ನೋಡಿ, ಹೆಸರು ಬದಲಿಸಿ ಅಥವಾ ಅಳಿಸಿ.</string>
 
     <string name="add_title">ಗಿಡ ಸೇರಿಸಿ</string>
     <string name="add_name">ಹೆಸರು</string>
@@ -303,6 +304,15 @@
     <string name="bed_empty_body">ಒಂದು ಗಿಡ ಸೇರಿಸಿ, ಅದಕ್ಕೆ ಈ ಮಡಿ ಆರಿಸಿ.</string>
     <string name="bed_missing_title">ಮಡಿ ಸಿಗಲಿಲ್ಲ</string>
     <string name="bed_missing_body">ಇದನ್ನು ಬೇರೆ ಫೋನ್‌ನಲ್ಲಿ ತೆಗೆದುಹಾಕಿರಬಹುದು.</string>
+    <string name="bed_rename">ಬೆಡ್ ಹೆಸರು ಬದಲಿಸಿ</string>
+    <string name="bed_rename_label">ಬೆಡ್ ಹೆಸರು</string>
+    <string name="bed_rename_save">ಉಳಿಸಿ</string>
+    <string name="bed_cancel">ರದ್ದು ಮಾಡಿ</string>
+    <string name="bed_delete">ಬೆಡ್ ಅಳಿಸಿ</string>
+    <string name="bed_delete_title">%1$s ಅಳಿಸಬೇಕೆ?</string>
+    <string name="bed_delete_body_plants">ಇದರ %1$d ಗಿಡಗಳು ಮತ್ತು ಅವುಗಳ ಆರೈಕೆ ಇತಿಹಾಸವೂ ಅಳಿಸಲಾಗುತ್ತದೆ. ಇದನ್ನು ಮರಳಿ ತರಲಾಗದು.</string>
+    <string name="bed_delete_body_empty">ಈ ಬೆಡ್‌ನಲ್ಲಿ ಗಿಡಗಳಿಲ್ಲ, ಹಾಗಾಗಿ ಬೇರೆ ಏನೂ ಅಳಿಸುವುದಿಲ್ಲ.</string>
+    <string name="bed_delete_confirm">ಅಳಿಸಿ</string>
     <string name="plant_missing_title">ಗಿಡ ಸಿಗಲಿಲ್ಲ</string>
     <string name="plant_missing_body">ಇದನ್ನು ಬೇರೆ ಫೋನ್‌ನಲ್ಲಿ ತೆಗೆದುಹಾಕಿರಬಹುದು.</string>
     <string name="plant_not_watered">ಇನ್ನೂ ನೀರು ಹಾಕಿಲ್ಲ</string>

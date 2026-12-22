@@ -140,10 +140,13 @@ class FirestoreGardenRepository(
 
     override suspend fun deletePlant(plantId: String) {
         val uid = auth.uid ?: return
-        // Firestore doesn't delete a document's subcollection with it, so the history goes first.
-        val events = store.observeCollection(OwnerPaths.events(uid, plantId)).first()
-        events.forEach { store.delete(OwnerPaths.event(uid, plantId, it.id)) }
-        store.delete(OwnerPaths.plant(uid, plantId))
+        val bedId = store.observeDocument(OwnerPaths.plant(uid, plantId)).first()?.decode<PlantDocument>()?.bedId
+        store.deletePlantWithHistory(uid, plantId)
+        // A bed only exists to hold plants, so the last plant takes its empty bed with it.
+        if (bedId != null) {
+            val plants = store.observeCollection(OwnerPaths.plants(uid)).first()
+            if (plants.none { it.decode<PlantDocument>().bedId == bedId }) store.delete(OwnerPaths.bed(uid, bedId))
+        }
     }
 
     override suspend fun addPlant(newPlant: NewPlant): Plant {

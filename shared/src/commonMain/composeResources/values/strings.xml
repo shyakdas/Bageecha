@@ -175,6 +175,7 @@
     <string name="garden_plants_count">%1$d plants</string>
     <string name="garden_need_care_count">%1$d need care</string>
     <string name="garden_health">Health %1$d%</string>
+    <string name="garden_beds_hint">A bed is a group of plants, like your balcony pots or a front-garden patch. Tap a bed to see its plants, rename it or delete it.</string>
 
     <!-- Add a plant -->
     <string name="add_title">Add a plant</string>
@@ -318,6 +319,15 @@
     <string name="bed_empty_body">Add a plant and pick this bed for it.</string>
     <string name="bed_missing_title">Bed not found</string>
     <string name="bed_missing_body">It may have been removed on another phone.</string>
+    <string name="bed_rename">Rename bed</string>
+    <string name="bed_rename_label">Bed name</string>
+    <string name="bed_rename_save">Save</string>
+    <string name="bed_cancel">Cancel</string>
+    <string name="bed_delete">Delete bed</string>
+    <string name="bed_delete_title">Delete %1$s?</string>
+    <string name="bed_delete_body_plants">Its %1$d plants and their care history will be deleted too. This cannot be undone.</string>
+    <string name="bed_delete_body_empty">This bed has no plants, so nothing else is removed.</string>
+    <string name="bed_delete_confirm">Delete</string>
     <string name="plant_missing_title">Plant not found</string>
     <string name="plant_missing_body">It may have been removed on another phone.</string>
     <string name="plant_not_watered">not watered yet</string>

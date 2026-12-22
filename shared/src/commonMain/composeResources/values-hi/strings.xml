@@ -175,6 +175,7 @@
     <string name="garden_plants_count">%1$d पौधे</string>
     <string name="garden_need_care_count">%1$d को देखभाल चाहिए</string>
     <string name="garden_health">सेहत %1$d%</string>
+    <string name="garden_beds_hint">बेड पौधों का एक समूह है, जैसे बालकनी के गमले या आगे की क्यारी। बेड पर टैप करके उसके पौधे देखें, उसका नाम बदलें या उसे हटाएँ।</string>
 
     <!-- Add a plant -->
     <string name="add_title">पौधा जोड़ें</string>
@@ -318,6 +319,15 @@
     <string name="bed_empty_body">एक पौधा जोड़ें और उसके लिए यह क्यारी चुनें।</string>
     <string name="bed_missing_title">क्यारी नहीं मिली</string>
     <string name="bed_missing_body">शायद इसे किसी दूसरे फ़ोन से हटा दिया गया है।</string>
+    <string name="bed_rename">बेड का नाम बदलें</string>
+    <string name="bed_rename_label">बेड का नाम</string>
+    <string name="bed_rename_save">सेव करें</string>
+    <string name="bed_cancel">रद्द करें</string>
+    <string name="bed_delete">बेड हटाएँ</string>
+    <string name="bed_delete_title">%1$s हटाएँ?</string>
+    <string name="bed_delete_body_plants">इसके %1$d पौधे और उनकी देखभाल का इतिहास भी हट जाएगा। इसे वापस नहीं लाया जा सकता।</string>
+    <string name="bed_delete_body_empty">इस बेड में कोई पौधा नहीं है, इसलिए और कुछ नहीं हटेगा।</string>
+    <string name="bed_delete_confirm">हटाएँ</string>
     <string name="plant_missing_title">पौधा नहीं मिला</string>
     <string name="plant_missing_body">शायद इसे किसी दूसरे फ़ोन से हटा दिया गया है।</string>
     <string name="plant_not_watered">अभी पानी नहीं दिया</string>

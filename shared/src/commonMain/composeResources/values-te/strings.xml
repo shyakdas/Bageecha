@@ -164,6 +164,7 @@
     <string name="garden_plants_count">%1$d మొక్కలు</string>
     <string name="garden_need_care_count">%1$d కి జాగ్రత్త కావాలి</string>
     <string name="garden_health">ఆరోగ్యం %1$d%</string>
+    <string name="garden_beds_hint">బెడ్ అంటే మొక్కల గుంపు, బాల్కనీ కుండీలు లేదా ముందు తోటలోని మడి లాంటిది. బెడ్‌పై ట్యాప్ చేసి దాని మొక్కలు చూడండి, పేరు మార్చండి లేదా తొలగించండి.</string>
 
     <string name="add_title">మొక్కను చేర్చండి</string>
     <string name="add_name">పేరు</string>
@@ -303,6 +304,15 @@
     <string name="bed_empty_body">ఒక మొక్కను చేర్చి, దానికి ఈ మడిని ఎంచుకోండి.</string>
     <string name="bed_missing_title">మడి కనిపించలేదు</string>
     <string name="bed_missing_body">దీన్ని వేరే ఫోన్‌లో తీసేసి ఉండవచ్చు.</string>
+    <string name="bed_rename">బెడ్ పేరు మార్చండి</string>
+    <string name="bed_rename_label">బెడ్ పేరు</string>
+    <string name="bed_rename_save">సేవ్ చేయండి</string>
+    <string name="bed_cancel">రద్దు చేయండి</string>
+    <string name="bed_delete">బెడ్ తొలగించండి</string>
+    <string name="bed_delete_title">%1$s తొలగించాలా?</string>
+    <string name="bed_delete_body_plants">ఇందులోని %1$d మొక్కలు, వాటి సంరక్షణ చరిత్ర కూడా తొలగిపోతాయి. దీన్ని తిరిగి తేలేరు.</string>
+    <string name="bed_delete_body_empty">ఈ బెడ్‌లో మొక్కలు లేవు, కాబట్టి ఇంకేమీ తొలగించబడదు.</string>
+    <string name="bed_delete_confirm">తొలగించు</string>
     <string name="plant_missing_title">మొక్క కనిపించలేదు</string>
     <string name="plant_missing_body">దీన్ని వేరే ఫోన్‌లో తీసేసి ఉండవచ్చు.</string>
     <string name="plant_not_watered">ఇంకా నీళ్ళు పోయలేదు</string>

@@ -4,7 +4,9 @@ import com.bageecha.feature.addplant.presentation.AddPlantViewModel
 import com.bageecha.feature.auth.presentation.SignInViewModel
 import com.bageecha.feature.auth.presentation.VerifyCodeViewModel
 import com.bageecha.feature.bed.presentation.BedViewModel
+import com.bageecha.feature.garden.data.FirestoreBedEditor
 import com.bageecha.feature.garden.data.FirestoreGardenRepository
+import com.bageecha.feature.garden.domain.BedEditor
 import com.bageecha.feature.garden.domain.GardenRepository
 import com.bageecha.feature.garden.presentation.GardenViewModel
 import com.bageecha.feature.onboarding.presentation.WelcomeViewModel
@@ -44,6 +46,7 @@ import org.koin.dsl.module
  */
 val sharedDataModule = module {
     single<GardenRepository> { FirestoreGardenRepository(get(), get()) }
+    single<BedEditor> { FirestoreBedEditor(get(), get()) }
     single<ReminderRepository> { FirestoreReminderRepository(get(), get()) }
     single<PlusRepository> { FirestorePlusRepository(get(), get()) }
     single<SettingsRepository> { StoredSettingsRepository(get()) }
@@ -58,7 +61,7 @@ val sharedUiModule = module {
     viewModel { TodayViewModel(get(), get(), get()) }
     viewModel { ScanViewModel(get(), get(), get()) }
     viewModel { (plantId: String) -> PlantDetailViewModel(plantId, get()) }
-    viewModel { (bedId: String) -> BedViewModel(bedId, get()) }
+    viewModel { (bedId: String) -> BedViewModel(bedId, get(), get()) }
     viewModel { (plantId: String, questions: List<String>) ->
         TalkViewModel(plantId, get(), get(), get(), questions)
     }

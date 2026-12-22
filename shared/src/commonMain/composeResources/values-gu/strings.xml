@@ -164,6 +164,7 @@
     <string name="garden_plants_count">%1$d છોડ</string>
     <string name="garden_need_care_count">%1$d ને સંભાળ જોઈએ</string>
     <string name="garden_health">તબિયત %1$d%</string>
+    <string name="garden_beds_hint">બેડ એટલે છોડનું એક જૂથ, જેમ કે બાલ્કનીના કૂંડા અથવા આગળના બગીચાનો ક્યારો. બેડ પર ટૅપ કરીને તેના છોડ જુઓ, નામ બદલો અથવા કાઢી નાખો.</string>
 
     <string name="add_title">છોડ ઉમેરો</string>
     <string name="add_name">નામ</string>
@@ -303,6 +304,15 @@
     <string name="bed_empty_body">છોડ ઉમેરો અને એના માટે આ ક્યારો પસંદ કરો.</string>
     <string name="bed_missing_title">ક્યારો મળ્યો નથી</string>
     <string name="bed_missing_body">કદાચ બીજા ફોન પરથી કાઢી નાખ્યો હશે.</string>
+    <string name="bed_rename">બેડનું નામ બદલો</string>
+    <string name="bed_rename_label">બેડનું નામ</string>
+    <string name="bed_rename_save">સેવ કરો</string>
+    <string name="bed_cancel">રદ કરો</string>
+    <string name="bed_delete">બેડ કાઢી નાખો</string>
+    <string name="bed_delete_title">%1$s કાઢી નાખવું છે?</string>
+    <string name="bed_delete_body_plants">તેના %1$d છોડ અને તેમની સંભાળનો ઇતિહાસ પણ કાઢી નખાશે. આ પાછું લાવી શકાશે નહીં.</string>
+    <string name="bed_delete_body_empty">આ બેડમાં કોઈ છોડ નથી, એટલે બીજું કંઈ કાઢવામાં નહીં આવે.</string>
+    <string name="bed_delete_confirm">કાઢી નાખો</string>
     <string name="plant_missing_title">છોડ મળ્યો નથી</string>
     <string name="plant_missing_body">કદાચ બીજા ફોન પરથી કાઢી નાખ્યો હશે.</string>
     <string name="plant_not_watered">હજી પાણી નથી આપ્યું</string>

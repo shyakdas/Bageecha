@@ -175,6 +175,7 @@
     <string name="garden_plants_count">%1$d-টা গাছ</string>
     <string name="garden_need_care_count">%1$d-টার যত্ন দরকার</string>
     <string name="garden_health">স্বাস্থ্য %1$d%</string>
+    <string name="garden_beds_hint">বেড মানে গাছের একটা দল, যেমন বারান্দার টব বা সামনের বাগানের এক টুকরো। বেডে ট্যাপ করে তার গাছ দেখুন, নাম বদলান বা মুছে দিন।</string>
 
     <!-- Add a plant -->
     <string name="add_title">গাছ যোগ করুন</string>
@@ -318,6 +319,15 @@
     <string name="bed_empty_body">একটা গাছ যোগ করে এই বেডটা বেছে নিন।</string>
     <string name="bed_missing_title">বেডটা পাওয়া গেল না</string>
     <string name="bed_missing_body">হয়তো অন্য কোনো ফোন থেকে সরিয়ে দেওয়া হয়েছে।</string>
+    <string name="bed_rename">বেডের নাম বদলান</string>
+    <string name="bed_rename_label">বেডের নাম</string>
+    <string name="bed_rename_save">সেভ করুন</string>
+    <string name="bed_cancel">বাতিল</string>
+    <string name="bed_delete">বেড মুছুন</string>
+    <string name="bed_delete_title">%1$s মুছবেন?</string>
+    <string name="bed_delete_body_plants">এর %1$dটি গাছ আর তাদের যত্নের ইতিহাসও মুছে যাবে। এটা আর ফেরানো যাবে না।</string>
+    <string name="bed_delete_body_empty">এই বেডে কোনো গাছ নেই, তাই আর কিছু মুছবে না।</string>
+    <string name="bed_delete_confirm">মুছুন</string>
     <string name="plant_missing_title">গাছটা পাওয়া গেল না</string>
     <string name="plant_missing_body">হয়তো অন্য কোনো ফোন থেকে সরিয়ে দেওয়া হয়েছে।</string>
     <string name="plant_not_watered">এখনও জল দেওয়া হয়নি</string>

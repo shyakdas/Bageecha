@@ -38,6 +38,7 @@ import com.bageecha.feature.tips.domain.TipId
 import com.bageecha.feature.tips.presentation.coachTarget
 import com.bageecha.resources.Res
 import com.bageecha.resources.garden_add_plant
+import com.bageecha.resources.garden_beds_hint
 import com.bageecha.resources.garden_clear_search
 import com.bageecha.resources.garden_empty_body
 import com.bageecha.resources.garden_empty_title
@@ -226,6 +227,14 @@ private fun LazyGridScope.gardenControls(
             selectedIndex = BedFilter.entries.indexOf(state.filter),
             onSelect = { onFilterSelected(BedFilter.entries[it]) },
             height = 44.dp,
+            modifier = Modifier.riseIn(3),
+        )
+    }
+    item(key = "beds-hint", span = { GridItemSpan(maxLineSpan) }) {
+        Text(
+            stringResource(Res.string.garden_beds_hint),
+            style = MaterialTheme.typography.bodyMedium,
+            color = InkSoft,
             modifier = Modifier.riseIn(3),
         )
     }

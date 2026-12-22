@@ -164,6 +164,7 @@
     <string name="garden_plants_count">%1$d ചെടികൾ</string>
     <string name="garden_need_care_count">%1$d എണ്ണത്തിന് ശ്രദ്ധ വേണം</string>
     <string name="garden_health">ആരോഗ്യം %1$d%</string>
+    <string name="garden_beds_hint">ബെഡ് എന്നാൽ ചെടികളുടെ ഒരു കൂട്ടം, ബാൽക്കണിയിലെ ചട്ടികളോ മുൻവശത്തെ തോട്ടത്തിലെ ഒരു തടമോ പോലെ. ബെഡിൽ ടാപ്പ് ചെയ്ത് അതിലെ ചെടികൾ കാണുക, പേര് മാറ്റുക അല്ലെങ്കിൽ നീക്കുക.</string>
 
     <string name="add_title">ചെടി ചേർക്കൂ</string>
     <string name="add_name">പേര്</string>
@@ -303,6 +304,15 @@
     <string name="bed_empty_body">ഒരു ചെടി ചേർത്ത് ഈ തടം തിരഞ്ഞെടുക്കൂ.</string>
     <string name="bed_missing_title">തടം കണ്ടെത്താനായില്ല</string>
     <string name="bed_missing_body">മറ്റൊരു ഫോണിൽ നിന്ന് നീക്കം ചെയ്തിട്ടുണ്ടാകാം.</string>
+    <string name="bed_rename">ബെഡിന്റെ പേര് മാറ്റുക</string>
+    <string name="bed_rename_label">ബെഡിന്റെ പേര്</string>
+    <string name="bed_rename_save">സേവ് ചെയ്യുക</string>
+    <string name="bed_cancel">റദ്ദാക്കുക</string>
+    <string name="bed_delete">ബെഡ് നീക്കുക</string>
+    <string name="bed_delete_title">%1$s നീക്കണോ?</string>
+    <string name="bed_delete_body_plants">ഇതിലെ %1$d ചെടികളും അവയുടെ പരിചരണ ചരിത്രവും നീക്കം ചെയ്യും. ഇത് തിരികെ കൊണ്ടുവരാനാവില്ല.</string>
+    <string name="bed_delete_body_empty">ഈ ബെഡിൽ ചെടികളില്ല, അതിനാൽ മറ്റൊന്നും നീക്കില്ല.</string>
+    <string name="bed_delete_confirm">നീക്കുക</string>
     <string name="plant_missing_title">ചെടി കണ്ടെത്താനായില്ല</string>
     <string name="plant_missing_body">മറ്റൊരു ഫോണിൽ നിന്ന് നീക്കം ചെയ്തിട്ടുണ്ടാകാം.</string>
     <string name="plant_not_watered">ഇതുവരെ വെള്ളം ഒഴിച്ചിട്ടില്ല</string>

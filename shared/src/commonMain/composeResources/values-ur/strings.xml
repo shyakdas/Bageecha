@@ -164,6 +164,7 @@
     <string name="garden_plants_count">%1$d پودے</string>
     <string name="garden_need_care_count">%1$d کو دیکھ بھال چاہیے</string>
     <string name="garden_health">صحت %1$d%</string>
+    <string name="garden_beds_hint">بیڈ پودوں کا ایک گروپ ہے، جیسے بالکونی کے گملے یا سامنے کے باغ کی کیاری۔ بیڈ پر ٹیپ کر کے اس کے پودے دیکھیں، نام بدلیں یا اسے ہٹائیں۔</string>
 
     <string name="add_title">پودا جوڑیں</string>
     <string name="add_name">نام</string>
@@ -303,6 +304,15 @@
     <string name="bed_empty_body">پودا جوڑیں اور اس کے لیے یہ کیاری چنیں۔</string>
     <string name="bed_missing_title">کیاری نہیں ملی</string>
     <string name="bed_missing_body">شاید کسی دوسرے فون سے ہٹا دی گئی ہو۔</string>
+    <string name="bed_rename">بیڈ کا نام بدلیں</string>
+    <string name="bed_rename_label">بیڈ کا نام</string>
+    <string name="bed_rename_save">محفوظ کریں</string>
+    <string name="bed_cancel">منسوخ کریں</string>
+    <string name="bed_delete">بیڈ ہٹائیں</string>
+    <string name="bed_delete_title">%1$s ہٹائیں؟</string>
+    <string name="bed_delete_body_plants">اس کے %1$d پودے اور ان کی دیکھ بھال کی تاریخ بھی ہٹ جائے گی۔ یہ واپس نہیں ہو سکتا۔</string>
+    <string name="bed_delete_body_empty">اس بیڈ میں کوئی پودا نہیں، اس لیے اور کچھ نہیں ہٹے گا۔</string>
+    <string name="bed_delete_confirm">ہٹائیں</string>
     <string name="plant_missing_title">پودا نہیں ملا</string>
     <string name="plant_missing_body">شاید کسی دوسرے فون سے ہٹا دیا گیا ہو۔</string>
     <string name="plant_not_watered">ابھی پانی نہیں دیا</string>

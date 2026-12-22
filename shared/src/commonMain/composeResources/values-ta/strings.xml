@@ -164,6 +164,7 @@
     <string name="garden_plants_count">%1$d செடிகள்</string>
     <string name="garden_need_care_count">%1$d-க்கு கவனம் தேவை</string>
     <string name="garden_health">ஆரோக்கியம் %1$d%</string>
+    <string name="garden_beds_hint">பாத்தி என்பது செடிகளின் ஒரு குழு, பால்கனி தொட்டிகள் அல்லது முன் தோட்டப் பகுதி போல. பாத்தியைத் தட்டி அதன் செடிகளைப் பாருங்கள், பெயரை மாற்றுங்கள் அல்லது நீக்குங்கள்.</string>
 
     <string name="add_title">செடி சேர்</string>
     <string name="add_name">பெயர்</string>
@@ -303,6 +304,15 @@
     <string name="bed_empty_body">ஒரு செடியைச் சேர்த்து இந்தப் பாத்தியைத் தேர்ந்தெடுங்கள்.</string>
     <string name="bed_missing_title">பாத்தி கிடைக்கவில்லை</string>
     <string name="bed_missing_body">வேறொரு போனில் நீக்கப்பட்டிருக்கலாம்.</string>
+    <string name="bed_rename">பாத்தியின் பெயரை மாற்றவும்</string>
+    <string name="bed_rename_label">பாத்தியின் பெயர்</string>
+    <string name="bed_rename_save">சேமி</string>
+    <string name="bed_cancel">ரத்து செய்</string>
+    <string name="bed_delete">பாத்தியை நீக்கு</string>
+    <string name="bed_delete_title">%1$s நீக்கவா?</string>
+    <string name="bed_delete_body_plants">இதிலுள்ள %1$d செடிகளும் அவற்றின் பராமரிப்பு வரலாறும் நீக்கப்படும். இதைத் திரும்பப் பெற முடியாது.</string>
+    <string name="bed_delete_body_empty">இந்தப் பாத்தியில் செடிகள் இல்லை, அதனால் வேறு எதுவும் நீக்கப்படாது.</string>
+    <string name="bed_delete_confirm">நீக்கு</string>
     <string name="plant_missing_title">செடி கிடைக்கவில்லை</string>
     <string name="plant_missing_body">வேறொரு போனில் நீக்கப்பட்டிருக்கலாம்.</string>
     <string name="plant_not_watered">இன்னும் தண்ணீர் ஊற்றவில்லை</string>

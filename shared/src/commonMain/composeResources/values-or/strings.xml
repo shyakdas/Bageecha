@@ -175,6 +175,7 @@
     <string name="garden_plants_count">%1$dଟି ଗଛ</string>
     <string name="garden_need_care_count">%1$dଟିର ଯତ୍ନ ଦରକାର</string>
     <string name="garden_health">ସ୍ୱାସ୍ଥ୍ୟ %1$d%</string>
+    <string name="garden_beds_hint">ବେଡ୍ ହେଉଛି ଗଛର ଏକ ଦଳ, ଯେପରି ବାଲକୋନିର ଟବ କିମ୍ବା ଆଗ ବଗିଚାର ଏକ ଖଣ୍ଡ। ବେଡ୍‌ରେ ଟାପ୍ କରି ଏହାର ଗଛ ଦେଖନ୍ତୁ, ନାମ ବଦଳାନ୍ତୁ କିମ୍ବା ହଟାନ୍ତୁ।</string>
 
     <!-- Add a plant -->
     <string name="add_title">ଗଛ ଯୋଡ଼ନ୍ତୁ</string>
@@ -318,6 +319,15 @@
     <string name="bed_empty_body">ଗୋଟିଏ ଗଛ ଯୋଡ଼ି ଏହି ବେଡଟି ବାଛନ୍ତୁ।</string>
     <string name="bed_missing_title">ବେଡଟି ମିଳିଲା ନାହିଁ</string>
     <string name="bed_missing_body">ହୁଏତ ଅନ୍ୟ ଫୋନରୁ ହଟାଯାଇଛି।</string>
+    <string name="bed_rename">ବେଡ୍‌ର ନାମ ବଦଳାନ୍ତୁ</string>
+    <string name="bed_rename_label">ବେଡ୍‌ର ନାମ</string>
+    <string name="bed_rename_save">ସେଭ୍ କରନ୍ତୁ</string>
+    <string name="bed_cancel">ବାତିଲ୍ କରନ୍ତୁ</string>
+    <string name="bed_delete">ବେଡ୍ ହଟାନ୍ତୁ</string>
+    <string name="bed_delete_title">%1$s ହଟାଇବେ?</string>
+    <string name="bed_delete_body_plants">ଏହାର %1$dଟି ଗଛ ଓ ସେଗୁଡ଼ିକର ଯତ୍ନ ଇତିହାସ ମଧ୍ୟ ହଟିଯିବ। ଏହାକୁ ଫେରାଇ ହେବ ନାହିଁ।</string>
+    <string name="bed_delete_body_empty">ଏହି ବେଡ୍‌ରେ କୌଣସି ଗଛ ନାହିଁ, ତେଣୁ ଆଉ କିଛି ହଟିବ ନାହିଁ।</string>
+    <string name="bed_delete_confirm">ହଟାନ୍ତୁ</string>
     <string name="plant_missing_title">ଗଛଟି ମିଳିଲା ନାହିଁ</string>
     <string name="plant_missing_body">ହୁଏତ ଅନ୍ୟ ଫୋନରୁ ହଟାଯାଇଛି।</string>
     <string name="plant_not_watered">ଏବେ ଯାଏଁ ପାଣି ଦିଆଯାଇନି</string>

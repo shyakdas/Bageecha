@@ -175,6 +175,7 @@
     <string name="garden_plants_count">%1$d झाडे</string>
     <string name="garden_need_care_count">%1$d ना काळजी हवी</string>
     <string name="garden_health">तब्येत %1$d%</string>
+    <string name="garden_beds_hint">बेड म्हणजे रोपांचा एक गट, जसे बाल्कनीतील कुंड्या किंवा पुढच्या बागेतील वाफा. बेडवर टॅप करून त्यातील रोपे पाहा, नाव बदला किंवा तो काढा.</string>
 
     <!-- Add a plant -->
     <string name="add_title">झाड जोडा</string>
@@ -318,6 +319,15 @@
     <string name="bed_empty_body">एक झाड जोडा आणि त्यासाठी हा वाफा निवडा.</string>
     <string name="bed_missing_title">वाफा सापडला नाही</string>
     <string name="bed_missing_body">कदाचित तो दुसऱ्या फोनवरून काढला गेला असेल.</string>
+    <string name="bed_rename">बेडचे नाव बदला</string>
+    <string name="bed_rename_label">बेडचे नाव</string>
+    <string name="bed_rename_save">सेव्ह करा</string>
+    <string name="bed_cancel">रद्द करा</string>
+    <string name="bed_delete">बेड काढा</string>
+    <string name="bed_delete_title">%1$s काढायचा?</string>
+    <string name="bed_delete_body_plants">यातील %1$d रोपे आणि त्यांचा काळजीचा इतिहासही काढला जाईल. हे परत आणता येणार नाही.</string>
+    <string name="bed_delete_body_empty">या बेडमध्ये एकही रोप नाही, त्यामुळे दुसरे काहीही काढले जाणार नाही.</string>
+    <string name="bed_delete_confirm">काढा</string>
     <string name="plant_missing_title">झाड सापडले नाही</string>
     <string name="plant_missing_body">कदाचित ते दुसऱ्या फोनवरून काढले गेले असेल.</string>
     <string name="plant_not_watered">अजून पाणी दिले नाही</string>

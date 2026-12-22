@@ -29,6 +29,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.bageecha.feature.bed.presentation.BedUiState
+import com.bageecha.feature.bed.presentation.components.BedDialogs
+import com.bageecha.feature.bed.presentation.components.BedEditButtons
 import com.bageecha.feature.garden.domain.model.Plant
 import com.bageecha.resources.Res
 import com.bageecha.resources.bed_empty_body
@@ -64,6 +66,7 @@ fun BedScreen(
     onOpenPlant: (String) -> Unit,
     onAddPlant: () -> Unit,
     onRetry: () -> Unit,
+    actions: BedActions = BedActions(),
 ) {
     val bed = state.bed
     LazyColumn(
@@ -121,7 +124,11 @@ fun BedScreen(
                 PlantRow(plant, onClick = { onOpenPlant(plant.id) }, modifier = Modifier.animateItem())
             }
         }
+        if (bed != null && !state.isLoading && !state.loadFailed) {
+            item(key = "edit") { BedEditButtons(actions, Modifier.padding(top = Dimens.Gap8)) }
+        }
     }
+    bed?.let { BedDialogs(state, it.bed.name, it.plants.size, actions) }
 }
 
 @Composable
