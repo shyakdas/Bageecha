@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.PhotoCamera
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -30,7 +29,6 @@ import com.bageecha.resources.Res
 import com.bageecha.resources.add_photo_body
 import com.bageecha.resources.add_photo_failed
 import com.bageecha.resources.add_photo_filled
-import com.bageecha.resources.add_photo_looking
 import com.bageecha.resources.add_photo_not_plant
 import com.bageecha.resources.add_photo_result
 import com.bageecha.resources.add_photo_retake
@@ -39,8 +37,11 @@ import com.bageecha.resources.add_photo_title
 import com.bageecha.resources.ai_cloud
 import com.bageecha.resources.scan_sure
 import com.bageecha.ui.components.AiBadge
+import com.bageecha.ui.components.AiWaitingPhoto
+import com.bageecha.ui.components.AiWaitingText
 import com.bageecha.ui.components.PrimaryButton
 import com.bageecha.ui.components.SoftCard
+import com.bageecha.ui.components.rememberAiWaitStage
 import com.bageecha.ui.photo.rememberTakePhoto
 import com.bageecha.ui.theme.CareInk
 import com.bageecha.ui.theme.Dimens
@@ -67,7 +68,9 @@ fun PhotoCheckCard(
         when (check) {
             PhotoCheck.None -> TakePhotoPrompt(takePhoto)
 
-            is PhotoCheck.Looking -> PhotoRow(check.photo) { Looking() }
+            is PhotoCheck.Looking -> PhotoRow(check.photo, waiting = true) {
+                AiWaitingText(rememberAiWaitStage(check.photo))
+            }
 
             is PhotoCheck.Named -> PhotoRow(check.photo) { NamedPlant(check, takePhoto) }
 
@@ -97,21 +100,6 @@ private fun TakePhotoPrompt(takePhoto: () -> Unit) {
     PrimaryButton(onClick = takePhoto, modifier = Modifier.fillMaxWidth()) {
         Icon(Icons.Rounded.PhotoCamera, contentDescription = null, modifier = Modifier.size(Dimens.Icon))
         Text(stringResource(Res.string.add_photo_take))
-    }
-}
-
-@Composable
-private fun Looking() {
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        CircularProgressIndicator(color = Leaf, strokeWidth = 2.dp, modifier = Modifier.size(18.dp))
-        Text(
-            stringResource(Res.string.add_photo_looking),
-            style = MaterialTheme.typography.bodyMedium,
-            color = InkSoft,
-        )
     }
 }
 
@@ -148,25 +136,35 @@ private fun Problem(
     RetakeButton(takePhoto)
 }
 
-/** The photo on the left, what the AI made of it on the right. */
+/** The photo on the left (dimmed under a spinner while [waiting]), what the AI made of it on the right. */
 @Composable
 private fun PhotoRow(
     photo: ByteArray,
+    waiting: Boolean = false,
     content: @Composable () -> Unit,
 ) {
     Row(horizontalArrangement = Arrangement.spacedBy(Dimens.Gap12)) {
-        val image = remember(photo) { runCatching { photo.decodeToImageBitmap() }.getOrNull() }
-        Box(Modifier.size(84.dp).clip(Shapes.Tile).background(LeafWash), contentAlignment = Alignment.Center) {
-            if (image != null) {
-                Image(
-                    image,
-                    contentDescription = null,
-                    contentScale = ContentScale.Crop,
-                    modifier = Modifier.size(84.dp),
-                )
-            }
+        if (waiting) {
+            AiWaitingPhoto(photo, Modifier.size(84.dp))
+        } else {
+            Thumbnail(photo)
         }
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) { content() }
+    }
+}
+
+@Composable
+private fun Thumbnail(photo: ByteArray) {
+    val image = remember(photo) { runCatching { photo.decodeToImageBitmap() }.getOrNull() }
+    Box(Modifier.size(84.dp).clip(Shapes.Tile).background(LeafWash), contentAlignment = Alignment.Center) {
+        if (image != null) {
+            Image(
+                image,
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.size(84.dp),
+            )
+        }
     }
 }
 

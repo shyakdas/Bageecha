@@ -98,7 +98,9 @@
     <string name="scan_intro_title">अपने पौधे की सेहत जाँचें</string>
     <string name="scan_intro_body">पत्तों की साफ़ फ़ोटो लें। Gemini कीड़े, बीमारी और पानी की गड़बड़ी देखकर बताता है कि क्या करें। अगर चुने गए पौधे की अभी कोई फ़ोटो नहीं है, तो यही उसकी फ़ोटो बन जाती है।</string>
     <string name="scan_which_plant">यह आपका कौन-सा पौधा है? (चाहें तो)</string>
-    <string name="scan_looking">आपका पौधा जाँच रहे हैं…</string>
+    <string name="ai_wait_looking">आपकी फ़ोटो देख रहे हैं…</string>
+    <string name="ai_wait_still">अभी भी देख रहे हैं, इसमें कुछ सेकंड लग सकते हैं…</string>
+    <string name="ai_wait_busy">Gemini अभी व्यस्त है, फिर से कोशिश कर रहे हैं…</string>
     <string name="scan_failed">अभी पौधे की जाँच नहीं हो पाई। इंटरनेट देखें और फिर कोशिश करें।</string>
     <string name="scan_what_to_do">क्या करें</string>
     <string name="scan_again">फिर जाँचें</string>
@@ -385,7 +387,6 @@
     <string name="add_photo_title">फ़ोटो से पौधा पहचानें</string>
     <string name="add_photo_body">फ़ोटो लें, AI नाम और देखभाल भर देगा। फ़ोटो पौधे के साथ रखी जाती है, ताकि आप उसे पहचान सकें।</string>
     <string name="add_photo_take">फ़ोटो लें</string>
-    <string name="add_photo_looking">आपका पौधा देख रहे हैं…</string>
     <string name="add_photo_result">यह %1$s लगता है</string>
     <string name="add_photo_filled">नीचे भर दिया है। जो गलत लगे, बदल दें।</string>
     <string name="add_photo_retake">फिर से लें</string>

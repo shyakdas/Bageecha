@@ -91,7 +91,9 @@
     <string name="scan_intro_title">اپنے پودے کی صحت جانچیں</string>
     <string name="scan_intro_body">پتوں کی صاف تصویر لیں۔ Gemini کیڑے، بیماری اور پانی کی گڑبڑ دیکھ کر بتاتا ہے کہ کیا کریں۔ اگر چنے گئے پودے کی ابھی کوئی تصویر نہیں ہے تو یہی اس کی تصویر بن جاتی ہے۔</string>
     <string name="scan_which_plant">یہ آپ کا کون سا پودا ہے؟ (چاہیں تو)</string>
-    <string name="scan_looking">آپ کا پودا جانچ رہے ہیں…</string>
+    <string name="ai_wait_looking">آپ کی تصویر دیکھ رہے ہیں…</string>
+    <string name="ai_wait_still">ابھی دیکھ رہے ہیں، اس میں چند سیکنڈ لگ سکتے ہیں…</string>
+    <string name="ai_wait_busy">Gemini ابھی مصروف ہے، دوبارہ کوشش کر رہے ہیں…</string>
     <string name="scan_failed">ابھی پودے کی جانچ نہیں ہو سکی۔ انٹرنیٹ دیکھیں اور پھر کوشش کریں۔</string>
     <string name="scan_what_to_do">کیا کریں</string>
     <string name="scan_again">پھر سے جانچیں</string>
@@ -370,7 +372,6 @@
     <string name="add_photo_title">تصویر سے پودا پہچانیں</string>
     <string name="add_photo_body">تصویر لیں، AI نام اور دیکھ بھال بھر دے گا۔ تصویر پودے کے ساتھ رکھی جاتی ہے تاکہ آپ اسے پہچان سکیں۔</string>
     <string name="add_photo_take">تصویر لیں</string>
-    <string name="add_photo_looking">آپ کا پودا دیکھ رہے ہیں…</string>
     <string name="add_photo_result">یہ %1$s لگتا ہے</string>
     <string name="add_photo_filled">نیچے بھر دیا ہے۔ جو غلط لگے، بدل دیں۔</string>
     <string name="add_photo_retake">دوبارہ لیں</string>

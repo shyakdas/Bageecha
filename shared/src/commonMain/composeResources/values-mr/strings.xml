@@ -98,7 +98,9 @@
     <string name="scan_intro_title">तुमच्या झाडाचे आरोग्य तपासा</string>
     <string name="scan_intro_body">पानांचा स्पष्ट फोटो घ्या. Gemini कीड, रोग आणि पाण्याच्या अडचणी पाहून काय करायचे ते सांगतो. निवडलेल्या रोपाचा अजून फोटो नसेल, तर हाच त्याचा फोटो होतो.</string>
     <string name="scan_which_plant">हे तुमचे कोणते झाड आहे? (हवे असल्यास)</string>
-    <string name="scan_looking">तुमचे झाड तपासत आहोत…</string>
+    <string name="ai_wait_looking">तुमचा फोटो पाहत आहोत…</string>
+    <string name="ai_wait_still">अजून पाहत आहोत, याला काही सेकंद लागू शकतात…</string>
+    <string name="ai_wait_busy">Gemini सध्या व्यस्त आहे, पुन्हा प्रयत्न करत आहोत…</string>
     <string name="scan_failed">आत्ता झाड तपासता आले नाही. इंटरनेट पाहा आणि पुन्हा प्रयत्न करा.</string>
     <string name="scan_what_to_do">काय करावे</string>
     <string name="scan_again">पुन्हा तपासा</string>
@@ -385,7 +387,6 @@
     <string name="add_photo_title">फोटोवरून रोप ओळखा</string>
     <string name="add_photo_body">फोटो काढा, AI नाव आणि काळजीची माहिती भरेल. फोटो रोपासोबत जतन होतो, म्हणजे तुम्ही ते ओळखू शकता.</string>
     <string name="add_photo_take">फोटो काढा</string>
-    <string name="add_photo_looking">तुमचं रोप पाहत आहोत…</string>
     <string name="add_photo_result">हे %1$s वाटतं</string>
     <string name="add_photo_filled">खाली भरलं आहे. काही चुकलं असेल तर बदला.</string>
     <string name="add_photo_retake">पुन्हा काढा</string>

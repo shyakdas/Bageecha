@@ -98,7 +98,9 @@
     <string name="scan_intro_title">ଆପଣଙ୍କ ଗଛର ସ୍ୱାସ୍ଥ୍ୟ ଯାଞ୍ଚ କରନ୍ତୁ</string>
     <string name="scan_intro_body">ପତ୍ରର ଏକ ସ୍ପଷ୍ଟ ଫଟୋ ନିଅନ୍ତୁ। Gemini ପୋକ, ରୋଗ ଓ ପାଣି ସମସ୍ୟା ଦେଖି କଣ କରିବେ କହିଦିଏ। ବଛା ଗଛର ଏଯାଏଁ ଫଟୋ ନଥିଲେ, ଏହା ହିଁ ତାର ଫଟୋ ହୋଇଯାଏ।</string>
     <string name="scan_which_plant">ଏହା ଆପଣଙ୍କର କେଉଁ ଗଛ? (ଇଚ୍ଛା ହେଲେ)</string>
-    <string name="scan_looking">ଆପଣଙ୍କ ଗଛ ଯାଞ୍ଚ କରୁଛୁ…</string>
+    <string name="ai_wait_looking">ଆପଣଙ୍କ ଫଟୋ ଦେଖୁଛୁ…</string>
+    <string name="ai_wait_still">ଏବେ ବି ଦେଖୁଛୁ, ଏଥିରେ କିଛି ସେକେଣ୍ଡ ଲାଗିପାରେ…</string>
+    <string name="ai_wait_busy">Gemini ଏବେ ବ୍ୟସ୍ତ ଅଛି, ପୁଣି ଚେଷ୍ଟା କରୁଛୁ…</string>
     <string name="scan_failed">ଏବେ ଗଛ ଯାଞ୍ଚ ହୋଇପାରିଲା ନାହିଁ। ଇଣ୍ଟରନେଟ ଦେଖି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।</string>
     <string name="scan_what_to_do">କଣ କରିବେ</string>
     <string name="scan_again">ପୁଣି ଦେଖନ୍ତୁ</string>
@@ -385,7 +387,6 @@
     <string name="add_photo_title">ଫଟୋରୁ ଗଛ ଚିହ୍ନନ୍ତୁ</string>
     <string name="add_photo_body">ଫଟୋ ନିଅନ୍ତୁ, AI ନାଁ ଆଉ ଯତ୍ନ ଭରିଦେବ। ଆପଣ ଗଛକୁ ଚିହ୍ନିପାରିବା ପାଇଁ ଫଟୋଟି ଗଛ ସହିତ ରଖାଯାଏ।</string>
     <string name="add_photo_take">ଫଟୋ ନିଅନ୍ତୁ</string>
-    <string name="add_photo_looking">ଆପଣଙ୍କ ଗଛ ଦେଖୁଛୁ…</string>
     <string name="add_photo_result">ଏହା %1$s ପରି ଲାଗୁଛି</string>
     <string name="add_photo_filled">ତଳେ ଭରିଦିଆଯାଇଛି। କିଛି ଭୁଲ ଥିଲେ ବଦଳାନ୍ତୁ।</string>
     <string name="add_photo_retake">ପୁଣି ନିଅନ୍ତୁ</string>

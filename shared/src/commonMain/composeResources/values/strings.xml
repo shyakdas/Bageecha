@@ -98,7 +98,9 @@
     <string name="scan_intro_title">Check your plant's health</string>
     <string name="scan_intro_body">Take a clear photo of the leaves. Gemini looks for pests, disease and watering problems and tells you what to do. If the plant you pick has no photo yet, this one becomes its photo.</string>
     <string name="scan_which_plant">Which of your plants is it? (optional)</string>
-    <string name="scan_looking">Checking your plant…</string>
+    <string name="ai_wait_looking">Looking at your photo…</string>
+    <string name="ai_wait_still">Still looking, this can take a few seconds…</string>
+    <string name="ai_wait_busy">Gemini is busy, trying again…</string>
     <string name="scan_failed">Couldn't check the plant just now. Check your internet and try again.</string>
     <string name="scan_what_to_do">What to do</string>
     <string name="scan_again">Check again</string>
@@ -385,7 +387,6 @@
     <string name="add_photo_title">Name it from a photo</string>
     <string name="add_photo_body">Take a photo and AI fills in the name and care for you. The photo is kept with the plant so you can tell it apart.</string>
     <string name="add_photo_take">Take photo</string>
-    <string name="add_photo_looking">Looking at your plant…</string>
     <string name="add_photo_result">Looks like %1$s</string>
     <string name="add_photo_filled">Filled in below. Change anything that's off.</string>
     <string name="add_photo_retake">Retake</string>

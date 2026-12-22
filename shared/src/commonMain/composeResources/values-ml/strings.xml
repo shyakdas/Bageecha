@@ -91,7 +91,9 @@
     <string name="scan_intro_title">നിങ്ങളുടെ ചെടിയുടെ ആരോഗ്യം നോക്കൂ</string>
     <string name="scan_intro_body">ഇലകളുടെ വ്യക്തമായ ഫോട്ടോ എടുക്കൂ. Gemini കീടം, രോഗം, വെള്ളത്തിന്റെ പ്രശ്നങ്ങൾ നോക്കി എന്ത് ചെയ്യണമെന്ന് പറയും. തിരഞ്ഞെടുത്ത ചെടിക്ക് ഇതുവരെ ഫോട്ടോ ഇല്ലെങ്കിൽ, ഇത് അതിന്റെ ഫോട്ടോ ആകും.</string>
     <string name="scan_which_plant">ഇത് നിങ്ങളുടെ ഏത് ചെടിയാണ്? (വേണമെങ്കിൽ)</string>
-    <string name="scan_looking">നിങ്ങളുടെ ചെടി നോക്കുന്നു…</string>
+    <string name="ai_wait_looking">നിങ്ങളുടെ ഫോട്ടോ നോക്കുന്നു…</string>
+    <string name="ai_wait_still">ഇപ്പോഴും നോക്കുന്നു, ഇതിന് കുറച്ച് സെക്കൻഡുകൾ എടുത്തേക്കാം…</string>
+    <string name="ai_wait_busy">Gemini ഇപ്പോൾ തിരക്കിലാണ്, വീണ്ടും ശ്രമിക്കുന്നു…</string>
     <string name="scan_failed">ഇപ്പോൾ ചെടി നോക്കാനായില്ല. ഇന്റർനെറ്റ് നോക്കി വീണ്ടും ശ്രമിക്കൂ.</string>
     <string name="scan_what_to_do">എന്ത് ചെയ്യണം</string>
     <string name="scan_again">വീണ്ടും നോക്കൂ</string>
@@ -370,7 +372,6 @@
     <string name="add_photo_title">ഫോട്ടോയിൽ നിന്ന് ചെടി തിരിച്ചറിയൂ</string>
     <string name="add_photo_body">ഫോട്ടോ എടുക്കൂ, AI പേരും പരിചരണവും പൂരിപ്പിക്കും. ചെടിയെ തിരിച്ചറിയാൻ ഫോട്ടോ അതിനൊപ്പം സൂക്ഷിക്കും.</string>
     <string name="add_photo_take">ഫോട്ടോ എടുക്കുക</string>
-    <string name="add_photo_looking">നിങ്ങളുടെ ചെടി നോക്കുന്നു…</string>
     <string name="add_photo_result">ഇത് %1$s ആണെന്ന് തോന്നുന്നു</string>
     <string name="add_photo_filled">താഴെ പൂരിപ്പിച്ചിട്ടുണ്ട്. തെറ്റുണ്ടെങ്കിൽ മാറ്റൂ.</string>
     <string name="add_photo_retake">വീണ്ടും എടുക്കുക</string>
