@@ -16,6 +16,8 @@ data class HealthCheck(
     val confidencePercent: Int,
     /** Two to four short things to do. */
     val steps: List<String>,
+    /** How healthy the plant looks, 0 to 100, or null when the AI didn't say. */
+    val healthPercent: Int? = null,
 )
 
 /**
@@ -51,13 +53,15 @@ object HealthCheckPrompt {
             You help home gardeners in India keep their plants healthy.
             Look at the photo and check the plant's health.
             Reply with JSON only, no other text, in this shape:
-            {"isPlant": true, "plantName": "", "problem": "", "needsCare": false, "confidence": 0, "steps": [""]}
+            {"isPlant": true, "plantName": "", "problem": "", "needsCare": false, "confidence": 0, "health": 0,
+             "steps": [""]}
             - isPlant: false if there is no plant in the photo.
             - plantName: which plant it looks like, in everyday words, or "" if unsure.
             - problem: a short name for what is wrong (a pest, a disease, too much or too little water, sun or
               food), or a short phrase saying it looks healthy.
             - needsCare: true if the owner should do something about it soon.
             - confidence: 0 to $MAX_PERCENT, how sure you are about the problem.
+            - health: 1 to $MAX_PERCENT, how healthy the plant looks ($MAX_PERCENT thriving, under 60 needs care soon).
             - steps: 2 to $MAX_STEPS short steps the owner can do at home to fix it, or to keep it healthy,
               each under 15 words.
             Write plantName, problem and steps in the language with BCP 47 tag "$languageTag".
@@ -75,6 +79,7 @@ object HealthCheckPrompt {
             needsCare = raw.needsCare,
             confidencePercent = raw.confidence.coerceIn(0, MAX_PERCENT),
             steps = raw.steps.map { it.trim() }.filter { it.isNotEmpty() }.take(MAX_STEPS),
+            healthPercent = raw.health?.takeIf { it in 1..MAX_PERCENT },
         )
     }
 
@@ -85,6 +90,7 @@ object HealthCheckPrompt {
         val problem: String = "",
         val needsCare: Boolean = false,
         val confidence: Int = 0,
+        val health: Int? = null,
         val steps: List<String> = emptyList(),
     )
 }

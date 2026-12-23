@@ -493,4 +493,20 @@
     <string name="a11y_your_photo">ଆପଣଙ୍କ ଗଛର ଫଟୋ</string>
     <string name="a11y_health_not_checked">ଏପର୍ଯ୍ୟନ୍ତ ଯାଞ୍ଚ ହୋଇନାହିଁ</string>
     <string name="a11y_you_said">ଆପଣ କହିଲେ: %1$s</string>
+    <string name="health_checking">ଯାଞ୍ଚ ଚାଲିଛି…</string>
+    <string name="health_check_now">ଏବେ ଯାଞ୍ଚ କରନ୍ତୁ</string>
+    <string name="health_check_again">ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ</string>
+    <string name="a11y_health_check">ଫଟୋରୁ ସ୍ୱାସ୍ଥ୍ୟ ଯାଞ୍ଚ କରନ୍ତୁ</string>
+    <string name="plant_health_issue">ଶେଷ ଯାଞ୍ଚରେ ମିଳିଲା: %1$s</string>
+    <string name="talk_add_photo">କ୍ୟାମେରା କିମ୍ବା ଗ୍ୟାଲେରୀରୁ ଫଟୋ ଯୋଡନ୍ତୁ</string>
+    <string name="talk_photo_added">ଫଟୋ ଯୋଡାଗଲା। ଏହା ଆପଣଙ୍କ ପରବର୍ତ୍ତୀ ପ୍ରଶ୍ନ ସହ ଯିବ।</string>
+    <string name="talk_remove_photo">ଫଟୋ ହଟାନ୍ତୁ</string>
+    <string name="talk_photo_sent">ଗଛର ଫଟୋ</string>
+    <string name="talk_photo_question">ଏହି ଫଟୋରେ ମୋ ଗଛର କ'ଣ ହୋଇଛି?</string>
+    <string name="talk_speak_in">%1$s ରେ କୁହନ୍ତୁ</string>
+    <string name="talk_speech_language">ଆପଣ କହୁଥିବା ଭାଷା</string>
+    <string name="talk_speech_denied">ଫୋନ ସେଟିଂସରେ Bageecha କୁ ମାଇକ୍ରୋଫୋନ ଅନୁମତି ଦିଅନ୍ତୁ, ତା'ପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।</string>
+    <string name="talk_speech_no_language">ଏହି ଫୋନ ଏବେ %1$s କଥାକୁ ଲେଖି ପାରୁନାହିଁ। ଅନ୍ୟ ଭାଷା ବାଛନ୍ତୁ କିମ୍ବା ଟାଇପ କରନ୍ତୁ।</string>
+    <string name="talk_speech_not_heard">ଶୁଣାଗଲା ନାହିଁ। ମାଇକ ଦବାଇ ପୁଣି କୁହନ୍ତୁ।</string>
+    <string name="talk_speech_failed">ଏବେ ଶୁଣିହେଲା ନାହିଁ। ଇଣ୍ଟରନେଟ ଦେଖନ୍ତୁ କିମ୍ବା ପ୍ରଶ୍ନ ଟାଇପ କରନ୍ତୁ।</string>
 </resources>

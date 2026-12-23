@@ -2,6 +2,7 @@ package com.bageecha.feature.talk
 
 import com.bageecha.feature.assistant.domain.ChatTurn
 import com.bageecha.feature.assistant.domain.PlantChatPrompt
+import com.bageecha.feature.identify.domain.GeminiModels
 import com.bageecha.feature.settings.data.StoredSettingsRepository
 import com.bageecha.feature.settings.domain.AppLanguage
 import com.bageecha.feature.talk.presentation.TalkViewModel
@@ -12,6 +13,7 @@ import com.bageecha.testing.MemoryKeyValueStore
 import com.bageecha.testing.TestAuthRepository
 import com.bageecha.testing.seedSmallGarden
 import com.bageecha.testing.testGarden
+import com.bageecha.ui.speech.SpeechProblem
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
@@ -22,7 +24,8 @@ import kotlin.test.assertTrue
 
 class TalkViewModelTest : MainDispatcherTest() {
     private val garden = testGarden(InMemoryDocumentStore().apply { seedSmallGarden() }, TestAuthRepository())
-    private val settings = StoredSettingsRepository(MemoryKeyValueStore())
+    private val store = MemoryKeyValueStore()
+    private val settings = StoredSettingsRepository(store)
 
     private fun talk(chat: FakeChat = FakeChat()) = TalkViewModel("rose", chat, garden, settings)
 
@@ -185,5 +188,93 @@ class TalkViewModelTest : MainDispatcherTest() {
             ),
         )
         assertEquals(listOf(ChatTurn(true, "First?\nSecond?")), turns)
+    }
+
+    @Test
+    fun anAddedPhotoGoesWithTheNextQuestionOnly() = runTest {
+        val chat = FakeChat()
+        val vm = talk(chat)
+        advanceUntilIdle()
+        val leaf = byteArrayOf(4, 2)
+        vm.onPhotoPicked(null)
+        assertNull(vm.uiState.value.attachedPhoto)
+        vm.onPhotoPicked(leaf)
+        assertTrue(vm.uiState.value.attachedPhoto.contentEquals(leaf))
+
+        vm.onAsk("Is this a fungus?")
+        advanceUntilIdle()
+        assertNull(vm.uiState.value.attachedPhoto)
+        assertEquals(listOf(ChatTurn(true, "Is this a fungus?", leaf)), chat.requests.single().second)
+        assertTrue(vm.uiState.value.messages.first().photo.contentEquals(leaf))
+
+        vm.onAsk("How often should I spray?")
+        advanceUntilIdle()
+        // The photo still goes along with the conversation, on the question it was sent with.
+        val turns = chat.requests.last().second
+        assertTrue(turns.first().photoJpeg.contentEquals(leaf))
+        assertNull(turns.last().photoJpeg)
+    }
+
+    @Test
+    fun aPhotoWithNothingTypedAsksAboutThePhoto() = runTest {
+        val chat = FakeChat()
+        val vm = talk(chat)
+        advanceUntilIdle()
+        vm.onSend("What is wrong in this photo?")
+        advanceUntilIdle()
+        assertTrue(chat.requests.isEmpty())
+
+        vm.onPhotoPicked(byteArrayOf(1))
+        vm.onSend("What is wrong in this photo?")
+        advanceUntilIdle()
+        assertEquals("What is wrong in this photo?", chat.requests.single().second.single().text)
+    }
+
+    @Test
+    fun onlyTheLatestPhotoIsSent() {
+        val turns = PlantChatPrompt.conversation(
+            listOf(
+                ChatTurn(true, "First?", byteArrayOf(1)),
+                ChatTurn(false, "Answer"),
+                ChatTurn(true, "Second?", byteArrayOf(2)),
+            ),
+        )
+        assertNull(turns.first().photoJpeg)
+        assertTrue(turns.last().photoJpeg.contentEquals(byteArrayOf(2)))
+        assertEquals(GeminiModels.PHOTO_CHECK, PlantChatPrompt.firstModel(turns))
+        assertEquals(GeminiModels.PRIMARY, PlantChatPrompt.firstModel(listOf(ChatTurn(true, "Hi"))))
+    }
+
+    @Test
+    fun theHelperAnswersInTheLanguageTheOwnerUses() {
+        val instructions = PlantChatPrompt.instructions(plant = null, languageTag = "en")
+        assertFalse("whatever language the question is in" in instructions)
+        assertTrue("Bengali te bolun" in instructions)
+        assertTrue("\"en\"" in instructions)
+    }
+
+    @Test
+    fun theMicLanguageIsKeptApartFromTheAppLanguage() = runTest {
+        val vm = talk()
+        advanceUntilIdle()
+        assertEquals(AppLanguage.English, vm.uiState.value.speechLanguage)
+
+        vm.onSpeechLanguagePicked(AppLanguage.Bengali)
+        assertEquals(AppLanguage.Bengali, vm.uiState.value.speechLanguage)
+        assertEquals(AppLanguage.English, settings.settings.value.language)
+        assertEquals(AppLanguage.Bengali, StoredSettingsRepository(store).settings.value.speechLanguage)
+    }
+
+    @Test
+    fun aSpeechProblemShowsUntilTheNextTry() = runTest {
+        val vm = talk()
+        advanceUntilIdle()
+        vm.onListeningStarted()
+        vm.onSpeechDone(null, SpeechProblem.NoPermission)
+        assertEquals(SpeechProblem.NoPermission, vm.uiState.value.speechProblem)
+        assertFalse(vm.uiState.value.isListening)
+
+        vm.onListeningStarted()
+        assertNull(vm.uiState.value.speechProblem)
     }
 }

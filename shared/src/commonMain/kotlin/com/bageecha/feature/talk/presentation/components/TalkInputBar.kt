@@ -25,8 +25,10 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.Send
+import androidx.compose.material.icons.rounded.AddAPhoto
 import androidx.compose.material.icons.rounded.Mic
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -44,6 +46,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
 import com.bageecha.resources.Res
+import com.bageecha.resources.talk_add_photo
 import com.bageecha.resources.talk_ask_hint
 import com.bageecha.resources.talk_listening
 import com.bageecha.resources.talk_send
@@ -63,7 +66,9 @@ import org.jetbrains.compose.resources.stringResource
 
 /**
  * Type a question in any of the 11 languages, or, where the phone can turn speech into text, tap
- * the mic and speak. While listening, the button sends what was heard.
+ * the mic and speak. While listening, the button sends what was heard. The camera button adds a
+ * photo (from Bageecha's camera or the gallery) that goes with the next question; with a photo and
+ * nothing typed, Send asks about the photo.
  */
 @Composable
 fun TalkInputBar(
@@ -75,16 +80,20 @@ fun TalkInputBar(
     onSend: () -> Unit,
     onMicTapped: () -> Unit,
     modifier: Modifier = Modifier,
+    hasPhoto: Boolean = false,
+    onAddPhoto: (() -> Unit)? = null,
 ) {
+    val showPhotoButton = onAddPhoto != null && !isListening
     Row(
         modifier = modifier
             .fillMaxWidth()
             .background(Card, RoundedCornerShape(26.dp))
             .border(if (isListening) 2.dp else 1.dp, if (isListening) Leaf else Outline, RoundedCornerShape(26.dp))
-            .padding(start = Dimens.Gap16, top = 8.dp, bottom = 8.dp, end = 8.dp),
+            .padding(start = if (showPhotoButton) 6.dp else Dimens.Gap16, top = 8.dp, bottom = 8.dp, end = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(Dimens.Gap12),
+        horizontalArrangement = Arrangement.spacedBy(Dimens.Gap8),
     ) {
+        if (showPhotoButton && onAddPhoto != null) AddPhotoButton(onAddPhoto)
         Column(Modifier.weight(1f)) {
             if (isListening) {
                 Text(
@@ -105,7 +114,7 @@ fun TalkInputBar(
                 onClick = onMicTapped,
             )
 
-            canTalk && draft.isBlank() -> RoundButton(
+            canTalk && draft.isBlank() && !hasPhoto -> RoundButton(
                 icon = Icons.Rounded.Mic,
                 label = stringResource(Res.string.talk_start),
                 highlighted = false,
@@ -116,10 +125,22 @@ fun TalkInputBar(
                 icon = Icons.AutoMirrored.Rounded.Send,
                 label = stringResource(Res.string.talk_send),
                 highlighted = false,
-                enabled = draft.isNotBlank(),
+                enabled = draft.isNotBlank() || hasPhoto,
                 onClick = onSend,
             )
         }
+    }
+}
+
+/** Adds a photo for the next question: Bageecha's camera opens, with "Pick from gallery" in it. */
+@Composable
+private fun AddPhotoButton(onClick: () -> Unit) {
+    val label = stringResource(Res.string.talk_add_photo)
+    IconButton(
+        onClick = onClick,
+        modifier = Modifier.size(48.dp).semantics { contentDescription = label },
+    ) {
+        Icon(Icons.Rounded.AddAPhoto, contentDescription = null, tint = Leaf)
     }
 }
 

@@ -1,5 +1,6 @@
 package com.bageecha.feature.identify.domain
 
+import com.bageecha.feature.garden.domain.PlantHealth
 import com.bageecha.feature.garden.domain.model.CareRanges
 import com.bageecha.feature.garden.domain.model.PlantCare
 import com.bageecha.feature.garden.domain.model.PlantKind
@@ -20,6 +21,10 @@ data class PlantGuess(
     /** 0 when the plant doesn't need feeding on a schedule. */
     val feedEveryDays: Int?,
     val confidencePercent: Int,
+    /** How healthy the plant looks in the photo, 0 to 100, or null when the AI didn't say. */
+    val healthPercent: Int? = null,
+    /** What looks wrong, in a few words in the app language, or null when it looks healthy. */
+    val issue: String? = null,
 )
 
 /**
@@ -34,6 +39,9 @@ fun PlantGuess.filledInto(fallback: PlantCare): PlantCare = fallback.copy(
     waterEveryDays = waterEveryDays?.coerceIn(CareRanges.MIN_DAYS, CareRanges.MAX_DAYS) ?: fallback.waterEveryDays,
     feedEveryDays = feedEveryDays?.let(::feedStepFor) ?: fallback.feedEveryDays,
 )
+
+/** How healthy the plant looked in the photo, or null when the AI didn't say. */
+fun PlantGuess.health(): PlantHealth? = healthPercent?.let { PlantHealth(it, issue) }
 
 /** Rounds to the form's weeks; anything fed, however often, shows as at least a week. */
 private fun feedStepFor(days: Int): Int {
@@ -70,7 +78,7 @@ object PlantIdPrompt {
         You help home gardeners in India. Look at the photo and say which plant it is.
         Reply with JSON only, no other text, in this shape:
         {"isPlant": true, "commonName": "", "scientificName": "", "kind": "", "sunlight": "",
-         "waterEveryDays": 0, "feedEveryDays": 0, "confidence": 0}
+         "waterEveryDays": 0, "feedEveryDays": 0, "confidence": 0, "health": 0, "issue": ""}
         - isPlant: false if there is no plant in the photo.
         - commonName: the name people use at home, in the language with BCP 47 tag "$languageTag".
         - scientificName: the botanical name, or "" if unsure.
@@ -79,6 +87,9 @@ object PlantIdPrompt {
         - waterEveryDays: how often a pot of it usually needs water in Indian weather, 1 to $MAX_DAYS.
         - feedEveryDays: how often to feed it, 0 to $MAX_FEED_DAYS, 0 if it needs no regular feeding.
         - confidence: 0 to $MAX_PERCENT, how sure you are of the name.
+        - health: 1 to $MAX_PERCENT, how healthy the plant looks ($MAX_PERCENT thriving, under 60 needs care soon).
+        - issue: what looks wrong in a few words, in the language with BCP 47 tag "$languageTag",
+          or "" if it looks healthy.
     """.trimIndent()
 
     /** Reads Gemini's answer; tolerates a ```json fence around it. */
@@ -94,6 +105,9 @@ object PlantIdPrompt {
             waterEveryDays = raw.waterEveryDays?.takeIf { it in 1..MAX_DAYS },
             feedEveryDays = raw.feedEveryDays?.takeIf { it in 0..MAX_FEED_DAYS },
             confidencePercent = raw.confidence.coerceIn(0, MAX_PERCENT),
+            // 0 is also what a model that skipped the field sends, so only a real score counts.
+            healthPercent = raw.health?.takeIf { it in 1..MAX_PERCENT },
+            issue = raw.issue.trim().take(MAX_ISSUE_LENGTH).ifEmpty { null },
         )
     }
 
@@ -107,5 +121,10 @@ object PlantIdPrompt {
         val waterEveryDays: Int? = null,
         val feedEveryDays: Int? = null,
         val confidence: Int = 0,
+        val health: Int? = null,
+        val issue: String = "",
     )
 }
+
+/** Longest problem text kept with a plant. */
+internal const val MAX_ISSUE_LENGTH = 80

@@ -75,6 +75,12 @@ fun rememberPlantPhoto(plantId: String?): ImageBitmap? {
     }
 }
 
+/** A JPEG decoded for drawing, once per photo; null when there is none or it can't be read. */
+@Composable
+fun rememberJpegBitmap(jpeg: ByteArray?): ImageBitmap? = remember(jpeg) {
+    jpeg?.let { runCatching { it.decodeToImageBitmap() }.getOrNull() }
+}
+
 /** [photo] decoded for drawing, once per photo; null when there is none or it can't be read. */
 @Composable
 fun rememberPhotoBitmap(photo: PlantPhoto?): ImageBitmap? = remember(photo) {

@@ -167,6 +167,8 @@ class FirestoreGardenRepository(
             waterEveryDays = newPlant.waterEveryDays,
             feedEveryDays = newPlant.feedEveryDays?.takeIf { it > 0 },
             addedAt = now,
+            healthPercent = newPlant.healthPercent,
+            issue = newPlant.issue?.takeIf { newPlant.healthPercent != null },
         )
         store.merge(OwnerPaths.plant(uid, plantId), document.toFields())
         store.merge(

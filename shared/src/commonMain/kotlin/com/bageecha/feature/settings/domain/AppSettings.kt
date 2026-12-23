@@ -35,4 +35,9 @@ data class AppSettings(
     val textSize: TextSize = TextSize.Default,
     val themeMode: ThemeMode = ThemeMode.System,
     val notificationsOn: Boolean = true,
-)
+    /** The language the owner speaks to the plant helper's mic in; null follows [language]. */
+    val speechLanguage: AppLanguage? = null,
+) {
+    /** The language the mic listens for. */
+    val listensFor: AppLanguage get() = speechLanguage ?: language
+}

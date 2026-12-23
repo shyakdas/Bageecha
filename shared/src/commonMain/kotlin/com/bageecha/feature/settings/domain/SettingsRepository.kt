@@ -13,4 +13,7 @@ interface SettingsRepository {
     fun setThemeMode(mode: ThemeMode)
 
     fun setNotificationsOn(on: Boolean)
+
+    /** The language the plant helper's mic listens for, kept apart from the app language. */
+    fun setSpeechLanguage(language: AppLanguage)
 }

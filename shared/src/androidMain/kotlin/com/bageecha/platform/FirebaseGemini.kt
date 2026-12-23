@@ -4,6 +4,7 @@ import com.bageecha.feature.assistant.domain.ChatTurn
 import com.bageecha.feature.assistant.domain.HealthCheck
 import com.bageecha.feature.assistant.domain.HealthCheckPrompt
 import com.bageecha.feature.assistant.domain.PlantChat
+import com.bageecha.feature.assistant.domain.PlantChatPrompt
 import com.bageecha.feature.assistant.domain.PlantHealthChecker
 import com.bageecha.feature.assistant.domain.answerSoFar
 import com.bageecha.feature.identify.domain.GeminiModels
@@ -33,12 +34,19 @@ internal class FirebasePlantHealthChecker : PlantHealthChecker {
 
 private const val JPEG = "image/jpeg"
 
-/** The plant helper chat: Gemini through Firebase AI Logic, with the conversation so far, streamed. */
+/**
+ * The plant helper chat: Gemini through Firebase AI Logic, with the conversation so far, streamed. A
+ * question with a photo starts on the quicker photo model, like the health check.
+ */
 internal class FirebasePlantChat : PlantChat {
     override fun replyStream(instructions: String, turns: List<ChatTurn>): Flow<String> =
-        streamGemini("Plant chat") { modelName ->
+        streamGemini("Plant chat", first = PlantChatPrompt.firstModel(turns)) { modelName ->
             val history = turns.map { turn ->
-                content(role = if (turn.fromOwner) "user" else "model") { text(turn.text) }
+                content(role = if (turn.fromOwner) "user" else "model") {
+                    // A photo the owner sent with the question goes before the words, as Gemini prefers.
+                    turn.photoJpeg?.let { inlineData(it, JPEG) }
+                    text(turn.text)
+                }
             }
             require(history.isNotEmpty()) { "Nothing to answer" }
             val model = geminiModel(modelName, instructions = instructions)

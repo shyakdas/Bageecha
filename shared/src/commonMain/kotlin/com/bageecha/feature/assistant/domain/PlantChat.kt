@@ -3,16 +3,33 @@ package com.bageecha.feature.assistant.domain
 import com.bageecha.feature.garden.domain.model.Plant
 import com.bageecha.feature.garden.domain.model.PlantKind
 import com.bageecha.feature.garden.domain.model.Sunlight
+import com.bageecha.feature.identify.domain.GeminiModels
 import com.bageecha.feature.identify.domain.PlantIdPrompt
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import kotlin.time.Instant
 
-/** One message of a plant helper chat: the owner's, or the AI's. */
+/**
+ * One message of a plant helper chat: the owner's, or the AI's. An owner's message can carry a photo
+ * of the plant ([photoJpeg], a JPEG of at most 768 px a side) that the question is about.
+ */
 data class ChatTurn(
     val fromOwner: Boolean,
     val text: String,
-)
+    val photoJpeg: ByteArray? = null,
+) {
+    override fun equals(other: Any?): Boolean = other is ChatTurn &&
+        other.fromOwner == fromOwner &&
+        other.text == text &&
+        other.photoJpeg.contentEquals(photoJpeg)
+
+    override fun hashCode(): Int = (fromOwner.hashCode() * HASH_PRIME + text.hashCode()) * HASH_PRIME +
+        photoJpeg.contentHashCode()
+
+    private companion object {
+        const val HASH_PRIME = 31
+    }
+}
 
 /** The plant helper: Gemini through Firebase AI Logic, answering questions about one plant. */
 interface PlantChat {
@@ -51,8 +68,15 @@ object PlantChatPrompt {
         return """
             You are Bageecha's plant helper, talking with a home gardener in India about one of their plants.
             Answer in short, friendly, practical sentences, at most about 80 words, as plain text without markdown.
-            Always answer in the language with BCP 47 tag "$languageTag", whatever language the question is in.
-            Only help with plants and gardening; for anything else, kindly say you can only help with plants.
+            Language: answer in the language of the owner's latest message, in that language's own script.
+            They often write or speak an Indian language in English letters (such as "Bengali te bolun" or
+            "paani kab dena hai"); answer that in the language itself (Bengali in Bengali script, Hindi in
+            Devanagari). When they ask you to talk in a language, switch to it and keep using it. Only when
+            the language is unclear, answer in the language with BCP 47 tag "$languageTag".
+            Only help with plants and gardening. Greetings, thanks and asking you to change language are fine:
+            answer them kindly. For anything else, kindly say you can only help with plants.
+            When the owner sends a photo, look at it closely and answer from what you see. If a question needs
+            a photo and none was sent, ask them to tap the camera button next to the message box to add one.
             You can't set reminders yourself; if asked, say the owner can add one in the app's Reminders tab.
             If a problem sounds serious or is spreading fast, suggest showing the plant to a local nursery.
         """.trimIndent() + "\n\n" + about
@@ -60,21 +84,39 @@ object PlantChatPrompt {
 
     /**
      * The turns to send: the last [MAX_TURNS], starting with the owner and taking turns, as Gemini
-     * expects; two owner messages in a row (a question asked after a failed answer) become one.
+     * expects; two owner messages in a row (a question asked after a failed answer) become one. Only
+     * the latest photo goes along, so each question sends at most one and stays quick; the answers
+     * about earlier photos are still there in words.
      */
-    fun conversation(turns: List<ChatTurn>): List<ChatTurn> = turns
-        .filter { it.text.isNotBlank() }
-        .fold(mutableListOf<ChatTurn>()) { merged, turn ->
-            val last = merged.lastOrNull()
-            if (last != null && last.fromOwner == turn.fromOwner) {
-                merged[merged.lastIndex] = last.copy(text = last.text + "\n" + turn.text)
-            } else {
-                merged += turn
+    fun conversation(turns: List<ChatTurn>): List<ChatTurn> {
+        val merged = turns
+            .filter { it.text.isNotBlank() }
+            .fold(mutableListOf<ChatTurn>()) { list, turn ->
+                val last = list.lastOrNull()
+                if (last != null && last.fromOwner == turn.fromOwner) {
+                    list[list.lastIndex] = last.copy(
+                        text = last.text + "\n" + turn.text,
+                        photoJpeg = turn.photoJpeg ?: last.photoJpeg,
+                    )
+                } else {
+                    list += turn
+                }
+                list
             }
-            merged
+            .takeLast(MAX_TURNS)
+            .dropWhile { !it.fromOwner }
+        val latestPhoto = merged.indexOfLast { it.photoJpeg != null }
+        return merged.mapIndexed { index, turn ->
+            if (turn.photoJpeg != null && index != latestPhoto) turn.copy(photoJpeg = null) else turn
         }
-        .takeLast(MAX_TURNS)
-        .dropWhile { !it.fromOwner }
+    }
+
+    /**
+     * The model the chat starts on: the quicker [GeminiModels.PHOTO_CHECK] when a photo goes along, as
+     * for the health check, else the main [GeminiModels.PRIMARY].
+     */
+    fun firstModel(turns: List<ChatTurn>): String =
+        if (turns.any { it.photoJpeg != null }) GeminiModels.PHOTO_CHECK else GeminiModels.PRIMARY
 
     private fun describe(plant: Plant): String = buildList {
         add("The plant:")

@@ -2,6 +2,7 @@ package com.bageecha.feature.scan
 
 import com.bageecha.feature.assistant.domain.AiProblem
 import com.bageecha.feature.assistant.domain.HealthCheckPrompt
+import com.bageecha.feature.garden.data.FirestorePlantEditor
 import com.bageecha.feature.garden.data.FirestorePlantPhotoRepository
 import com.bageecha.feature.garden.domain.model.PlantPhoto
 import com.bageecha.feature.scan.presentation.HealthCheckState
@@ -201,5 +202,20 @@ class ScanViewModelTest : MainDispatcherTest() {
         advanceUntilIdle()
         assertIs<HealthCheckState.Idle>(vm.uiState.value.check)
         assertEquals(0, checker.calls)
+    }
+
+    @Test
+    fun theCheckFillsThePickedPlantsHealth() = runTest {
+        val editor = FirestorePlantEditor(store, auth)
+        val vm = ScanViewModel(FakeHealthChecker(), photoGarden, settings, photos, TestPhotoShrinker(), editor)
+        keepCollecting(vm.uiState)
+        advanceUntilIdle()
+        vm.onPlantPicked("money")
+        vm.onPhotoTaken(photo)
+        advanceUntilIdle()
+
+        val plant = photoGarden.observePlant("money").first()
+        assertEquals(55, plant?.healthPercent)
+        assertEquals("Black spot", plant?.issue)
     }
 }

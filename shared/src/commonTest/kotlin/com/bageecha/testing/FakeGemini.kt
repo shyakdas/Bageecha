@@ -30,6 +30,7 @@ class FakeHealthChecker(
             needsCare = true,
             confidencePercent = 88,
             steps = listOf("Pick off the spotted leaves.", "Water the soil, not the leaves."),
+            healthPercent = 55,
         )
     }
 }

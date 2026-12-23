@@ -6,6 +6,8 @@ import com.bageecha.feature.assistant.domain.AiProblem
 import com.bageecha.feature.assistant.domain.HealthCheck
 import com.bageecha.feature.assistant.domain.PlantHealthChecker
 import com.bageecha.feature.garden.domain.GardenRepository
+import com.bageecha.feature.garden.domain.PlantEditor
+import com.bageecha.feature.garden.domain.PlantHealth
 import com.bageecha.feature.garden.domain.PlantPhotoRepository
 import com.bageecha.feature.garden.domain.model.PlantKind
 import com.bageecha.feature.garden.domain.model.PlantPhoto
@@ -74,6 +76,8 @@ class ScanViewModel(
     private val settings: SettingsRepository,
     private val photos: PlantPhotoRepository? = null,
     private val shrinker: PhotoShrinker? = null,
+    /** Keeps the result on the picked plant, for its Health tile. */
+    private val editor: PlantEditor? = null,
 ) : ViewModel() {
     private val form = MutableStateFlow(ScanForm())
     private val plants = garden.observePlants()
@@ -131,7 +135,13 @@ class ScanViewModel(
                     },
                 )
             }
-            if (check?.isPlant == true && plant != null) keepAsPlantPhoto(plant.id, photo)
+            if (check?.isPlant == true && plant != null) {
+                check.healthPercent?.let { percent ->
+                    val health = PlantHealth(percent, check.title.takeIf { check.needsCare })
+                    runCatching { editor?.recordHealth(plant.id, health) }
+                }
+                keepAsPlantPhoto(plant.id, photo)
+            }
         }
     }
 

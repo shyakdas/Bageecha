@@ -27,8 +27,12 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.bageecha.feature.settings.domain.AppLanguage
 import com.bageecha.feature.talk.presentation.TalkUiState
+import com.bageecha.feature.talk.presentation.components.AttachedPhotoRow
 import com.bageecha.feature.talk.presentation.components.ChatBubble
+import com.bageecha.feature.talk.presentation.components.SpeechLanguagePicker
+import com.bageecha.feature.talk.presentation.components.SpeechProblemNote
 import com.bageecha.feature.talk.presentation.components.TalkInputBar
 import com.bageecha.feature.talk.presentation.components.TypingDots
 import com.bageecha.resources.Res
@@ -53,8 +57,8 @@ import com.bageecha.ui.theme.Shapes
 import org.jetbrains.compose.resources.stringResource
 
 /**
- * Ask the plant helper about one plant: type, tap a ready question or, where [canTalk], speak.
- * Gemini answers in the app's language.
+ * Ask the plant helper about one plant: type, tap a ready question, add a photo or, where [canTalk],
+ * speak in one of [speechLanguages]. Gemini answers in the language the owner uses.
  */
 @Composable
 fun TalkScreen(
@@ -66,6 +70,10 @@ fun TalkScreen(
     onSend: () -> Unit,
     onRetry: () -> Unit,
     onMicTapped: () -> Unit,
+    onAddPhoto: (() -> Unit)? = null,
+    onRemovePhoto: () -> Unit = {},
+    speechLanguages: List<AppLanguage> = emptyList(),
+    onSpeechLanguagePicked: (AppLanguage) -> Unit = {},
 ) {
     val listState = rememberLazyListState()
     LaunchedEffect(state.messages.size, state.messages.lastOrNull()?.text, state.isTyping) {
@@ -93,7 +101,20 @@ fun TalkScreen(
             items(state.messages, key = { it.id }) { message -> ChatBubble(message, onRetry, Modifier.animateItem()) }
             if (state.isTyping) item(key = "typing") { TypingDots() }
         }
-        TalkFooter(state, canTalk, onAsk, onDraftChanged, onSend, onMicTapped)
+        TalkFooter(
+            state = state,
+            canTalk = canTalk,
+            actions = FooterActions(
+                onAsk = onAsk,
+                onDraftChanged = onDraftChanged,
+                onSend = onSend,
+                onMicTapped = onMicTapped,
+                onAddPhoto = onAddPhoto,
+                onRemovePhoto = onRemovePhoto,
+                onSpeechLanguagePicked = onSpeechLanguagePicked,
+            ),
+            speechLanguages = speechLanguages,
+        )
     }
 }
 
@@ -125,14 +146,24 @@ private fun TalkHeader(
     }
 }
 
+/** What the owner can do in the footer, kept together so the footer takes few parameters. */
+@Suppress("LongParameterList") // One callback per action, like the screen itself.
+private class FooterActions(
+    val onAsk: (String) -> Unit,
+    val onDraftChanged: (String) -> Unit,
+    val onSend: () -> Unit,
+    val onMicTapped: () -> Unit,
+    val onAddPhoto: (() -> Unit)?,
+    val onRemovePhoto: () -> Unit,
+    val onSpeechLanguagePicked: (AppLanguage) -> Unit,
+)
+
 @Composable
 private fun TalkFooter(
     state: TalkUiState,
     canTalk: Boolean,
-    onAsk: (String) -> Unit,
-    onDraftChanged: (String) -> Unit,
-    onSend: () -> Unit,
-    onMicTapped: () -> Unit,
+    actions: FooterActions,
+    speechLanguages: List<AppLanguage>,
 ) {
     Column(
         Modifier.fillMaxWidth().background(Card.copy(alpha = 0.6f)).padding(vertical = Dimens.Gap12),
@@ -143,24 +174,40 @@ private fun TalkFooter(
             horizontalArrangement = Arrangement.spacedBy(Dimens.Gap8),
         ) {
             items(state.quickQuestions) { question ->
-                ChoiceChip(text = question, selected = false, onClick = { onAsk(question) })
+                ChoiceChip(text = question, selected = false, onClick = { actions.onAsk(question) })
             }
         }
-        Text(
-            stringResource(Res.string.talk_ai_can_be_wrong),
-            style = MaterialTheme.typography.bodySmall,
-            color = InkMuted,
-            modifier = Modifier.padding(horizontal = Dimens.Gap16),
-        )
+        Row(
+            Modifier.fillMaxWidth().padding(horizontal = Dimens.Gap16),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                stringResource(Res.string.talk_ai_can_be_wrong),
+                style = MaterialTheme.typography.bodySmall,
+                color = InkMuted,
+                modifier = Modifier.weight(1f),
+            )
+            if (canTalk && speechLanguages.size > 1) {
+                SpeechLanguagePicker(state.speechLanguage, speechLanguages, actions.onSpeechLanguagePicked)
+            }
+        }
+        state.speechProblem?.let { problem ->
+            SpeechProblemNote(problem, state.speechLanguage, Modifier.padding(horizontal = Dimens.Gap16))
+        }
+        state.attachedPhoto?.let { photo ->
+            AttachedPhotoRow(photo, actions.onRemovePhoto, Modifier.padding(horizontal = Dimens.Gap16))
+        }
         TalkInputBar(
             draft = state.draft,
             isListening = state.isListening,
             heard = state.heard,
             canTalk = canTalk,
-            onDraftChanged = onDraftChanged,
-            onSend = onSend,
-            onMicTapped = onMicTapped,
+            onDraftChanged = actions.onDraftChanged,
+            onSend = actions.onSend,
+            onMicTapped = actions.onMicTapped,
             modifier = Modifier.padding(horizontal = Dimens.Gap16),
+            hasPhoto = state.attachedPhoto != null,
+            onAddPhoto = actions.onAddPhoto,
         )
     }
 }

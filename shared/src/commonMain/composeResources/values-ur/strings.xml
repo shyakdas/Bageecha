@@ -477,4 +477,20 @@
     <string name="a11y_your_photo">آپ کے پودے کی تصویر</string>
     <string name="a11y_health_not_checked">ابھی جانچ نہیں ہوئی</string>
     <string name="a11y_you_said">آپ نے کہا: %1$s</string>
+    <string name="health_checking">جانچ ہو رہی ہے…</string>
+    <string name="health_check_now">ابھی جانچیں</string>
+    <string name="health_check_again">دوبارہ کوشش کریں</string>
+    <string name="a11y_health_check">تصویر سے صحت جانچیں</string>
+    <string name="plant_health_issue">پچھلی جانچ میں ملا: %1$s</string>
+    <string name="talk_add_photo">کیمرے یا گیلری سے تصویر شامل کریں</string>
+    <string name="talk_photo_added">تصویر شامل ہو گئی۔ یہ آپ کے اگلے سوال کے ساتھ جائے گی۔</string>
+    <string name="talk_remove_photo">تصویر ہٹائیں</string>
+    <string name="talk_photo_sent">پودے کی تصویر</string>
+    <string name="talk_photo_question">اس تصویر میں میرے پودے کو کیا ہوا ہے؟</string>
+    <string name="talk_speak_in">%1$s میں بولیں</string>
+    <string name="talk_speech_language">آپ کس زبان میں بولتے ہیں</string>
+    <string name="talk_speech_denied">فون کی سیٹنگز میں Bageecha کو مائیکروفون کی اجازت دیں، پھر دوبارہ کوشش کریں۔</string>
+    <string name="talk_speech_no_language">یہ فون ابھی %1$s کی آواز کو لکھ نہیں سکتا۔ کوئی اور زبان چنیں یا ٹائپ کریں۔</string>
+    <string name="talk_speech_not_heard">سنائی نہیں دیا۔ مائیک دبا کر دوبارہ بولیں۔</string>
+    <string name="talk_speech_failed">ابھی سن نہیں سکے۔ انٹرنیٹ دیکھیں یا اپنا سوال ٹائپ کریں۔</string>
 </resources>

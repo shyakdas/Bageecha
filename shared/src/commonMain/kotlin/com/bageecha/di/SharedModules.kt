@@ -121,9 +121,18 @@ val sharedUiModule = module {
     viewModelOf(::SignInViewModel)
     viewModel { (phoneNumber: String) -> VerifyCodeViewModel(phoneNumber, get(), get()) }
     viewModel { TodayViewModel(get(), get(), get(), analytics = get(), reviewMoments = get()) }
-    viewModel { ScanViewModel(get(), get(), get(), get(), get()) }
+    viewModel { ScanViewModel(get(), get(), get(), get(), get(), editor = get()) }
     viewModel { (plantId: String) ->
-        PlantDetailViewModel(plantId, get(), get(), get(), analytics = get(), editor = get())
+        PlantDetailViewModel(
+            plantId,
+            get(),
+            get(),
+            get(),
+            analytics = get(),
+            editor = get(),
+            checker = getOrNull(),
+            settings = get(),
+        )
     }
     viewModel { (bedId: String) -> BedViewModel(bedId, get(), get(), get()) }
     viewModel { (plantId: String, questions: List<String>) ->

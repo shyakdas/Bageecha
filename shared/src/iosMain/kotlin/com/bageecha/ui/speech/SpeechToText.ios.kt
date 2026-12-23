@@ -17,9 +17,20 @@ private class BridgeSpeechToText(
 ) : SpeechToText {
     override fun canListen(languageTag: String): Boolean = bridge.isAvailable(languageTag)
 
-    override fun start(languageTag: String, onWords: (String) -> Unit, onDone: (String?) -> Unit) {
-        bridge.listen(languageTag, onWords) { words, _ -> onDone(words?.takeIf { it.isNotBlank() }) }
+    override fun start(languageTag: String, onWords: (String) -> Unit, onDone: (String?, SpeechProblem?) -> Unit) {
+        bridge.listen(languageTag, onWords) { words, problem ->
+            val heard = words?.takeIf { it.isNotBlank() }
+            onDone(heard, if (heard == null) problemOf(problem) else null)
+        }
     }
 
     override fun stop() = bridge.stop()
+
+    /** The Swift bridge's problem code: "denied", "unavailable" or "other"; none when cancelled. */
+    private fun problemOf(code: String?): SpeechProblem? = when (code) {
+        null -> null
+        "denied" -> SpeechProblem.NoPermission
+        "unavailable" -> SpeechProblem.LanguageMissing
+        else -> SpeechProblem.Other
+    }
 }

@@ -92,6 +92,22 @@ class AddPlantViewModelTest : MainDispatcherTest() {
     )
 
     @Test
+    fun theHealthSeenInTheAddPlantPhotoIsSavedWithThePlant() = runTest {
+        val sick = guess(isPlant = true).copy(healthPercent = 58, issue = "Leaf spots")
+        val vm = AddPlantViewModel(garden, FixedIdentifier(sick), settings, TestPhotoShrinker(), photos)
+        keepCollecting(vm.uiState)
+        vm.onPhotoTaken(photo)
+        advanceUntilIdle()
+
+        vm.onSave(defaultName = "Plant", defaultBed = "My garden")
+        advanceUntilIdle()
+
+        val saved = garden.observePlants().first().single()
+        assertEquals(58, saved.healthPercent)
+        assertEquals("Leaf spots", saved.issue)
+    }
+
+    @Test
     fun thePhotoTakenForTheCheckIsKeptWithTheNewPlant() = runTest {
         val shrinker = TestPhotoShrinker()
         val vm = AddPlantViewModel(garden, FixedIdentifier(guess(isPlant = true)), settings, shrinker, photos)
