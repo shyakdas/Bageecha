@@ -5,4 +5,3 @@
 • ask for notifications on today and move privacy into profile
 • keep the bed screen under the length limit and fix the screen reader test
 • make every screen work with talkback and voiceover
-• stack the health chec
