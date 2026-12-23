@@ -1,0 +1,64 @@
+# Copyright (c) 2026 shyakdas
+
+name: Deploy to Google Play
+run-name: Deploy ${{ inputs.track }} by @${{ github.triggering_actor }}
+
+# The Cut release and Build release buttons on https://shyakdas.github.io/releases/ open this
+# workflow. Pick the track and press Run workflow on main:
+#  - release-cut: cuts release/X.Y from main (version, release notes, release PR). Nothing is built,
+#    uploaded or tagged.
+#  - release-build: cuts release/X.Y from main (or reuses it), builds the signed release bundle,
+#    tags vX.Y.Z and writes a GitHub Release. Nothing goes to Google Play: download the
+#    release-bundle-X.Y.Z artifact from the run and upload the .aab in Play Console by hand. Leave the
+#    version blank for the next minor version; the first one needs a version, like 1.0.0.
+# The steps live in the shared workflow in shyakdas/shyakdas.github.io, which also holds the list of
+# people allowed to run it (.github/deployers.txt). See docs/releasing.md.
+#
+# Uploads to Google Play are off for now, because Play only takes an app's first upload in Play
+# Console. To turn them on later, add a PLAY_SERVICE_ACCOUNT_JSON secret, a "production" environment
+# with shyakdas as required reviewer, and the closed-testing and production options below.
+on:
+  workflow_dispatch:
+    inputs:
+      track:
+        description: What to run
+        type: choice
+        options:
+          - release-cut
+          - release-build
+          # - closed-testing
+          # - production
+        default: release-cut
+      version:
+        description: Version, like 1.0.0 (blank = next minor version)
+        type: string
+        default: ""
+
+concurrency:
+  group: deploy-to-play
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    uses: shyakdas/shyakdas.github.io/.github/workflows/android-release.yml@main
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+    with:
+      track: ${{ inputs.track }}
+      version: ${{ inputs.version }}
+      app-name: Bageecha
+      package-name: io.github.shyakdas.bageecha
+      gradle-task: ":androidApp:bundleRelease"
+      bundle-path: androidApp/build/outputs/bundle/release/androidApp-release.aab
+      mapping-path: androidApp/build/outputs/mapping/release/mapping.txt
+      bump-command: |
+        sed -i -E "s/^MARKETING_VERSION=.*/MARKETING_VERSION=$VERSION/" iosApp/Configuration/Config.xcconfig
+      # No Regression workflow yet: pull requests run the tests before anything reaches main.
+      regression-workflow: ""
+      require-firebase-config: true
+    secrets: inherit
