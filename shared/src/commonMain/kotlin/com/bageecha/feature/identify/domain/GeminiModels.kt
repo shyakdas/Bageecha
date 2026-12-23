@@ -8,9 +8,10 @@ import kotlin.coroutines.cancellation.CancellationException
 
 /**
  * Which Gemini model answers, and what happens when Google's free tier is busy. A busy answer
- * ("overloaded", "try again later", a quota limit) is tried once more after a short wait, then on a
- * lighter model that has its own free quota. Any other failure is passed on at once. The main model
+ * ("overloaded", "try again later", a quota limit) is tried once more after a short wait, then on the
+ * other model, which has its own free quota. Any other failure is passed on at once. The main model
  * thinks at its LOW level ([usesLowThinking]), which answers these short questions much sooner.
+ * The photo health check starts on the lighter [PHOTO_CHECK] model, the quickest to answer.
  */
 object GeminiModels {
     /** Gemini Developer API model on Firebase's no-cost tier. */
@@ -18,6 +19,12 @@ object GeminiModels {
 
     /** Lighter stable model, used when [PRIMARY] is busy. */
     const val FALLBACK = "gemini-3.5-flash-lite"
+
+    /**
+     * The photo health check asks the lighter model first: a short JSON answer about one photo doesn't
+     * need the main model, and the lighter one answers sooner. [PRIMARY] steps in when it is busy.
+     */
+    const val PHOTO_CHECK = FALLBACK
 
     private const val RETRY_WAIT_MILLIS = 800L
 
@@ -35,13 +42,17 @@ object GeminiModels {
         return busyWords.any { it in text }
     }
 
-    /** Runs [ask] with [PRIMARY], again after a wait if it was busy, then with [FALLBACK]. */
+    /**
+     * Runs [ask] with [first] ([PRIMARY] unless told otherwise), again after a wait if it was busy,
+     * then with the other model.
+     */
     suspend fun <T> ask(
         waitMillis: Long = RETRY_WAIT_MILLIS,
+        first: String = PRIMARY,
         ask: suspend (model: String) -> T,
     ): T {
         var lastBusy: Throwable? = null
-        for ((model, wait) in attempts(waitMillis)) {
+        for ((model, wait) in attempts(first, waitMillis)) {
             if (wait > 0) delay(wait)
             val result = runCatching { ask(model) }
             val failure = result.exceptionOrNull() ?: return result.getOrThrow()
@@ -60,7 +71,7 @@ object GeminiModels {
         ask: (model: String) -> Flow<T>,
     ): Flow<T> = flow {
         var lastBusy: Throwable? = null
-        for ((model, wait) in attempts(waitMillis)) {
+        for ((model, wait) in attempts(PRIMARY, waitMillis)) {
             if (wait > 0) delay(wait)
             var started = false
             var failure: Throwable? = null
@@ -77,5 +88,8 @@ object GeminiModels {
         throw checkNotNull(lastBusy)
     }
 
-    private fun attempts(waitMillis: Long) = listOf(PRIMARY to 0L, PRIMARY to waitMillis, FALLBACK to 0L)
+    private fun attempts(first: String, waitMillis: Long): List<Pair<String, Long>> {
+        val other = if (first == PRIMARY) FALLBACK else PRIMARY
+        return listOf(first to 0L, first to waitMillis, other to 0L)
+    }
 }

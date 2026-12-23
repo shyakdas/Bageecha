@@ -20,6 +20,7 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.PhotoCamera
@@ -63,6 +64,7 @@ import com.bageecha.ui.components.PlantPicture
 import com.bageecha.ui.components.PrimaryButton
 import com.bageecha.ui.components.SoftCard
 import com.bageecha.ui.components.rememberAiWaitStage
+import com.bageecha.ui.debug.LocalShowDebugDetails
 import com.bageecha.ui.motion.riseIn
 import com.bageecha.ui.theme.CareInk
 import com.bageecha.ui.theme.Dimens
@@ -161,6 +163,7 @@ private fun CheckCard(
             is HealthCheckState.Failed -> {
                 Photo(check.photo)
                 Problem(stringResource(Res.string.scan_failed))
+                if (LocalShowDebugDetails.current) FailureDetails(check)
                 PrimaryButton(onClick = onRetry, modifier = Modifier.fillMaxWidth()) {
                     Icon(Icons.Rounded.Refresh, contentDescription = null, modifier = Modifier.size(Dimens.Icon))
                     Text(stringResource(Res.string.state_try_again))
@@ -253,6 +256,18 @@ private fun Problem(text: String) {
         color = CareInk,
         modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
     )
+}
+
+/** Debug builds only, in English: the likeliest cause and the error itself, selectable to copy. */
+@Composable
+private fun FailureDetails(failed: HealthCheckState.Failed) {
+    SelectionContainer {
+        Text(
+            "Debug: ${failed.problem.debugHint}\n${failed.detail}",
+            style = MaterialTheme.typography.bodySmall,
+            color = InkSoft,
+        )
+    }
 }
 
 @Composable
