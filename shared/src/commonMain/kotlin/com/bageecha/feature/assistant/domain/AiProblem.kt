@@ -3,26 +3,31 @@ package com.bageecha.feature.assistant.domain
 import com.bageecha.feature.identify.domain.GeminiModels
 
 /**
- * Why a Gemini call failed, read from the error Firebase AI Logic gave. Debug builds show it on the
- * health check, so a setup problem (App Check, AI Logic turned off) isn't mistaken for bad internet.
+ * Why a Gemini call failed, read from the error Firebase AI Logic gave. Debug builds show [debugHint]
+ * on the health check, so a setup problem (App Check, AI Logic turned off) isn't mistaken for bad
+ * internet. The hints are developer notes for debug builds only, so they stay in English and out of
+ * the translated strings.
  */
-enum class AiProblem {
+enum class AiProblem(val debugHint: String) {
     /** App Check refused this copy of the app: a debug token not registered, or Play Integrity not set up. */
-    APP_CHECK,
+    APP_CHECK(
+        "App Check refused this copy of the app. Add its debug token in the Firebase console " +
+            "(App Check, Apps, Manage debug tokens).",
+    ),
 
     /** Firebase AI Logic or the Gemini Developer API isn't turned on for the Firebase project. */
-    NOT_SET_UP,
+    NOT_SET_UP("Firebase AI Logic or the Gemini Developer API is off for this Firebase project."),
 
     /** Gemini is overloaded or the free quota is used up for now. */
-    BUSY,
+    BUSY("Gemini is busy or the free quota is used up for now."),
 
     /** The phone couldn't reach Google. */
-    OFFLINE,
+    OFFLINE("The phone could not reach Google."),
 
     /** Gemini answered, but not in the JSON shape the app asked for. */
-    BAD_ANSWER,
+    BAD_ANSWER("Gemini answered, but not in the shape the app asked for."),
 
-    OTHER,
+    OTHER("Unexpected AI error."),
     ;
 
     companion object {

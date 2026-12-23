@@ -124,7 +124,9 @@ class ScanViewModel(
                             problem = failure?.let(AiProblem::of) ?: AiProblem.OTHER,
                             detail = failure?.let(AiProblem::describe).orEmpty(),
                         )
+
                         !check.isPlant -> HealthCheckState.NotAPlant(photo)
+
                         else -> HealthCheckState.Done(photo, check)
                     },
                 )
