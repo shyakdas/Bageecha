@@ -27,7 +27,7 @@ Console steps for sign-in, Firestore and Gemini are in [firebase/README.md](../f
 | Record screenshots after a UI change | `make record-snapshots` |
 | Shared tests on the iOS simulator + simulator app build (macOS) | `make ios` |
 
-Every pull request runs lint, unit tests, snapshots, an emulator sign-in journey, iOS tests and build, CodeQL, Gitleaks and the PR title rules, and gets a debug APK. `main` gets a release bundle, signed when the signing secrets are set. Dependabot proposes weekly updates.
+Every pull request runs lint, unit tests, snapshots, an emulator sign-in journey, iOS tests and build, CodeQL, Gitleaks and the PR title rules, and gets a debug APK. `main` gets a release bundle, signed when the signing secrets are set. Releases (version, tag, signed bundle) run from the release dashboard: see [releasing.md](releasing.md). Dependabot proposes weekly updates.
 
 ## Project layout
 
