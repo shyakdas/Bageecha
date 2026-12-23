@@ -1,24 +1,28 @@
 package com.bageecha.platform
 
-import android.graphics.BitmapFactory
 import com.bageecha.feature.assistant.domain.ChatTurn
 import com.bageecha.feature.assistant.domain.HealthCheck
 import com.bageecha.feature.assistant.domain.HealthCheckPrompt
 import com.bageecha.feature.assistant.domain.PlantChat
 import com.bageecha.feature.assistant.domain.PlantHealthChecker
 import com.bageecha.feature.assistant.domain.answerSoFar
+import com.bageecha.feature.identify.domain.GeminiModels
 import com.google.firebase.ai.type.content
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
-/** The photo health check: Gemini through Firebase AI Logic (Gemini Developer API). */
+/**
+ * The photo health check: Gemini through Firebase AI Logic (Gemini Developer API), starting on the
+ * quick [GeminiModels.PHOTO_CHECK] model. The camera's JPEG (already at most 768 px, one image tile)
+ * goes as it is, so the phone doesn't decode and re-encode it first.
+ */
 internal class FirebasePlantHealthChecker : PlantHealthChecker {
     override suspend fun check(photoJpeg: ByteArray, languageTag: String, plantName: String?): HealthCheck {
-        val photo = checkNotNull(BitmapFactory.decodeByteArray(photoJpeg, 0, photoJpeg.size)) { "Unreadable photo" }
-        return askGemini("Health check") { modelName ->
+        require(photoJpeg.isNotEmpty()) { "Empty photo" }
+        return askGemini("Health check", first = GeminiModels.PHOTO_CHECK) { modelName ->
             val answer = geminiModel(modelName, json = true).generateContent(
                 content {
-                    image(photo)
+                    inlineData(photoJpeg, JPEG)
                     text(HealthCheckPrompt.text(languageTag, plantName))
                 },
             )
@@ -26,6 +30,8 @@ internal class FirebasePlantHealthChecker : PlantHealthChecker {
         }
     }
 }
+
+private const val JPEG = "image/jpeg"
 
 /** The plant helper chat: Gemini through Firebase AI Logic, with the conversation so far, streamed. */
 internal class FirebasePlantChat : PlantChat {

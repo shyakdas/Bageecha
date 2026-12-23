@@ -20,6 +20,7 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.PhotoCamera
@@ -38,6 +39,7 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import com.bageecha.feature.assistant.domain.AiProblem
 import com.bageecha.feature.scan.presentation.HealthCheckState
 import com.bageecha.feature.scan.presentation.PlantChoice
 import com.bageecha.feature.scan.presentation.ScanUiState
@@ -47,6 +49,13 @@ import com.bageecha.resources.a11y_your_photo
 import com.bageecha.resources.add_photo_not_plant
 import com.bageecha.resources.add_photo_retake
 import com.bageecha.resources.add_photo_take
+import com.bageecha.resources.debug_ai_app_check
+import com.bageecha.resources.debug_ai_bad_answer
+import com.bageecha.resources.debug_ai_busy
+import com.bageecha.resources.debug_ai_details
+import com.bageecha.resources.debug_ai_not_set_up
+import com.bageecha.resources.debug_ai_offline
+import com.bageecha.resources.debug_ai_other
 import com.bageecha.resources.scan_again
 import com.bageecha.resources.scan_failed
 import com.bageecha.resources.scan_intro_body
@@ -63,6 +72,7 @@ import com.bageecha.ui.components.PlantPicture
 import com.bageecha.ui.components.PrimaryButton
 import com.bageecha.ui.components.SoftCard
 import com.bageecha.ui.components.rememberAiWaitStage
+import com.bageecha.ui.debug.LocalShowDebugDetails
 import com.bageecha.ui.motion.riseIn
 import com.bageecha.ui.theme.CareInk
 import com.bageecha.ui.theme.Dimens
@@ -161,6 +171,7 @@ private fun CheckCard(
             is HealthCheckState.Failed -> {
                 Photo(check.photo)
                 Problem(stringResource(Res.string.scan_failed))
+                if (LocalShowDebugDetails.current) FailureDetails(check)
                 PrimaryButton(onClick = onRetry, modifier = Modifier.fillMaxWidth()) {
                     Icon(Icons.Rounded.Refresh, contentDescription = null, modifier = Modifier.size(Dimens.Icon))
                     Text(stringResource(Res.string.state_try_again))
@@ -253,6 +264,26 @@ private fun Problem(text: String) {
         color = CareInk,
         modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
     )
+}
+
+/** Debug builds only: the likeliest cause and the error itself, selectable so it can be copied. */
+@Composable
+private fun FailureDetails(failed: HealthCheckState.Failed) {
+    val hint = when (failed.problem) {
+        AiProblem.APP_CHECK -> stringResource(Res.string.debug_ai_app_check)
+        AiProblem.NOT_SET_UP -> stringResource(Res.string.debug_ai_not_set_up)
+        AiProblem.BUSY -> stringResource(Res.string.debug_ai_busy)
+        AiProblem.OFFLINE -> stringResource(Res.string.debug_ai_offline)
+        AiProblem.BAD_ANSWER -> stringResource(Res.string.debug_ai_bad_answer)
+        AiProblem.OTHER -> stringResource(Res.string.debug_ai_other)
+    }
+    SelectionContainer {
+        Text(
+            stringResource(Res.string.debug_ai_details, hint, failed.detail),
+            style = MaterialTheme.typography.bodySmall,
+            color = InkSoft,
+        )
+    }
 }
 
 @Composable

@@ -25,6 +25,18 @@ class GeminiModelsTest {
     }
 
     @Test
+    fun thePhotoCheckStartsOnTheQuickModelAndMovesToTheMainOneWhenBusy() = runTest {
+        val asked = mutableListOf<String>()
+        val answer = GeminiModels.ask(waitMillis = 10, first = GeminiModels.PHOTO_CHECK) { model ->
+            asked += model
+            if (model == GeminiModels.PHOTO_CHECK) error("429 quota exceeded")
+            "Black spot"
+        }
+        assertEquals("Black spot", answer)
+        assertEquals(listOf(GeminiModels.PHOTO_CHECK, GeminiModels.PHOTO_CHECK, GeminiModels.PRIMARY), asked)
+    }
+
+    @Test
     fun aSecondTryCanAnswer() = runTest {
         var calls = 0
         val answer = GeminiModels.ask(waitMillis = 10) {

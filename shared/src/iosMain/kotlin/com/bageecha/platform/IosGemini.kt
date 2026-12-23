@@ -19,14 +19,14 @@ import kotlin.coroutines.resumeWithException
 import kotlin.io.encoding.Base64
 import kotlin.io.encoding.ExperimentalEncodingApi
 
-/** The photo health check: Gemini through Firebase AI Logic, asked by the Swift bridge. */
+/** The photo health check: Gemini through Firebase AI Logic, asked by the Swift bridge, quick model first. */
 internal class IosPlantHealthChecker(
     private val bridge: PlantPhotoBridge,
 ) : PlantHealthChecker {
     @OptIn(ExperimentalEncodingApi::class)
     override suspend fun check(photoJpeg: ByteArray, languageTag: String, plantName: String?): HealthCheck {
         val photo = Base64.encode(photoJpeg)
-        val answer = GeminiModels.ask { model ->
+        val answer = GeminiModels.ask(first = GeminiModels.PHOTO_CHECK) { model ->
             awaitAnswer { onDone ->
                 bridge.identify(
                     photoBase64 = photo,

@@ -2,6 +2,7 @@ package com.bageecha.feature.scan.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.bageecha.feature.assistant.domain.AiProblem
 import com.bageecha.feature.assistant.domain.HealthCheck
 import com.bageecha.feature.assistant.domain.PlantHealthChecker
 import com.bageecha.feature.garden.domain.GardenRepository
@@ -40,7 +41,15 @@ sealed interface HealthCheckState {
 
     class NotAPlant(val photo: ByteArray) : HealthCheckState
 
-    class Failed(val photo: ByteArray) : HealthCheckState
+    /**
+     * The check failed. [problem] is the likeliest cause and [detail] the error itself; debug builds
+     * show both under the message, so the real cause is visible on the phone.
+     */
+    class Failed(
+        val photo: ByteArray,
+        val problem: AiProblem = AiProblem.OTHER,
+        val detail: String = "",
+    ) : HealthCheckState
 }
 
 data class ScanUiState(
@@ -102,13 +111,19 @@ class ScanViewModel(
         val language = settings.settings.value.language.tag
         val plant = uiState.value.plants.firstOrNull { it.id == form.value.selectedPlantId }
         running = viewModelScope.launch {
-            val check = runCatching { checker.check(photo, language, plant?.name) }.getOrNull()
+            val outcome = runCatching { checker.check(photo, language, plant?.name) }
             // A newer photo cancelled this check: leave its state alone.
             ensureActive()
+            val check = outcome.getOrNull()
+            val failure = outcome.exceptionOrNull()
             form.update {
                 it.copy(
                     check = when {
-                        check == null -> HealthCheckState.Failed(photo)
+                        check == null -> HealthCheckState.Failed(
+                            photo = photo,
+                            problem = failure?.let(AiProblem::of) ?: AiProblem.OTHER,
+                            detail = failure?.let(AiProblem::describe).orEmpty(),
+                        )
                         !check.isPlant -> HealthCheckState.NotAPlant(photo)
                         else -> HealthCheckState.Done(photo, check)
                     },

@@ -71,8 +71,9 @@ Detekt: `config/detekt/detekt.yml` (MagicNumber on, LongMethod 60, LongParameter
   `commonTest/testing`; screenshot fixtures stay in `androidApp/src/test`.
 - AI is Gemini through Firebase AI Logic: `PlantIdentifier` (Add plant), `PlantHealthChecker` (Scan) and
   `PlantChat` (Talk), with prompts in commonMain (`PlantIdPrompt`, `HealthCheckPrompt`, `PlantChatPrompt`)
-  and the app language passed in. `GeminiModels` retries a busy model, then the lite one; the main model
-  thinks at LOW (`usesLowThinking`). `PlantChat.replyStream` streams the answer so far; photo checks wait
+  and the app language passed in. `GeminiModels` retries a busy model, then the other one (the photo health
+  check starts on the lite one, `PHOTO_CHECK`); the main model thinks at LOW (`usesLowThinking`). Failures
+  are sorted by `AiProblem`, and debug builds show the cause on the health check (`LocalShowDebugDetails`). `PlantChat.replyStream` streams the answer so far; photo checks wait
   with `ui/components/AiWaiting`. Each call's time goes to the "Bageecha AI" log (Logcat / NSLog). Tests use
   `FakeHealthChecker` / `FakeChat`. The mic uses the phone's speech to text (`ui/speech`: RecognizerIntent
   on Android, the Speech framework on iOS).

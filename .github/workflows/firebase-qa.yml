@@ -6,6 +6,9 @@
 #   FIREBASE_CONFIG              base64 of androidApp/google-services.json (already used by other jobs)
 #   FIREBASE_SERVICE_ACCOUNT     JSON key of a bageecha-756a2 service account with the roles
 #                                Firebase App Distribution Admin and Firebase Test Lab Admin
+# Optional secret:
+#   APP_CHECK_DEBUG_SECRET       App Check debug token (App Check > Apps > Manage debug tokens), so the
+#                                distributed debug build can use the AI on any install
 # Optional repository variables:
 #   FIREBASE_TESTER_GROUPS       App Distribution group aliases, comma-separated (e.g. "family")
 #   TEST_LAB_DEVICE              gcloud --device value (default: model=MediumPhone.arm,version=34)
@@ -62,6 +65,11 @@ jobs:
           fi
 
       - name: Build debug APK
+        env:
+          # Optional: the App Check debug token registered in the Firebase console, so every App
+          # Distribution install of the debug build can use the AI. Only builds that go to testers
+          # carry it; the public "Build - Debug APK" artifacts never do.
+          APP_CHECK_DEBUG_SECRET: ${{ secrets.APP_CHECK_DEBUG_SECRET }}
         run: |
           chmod +x ./gradlew
           ./gradlew :androidApp:assembleDebug

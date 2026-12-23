@@ -16,7 +16,7 @@ import org.koin.core.context.startKoin
 class BageechaApplication : Application() {
     override fun onCreate() {
         super.onCreate()
-        installAppCheck()
+        installAppCheck(this)
         installE2eTesting()
         startKoin {
             androidContext(this@BageechaApplication)

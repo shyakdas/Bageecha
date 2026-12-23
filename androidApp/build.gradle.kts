@@ -1,5 +1,6 @@
 import com.google.firebase.crashlytics.buildtools.gradle.CrashlyticsExtension
 import java.util.Base64
+import java.util.Properties
 
 plugins {
     alias(libs.plugins.android.application)
@@ -56,6 +57,29 @@ if (!firebaseConfigFile.exists()) {
 
 val isRealFirebaseConfig: Boolean = !firebaseConfigFile.readText().contains(firebasePlaceholderProjectId)
 
+// App Check debug secret for debug builds, so a reinstall keeps the same token and the AI keeps
+// working. Make one in the Firebase console (App Check, Apps, Manage debug tokens, Generate token),
+// then put it in local.properties as appCheckDebugSecret=... or in the APP_CHECK_DEBUG_SECRET
+// environment variable (the App Distribution job reads it from a repository secret). Never commit it,
+// and never put it in a build that anyone can download. Empty: the debug provider makes a new token
+// on each fresh install, as before.
+fun readAppCheckDebugSecret(): String {
+    val localProperties = rootProject.file("local.properties")
+    val fromFile =
+        if (localProperties.exists()) {
+            Properties().apply { localProperties.inputStream().use(::load) }.getProperty("appCheckDebugSecret")
+        } else {
+            null
+        }
+    val secret = (fromFile ?: System.getenv("APP_CHECK_DEBUG_SECRET")).orEmpty().trim()
+    require(secret.all { it.isLetterOrDigit() || it == '-' }) {
+        "appCheckDebugSecret should be the token from the Firebase console: letters, digits and dashes only."
+    }
+    return secret
+}
+
+val appCheckDebugSecret: String = readAppCheckDebugSecret()
+
 android {
     namespace = "com.bageecha"
     // Compose Multiplatform 1.13 pulls AndroidX Compose 1.13, which needs Android API 37.1 to compile.
@@ -106,6 +130,7 @@ android {
             // Same app id as release, so both report to the one Firebase app. A debug install
             // replaces a release install on the phone. src/debug/res renames it "Bageecha Dev".
             versionNameSuffix = "-debug"
+            buildConfigField("String", "APP_CHECK_DEBUG_SECRET", "\"$appCheckDebugSecret\"")
         }
         release {
             // Upload the R8 mapping so release crashes are readable; skipped for placeholder config.

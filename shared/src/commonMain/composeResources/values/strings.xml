@@ -102,6 +102,14 @@
     <string name="ai_wait_still">Still looking, this can take a few seconds…</string>
     <string name="ai_wait_busy">Gemini is busy, trying again…</string>
     <string name="scan_failed">Couldn't check the plant just now. Check your internet and try again.</string>
+    <!-- Debug builds only: why the AI failed, shown under scan_failed. -->
+    <string name="debug_ai_details">Debug: %1$s\n%2$s</string>
+    <string name="debug_ai_app_check">App Check refused this copy of the app. Add its debug token in the Firebase console (App Check, Apps, Manage debug tokens).</string>
+    <string name="debug_ai_not_set_up">Firebase AI Logic or the Gemini Developer API is off for this Firebase project.</string>
+    <string name="debug_ai_busy">Gemini is busy or the free quota is used up for now.</string>
+    <string name="debug_ai_offline">The phone could not reach Google.</string>
+    <string name="debug_ai_bad_answer">Gemini answered, but not in the shape the app asked for.</string>
+    <string name="debug_ai_other">Unexpected AI error.</string>
     <string name="scan_what_to_do">What to do</string>
     <string name="scan_again">Check again</string>
     <string name="scan_needs_care">Needs care</string>

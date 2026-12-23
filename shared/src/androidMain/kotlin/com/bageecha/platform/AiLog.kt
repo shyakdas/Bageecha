@@ -27,12 +27,16 @@ internal suspend fun <T> loggingAiFailure(what: String, block: suspend () -> T):
 private const val AI_LOG_TAG = "Bageecha AI"
 
 /**
- * Asks Gemini through [GeminiModels] (a retry, then the lighter model when busy) and logs a final failure.
+ * Asks Gemini through [GeminiModels] ([first], a retry, then the other model when busy) and logs a final failure.
  * Each try is timed in Logcat, such as "Plant name took 2140 ms on gemini-3.8-flash".
  */
-internal suspend fun <T> askGemini(what: String, ask: suspend (model: String) -> T): T =
+internal suspend fun <T> askGemini(
+    what: String,
+    first: String = GeminiModels.PRIMARY,
+    ask: suspend (model: String) -> T,
+): T =
     loggingAiFailure(what) {
-        GeminiModels.ask { model ->
+        GeminiModels.ask(first = first) { model ->
             val started = TimeSource.Monotonic.markNow()
             val outcome = runCatching { ask(model) }
             val millis = started.elapsedNow().inWholeMilliseconds

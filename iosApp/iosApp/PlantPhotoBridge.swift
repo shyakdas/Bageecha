@@ -113,12 +113,15 @@ final class PlantPhotoBridgeImpl: NSObject, PlantPhotoBridge {
         NSLog("Bageecha AI: %@ %@ %ld ms on %@", what, ended, millis, model)
     }
 
-    /// "busy" when Gemini is overloaded or out of free quota, so the shared code can try again or
-    /// switch to the lighter model; "other" for anything else.
+    /// "busy: ..." when Gemini is overloaded or out of free quota, so the shared code can try again or
+    /// switch to the other model; "other: ..." for anything else. The error itself follows the colon,
+    /// so debug builds can show the real cause (App Check, AI Logic turned off) on the health check.
     private static func problemCode(for error: Error) -> String {
-        let text = String(describing: error).lowercased()
+        let description = String(describing: error)
+        let text = description.lowercased()
         let busyWords = ["overloaded", "try again later", "unavailable", "503", "429", "quota"]
-        return busyWords.contains { text.contains($0) } ? "busy" : "other"
+        let code = busyWords.contains { text.contains($0) } ? "busy" : "other"
+        return "\(code): \(description.prefix(500))"
     }
 
     /// Draws the photo upright at no more than `maxSide` a side, as a JPEG.

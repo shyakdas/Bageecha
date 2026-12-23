@@ -1,5 +1,6 @@
 package com.bageecha.feature.scan
 
+import com.bageecha.feature.assistant.domain.AiProblem
 import com.bageecha.feature.assistant.domain.HealthCheckPrompt
 import com.bageecha.feature.garden.data.FirestorePlantPhotoRepository
 import com.bageecha.feature.garden.domain.model.PlantPhoto
@@ -174,6 +175,21 @@ class ScanViewModelTest : MainDispatcherTest() {
         val done = assertIs<HealthCheckState.Done>(vm.uiState.value.check)
         assertTrue(done.photo.contentEquals(photo))
         assertEquals(2, checker.calls)
+    }
+
+    @Test
+    fun aFailedCheckSaysWhyItFailed() = runTest {
+        val checker = FakeHealthChecker {
+            error("PERMISSION_DENIED: Firebase App Check token is invalid.")
+        }
+        val vm = ScanViewModel(checker, garden, settings)
+        keepCollecting(vm.uiState)
+        vm.onPhotoTaken(photo)
+        advanceUntilIdle()
+
+        val failed = assertIs<HealthCheckState.Failed>(vm.uiState.value.check)
+        assertEquals(AiProblem.APP_CHECK, failed.problem)
+        assertTrue("App Check token is invalid" in failed.detail)
     }
 
     @Test

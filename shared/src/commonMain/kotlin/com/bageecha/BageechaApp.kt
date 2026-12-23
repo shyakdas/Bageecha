@@ -57,6 +57,8 @@ import com.bageecha.navigation.signOut
 import com.bageecha.ui.components.BottomBar
 import com.bageecha.ui.components.OpeningScreen
 import com.bageecha.ui.components.SaveProblemToast
+import com.bageecha.ui.debug.LocalShowDebugDetails
+import com.bageecha.ui.debug.rememberIsDebugBuild
 import com.bageecha.ui.locale.ProvideAppLanguage
 import com.bageecha.ui.motion.LocalReduceMotion
 import com.bageecha.ui.motion.systemReduceMotion
@@ -95,6 +97,7 @@ fun BageechaApp(
         LocalReduceMotion provides systemReduceMotion(),
         LocalPlantPhotos provides plantPhotos,
         LocalAnalyticsTracker provides analytics,
+        LocalShowDebugDetails provides rememberIsDebugBuild(),
     ) {
         ProvideAppLanguage(settings.language) {
             val dark = settings.themeMode.isDark()

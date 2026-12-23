@@ -24,16 +24,24 @@ sends saved changes when the network is back (in the background too, after the a
 7. **iOS phone sign-in:** upload your APNs key under Project settings, Cloud Messaging, Apple app
    configuration. Without it, iOS falls back to a web check before sending the code.
 
-8. **AI plant check (Add plant camera):** AI Services, AI Logic, Get started, pick the **Gemini
-   Developer API** (no-cost tier). The app asks `gemini-3.8-flash`. The setup turns on App Check
-   enforcement for AI Logic:
+8. **AI (plant naming, photo health check, plant helper):** AI Services, AI Logic, Get started, pick
+   the **Gemini Developer API** (no-cost tier). The app asks `gemini-3.8-flash`; the photo health
+   check asks `gemini-3.5-flash-lite` first, which answers sooner. Firebase enforces App Check for AI
+   Logic, so every build has to prove itself:
    - **Android release:** App Check, Apps, your Android app, register **Play Integrity** (it needs the
      SHA-256 of the Play app signing key).
    - **iOS release:** register **DeviceCheck** with a DeviceCheck key from your Apple developer account.
-   - **Debug builds:** each debug install prints a debug token on first start (Android Logcat: search
-     `DebugAppCheckProvider`; iOS: the Xcode console). Add it under App Check, Apps, your app, Manage
-     debug tokens. Keep these tokens private.
-   Until a build is registered, the photo check says it couldn't name the plant.
+   - **Android debug, one token for every install:** App Check, Apps, your Android app, Manage debug
+     tokens, **Generate token**. Put it in `local.properties` as `appCheckDebugSecret=<token>` (never
+     committed), and for App Distribution builds in the repository secret `APP_CHECK_DEBUG_SECRET`.
+     Reinstalls then keep working. Without it, each fresh debug install prints a new token on first
+     start (Logcat: search `DebugAppCheckProvider`) that has to be added the same way.
+   - **iOS debug:** the debug provider prints a token in the Xcode console on first start. To keep
+     one token, set the environment variable `FIRAAppCheckDebugToken` to it in the Xcode scheme (Edit
+     Scheme, Run, Arguments). Keep every debug token private.
+   Until a build is registered, the AI calls fail. Debug builds show the reason under the health
+   check's error (for example "App Check refused this copy of the app"), and Logcat has the full
+   error under the tag `Bageecha AI`.
 
 9. **App quality features (Analytics, Crashlytics, Performance, Remote Config, push, in-app updates,
    review, announcements, A/B tests, App Distribution, Test Lab, end-to-end tests):** see
