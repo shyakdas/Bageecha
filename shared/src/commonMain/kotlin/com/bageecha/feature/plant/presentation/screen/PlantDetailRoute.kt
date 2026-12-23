@@ -19,6 +19,8 @@ fun PlantDetailRoute(
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     LaunchedEffect(viewModel) { viewModel.deleted.collect { onBack() } }
     val takePhoto = rememberTakePhoto(viewModel::onPhotoTaken)
+    // A plant with no photo yet gets one for its health check, which also becomes its photo.
+    val takeHealthPhoto = rememberTakePhoto { photo -> if (photo != null) viewModel.onCheckHealth(photo) }
     PlantDetailScreen(
         state = state,
         onBack = onBack,
@@ -33,5 +35,6 @@ fun PlantDetailRoute(
         onAskRename = viewModel::onAskRename,
         onRenameDraft = viewModel::onRenameDraft,
         onSaveRename = viewModel::onSaveRename,
+        onCheckHealth = { if (state.photo != null) viewModel.onCheckHealth() else takeHealthPhoto() },
     )
 }

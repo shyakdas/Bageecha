@@ -54,7 +54,7 @@ import com.bageecha.feature.plant.presentation.components.CarePlanCard
 import com.bageecha.feature.plant.presentation.components.HistoryRow
 import com.bageecha.feature.plant.presentation.components.PlantPhotoActions
 import com.bageecha.feature.plant.presentation.components.PlantRenameDialog
-import com.bageecha.feature.plant.presentation.components.PlantStats
+import com.bageecha.feature.plant.presentation.components.PlantStatsWithIssue
 import com.bageecha.resources.Res
 import com.bageecha.resources.garden_go_to
 import com.bageecha.resources.history_added
@@ -131,6 +131,7 @@ fun PlantDetailScreen(
     onAskRename: () -> Unit = {},
     onRenameDraft: (String?) -> Unit = {},
     onSaveRename: () -> Unit = {},
+    onCheckHealth: () -> Unit = {},
 ) {
     val plant = state.plant
     if (plant == null) {
@@ -164,7 +165,7 @@ fun PlantDetailScreen(
                 NamingNote(plant.namingState)
                 PlantActions(state, onAskRename, onTakePhoto, onRemovePhoto)
             }
-            PlantStats(plant, Modifier.riseIn(1))
+            PlantStatsWithIssue(plant, state, onCheckHealth, Modifier.riseIn(1))
             plant.diagnosis?.let { diagnosis ->
                 CarePlanCard(diagnosis, state.doneSteps, onToggleStep, Modifier.riseIn(2))
             }

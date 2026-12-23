@@ -56,6 +56,18 @@ class PlantIdentifyTest : MainDispatcherTest() {
     }
 
     @Test
+    fun readsHowHealthyThePlantLooks() {
+        val guess = PlantIdPrompt.parse(
+            """{"isPlant": true, "commonName": "Rose", "confidence": 80, "health": 62, "issue": " Black spot "}""",
+        )
+        assertEquals(62, guess.healthPercent)
+        assertEquals("Black spot", guess.issue)
+        val healthy = PlantIdPrompt.parse("""{"isPlant": true, "commonName": "Rose", "health": 0, "issue": ""}""")
+        assertNull(healthy.healthPercent)
+        assertNull(healthy.issue)
+    }
+
+    @Test
     fun unknownOrOutOfRangeValuesAreLeftOut() {
         val guess = PlantIdPrompt.parse(
             """{"isPlant": true, "commonName": "Snake plant", "kind": "cactus", "sunlight": "Moon",

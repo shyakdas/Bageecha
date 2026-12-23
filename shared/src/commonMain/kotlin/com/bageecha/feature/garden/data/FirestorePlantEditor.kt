@@ -7,6 +7,7 @@ import com.bageecha.core.data.perOwner
 import com.bageecha.core.data.uid
 import com.bageecha.feature.auth.domain.AuthRepository
 import com.bageecha.feature.garden.domain.PlantEditor
+import com.bageecha.feature.garden.domain.PlantHealth
 import com.bageecha.feature.garden.domain.PlantToName
 import com.bageecha.feature.garden.domain.model.CareRanges
 import com.bageecha.feature.garden.domain.model.PlantCare
@@ -16,6 +17,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonObjectBuilder
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject
 
@@ -66,7 +68,7 @@ class FirestorePlantEditor(
         store.merge(OwnerPaths.plant(uid, plantId), naming(mark))
     }
 
-    override suspend fun finishNaming(plantId: String, care: PlantCare, nameWhenAsked: String) {
+    override suspend fun finishNaming(plantId: String, care: PlantCare, nameWhenAsked: String, health: PlantHealth?) {
         val (uid, plant) = current(plantId) ?: return
         if (!plant.isWaiting) return
         val name = care.name.trim().take(CareRanges.MAX_NAME_LENGTH)
@@ -82,6 +84,8 @@ class FirestorePlantEditor(
                 put("waterEveryDays", JsonPrimitive(care.waterEveryDays))
                 put("feedEveryDays", if (care.feedEveryDays > 0) JsonPrimitive(care.feedEveryDays) else JsonNull)
                 put(PlantDocument.NAMING_FIELD, JsonNull)
+                // A check the owner ran since the plant was saved is newer than this first look.
+                if (health != null && plant.healthPercent == null) putHealth(health)
             },
         )
     }
@@ -96,6 +100,11 @@ class FirestorePlantEditor(
         store.merge(OwnerPaths.plant(uid, plantId), naming(next))
     }
 
+    override suspend fun recordHealth(plantId: String, health: PlantHealth) {
+        val (uid, _) = current(plantId) ?: return
+        store.merge(OwnerPaths.plant(uid, plantId), buildJsonObject { putHealth(health) })
+    }
+
     /** The signed-in owner's id and the plant, or null when signed out or it doesn't exist. */
     private suspend fun current(plantId: String): Pair<String, PlantDocument>? {
         val uid = auth.uid ?: return null
@@ -105,6 +114,15 @@ class FirestorePlantEditor(
     private companion object {
         /** Oldest first; among plants added together, "New plant 2" before "New plant 10". */
         val AddedOrder = compareBy<PlantToName>({ it.addedAt }, { it.name.length }, { it.name })
+
+        fun JsonObjectBuilder.putHealth(health: PlantHealth) {
+            put(HEALTH_FIELD, JsonPrimitive(health.percent.coerceIn(1, MAX_PERCENT)))
+            put(ISSUE_FIELD, health.issue?.trim()?.ifEmpty { null }?.let { JsonPrimitive(it) } ?: JsonNull)
+        }
+
+        const val HEALTH_FIELD = "healthPercent"
+        const val ISSUE_FIELD = "issue"
+        const val MAX_PERCENT = 100
 
         fun naming(value: String?): JsonObject = buildJsonObject {
             put(PlantDocument.NAMING_FIELD, if (value == null) JsonNull else JsonPrimitive(value))

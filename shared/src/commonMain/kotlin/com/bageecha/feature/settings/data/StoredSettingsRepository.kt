@@ -39,6 +39,11 @@ class StoredSettingsRepository(
         state.update { it.copy(notificationsOn = on) }
     }
 
+    override fun setSpeechLanguage(language: AppLanguage) {
+        store.putString(KEY_SPEECH_LANGUAGE, language.name)
+        state.update { it.copy(speechLanguage = language) }
+    }
+
     private fun load(): AppSettings {
         val defaults = AppSettings()
         return AppSettings(
@@ -46,6 +51,9 @@ class StoredSettingsRepository(
             textSize = enumOrDefault(store.getString(KEY_TEXT_SIZE), defaults.textSize),
             themeMode = enumOrDefault(store.getString(KEY_THEME), defaults.themeMode),
             notificationsOn = store.getString(KEY_NOTIFICATIONS)?.toBooleanStrictOrNull() ?: defaults.notificationsOn,
+            speechLanguage = store.getString(KEY_SPEECH_LANGUAGE)?.let { saved ->
+                AppLanguage.entries.firstOrNull { it.name == saved }
+            },
         )
     }
 
@@ -54,5 +62,6 @@ class StoredSettingsRepository(
         const val KEY_TEXT_SIZE = "text_size"
         const val KEY_THEME = "theme"
         const val KEY_NOTIFICATIONS = "notifications_on"
+        const val KEY_SPEECH_LANGUAGE = "speech_language"
     }
 }

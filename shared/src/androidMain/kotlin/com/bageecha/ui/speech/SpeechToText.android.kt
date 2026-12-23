@@ -17,7 +17,8 @@ actual fun rememberSpeechToText(): SpeechToText? {
     val context = LocalContext.current
     val input = remember { SystemSpeechInput() }
     val launcher = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
-        input.finish(heardWords(result))
+        val words = heardWords(result)
+        input.finish(words, if (words == null) problemOf(result.resultCode) else null)
     }
     SideEffect { input.launcher = launcher }
     val available = remember(context) { speechIntent(DEFAULT_LANGUAGE).resolveActivity(context.packageManager) != null }
@@ -30,33 +31,47 @@ actual fun rememberSpeechToText(): SpeechToText? {
  */
 private class SystemSpeechInput : SpeechToText {
     var launcher: ActivityResultLauncher<Intent>? = null
-    private var pending: ((String?) -> Unit)? = null
+    private var pending: ((String?, SpeechProblem?) -> Unit)? = null
 
+    // Google's recognizer offers all the app's languages; one that isn't set up says so when it opens.
     override fun canListen(languageTag: String): Boolean = true
 
-    override fun start(languageTag: String, onWords: (String) -> Unit, onDone: (String?) -> Unit) {
+    override fun start(languageTag: String, onWords: (String) -> Unit, onDone: (String?, SpeechProblem?) -> Unit) {
         pending = onDone
-        val open = launcher ?: return finish(null)
-        runCatching { open.launch(speechIntent(languageTag)) }.onFailure { finish(null) }
+        val open = launcher ?: return finish(null, SpeechProblem.Other)
+        runCatching { open.launch(speechIntent(languageTag)) }.onFailure { finish(null, SpeechProblem.Other) }
     }
 
     // The recognizer screen has its own stop; once it's gone, nothing more will come.
-    override fun stop() = finish(null)
+    override fun stop() = finish(null, null)
 
-    fun finish(words: String?) {
+    fun finish(words: String?, problem: SpeechProblem?) {
         val callback = pending
         pending = null
-        callback?.invoke(words)
+        callback?.invoke(words, problem)
     }
 }
 
 private const val DEFAULT_LANGUAGE = "en"
 
-/** Free-form speech in the app language, as spoken in India. */
+/**
+ * Free-form speech in [languageTag] as spoken in India (bn-IN, hi-IN …). The language is set as the
+ * preference too: some versions of Google's recognizer read only that one, and fell back to English.
+ */
 private fun speechIntent(languageTag: String) = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
+    val locale = "$languageTag-IN"
     putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
-    putExtra(RecognizerIntent.EXTRA_LANGUAGE, "$languageTag-IN")
+    putExtra(RecognizerIntent.EXTRA_LANGUAGE, locale)
+    putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, locale)
     putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 1)
+}
+
+/** What went wrong, from the recognizer screen's result code; a plain cancel is no problem. */
+private fun problemOf(resultCode: Int): SpeechProblem? = when (resultCode) {
+    Activity.RESULT_OK, Activity.RESULT_CANCELED -> null
+    RecognizerIntent.RESULT_NO_MATCH -> SpeechProblem.NotHeard
+    RecognizerIntent.RESULT_AUDIO_ERROR -> SpeechProblem.NoPermission
+    else -> SpeechProblem.Other
 }
 
 private fun heardWords(result: ActivityResult): String? = result.data

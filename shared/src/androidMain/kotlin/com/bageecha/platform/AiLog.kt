@@ -50,8 +50,12 @@ internal suspend fun <T> askGemini(
  * Streams a Gemini answer through [GeminiModels.stream] and logs a final failure. Each try is timed in
  * Logcat: when its first words came, and how long the whole answer took.
  */
-internal fun streamGemini(what: String, ask: (model: String) -> Flow<String>): Flow<String> =
-    GeminiModels.stream { model -> ask(model).timed(what, model) }
+internal fun streamGemini(
+    what: String,
+    first: String = GeminiModels.PRIMARY,
+    ask: (model: String) -> Flow<String>,
+): Flow<String> =
+    GeminiModels.stream(first = first) { model -> ask(model).timed(what, model) }
         .catch { failure ->
             if (failure !is CancellationException) Log.w(AI_LOG_TAG, "$what failed: ${failure.message}", failure)
             throw failure

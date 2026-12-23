@@ -4,6 +4,7 @@ import com.bageecha.feature.assistant.domain.ChatTurn
 import com.bageecha.feature.assistant.domain.HealthCheck
 import com.bageecha.feature.assistant.domain.HealthCheckPrompt
 import com.bageecha.feature.assistant.domain.PlantChat
+import com.bageecha.feature.assistant.domain.PlantChatPrompt
 import com.bageecha.feature.assistant.domain.PlantHealthChecker
 import com.bageecha.feature.assistant.domain.answerSoFar
 import com.bageecha.feature.identify.domain.GeminiModels
@@ -45,6 +46,7 @@ internal class IosPlantHealthChecker(
 internal class IosPlantChat(
     private val bridge: PlantPhotoBridge,
 ) : PlantChat {
+    @OptIn(ExperimentalEncodingApi::class)
     override fun replyStream(instructions: String, turns: List<ChatTurn>): Flow<String> {
         val turnsJson = buildJsonArray {
             turns.forEach { turn ->
@@ -52,11 +54,15 @@ internal class IosPlantChat(
                     buildJsonObject {
                         put("role", if (turn.fromOwner) "user" else "model")
                         put("text", turn.text)
+                        turn.photoJpeg?.let { put("photo", Base64.encode(it)) }
                     },
                 )
             }
         }.toString()
-        return GeminiModels.stream { model -> chatPieces(instructions, turnsJson, model).answerSoFar() }
+        val first = PlantChatPrompt.firstModel(turns)
+        return GeminiModels.stream(first = first) { model ->
+            chatPieces(instructions, turnsJson, model).answerSoFar()
+        }
     }
 
     /** The pieces of one answer from [model], as the Swift bridge passes them on. */

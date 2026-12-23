@@ -259,4 +259,18 @@ class PlantNamingQueueTest {
         assertEquals("Mogra", plant(id).name)
         assertEquals(NamingState.Failed, plant(noPhoto.id).namingState)
     }
+
+    @Test
+    fun theHealthSeenInTheSamePhotoFillsTheHealthTile() = runTest {
+        val id = addWaiting("New plant 1", byteArrayOf(1))
+        val identifier = ScriptedIdentifier { guess("Mogra").copy(healthPercent = 64, issue = "Yellow leaves") }
+
+        start(identifier)
+        settle()
+
+        val named = plant(id)
+        assertEquals("Mogra", named.name)
+        assertEquals(64, named.healthPercent)
+        assertEquals("Yellow leaves", named.issue)
+    }
 }

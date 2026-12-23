@@ -45,4 +45,8 @@ data class NewPlant(
     val sunlight: Sunlight,
     val waterEveryDays: Int,
     val feedEveryDays: Int? = null,
+    /** How healthy the AI found it from the Add plant photo, or null when it hasn't looked. */
+    val healthPercent: Int? = null,
+    /** What the AI found wrong in that photo, if anything. */
+    val issue: String? = null,
 )

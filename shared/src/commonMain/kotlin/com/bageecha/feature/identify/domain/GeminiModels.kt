@@ -68,10 +68,11 @@ object GeminiModels {
      */
     fun <T> stream(
         waitMillis: Long = RETRY_WAIT_MILLIS,
+        first: String = PRIMARY,
         ask: (model: String) -> Flow<T>,
     ): Flow<T> = flow {
         var lastBusy: Throwable? = null
-        for ((model, wait) in attempts(PRIMARY, waitMillis)) {
+        for ((model, wait) in attempts(first, waitMillis)) {
             if (wait > 0) delay(wait)
             var started = false
             var failure: Throwable? = null

@@ -7,6 +7,7 @@ import com.bageecha.feature.garden.domain.PlantToName
 import com.bageecha.feature.identify.domain.GeminiModels
 import com.bageecha.feature.identify.domain.PlantIdentifier
 import com.bageecha.feature.identify.domain.filledInto
+import com.bageecha.feature.identify.domain.health
 import com.bageecha.feature.settings.domain.SettingsRepository
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
@@ -114,7 +115,7 @@ class PlantNamingQueue(
             !guess.isPlant -> giveUp(plant)
 
             else -> {
-                editor.finishNaming(plant.id, guess.filledInto(plant.care), plant.name)
+                editor.finishNaming(plant.id, guess.filledInto(plant.care), plant.name, guess.health())
                 forget(plant.id)
                 Outcome.Done
             }

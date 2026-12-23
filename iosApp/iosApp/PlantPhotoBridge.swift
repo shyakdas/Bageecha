@@ -76,7 +76,15 @@ final class PlantPhotoBridgeImpl: NSObject, PlantPhotoBridge {
             generationConfig: lowThinking ? GenerationConfig(thinkingConfig: Self.thinking(low: true)) : nil,
             systemInstruction: ModelContent(role: "system", parts: instructions)
         )
-        let history = turns.map { ModelContent(role: $0.role, parts: $0.text) }
+        // A turn may carry a photo (the owner's question about it): it goes before the words.
+        let history = turns.map { turn -> ModelContent in
+            var parts: [any Part] = []
+            if let photo = turn.photo, let jpeg = Data(base64Encoded: photo) {
+                parts.append(InlineDataPart(data: jpeg, mimeType: "image/jpeg"))
+            }
+            parts.append(TextPart(turn.text))
+            return ModelContent(role: turn.role, parts: parts)
+        }
         let started = Date()
         Task {
             do {
@@ -151,4 +159,6 @@ final class PlantPhotoBridgeImpl: NSObject, PlantPhotoBridge {
 private struct ChatTurnJson: Decodable {
     let role: String
     let text: String
+    /// A JPEG, base64, when the owner sent a photo with this question.
+    let photo: String?
 }

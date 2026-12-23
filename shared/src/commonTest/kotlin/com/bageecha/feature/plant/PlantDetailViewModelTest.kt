@@ -5,7 +5,9 @@ import com.bageecha.feature.garden.data.FirestorePlantPhotoRepository
 import com.bageecha.feature.garden.domain.model.CareEventType
 import com.bageecha.feature.garden.domain.model.NamingState
 import com.bageecha.feature.garden.domain.model.PlantPhoto
+import com.bageecha.feature.plant.presentation.HealthCheckRun
 import com.bageecha.feature.plant.presentation.PlantDetailViewModel
+import com.bageecha.testing.FakeHealthChecker
 import com.bageecha.testing.InMemoryDocumentStore
 import com.bageecha.testing.MainDispatcherTest
 import com.bageecha.testing.TestAuthRepository
@@ -160,5 +162,54 @@ class PlantDetailViewModelTest : MainDispatcherTest() {
         assertNull(garden.observePlant("money").first())
         assertFalse(vm.uiState.value.isMissing)
         assertTrue(store.paths().none { it.contains("/plants/money") })
+    }
+
+    @Test
+    fun healthIsCheckedFromThePlantsOwnPhoto() = runTest {
+        photos.setPhoto("money", PlantPhoto.of(byteArrayOf(5)))
+        val checker = FakeHealthChecker()
+        val editor = FirestorePlantEditor(store, auth)
+        val vm = PlantDetailViewModel("money", garden, photos, editor = editor, checker = checker)
+        keepCollecting(vm.uiState)
+        advanceUntilIdle()
+        assertTrue(vm.uiState.value.canCheckHealth)
+        assertNull(vm.uiState.value.plant?.healthPercent)
+
+        vm.onCheckHealth()
+        advanceUntilIdle()
+
+        assertEquals(1, checker.calls)
+        assertEquals("Money plant", checker.plantName)
+        assertEquals(55, vm.uiState.value.plant?.healthPercent)
+        assertEquals("Black spot", vm.uiState.value.plant?.issue)
+        assertEquals(HealthCheckRun.Idle, vm.uiState.value.healthCheck)
+    }
+
+    @Test
+    fun aHealthCheckThatFailsCanBeTriedAgain() = runTest {
+        var fail = true
+        val checker = FakeHealthChecker { if (fail) error("offline") else FakeHealthChecker.BLACK_SPOT }
+        val vm = PlantDetailViewModel(
+            "money",
+            garden,
+            photos,
+            TestPhotoShrinker(),
+            editor = FirestorePlantEditor(store, auth),
+            checker = checker,
+        )
+        keepCollecting(vm.uiState)
+        advanceUntilIdle()
+
+        vm.onCheckHealth(byteArrayOf(7, 7))
+        advanceUntilIdle()
+        assertEquals(HealthCheckRun.Failed, vm.uiState.value.healthCheck)
+        assertNull(vm.uiState.value.plant?.healthPercent)
+        // The new photo became the plant's photo, so trying again needs no camera.
+        assertNotNull(vm.uiState.value.photo)
+
+        fail = false
+        vm.onCheckHealth()
+        advanceUntilIdle()
+        assertEquals(55, vm.uiState.value.plant?.healthPercent)
     }
 }

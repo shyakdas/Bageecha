@@ -477,4 +477,20 @@
     <string name="a11y_your_photo">તમારા છોડનો ફોટો</string>
     <string name="a11y_health_not_checked">હજી તપાસ્યું નથી</string>
     <string name="a11y_you_said">તમે કહ્યું: %1$s</string>
+    <string name="health_checking">તપાસી રહ્યા છીએ…</string>
+    <string name="health_check_now">હમણાં તપાસો</string>
+    <string name="health_check_again">ફરી પ્રયાસ કરો</string>
+    <string name="a11y_health_check">ફોટોથી તંદુરસ્તી તપાસો</string>
+    <string name="plant_health_issue">છેલ્લી તપાસમાં મળ્યું: %1$s</string>
+    <string name="talk_add_photo">કેમેરા અથવા ગેલેરીમાંથી ફોટો ઉમેરો</string>
+    <string name="talk_photo_added">ફોટો ઉમેરાયો. તે તમારા આગલા પ્રશ્ન સાથે જશે.</string>
+    <string name="talk_remove_photo">ફોટો કાઢો</string>
+    <string name="talk_photo_sent">છોડનો ફોટો</string>
+    <string name="talk_photo_question">આ ફોટોમાં મારા છોડને શું થયું છે?</string>
+    <string name="talk_speak_in">%1$s માં બોલો</string>
+    <string name="talk_speech_language">તમે કઈ ભાષામાં બોલો છો</string>
+    <string name="talk_speech_denied">ફોનના સેટિંગ્સમાં Bageecha ને માઇક્રોફોનની પરવાનગી આપો, પછી ફરી પ્રયાસ કરો.</string>
+    <string name="talk_speech_no_language">આ ફોન હજી %1$s બોલવાનું લખી શકતો નથી. બીજી ભાષા પસંદ કરો અથવા ટાઇપ કરો.</string>
+    <string name="talk_speech_not_heard">સંભળાયું નહીં. માઇક દબાવીને ફરી બોલો.</string>
+    <string name="talk_speech_failed">હમણાં સાંભળી શક્યા નહીં. ઇન્ટરનેટ તપાસો અથવા પ્રશ્ન ટાઇપ કરો.</string>
 </resources>

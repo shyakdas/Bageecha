@@ -493,4 +493,20 @@
     <string name="a11y_your_photo">Your plant photo</string>
     <string name="a11y_health_not_checked">Not checked yet</string>
     <string name="a11y_you_said">You said: %1$s</string>
+    <string name="health_checking">Checking…</string>
+    <string name="health_check_now">Check now</string>
+    <string name="health_check_again">Try again</string>
+    <string name="a11y_health_check">Check health from a photo</string>
+    <string name="plant_health_issue">Last check found: %1$s</string>
+    <string name="talk_add_photo">Add a photo from camera or gallery</string>
+    <string name="talk_photo_added">Photo added. It goes with your next question.</string>
+    <string name="talk_remove_photo">Remove photo</string>
+    <string name="talk_photo_sent">Photo of the plant</string>
+    <string name="talk_photo_question">What's wrong with my plant in this photo?</string>
+    <string name="talk_speak_in">Speak in %1$s</string>
+    <string name="talk_speech_language">Language you speak in</string>
+    <string name="talk_speech_denied">Allow the microphone for Bageecha in your phone's settings, then try again.</string>
+    <string name="talk_speech_no_language">This phone can't turn %1$s speech into text yet. Pick another language, or type.</string>
+    <string name="talk_speech_not_heard">Didn't catch that. Tap the mic and try again.</string>
+    <string name="talk_speech_failed">Couldn't listen just now. Check your internet, or type your question.</string>
 </resources>

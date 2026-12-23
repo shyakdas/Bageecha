@@ -7,6 +7,7 @@ import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -30,8 +31,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -44,10 +47,12 @@ import com.bageecha.resources.a11y_you_said
 import com.bageecha.resources.ai_gemini_cloud
 import com.bageecha.resources.state_try_again
 import com.bageecha.resources.talk_failed
+import com.bageecha.resources.talk_photo_sent
 import com.bageecha.resources.talk_reminder_set
 import com.bageecha.resources.talk_typing
 import com.bageecha.ui.components.AiBadge
 import com.bageecha.ui.components.softShadow
+import com.bageecha.ui.photo.rememberJpegBitmap
 import com.bageecha.ui.theme.Card
 import com.bageecha.ui.theme.CareInk
 import com.bageecha.ui.theme.Dimens
@@ -71,7 +76,9 @@ fun ChatBubble(
         contentAlignment = if (message.fromOwner) Alignment.CenterEnd else Alignment.CenterStart,
     ) {
         val shape = if (message.fromOwner) OwnerShape else AiShape
-        val youSaid = stringResource(Res.string.a11y_you_said, message.text)
+        val saidWords = stringResource(Res.string.a11y_you_said, message.text)
+        val photoNote = stringResource(Res.string.talk_photo_sent)
+        val youSaid = if (message.photo != null) "$saidWords. $photoNote" else saidWords
         Column(
             modifier = Modifier
                 .widthIn(max = 300.dp)
@@ -92,6 +99,7 @@ fun ChatBubble(
                 FailedAnswer(onRetry)
             } else {
                 if (!message.fromOwner) AiBadge(stringResource(Res.string.ai_gemini_cloud))
+                message.photo?.let { SentPhoto(it, photoNote) }
                 Text(
                     message.text,
                     style = MaterialTheme.typography.bodyMedium,
@@ -101,6 +109,21 @@ fun ChatBubble(
             }
         }
     }
+}
+
+/** The photo the owner sent with their question, small, above its words. */
+@Composable
+private fun SentPhoto(
+    jpeg: ByteArray,
+    description: String,
+) {
+    val image = rememberJpegBitmap(jpeg) ?: return
+    Image(
+        image,
+        contentDescription = description,
+        contentScale = ContentScale.Crop,
+        modifier = Modifier.size(width = 200.dp, height = 150.dp).clip(RoundedCornerShape(14.dp)),
+    )
 }
 
 /** The helper couldn't answer: say so plainly, with a way to ask again. */

@@ -213,14 +213,20 @@ class AddPlantViewModel(
     }
 }
 
-private fun Form.toNewPlant(name: String, bed: String) = NewPlant(
-    name = name,
-    kind = kind,
-    bedName = bed,
-    sunlight = sunlight,
-    waterEveryDays = waterEveryDays,
-    feedEveryDays = feedEveryDays.takeIf { it > 0 },
-)
+private fun Form.toNewPlant(name: String, bed: String): NewPlant {
+    // The AI judged the plant's health from the same photo that named it; Health shows it at once.
+    val guess = (photo as? PhotoCheck.Named)?.guess
+    return NewPlant(
+        name = name,
+        kind = kind,
+        bedName = bed,
+        sunlight = sunlight,
+        waterEveryDays = waterEveryDays,
+        feedEveryDays = feedEveryDays.takeIf { it > 0 },
+        healthPercent = guess?.healthPercent,
+        issue = guess?.issue,
+    )
+}
 
 /**
  * The photo to name the plant from in the background, when saving shouldn't wait for the AI: it is

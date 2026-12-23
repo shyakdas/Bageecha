@@ -11,7 +11,9 @@ import com.bageecha.feature.assistant.domain.PlantChatPrompt
 import com.bageecha.feature.garden.domain.GardenRepository
 import com.bageecha.feature.garden.domain.model.Plant
 import com.bageecha.feature.garden.domain.model.PlantKind
+import com.bageecha.feature.settings.domain.AppLanguage
 import com.bageecha.feature.settings.domain.SettingsRepository
+import com.bageecha.ui.speech.SpeechProblem
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -33,6 +35,8 @@ data class ChatMessage(
     val reminderSet: String? = null,
     val failed: Boolean = false,
     val cutShort: Boolean = false,
+    /** The photo the owner sent with this question, if any. */
+    val photo: ByteArray? = null,
 )
 
 data class TalkUiState(
@@ -45,12 +49,19 @@ data class TalkUiState(
     val isListening: Boolean = false,
     val heard: String = "",
     val quickQuestions: List<String> = emptyList(),
-    /** The app language, for speech to text. */
+    /** The app language: the AI answers in it when the question's language is unclear. */
     val languageTag: String = "en",
+    /** The language the mic listens for; the owner can pick another one than the app language. */
+    val speechLanguage: AppLanguage = AppLanguage.English,
+    /** Why the last try to speak a question didn't work, until the next try. */
+    val speechProblem: SpeechProblem? = null,
+    /** A photo the owner added, sent with their next question. */
+    val attachedPhoto: ByteArray? = null,
 )
 
 /** The plant helper chat: Gemini answers questions about one plant, in the app's language. */
-@Suppress("LongParameterList") // Defaults keep the tests short; Koin passes every dependency.
+// Defaults keep the tests short; Koin passes every dependency. One function per thing the owner can do.
+@Suppress("LongParameterList", "TooManyFunctions")
 class TalkViewModel(
     private val plantId: String,
     private val chat: PlantChat,
@@ -60,7 +71,11 @@ class TalkViewModel(
     private val analytics: AnalyticsTracker = NoOpAnalyticsTracker,
 ) : ViewModel() {
     private val state = MutableStateFlow(
-        TalkUiState(quickQuestions = quickQuestions, languageTag = settings.settings.value.language.tag),
+        TalkUiState(
+            quickQuestions = quickQuestions,
+            languageTag = settings.settings.value.language.tag,
+            speechLanguage = settings.settings.value.listensFor,
+        ),
     )
     val uiState: StateFlow<TalkUiState> = state.asStateFlow()
     private var plant: Plant? = null
@@ -75,29 +90,59 @@ class TalkViewModel(
             }
         }
         viewModelScope.launch {
-            settings.settings.collect { app -> state.update { it.copy(languageTag = app.language.tag) } }
+            settings.settings.collect { app ->
+                state.update { it.copy(languageTag = app.language.tag, speechLanguage = app.listensFor) }
+            }
         }
     }
 
     fun onDraftChanged(text: String) = state.update { it.copy(draft = text.take(MAX_QUESTION_LENGTH)) }
 
-    /** Sends what the owner typed. */
-    fun onSend() {
-        if (onAsk(state.value.draft)) {
+    /**
+     * Sends what the owner typed, with the photo they added; a photo with nothing typed asks
+     * [photoQuestion] (such as "What's wrong with my plant in this photo?").
+     */
+    fun onSend(photoQuestion: String = "") {
+        val typed = state.value.draft
+        val question = typed.ifBlank { if (state.value.attachedPhoto != null) photoQuestion else typed }
+        if (onAsk(question)) {
             analytics.logEvent(AnalyticsEvent.PlantQuestionAsked(input = "typed"))
             state.update { it.copy(draft = "") }
         }
     }
 
-    /** Asks [question]; returns false when there is nothing to ask or an answer is still coming. */
+    /**
+     * Asks [question], with the photo the owner added, if any; returns false when there is nothing to
+     * ask or an answer is still coming.
+     */
     fun onAsk(question: String): Boolean {
         val text = question.trim()
         if (text.isEmpty() || answering?.isActive == true) return false
         // A new question replaces any "couldn't answer" bubble; the earlier question still goes along.
-        val asked = bubble(fromOwner = true, text = text)
-        state.update { current -> current.copy(messages = current.messages.filterNot { it.failed } + asked) }
+        val asked = bubble(fromOwner = true, text = text).copy(photo = state.value.attachedPhoto)
+        state.update { current ->
+            current.copy(
+                messages = current.messages.filterNot { it.failed } + asked,
+                attachedPhoto = null,
+                speechProblem = null,
+            )
+        }
         answer()
         return true
+    }
+
+    /** A photo from Bageecha's camera or the gallery (null if the owner backed out), for the next question. */
+    fun onPhotoPicked(photo: ByteArray?) {
+        if (photo != null) state.update { it.copy(attachedPhoto = photo) }
+    }
+
+    /** Takes the added photo off before it is sent. */
+    fun onRemovePhoto() = state.update { it.copy(attachedPhoto = null) }
+
+    /** The owner picked the language they speak to the mic in; it is kept for next time. */
+    fun onSpeechLanguagePicked(language: AppLanguage) {
+        settings.setSpeechLanguage(language)
+        state.update { it.copy(speechLanguage = language, speechProblem = null) }
     }
 
     /** Asks the last question again after the helper couldn't answer it, or stopped partway. */
@@ -108,14 +153,19 @@ class TalkViewModel(
     }
 
     /** Speech to text has started listening. */
-    fun onListeningStarted() = state.update { it.copy(isListening = true, heard = "") }
+    fun onListeningStarted() = state.update { it.copy(isListening = true, heard = "", speechProblem = null) }
 
     /** The words heard so far, where the phone shows them while the owner speaks. */
     fun onHeard(words: String) = state.update { if (it.isListening) it.copy(heard = words) else it }
 
-    /** Speech to text finished or was stopped: what was said is asked, if anything. */
-    fun onSpeechDone(words: String?) {
-        state.update { it.copy(isListening = false, heard = "") }
+    /**
+     * Speech to text finished or was stopped: what was said is asked as it was heard, if anything; a
+     * [problem] (no microphone permission, the language isn't on the phone) shows under the chat.
+     */
+    fun onSpeechDone(words: String?, problem: SpeechProblem? = null) {
+        state.update {
+            it.copy(isListening = false, heard = "", speechProblem = problem.takeIf { words.isNullOrBlank() })
+        }
         if (!words.isNullOrBlank() && onAsk(words)) {
             analytics.logEvent(AnalyticsEvent.PlantQuestionAsked(input = "voice"))
         }
@@ -123,7 +173,9 @@ class TalkViewModel(
 
     private fun answer() {
         val turns = PlantChatPrompt.conversation(
-            state.value.messages.filterNot { it.failed }.map { ChatTurn(fromOwner = it.fromOwner, text = it.text) },
+            state.value.messages.filterNot { it.failed }.map {
+                ChatTurn(fromOwner = it.fromOwner, text = it.text, photoJpeg = it.photo)
+            },
         )
         val instructions = PlantChatPrompt.instructions(plant, state.value.languageTag)
         state.update { it.copy(isTyping = true) }
