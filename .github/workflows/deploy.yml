@@ -3,20 +3,22 @@
 name: Deploy to Google Play
 run-name: Deploy ${{ inputs.track }} by @${{ github.triggering_actor }}
 
-# The Cut release and Build release buttons on https://shyakdas.github.io/releases/ open this
-# workflow. Pick the track and press Run workflow on main:
+# The buttons on https://shyakdas.github.io/releases/ open this workflow. Pick the track and press
+# Run workflow on main:
 #  - release-cut: cuts release/X.Y from main (version, release notes, release PR). Nothing is built,
 #    uploaded or tagged.
-#  - release-build: cuts release/X.Y from main (or reuses it), builds the signed release bundle,
-#    tags vX.Y.Z and writes a GitHub Release. Nothing goes to Google Play: download the
-#    release-bundle-X.Y.Z artifact from the run and upload the .aab in Play Console by hand. Leave the
-#    version blank for the next minor version; the first one needs a version, like 1.0.0.
+#  - closed-testing: cuts release/X.Y from main (or reuses it for a patch like X.Y.1), builds the
+#    signed bundle with the next free versionCode on Play, uploads it to the closed testing track
+#    (alpha), tags vX.Y.Z and writes a GitHub Release.
+#  - production: after shyakdas approves it in the "production" environment, promotes the build that
+#    is in closed testing now to production. No rebuild.
+#  - release-build: the same build as closed-testing, but nothing goes to Google Play: download the
+#    release-bundle-X.Y.Z artifact from the run and upload the .aab in Play Console by hand. Kept for
+#    when the Play upload can't be used.
+# Leave the version blank for the next minor version.
 # The steps live in the shared workflow in shyakdas/shyakdas.github.io, which also holds the list of
-# people allowed to run it (.github/deployers.txt). See docs/releasing.md.
-#
-# Uploads to Google Play are off for now, because Play only takes an app's first upload in Play
-# Console. To turn them on later, add a PLAY_SERVICE_ACCOUNT_JSON secret, a "production" environment
-# with shyakdas as required reviewer, and the closed-testing and production options below.
+# people allowed to run it (.github/deployers.txt). Uploads need the PLAY_SERVICE_ACCOUNT_JSON
+# secret. See docs/releasing.md.
 on:
   workflow_dispatch:
     inputs:
@@ -25,9 +27,9 @@ on:
         type: choice
         options:
           - release-cut
+          - closed-testing
+          - production
           - release-build
-          # - closed-testing
-          # - production
         default: release-cut
       version:
         description: Version, like 1.0.0 (blank = next minor version)
