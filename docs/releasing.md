@@ -6,20 +6,25 @@ Releases run from the release dashboard at https://shyakdas.github.io/releases/,
 workflow in `shyakdas/shyakdas.github.io`. Only people on that repo's `.github/deployers.txt` can
 run it.
 
-Uploads to Google Play are off for now: Play takes an app's first upload only in Play Console, so the
-pipeline builds and tags the release and you upload the bundle by hand.
+Bageecha 1.0.0 was the first upload, done by hand in Play Console. From then on the pipeline uploads
+to Google Play itself, like Picmorrow and MoneyTrack.
 
-## The two steps
+## The steps
 
 | Track | What it does |
 | --- | --- |
 | `release-cut` | Makes `release/X.Y` from `main`, sets the Android and iOS version, drafts the "What's new" text and opens the release PR into `main`. Nothing is built or tagged. |
-| `release-build` | Does the same (or reuses `release/X.Y` for a patch like X.Y.1), builds the signed release bundle, checks its package, version and signing key, tags `vX.Y.Z` and writes a GitHub Release. The bundle and its R8 mapping are kept for 90 days as the run's **release-bundle-X.Y.Z** artifact. |
+| `closed-testing` | Does the same (or reuses `release/X.Y` for a patch like X.Y.1), builds the signed release bundle with the next free versionCode on Play, checks its package, version and signing key, uploads it with its R8 mapping and "What's new" text to the closed testing track (`alpha`), tags `vX.Y.Z` and writes a GitHub Release. |
+| `production` | Waits for shyakdas to approve it in the `production` environment, then promotes the build that is in closed testing now to production. Nothing is rebuilt, so production gets exactly what testers had. |
+| `release-build` | Builds and tags like `closed-testing` but uploads nothing: the bundle and mapping are kept for 90 days as the run's **release-bundle-X.Y.Z** artifact, for an upload by hand. The versionCode comes from the version (1.2.3 becomes 10203). |
 
-Leave the version blank for the next minor version. The first release needs one, like `1.0.0`,
-because there is no tag yet. The versionCode comes from the version: 1.2.3 becomes 10203.
+Leave the version blank for the next minor version, or give one, like `1.0.1` for a patch.
+Production needs Play's production access for the app first (12 testers opted in for 14 days);
+until then the `production` run fails at the Play step.
 
 ## Upload by hand
+
+Only when the Play upload can't be used:
 
 1. Run `release-build` with the version.
 2. Open the run, download **release-bundle-X.Y.Z** and unzip it. The `.aab` is in
@@ -42,6 +47,7 @@ Repository secrets (Settings > Secrets and variables > Actions):
 | `RELEASE_KEY_ALIAS` | The key's alias, `bageecha` |
 | `RELEASE_KEY_PASSWORD` | The key's password |
 | `FIREBASE_CONFIG` | `androidApp/google-services.json`, base64 encoded. The release build stops if it is missing, so a store build never ships with the placeholder config |
+| `PLAY_SERVICE_ACCOUNT_JSON` | The Google Play service account key (the whole JSON file). The same key Picmorrow and MoneyTrack use; the account needs release rights for Bageecha in Play Console |
 
 The same signing secrets also sign the bundle that `main` builds in **Build - Release AAB**.
 
@@ -60,10 +66,13 @@ gh secret set RELEASE_KEY_PASSWORD --repo shyakdas/Bageecha
 The run also needs **Settings > Actions > General > Allow GitHub Actions to create and approve pull
 requests** for the release PR, and the `play-app` topic on the repo for the dashboard to find it.
 
-## Turning on Google Play uploads later
+## Google Play access
 
-1. Add a `PLAY_SERVICE_ACCOUNT_JSON` secret with a service account that has release rights for
-   Bageecha in Play Console.
-2. Create the `production` environment with shyakdas as required reviewer.
-3. Uncomment `closed-testing` and `production` in `deploy.yml`, and remove `"playUpload": false`
-   from Bageecha in the dashboard's `releases/seed.json`.
+1. In Play Console, open **Users and permissions**, find the service account that Picmorrow and
+   MoneyTrack use, and give it access to Bageecha with **Release to testing tracks**, **Release
+   apps to production** and **Manage testing tracks**. Skip this if it already has those for all
+   apps.
+2. Add that service account's JSON key as the `PLAY_SERVICE_ACCOUNT_JSON` secret:
+   `gh secret set PLAY_SERVICE_ACCOUNT_JSON --repo shyakdas/Bageecha < play-service-account.json`
+3. Create the `production` environment (Settings > Environments) with shyakdas as required
+   reviewer. The `production` run checks for it before it starts.
