@@ -1,0 +1,7 @@
+• fill health after adding a plant, add photos to chat and fix local-language voice
+• keep the debug-only failure notes out of the translated strings
+• show why the health check fails and answer faster
+• let detekt accept the entrance order numbers
+• ask for notifications on today and move privacy into profile
+• keep the bed screen under the length limit and fix the screen reader test
+• make every screen work with talkback and voiceover
