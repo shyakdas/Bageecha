@@ -15,6 +15,8 @@ run-name: Deploy ${{ inputs.track }} by @${{ github.triggering_actor }}
 #  - release-build: the same build as closed-testing, but nothing goes to Google Play: download the
 #    release-bundle-X.Y.Z artifact from the run and upload the .aab in Play Console by hand. Kept for
 #    when the Play upload can't be used.
+# release-cut, closed-testing and release-build first run Regression (regression.yml) on the release
+# branch; nothing is built, uploaded or tagged unless it passes.
 # Leave the version blank for the next minor version.
 # The steps live in the shared workflow in shyakdas/shyakdas.github.io, which also holds the list of
 # people allowed to run it (.github/deployers.txt). Uploads need the PLAY_SERVICE_ACCOUNT_JSON
@@ -60,7 +62,10 @@ jobs:
       mapping-path: androidApp/build/outputs/mapping/release/mapping.txt
       bump-command: |
         sed -i -E "s/^MARKETING_VERSION=.*/MARKETING_VERSION=$VERSION/" iosApp/Configuration/Config.xcconfig
-      # No Regression workflow yet: pull requests run the tests before anything reaches main.
-      regression-workflow: ""
+      # Runs regression.yml (the R8-shrunk release build on an emulator, the Maestro journeys and the
+      # unit tests) on the release branch and waits for its "Regression report" job. A failure stops
+      # the run before anything is built, uploaded or tagged.
+      regression-workflow: regression.yml
+      regression-job: Regression report
       require-firebase-config: true
     secrets: inherit

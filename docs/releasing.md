@@ -18,9 +18,38 @@ to Google Play itself, like Picmorrow and MoneyTrack.
 | `production` | Waits for shyakdas to approve it in the `production` environment, then promotes the build that is in closed testing now to production. Nothing is rebuilt, so production gets exactly what testers had. |
 | `release-build` | Builds and tags like `closed-testing` but uploads nothing: the bundle and mapping are kept for 90 days as the run's **release-bundle-X.Y.Z** artifact, for an upload by hand. The versionCode comes from the version (1.2.3 becomes 10203). |
 
+`release-cut`, `closed-testing` and `release-build` first run [Regression](#regression) on the
+release branch and wait for it. If it fails, nothing is built, uploaded or tagged: fix it on the
+branch and run Deploy again with the same version. A commit that already passed is not tested again.
+
 Leave the version blank for the next minor version, or give one, like `1.0.1` for a patch.
 Production needs Play's production access for the app first (12 testers opted in for 14 days);
 until then the `production` run fails at the Play step.
+
+## Regression
+
+[`.github/workflows/regression.yml`](../.github/workflows/regression.yml) tests the build that goes to
+Google Play, not the debug build. Bageecha 1.0.0 crashed at start only after R8 had shrunk it, which
+the debug-build Maestro job could not see.
+
+It builds the `regression` build type: the `release` build type copied whole (R8 minify and resource
+shrinking with the same rules, the code in `src/release`, not debuggable), signed with the debug key
+so an emulator can install it without the upload key. It is never uploaded. On an emulator it checks:
+
+1. **App start**: the app opens and is still on screen 20 seconds later, with no crash.
+2. **Background work**: WorkManager starts, opens its database and runs a job (what crashed 1.0.0).
+3. **Maestro journeys**: every flow in `.maestro/` (the signed-in one needs `FIREBASE_CONFIG`,
+   `E2E_TEST_PHONE` and `E2E_TEST_CODE`).
+4. **No crashes**: nothing of the app in the crash log for the whole run.
+
+It also runs the shared unit tests. The **Regression report** job passes only when all of that
+passed; Deploy waits for that job by name. The run's **regression-results** artifact has the logcat,
+the Maestro report and the R8 mapping to read an obfuscated stack trace.
+
+Besides Deploy, it runs on pull requests that change the build files, R8 rules, dependency versions or
+the journeys, and from **Actions > Regression > Run workflow**. Locally:
+`./gradlew :androidApp:assembleRegression -Pe2eTesting=true`, install
+`androidApp/build/outputs/apk/regression/androidApp-regression.apk`, then `maestro test .maestro`.
 
 ## Upload by hand
 
