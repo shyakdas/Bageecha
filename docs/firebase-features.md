@@ -19,7 +19,7 @@ never call a Firebase project that doesn't exist.
 | Push messages (FCM) | `feature/pushmessages` (topic, screens a tap may open) | `BageechaMessagingService`, channel "Updates and news" | `PushMessaging.swift` |
 | A/B tests | `core/experiments` | Remote Config | Remote Config |
 | Privacy switches | `core/privacy`, Settings > Profile > Privacy | | |
-| End-to-end tests | `.maestro/` | `.github/workflows/maestro.yml` | |
+| End-to-end tests | `.maestro/` | `.github/workflows/maestro.yml`, `.github/workflows/regression.yml` | |
 | App Distribution + Test Lab | | `.github/workflows/firebase-qa.yml` | |
 
 ## Console steps
@@ -103,9 +103,14 @@ The signed-out journeys always run. For the signed-in journey (add a plant, wate
    `+91 99999 99999` with code `123456`. Test numbers never get a real text.
 2. GitHub secrets `E2E_TEST_PHONE` (`9999999999`, without +91) and `E2E_TEST_CODE` (`123456`).
 
-The job builds with `-Pe2eTesting=true`, which only in debug builds skips the phone check Firebase
-runs before texting a code, so the emulator can sign in with the test number. It also turns on
-DebugView for the run, so the journey's events show live in Analytics > DebugView.
+The job builds with `-Pe2eTesting=true`, which in debug and regression builds (never release
+builds) skips the phone check Firebase runs before texting a code, so the emulator can sign in with
+the test number. It also turns on DebugView for the run, so the journey's events show live in
+Analytics > DebugView.
+
+The same journeys also run on the R8-shrunk release build in `regression.yml` (see
+[releasing.md](releasing.md#regression)), with the same secrets. That build has Analytics, Crashlytics,
+Performance and push sign-up turned off in its manifest, so test runs stay out of the real numbers.
 
 Locally: `./gradlew :androidApp:assembleDebug -Pe2eTesting=true`, install it, then
 `maestro test .maestro` (signed-out) or add `-e TEST_PHONE=9999999999 -e TEST_CODE=123456`.

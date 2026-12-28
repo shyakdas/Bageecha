@@ -4,5 +4,15 @@ appId: io.github.shyakdas.bageecha
 - launchApp:
     clearState: true
 - extendedWaitUntil:
-    visible: "Get started"
+    visible: "Your garden, one list a day"
     timeout: 20000
+# An announcement set in Remote Config shows as a banner at the bottom of every screen, over the
+# Welcome sheet's Get started button. It comes once Remote Config has loaded, so give it a moment,
+# then close it (closing is kept per install, and the next clearState brings it back).
+- extendedWaitUntil:
+    visible: "Close message"
+    timeout: 6000
+    optional: true
+- tapOn:
+    text: "Close message"
+    optional: true

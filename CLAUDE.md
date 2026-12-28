@@ -17,6 +17,7 @@ compileSdk 37.1, targetSdk 36, minSdk 26, iOS 16+. Package `com.bageecha`, app i
 | Lint | `make lint` = `./gradlew ktlintCheck detekt :androidApp:lintDebug` |
 | Unit tests | `./gradlew :shared:testAndroidHostTest` |
 | Snapshots | `./gradlew :androidApp:verifyPaparazziDebug` / `recordPaparazziDebug` |
+| Release build to test (R8, debug key) | `./gradlew :androidApp:assembleRegression -Pe2eTesting=true` |
 | iOS (macOS) | `make ios` |
 
 ktlint: `intellij_idea` style with trailing commas (`.editorconfig`); `./gradlew ktlintFormat` fixes most.
@@ -102,4 +103,6 @@ Detekt: `config/detekt/detekt.yml` (MagicNumber on, LongMethod 60, LongParameter
   chat text or phone numbers in an event, trace or crash log.
 - Platform telemetry: Android `androidApp/.../di/AppModule.kt` (no-ops when `BuildConfig.FIREBASE_CONFIGURED`
   is false), iOS `FirebaseSetup.swift` passes `IosFirebaseTelemetry` (or nil) to `BageechaIos.start`.
-- E2E: `.maestro/` flows, `.github/workflows/maestro.yml`; `firebase-qa.yml` for App Distribution and Test Lab.
+- E2E: `.maestro/` flows, `.github/workflows/maestro.yml` (debug build); `regression.yml` runs them on
+  the R8-shrunk `regression` build type and Deploy waits for its "Regression report" (see
+  `docs/releasing.md`); `firebase-qa.yml` for App Distribution and Test Lab.

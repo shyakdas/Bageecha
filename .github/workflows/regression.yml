@@ -1,0 +1,229 @@
+# Copyright (c) 2026 shyakdas
+
+name: Regression
+
+# Tests the build that goes to Google Play, not the debug build. 1.0.0 crashed at start only after R8
+# had shrunk it, which the debug-build Maestro job could not see. This workflow builds the regression
+# build type (the release build type copied whole: R8 minify and resource shrinking with the same
+# rules and the release code, signed with the debug key instead of the upload key), installs it on an
+# emulator and checks, in .github/scripts/regression-on-emulator.sh:
+#   - the app opens and stays open,
+#   - WorkManager starts, opens its database and runs a job,
+#   - the Maestro journeys in .maestro/ pass,
+#   - nothing of the app crashed during the run,
+# plus the shared unit tests. "Regression report" passes only when all of that passed.
+#
+# Deploy to Google Play runs it on the release branch (release-cut, closed-testing, release-build) and
+# waits for "Regression report": a failure stops the build, the upload and the tag. It also runs on pull
+# requests that change what R8 sees (build files, R8 rules, dependency versions) or the journeys, and
+# from Actions > Regression > Run workflow.
+#
+# Secrets, as in maestro.yml: FIREBASE_CONFIG (base64 of google-services.json), E2E_TEST_PHONE and
+# E2E_TEST_CODE (a Firebase test phone number). Without them the signed-out journeys still run on a
+# build with the placeholder Firebase config.
+on:
+  workflow_dispatch:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - androidApp/build.gradle.kts
+      - androidApp/proguard-rules.pro
+      - shared/build.gradle.kts
+      - build.gradle.kts
+      - settings.gradle.kts
+      - gradle.properties
+      - gradle/libs.versions.toml
+      - gradle/wrapper/gradle-wrapper.properties
+      - .maestro/**
+      - .github/workflows/regression.yml
+      - .github/scripts/regression-on-emulator.sh
+
+concurrency:
+  group: regression-${{ github.ref }}
+  # A newer commit on a pull request replaces the older run; a run Deploy waits for is never cancelled.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  unit-tests:
+    name: Unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Cache Gradle
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('**/*.gradle*', '**/*.toml') }}
+
+      - run: chmod +x ./gradlew
+
+      - name: Run shared ViewModel and data tests
+        run: ./gradlew :shared:testAndroidHostTest
+
+      - name: Upload unit test results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: regression-unit-results
+          path: shared/build/test-results/testAndroidHostTest
+          if-no-files-found: ignore
+
+  release-build-on-emulator:
+    name: Release build on emulator
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    env:
+      API_LEVEL: 34
+      REPORT_DIR: ${{ github.workspace }}/build/regression
+      FIREBASE_CONFIG: ${{ secrets.FIREBASE_CONFIG }}
+      E2E_TEST_PHONE: ${{ secrets.E2E_TEST_PHONE }}
+      E2E_TEST_CODE: ${{ secrets.E2E_TEST_CODE }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Cache Gradle
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('**/*.gradle*', '**/*.toml') }}
+
+      - run: chmod +x ./gradlew
+
+      - name: Decide which journeys run
+        id: flows
+        run: |
+          if [ -n "$FIREBASE_CONFIG" ] && [ -n "$E2E_TEST_PHONE" ] && [ -n "$E2E_TEST_CODE" ]; then
+            echo "args=" >> "$GITHUB_OUTPUT"
+            echo "Running every journey, signed-in included." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "args=--exclude-tags signed-in" >> "$GITHUB_OUTPUT"
+            echo "::notice::FIREBASE_CONFIG, E2E_TEST_PHONE or E2E_TEST_CODE is not set; running the signed-out journeys only."
+          fi
+
+      # The release build type with R8, signed with the debug key. -Pe2eTesting=true only lets the
+      # journeys sign in with a Firebase test phone number; store builds always have it off.
+      - name: Build the regression APK (minified release build)
+        run: ./gradlew :androidApp:assembleRegression -Pe2eTesting=true
+
+      - name: Check the APK is shrunk and not debuggable
+        run: |
+          apk=androidApp/build/outputs/apk/regression/androidApp-regression.apk
+          aapt2=$(ls "$ANDROID_HOME"/build-tools/*/aapt2 | sort -V | tail -n 1)
+          if "$aapt2" dump badging "$apk" | grep -q "application-debuggable"; then
+            echo "::error::The regression APK is debuggable, so it is not the release build."
+            exit 1
+          fi
+          test -s androidApp/build/outputs/mapping/regression/mapping.txt \
+            || { echo "::error::No R8 mapping: the regression APK was not shrunk."; exit 1; }
+          echo "Regression APK: $(du -h "$apk" | cut -f1), shrunk by R8, not debuggable." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Install Maestro
+        run: |
+          curl -fsSL "https://get.maestro.mobile.dev" | bash
+          echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
+
+      # The emulator action downloads the system image itself and gives up on the first bad download.
+      # Fetch it here with retries; the action then finds it installed (as in Picmorrow).
+      - name: Download the emulator system image
+        run: |
+          image="system-images;android-${API_LEVEL};google_apis;x86_64"
+          image_dir="$ANDROID_HOME/system-images/android-${API_LEVEL}/google_apis/x86_64"
+          sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$sdkmanager" --licenses > /dev/null || true
+          for attempt in 1 2 3 4; do
+            if "$sdkmanager" --install "$image" --channel=0 > /dev/null && [ -f "$image_dir/package.xml" ]; then
+              echo "Installed $image on attempt $attempt."
+              exit 0
+            fi
+            echo "::warning::Downloading $image failed (attempt $attempt of 4); retrying."
+            rm -rf "$image_dir" "$ANDROID_HOME/.temp"
+            sleep $((attempt * 15))
+          done
+          echo "::error::Could not download $image after 4 attempts."
+          exit 1
+
+      - name: Start, background work, journeys and crash check
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
+        env:
+          FLOW_ARGS: ${{ steps.flows.outputs.args }}
+        with:
+          api-level: ${{ env.API_LEVEL }}
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          cores: 4
+          ram-size: 4096M
+          emulator-options: -no-snapshot -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          disable-animations: true
+          script: bash .github/scripts/regression-on-emulator.sh androidApp/build/outputs/apk/regression/androidApp-regression.apk
+
+      - name: Add the checks to the run summary
+        if: always()
+        run: |
+          if [ -f "$REPORT_DIR/summary.md" ]; then
+            { echo "### Release build on emulator"; cat "$REPORT_DIR/summary.md"; } >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      # The R8 mapping turns an obfuscated stack trace from this run into a readable one.
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: regression-results
+          path: |
+            build/regression
+            ~/.maestro/tests
+            androidApp/build/outputs/mapping/regression/mapping.txt
+          if-no-files-found: ignore
+
+  report:
+    # Deploy to Google Play waits for this job by name: keep it "Regression report".
+    name: Regression report
+    needs: [unit-tests, release-build-on-emulator]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Pass only when every part passed
+        env:
+          UNIT: ${{ needs.unit-tests.result }}
+          DEVICE: ${{ needs.release-build-on-emulator.result }}
+        run: |
+          {
+            echo "### Regression"
+            echo "| Part | Result |"
+            echo "| --- | --- |"
+            echo "| Unit tests | $UNIT |"
+            echo "| Release build on emulator | $DEVICE |"
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$UNIT" != "success" ] || [ "$DEVICE" != "success" ]; then
+            echo "::error title=Regression failed::Unit tests: $UNIT. Release build on emulator: $DEVICE."
+            exit 1
+          fi
+          echo "Regression passed."

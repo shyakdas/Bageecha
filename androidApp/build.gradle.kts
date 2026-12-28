@@ -80,6 +80,8 @@ fun readAppCheckDebugSecret(): String {
 
 val appCheckDebugSecret: String = readAppCheckDebugSecret()
 
+val e2eTesting: Boolean = providers.gradleProperty("e2eTesting").orNull == "true"
+
 android {
     namespace = "com.bageecha"
     // Compose Multiplatform 1.13 pulls AndroidX Compose 1.13, which needs Android API 37.1 to compile.
@@ -108,8 +110,9 @@ android {
                 "firebaseMessagingAutoInitEnabled" to isRealFirebaseConfig,
             )
         buildConfigField("boolean", "FIREBASE_CONFIGURED", isRealFirebaseConfig.toString())
-        // -Pe2eTesting=true: a debug build the Maestro job can sign in to with a Firebase test phone number.
-        buildConfigField("boolean", "E2E_TESTING", (providers.gradleProperty("e2eTesting").orNull == "true").toString())
+        // -Pe2eTesting=true: a debug or regression build the Maestro jobs can sign in to with a
+        // Firebase test phone number. The release build type always sets it to false.
+        buildConfigField("boolean", "E2E_TESTING", e2eTesting.toString())
     }
 
     signingConfigs {
@@ -146,8 +149,35 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",
             )
+            // A store build never skips Firebase's phone check, whatever -Pe2eTesting says.
+            buildConfigField("boolean", "E2E_TESTING", "false")
+        }
+        // The Regression workflow's build: the release build type copied whole (R8 minify and resource
+        // shrinking with the same rules, the release code in src/release, not debuggable), signed with
+        // the debug key so an emulator can install it without the upload key. It is never uploaded.
+        // 1.0.0 crashed at start only after R8, which a debug build can't show.
+        create("regression") {
+            initWith(getByName("release"))
+            signingConfig = signingConfigs.getByName("debug")
+            matchingFallbacks += listOf("release")
+            versionNameSuffix = "-regression"
+            buildConfigField("boolean", "E2E_TESTING", e2eTesting.toString())
+            configure<CrashlyticsExtension> {
+                mappingFileUploadEnabled = false
+            }
+            // Test runs stay out of the real app's crash reports, usage numbers and push topics. The
+            // Firebase SDKs still start, so R8 problems in them still show.
+            manifestPlaceholders +=
+                mapOf(
+                    "firebaseAnalyticsDeactivated" to true,
+                    "firebasePerformanceDeactivated" to true,
+                    "firebaseCrashlyticsEnabled" to false,
+                    "firebaseMessagingAutoInitEnabled" to false,
+                )
         }
     }
+    // The regression build runs the release build's own code (App Check with Play Integrity).
+    sourceSets.maybeCreate("regression").kotlin.srcDir("src/release/java")
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
@@ -212,8 +242,9 @@ dependencies {
     // provider (a token registered in the Firebase console) for debug builds.
     implementation(libs.firebase.appcheck.playintegrity)
     debugImplementation(libs.firebase.appcheck.debug)
-    // Only for E2eSetup in debug builds: lets the Maestro job sign in with a test phone number.
-    debugImplementation(libs.firebase.auth)
+    // Only for E2eSetup: lets the Maestro jobs sign in with a test phone number. :shared already puts
+    // firebase-auth in every build; this only lets the app module call it.
+    implementation(libs.firebase.auth)
     testImplementation(libs.junit)
     testImplementation(kotlin("test"))
     testImplementation(libs.paparazzi)
